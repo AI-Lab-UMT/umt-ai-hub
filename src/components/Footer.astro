@@ -1,0 +1,107 @@
+---
+import { url } from '../lib/url';
+const year = new Date().getFullYear();
+---
+<footer class="site-footer">
+  <svg class="motif" aria-hidden="true" viewBox="0 0 400 300">
+    <path d="M60 300V60H340V300" fill="none" stroke="currentColor" stroke-width="48" />
+  </svg>
+  <div class="container top">
+    <div class="about">
+      <img src={url('/images/umt-logo-white.png')} alt="University Metropolitan Tirana" width="169" height="44" />
+      <p>UMT AI Hub: trajnime praktike në Inteligjencë Artificiale nga Universiteti Metropolitan i Tiranës.</p>
+      <span class="credit">Kurrikula nga Dr. Evis Plaku</span>
+    </div>
+    <div class="columns">
+      <div class="col">
+        <span class="label">Hub</span>
+        <a href={url('/#programet')}>Programet</a>
+        <a href={url('/#metoda')}>Metoda</a>
+        <a href={url('/#rreth')}>Rreth nesh</a>
+      </div>
+      <div class="col">
+        <span class="label">UMT</span>
+        <a href="https://umt.edu.al">umt.edu.al</a>
+        <a href={url('/organizatat/')}>Kontakt</a>
+      </div>
+    </div>
+  </div>
+  <div class="container bottom">© {year} Universiteti Metropolitan i Tiranës</div>
+</footer>
+
+<style>
+  .site-footer {
+    position: relative;
+    overflow: hidden;
+    background: var(--color-navy);
+    color: var(--color-on-navy);
+  }
+  .motif {
+    position: absolute;
+    right: 40px;
+    top: -150px;
+    width: 400px;
+    height: 300px;
+    color: var(--color-navy-raised);
+    pointer-events: none;
+  }
+  .top {
+    position: relative;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 40px;
+    padding-top: 72px;
+    padding-bottom: 40px;
+  }
+  .about {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    max-width: 380px;
+  }
+  .about img { height: 44px; width: auto; align-self: flex-start; object-fit: contain; }
+  .about p {
+    margin: 0;
+    font-size: 15px;
+    line-height: 1.6;
+  }
+  .credit {
+    font-family: var(--font-heading);
+    font-weight: 600;
+    font-size: 14px;
+    color: var(--color-brass);
+  }
+  .columns {
+    display: flex;
+    gap: 56px;
+    flex-wrap: wrap;
+  }
+  .col {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    font-size: 15px;
+  }
+  .label {
+    font-family: var(--font-heading);
+    font-weight: 700;
+    font-size: 12.5px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--color-on-navy-label);
+  }
+  .col a {
+    color: var(--color-white);
+    text-decoration: none;
+  }
+  .col a:hover { color: var(--color-sky); }
+  .bottom {
+    position: relative;
+    padding-top: 18px;
+    padding-bottom: 32px;
+    border-top: 1px solid var(--color-navy-line);
+    font-size: 13px;
+    color: var(--color-on-navy-label);
+  }
+</style>
