@@ -1,0 +1,111 @@
+---
+/**
+ * Custom 404 page: the UMT U with one piece missing, and the method in one line:
+ * a confident answer is not always a correct one.
+ * GitHub Pages serves this file for any unknown address, so every link and image
+ * goes through url() to carry the base path.
+ * Starlight's own 404 route is turned off in astro.config.mjs (disable404Route).
+ */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { url } from '../lib/url';
+---
+<BaseLayout title="Faqja nuk u gjet" description="Kjo faqe nuk ekziston në UMT AI Hub.">
+  <meta name="robots" content="noindex" slot="head" />
+  <section class="not-found">
+    <div class="container inner">
+      <a class="mark" href={url('/')} aria-label="Kthehuni në ballinë">
+        <svg viewBox="0 0 240 210" aria-hidden="true">
+          <path class="outer" d="M30 206V24H210V96" />
+          <path class="inner-u" d="M88 82V146H152V82" />
+          <g class="piece">
+            <path d="M210 96V206" />
+          </g>
+        </svg>
+      </a>
+
+      <div class="text">
+        <span class="eyebrow">Gabim 404</span>
+        <p class="claim"><span class="struck">“Sigurisht, kjo faqe ekziston.”</span></p>
+        <h1>E kontrolluam. Kjo pjesë mungon.</h1>
+        <p class="lead">Një përgjigje e sigurt nuk është gjithmonë e saktë. As ky link.</p>
+        <div class="actions">
+          <a class="btn-primary" href={url('/')}>Kthehuni në ballinë <span class="arrow" aria-hidden="true">→</span></a>
+          <a class="link-underline" href={url('/#programet')}>Programet</a>
+          <a class="link-underline" href={url('/organizatat/')}>Për organizatat</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .not-found { background: var(--color-white); }
+  .inner {
+    min-height: min(72vh, 680px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 72px;
+    padding-block: 72px 96px;
+  }
+
+  /* The U: the outer bar is broken on the right; the missing piece floats beside it
+     and slides back into place on hover or focus. */
+  .mark { flex: 0 0 auto; display: block; width: 260px; border-radius: 18px; }
+  .mark:focus-visible { outline: 3px solid var(--color-sky); outline-offset: 8px; }
+  .mark svg { display: block; width: 100%; height: auto; overflow: visible; fill: none; }
+  .outer { stroke: var(--color-navy); stroke-width: 26; }
+  .inner-u { stroke: #0096DB; stroke-width: 26; }
+  .piece path { stroke: var(--color-sky); stroke-width: 26; }
+  .piece {
+    transform-box: fill-box;
+    transform-origin: center;
+    transform: translate(34px, 22px) rotate(14deg);
+    transition: transform .7s var(--ease-out);
+  }
+  .mark:hover .piece,
+  .mark:focus-visible .piece { transform: none; }
+  .mark:hover .piece path,
+  .mark:focus-visible .piece path { stroke: var(--color-navy); transition: stroke .3s .45s; }
+
+  .text { max-width: 520px; display: flex; flex-direction: column; gap: 18px; }
+  .claim {
+    margin: 0;
+    font-family: var(--font-heading);
+    font-weight: 600;
+    font-size: 19px;
+    color: var(--color-meta);
+  }
+  .struck {
+    background-image: linear-gradient(var(--color-sky), var(--color-sky));
+    background-repeat: no-repeat;
+    background-position: 0 58%;
+    background-size: 100% 2.5px;
+  }
+  h1 { font-size: clamp(36px, 4.6vw, 58px); line-height: 1.04; letter-spacing: -0.035em; }
+  .lead { margin: 0; font-size: 18px; line-height: 1.6; color: var(--color-text); }
+  .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 24px; padding-top: 10px; }
+  .actions .link-underline { font-size: 15.5px; }
+
+  @media (prefers-reduced-motion: no-preference) {
+    /* The piece drifts gently while it is out of place. */
+    .piece { animation: drift 6s ease-in-out infinite; }
+    .mark:hover .piece,
+    .mark:focus-visible .piece { animation: none; }
+    /* The strike line draws once, after a short pause. */
+    .struck { animation: strike .9s var(--ease-out) .5s both; }
+  }
+  @keyframes drift {
+    0%, 100% { transform: translate(34px, 22px) rotate(14deg); }
+    50% { transform: translate(40px, 12px) rotate(9deg); }
+  }
+  @keyframes strike {
+    from { background-size: 0 2.5px; }
+    to { background-size: 100% 2.5px; }
+  }
+
+  @media (max-width: 820px) {
+    .inner { flex-direction: column; align-items: flex-start; gap: 40px; padding-block: 48px 72px; }
+    .mark { width: 170px; }
+  }
+</style>

@@ -4,6 +4,8 @@
  * URL: /programet/<slug>/. Spec: docs/design-system.md and the design canvas
  * "Faqja e programit (shabllon)".
  */
+import fs from 'node:fs';
+import path from 'node:path';
 import { getCollection, type CollectionEntry } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import ProgramHero from '../../components/program/ProgramHero.astro';
@@ -25,6 +27,9 @@ interface Props {
 }
 
 const { program } = Astro.props;
+// Share image: the program's header photo once it exists, otherwise the site card.
+const photo = `/images/programs/${program.id}.jpeg`;
+const shareImage = fs.existsSync(path.join(process.cwd(), 'public', photo)) ? photo : undefined;
 const c = program.data.color;
 const vars = [
   `--p-surface: ${c.surface}`,
@@ -33,8 +38,7 @@ const vars = [
   `--p-pale: ${c.pale}`,
 ].join('; ');
 ---
-<BaseLayout title={program.data.name} description={program.data.outcome}>
-  <script is:inline slot="head">document.documentElement.classList.add('js');</script>
+<BaseLayout title={program.data.name} description={program.data.outcome} image={shareImage}>
   <div class="program-page" style={vars}>
     <ProgramHero program={program} />
     <Audience program={program} />

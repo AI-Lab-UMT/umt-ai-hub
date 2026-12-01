@@ -1,4 +1,9 @@
 ---
+/**
+ * Site header for custom pages. On wide screens: logo, links and the organizations button.
+ * Below 860px the links fold into a "Menu" button that opens a panel under the header.
+ * Without JavaScript the links simply stay visible.
+ */
 import { url } from '../lib/url';
 
 const links = [
@@ -7,14 +12,20 @@ const links = [
   { href: url('/#rreth'), label: 'Rreth nesh' },
 ];
 ---
-<header class="site-header">
+<header class="site-header" data-site-header>
   <div class="container inner">
     <a href={url('/')} class="brand" aria-label="UMT AI Hub, faqja kryesore">
       <img src={url('/images/umt-logo-color.png')} alt="University Metropolitan Tirana" width="153" height="40" />
       <span class="divider" aria-hidden="true"></span>
       <span class="wordmark">AI Hub</span>
     </a>
-    <nav aria-label="Navigimi kryesor">
+
+    <button class="menu-button" type="button" aria-expanded="false" aria-controls="site-menu" data-menu-button>
+      <span class="menu-label">Menu</span>
+      <span class="menu-icon" aria-hidden="true"><span></span><span></span></span>
+    </button>
+
+    <nav id="site-menu" class="menu" aria-label="Navigimi kryesor" data-menu>
       <ul>
         {links.map((link) => <li><a href={link.href}>{link.label}</a></li>)}
       </ul>
@@ -26,7 +37,7 @@ const links = [
 <style>
   .site-header {
     position: relative;
-    z-index: 10;
+    z-index: 40;
     background: var(--color-white);
   }
   .inner {
@@ -34,7 +45,6 @@ const links = [
     align-items: center;
     justify-content: space-between;
     gap: 24px;
-    flex-wrap: wrap;
     padding-block: 20px;
   }
   .brand {
@@ -45,30 +55,11 @@ const links = [
     color: var(--color-navy);
   }
   .brand img { height: 40px; width: auto; }
-  .divider {
-    width: 1px;
-    height: 30px;
-    background: var(--color-border-strong);
-  }
-  .wordmark {
-    font-family: var(--font-heading);
-    font-weight: 800;
-    font-size: 19px;
-    letter-spacing: -0.01em;
-  }
-  nav {
-    display: flex;
-    align-items: center;
-    gap: 28px;
-    flex-wrap: wrap;
-  }
-  ul {
-    display: flex;
-    gap: 28px;
-    list-style: none;
-    margin: 0;
-    padding: 0;
-  }
+  .divider { width: 1px; height: 30px; background: var(--color-border-strong); }
+  .wordmark { font-family: var(--font-heading); font-weight: 800; font-size: 19px; letter-spacing: -0.01em; }
+
+  .menu { display: flex; align-items: center; gap: 28px; }
+  ul { display: flex; gap: 28px; list-style: none; margin: 0; padding: 0; }
   ul a {
     font-family: var(--font-heading);
     font-weight: 600;
@@ -78,8 +69,118 @@ const links = [
   }
   ul a:hover { color: var(--color-sky-text); }
 
-  @media (max-width: 720px) {
+  .menu-button {
+    display: none;
+    align-items: center;
+    gap: 10px;
+    min-height: 44px;
+    padding: 8px 14px;
+    border: 1.5px solid var(--color-border);
+    border-radius: 12px;
+    background: var(--color-white);
+    color: var(--color-navy);
+    font-family: var(--font-heading);
+    font-weight: 600;
+    font-size: 15px;
+    cursor: pointer;
+  }
+  .menu-button:focus-visible { outline: 3px solid var(--color-sky); outline-offset: 2px; }
+  .menu-icon { position: relative; width: 18px; height: 12px; }
+  .menu-icon span {
+    position: absolute;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    border-radius: 2px;
+    background: currentColor;
+    transition: transform .3s var(--ease-out), top .3s var(--ease-out);
+  }
+  .menu-icon span:first-child { top: 2px; }
+  .menu-icon span:last-child { top: 8px; }
+  .menu-button[aria-expanded='true'] .menu-icon span:first-child { top: 5px; transform: rotate(45deg); }
+  .menu-button[aria-expanded='true'] .menu-icon span:last-child { top: 5px; transform: rotate(-45deg); }
+
+  /* Without JavaScript: links wrap under the logo, as before. */
+  @media (max-width: 859px) {
+    .inner { flex-wrap: wrap; }
+    .menu { flex-wrap: wrap; gap: 16px; }
     ul { gap: 18px; }
-    nav { gap: 16px; }
+  }
+
+  /* With JavaScript: compact "Menu" button and a panel under the header. */
+  @media (max-width: 859px) {
+    :global(.js) .inner { flex-wrap: nowrap; padding-block: 14px; }
+    :global(.js) .brand img { height: 34px; }
+    :global(.js) .brand { gap: 12px; }
+    :global(.js) .wordmark { font-size: 17px; }
+    :global(.js) .menu-button { display: inline-flex; }
+    :global(.js) .menu {
+      position: absolute;
+      top: 100%;
+      left: 0;
+      right: 0;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 8px;
+      padding: 8px 20px 24px;
+      background: var(--color-white);
+      border-bottom: 1px solid var(--color-border);
+      box-shadow: 0 24px 40px rgba(11, 17, 60, .10);
+      visibility: hidden;
+      opacity: 0;
+      transform: translateY(-8px);
+      transition: opacity .25s var(--ease-out), transform .25s var(--ease-out), visibility 0s .25s;
+    }
+    :global(.js) .site-header:global(.open) .menu {
+      visibility: visible;
+      opacity: 1;
+      transform: none;
+      transition: opacity .25s var(--ease-out), transform .25s var(--ease-out);
+    }
+    :global(.js) .menu ul { flex-direction: column; gap: 0; }
+    :global(.js) .menu ul a {
+      display: block;
+      padding: 14px 4px;
+      border-bottom: 1px solid #EEF1F6;
+      font-size: 17px;
+    }
+    :global(.js) .menu .btn-primary { justify-content: center; margin-top: 12px; min-height: 50px; }
+  }
+  @media (max-width: 380px) {
+    :global(.js) .divider, :global(.js) .wordmark { display: none; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .menu-icon span, :global(.js) .menu { transition: none !important; }
   }
 </style>
+
+<script>
+  const header = document.querySelector<HTMLElement>('[data-site-header]');
+  const button = header?.querySelector<HTMLButtonElement>('[data-menu-button]');
+  const menu = header?.querySelector<HTMLElement>('[data-menu]');
+
+  if (header && button && menu) {
+    const setOpen = (open: boolean) => {
+      header.classList.toggle('open', open);
+      button.setAttribute('aria-expanded', String(open));
+      button.querySelector('.menu-label')!.textContent = open ? 'Mbyll' : 'Menu';
+    };
+
+    button.addEventListener('click', () => setOpen(button.getAttribute('aria-expanded') !== 'true'));
+    // Close after choosing a link (most links jump within the home page).
+    menu.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => setOpen(false)));
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && header.classList.contains('open')) {
+        setOpen(false);
+        button.focus();
+      }
+    });
+    document.addEventListener('click', (event) => {
+      if (header.classList.contains('open') && !header.contains(event.target as Node)) setOpen(false);
+    });
+    // Back on a wide screen, reset the menu.
+    window.matchMedia('(min-width: 860px)').addEventListener('change', (event) => {
+      if (event.matches) setOpen(false);
+    });
+  }
+</script>
