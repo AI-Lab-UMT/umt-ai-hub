@@ -1,0 +1,53 @@
+---
+/**
+ * Program emblems, built from the thick U-bars of the UMT logo.
+ * Decorative only: always aria-hidden. See docs/design-system.md.
+ */
+interface Props {
+  name: 'bazat' | 'mesuesit' | 'zyra' | 'teknike' | 'drejtuesit';
+  width?: number;
+}
+
+const { name, width = 72 } = Astro.props;
+const height = Math.round(width * 0.75);
+const navy = '#0B113C';
+---
+<svg aria-hidden="true" width={width} height={height} viewBox="0 0 120 90" fill="none">
+  {name === 'bazat' && (
+    <Fragment>
+      <path d="M18 88V12H102V88" stroke={navy} stroke-width="11" />
+      <path d="M44 36V66H76V36" stroke="#0096DB" stroke-width="11" />
+    </Fragment>
+  )}
+  {name === 'mesuesit' && (
+    <Fragment>
+      <path d="M60 26L14 16V72L60 82" stroke="#B4644F" stroke-width="10" />
+      <path d="M60 26L106 16V72L60 82" stroke="#B4644F" stroke-width="10" />
+      <path d="M60 22V86" stroke={navy} stroke-width="10" />
+    </Fragment>
+  )}
+  {name === 'zyra' && (
+    <Fragment>
+      <path d="M30 20V4H98V70H82" stroke="#7FB5A8" stroke-width="10" />
+      <path d="M18 18H82V86H18Z" stroke="#2F7A6C" stroke-width="10" />
+      <path d="M34 44H66M34 62H56" stroke={navy} stroke-width="10" />
+    </Fragment>
+  )}
+  {name === 'teknike' && (
+    <Fragment>
+      <path d="M34 12H14V78H34" stroke="#5457A6" stroke-width="10" />
+      <path d="M86 12H106V78H86" stroke="#5457A6" stroke-width="10" />
+      <path d="M44 58L60 34L76 58" stroke={navy} stroke-width="6" />
+      <circle cx="44" cy="58" r="7" fill={navy} />
+      <circle cx="60" cy="34" r="7" fill={navy} />
+      <circle cx="76" cy="58" r="7" fill={navy} />
+    </Fragment>
+  )}
+  {name === 'drejtuesit' && (
+    <Fragment>
+      <circle cx="50" cy="48" r="36" stroke="#3A4580" stroke-width="5" />
+      <path d="M34 66L80 20" stroke="#D3B160" stroke-width="10" />
+      <path d="M54 18H82V46" stroke="#D3B160" stroke-width="10" />
+    </Fragment>
+  )}
+</svg>

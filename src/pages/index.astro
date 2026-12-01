@@ -1,32 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from '../components/home/Hero.astro';
 ---
 <BaseLayout>
-  <section class="container placeholder">
-    <span class="eyebrow">UMT AI Hub</span>
-    <h1>Ku mund t’ju ndihmojë AI në punën tuaj?</h1>
-    <p>Faqja kryesore është në ndërtim. Seksionet vijnë në hapin tjetër.</p>
-  </section>
+  <Hero />
 </BaseLayout>
-
-<style>
-  .placeholder {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 20px;
-    padding-block: 120px;
-    text-align: center;
-  }
-  h1 {
-    max-width: 900px;
-    font-size: var(--text-h1);
-    line-height: 1.04;
-    letter-spacing: -0.035em;
-  }
-  p {
-    margin: 0;
-    font-size: var(--text-body-lg);
-    color: var(--color-text);
-  }
-</style>

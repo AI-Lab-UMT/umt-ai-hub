@@ -1,0 +1,259 @@
+---
+/**
+ * Home page hero: question headline, one-line subtitle and the hand of program cards.
+ * Spec: docs/design-system.md (Components: Hero, Hand of cards).
+ *
+ * Layout goal: headline, subtitle and all five cards visible in the first view on a
+ * 1366x768 laptop. Cards sit on a gentle curve with little overlap. Hovering or focusing
+ * a card straightens and lifts it. Clicking a card opens its program page.
+ *
+ * Works without JavaScript (cards render already spread). With JavaScript, the cards
+ * spread from a single stack on load, unless the visitor prefers reduced motion.
+ * Below 1024px the hand becomes a horizontal swipe row, in program order (Bazat e AI first).
+ */
+import { getCollection } from 'astro:content';
+import Emblem from '../Emblem.astro';
+import { url } from '../../lib/url';
+
+const hand = (await getCollection('programs')).sort(
+  (a, b) => a.data.handPosition - b.data.handPosition,
+);
+---
+<section class="hero" data-hero>
+  <svg class="motif motif-left" aria-hidden="true" viewBox="0 0 400 600">
+    <path d="M60 600V60H340V600" fill="none" stroke="currentColor" stroke-width="56" />
+    <path d="M150 230V450H250V230" fill="none" stroke="currentColor" stroke-width="40" />
+  </svg>
+  <svg class="motif motif-right" aria-hidden="true" viewBox="0 0 400 600">
+    <path d="M60 0V420H340V0" fill="none" stroke="currentColor" stroke-width="56" />
+    <path d="M200 0V300" fill="none" stroke="currentColor" stroke-width="40" />
+  </svg>
+
+  <div class="container intro">
+    <h1>Ku mund t’ju ndihmojë AI në <span class="highlight">punën tuaj</span>?</h1>
+    <p class="lead">
+      Trajnime praktike në shqip nga Universiteti Metropolitan i Tiranës, me njeriun gjithmonë në kontroll.
+    </p>
+  </div>
+
+  <div class="hand is-open" data-hand>
+    <ul class="hand-list" aria-label="Programet">
+      {hand.map((program) => (
+        <li class="slot" style={`--pos: ${program.data.handPosition - 2}; --order: ${program.data.order}`}>
+          <a
+            class:list={['card', { dark: program.data.color.dark }]}
+            href={url(`/programet/${program.id}/`)}
+            style={`--card-bg: ${program.data.color.surface}; --card-sub: ${program.data.color.secondaryText}`}
+          >
+            <span class="card-body">
+              <Emblem name={program.data.emblem} width={56} />
+              <span class="card-name">{program.data.name}</span>
+              <span class="card-line">{program.data.short}</span>
+            </span>
+            <span class="card-meta">
+              <span>{program.data.cardMeta}</span>
+              <span class="card-arrow" aria-hidden="true">→</span>
+            </span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<script>
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const wide = window.matchMedia('(min-width: 1024px)').matches;
+  if (!reduceMotion && wide) {
+    document.querySelectorAll<HTMLElement>('[data-hand]').forEach((hand) => {
+      hand.classList.remove('is-open');
+      window.setTimeout(() => hand.classList.add('is-open'), 250);
+    });
+  }
+</script>
+
+<style>
+  .hero {
+    position: relative;
+    overflow: hidden;
+    background: var(--color-white);
+    padding-bottom: 28px;
+  }
+
+  /* Background motif: pale UMT U-bars, cropped at the edges */
+  .motif {
+    position: absolute;
+    width: 400px;
+    height: 600px;
+    pointer-events: none;
+  }
+  .motif-left { left: -140px; top: 10px; color: var(--motif-sky); }
+  .motif-right { right: -150px; top: -60px; color: var(--motif-lavender); }
+
+  /* Text */
+  .intro {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+    padding-top: clamp(24px, 4vh, 48px);
+    text-align: center;
+  }
+  h1 {
+    max-width: 1180px;
+    font-size: clamp(34px, 4.1vw, 58px);
+    line-height: 1.05;
+    letter-spacing: -0.035em;
+    text-wrap: balance;
+  }
+  .highlight {
+    background: linear-gradient(var(--color-highlight), var(--color-highlight)) no-repeat 0 90% / 100% 32%;
+  }
+  .lead {
+    max-width: 620px;
+    margin: 0;
+    font-size: 18px;
+    line-height: 1.5;
+    color: var(--color-text);
+  }
+
+  /* Hand of cards: a gentle curve, little overlap.
+     --cw: card width, --step: horizontal distance between cards. */
+  .hand {
+    --cw: clamp(176px, 16vw, 236px);
+    --ch: calc(var(--cw) * 1.2);
+    --step: calc(var(--cw) * 0.94);
+    position: relative;
+    z-index: 1;
+    height: calc(var(--ch) + 86px);
+    margin-top: clamp(20px, 3.5vh, 36px);
+  }
+  .hand-list {
+    position: relative;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .slot {
+    position: absolute;
+    left: 50%;
+    top: 22px;
+    width: var(--cw);
+    height: var(--ch);
+    margin-left: calc(var(--cw) / -2);
+    z-index: calc(10 - var(--pos) * var(--pos));
+    transform: translate(0, 40px) rotate(0deg);
+    transition: transform .8s var(--ease-out);
+  }
+  .hand.is-open .slot {
+    transform:
+      translate(calc(var(--pos) * var(--step)), calc(var(--pos) * var(--pos) * 12px))
+      rotate(calc(var(--pos) * 4.5deg));
+  }
+  .hand.is-open .slot:hover,
+  .hand.is-open .slot:focus-within {
+    z-index: 20;
+    transform:
+      translate(calc(var(--pos) * var(--step)), calc(var(--pos) * var(--pos) * 12px - 18px))
+      rotate(0deg);
+    transition: transform .4s var(--ease-out);
+  }
+
+  .card {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 12px;
+    height: 100%;
+    padding: 20px 20px 18px;
+    border-radius: var(--radius-card);
+    background: var(--card-bg);
+    color: var(--color-navy);
+    text-decoration: none;
+    box-shadow: var(--shadow-card);
+    transition: box-shadow .4s var(--ease-out);
+  }
+  .slot:hover .card,
+  .slot:focus-within .card {
+    color: var(--color-navy);
+    box-shadow: var(--shadow-card-hover);
+  }
+  .card.dark,
+  .slot:hover .card.dark,
+  .slot:focus-within .card.dark { color: var(--color-white); }
+
+  .card-body {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .card-name {
+    font-family: var(--font-heading);
+    font-weight: 800;
+    font-size: clamp(16px, 1.3vw, 19px);
+    line-height: 1.15;
+    letter-spacing: -0.015em;
+  }
+  .card-line {
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    font-size: 13.5px;
+    line-height: 1.42;
+    color: var(--card-sub);
+  }
+  .card-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    padding-top: 10px;
+    border-top: 1px solid rgba(11, 17, 60, .14);
+    font-family: var(--font-heading);
+    font-weight: 600;
+    font-size: 12px;
+    color: var(--card-sub);
+  }
+  .card.dark .card-meta { border-top-color: rgba(255, 255, 255, .18); }
+  .card-arrow {
+    font-size: 15px;
+    transition: transform .25s var(--ease-out);
+  }
+  .slot:hover .card-arrow { transform: translateX(3px); }
+
+  /* Below 1024px: a horizontal swipe row instead of the hand */
+  @media (max-width: 1023px) {
+    .hand {
+      --cw: 210px;
+      height: auto;
+      margin-top: 28px;
+    }
+    .hand-list {
+      display: flex;
+      gap: 14px;
+      height: auto;
+      padding: 6px var(--gutter) 22px;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scrollbar-width: none;
+    }
+    .hand-list::-webkit-scrollbar { display: none; }
+    .slot,
+    .hand.is-open .slot,
+    .hand.is-open .slot:hover,
+    .hand.is-open .slot:focus-within {
+      position: relative;
+      left: auto;
+      top: auto;
+      flex: 0 0 var(--cw);
+      margin-left: 0;
+      transform: none;
+      scroll-snap-align: center;
+      order: var(--order);
+    }
+  }
+</style>
