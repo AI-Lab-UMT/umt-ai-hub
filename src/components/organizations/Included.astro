@@ -1,0 +1,68 @@
+---
+/**
+ * "Çfarë përfshihet": six inclusions in a bordered 3 x 2 grid.
+ */
+import Icon from '../Icon.astro';
+import type { IconName } from '../../lib/icons';
+
+const ITEMS: { title: string; text: string; icon: IconName; tint: string }[] = [
+  { title: 'Materiale në shqip', icon: 'book', tint: '#EEF7FC', text: 'Udhëzues, ushtrime dhe shabllone që ekipi i mban pas trajnimit.' },
+  { title: 'Raste nga puna juaj', icon: 'briefcase', tint: '#FBEDE7', text: 'Ushtrimet ndërtohen mbi detyrat dhe dokumentet e ekipit tuaj.' },
+  { title: 'Dy trajnerë', icon: 'users', tint: '#E6F3EF', text: 'Një drejtues që njeh profesionin dhe një asistent për AI.' },
+  { title: 'Të dhënat mbeten te ju', icon: 'shield', tint: '#ECEDF8', text: 'Punojmë me të dhëna testimi ose të anonimizuara, kurrë me të dhëna personale.' },
+  { title: 'Certifikata nga UMT', icon: 'award', tint: '#FBF4E4', text: 'Pjesëmarrjeje, ose aftësie profesionale pas detyrës përfundimtare.' },
+  { title: 'Ndjekje pas trajnimit', icon: 'chart', tint: '#EEF7FC', text: 'Një seancë për të parë çfarë po përdoret dhe çfarë duhet përmirësuar.' },
+];
+---
+<section class="included" data-reveal>
+  <div class="container inner">
+    <header class="head rv">
+      <span class="eyebrow">Çfarë përfshihet</span>
+      <h2>Gjithçka që i duhet ekipit tuaj.</h2>
+    </header>
+    <ul class="grid rv">
+      {ITEMS.map((item) => (
+        <li>
+          <span class="icon" style={`background: ${item.tint}`}><Icon name={item.icon} size={24} /></span>
+          <span class="name">{item.title}</span>
+          <span class="text">{item.text}</span>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .included { background: var(--color-white); border-top: 1px solid #EEF1F6; }
+  .inner { display: flex; flex-direction: column; gap: 48px; padding-block: var(--section-y); }
+  .head { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 14px; }
+  h2 { font-size: var(--text-h2); line-height: 1.08; letter-spacing: -0.03em; }
+  .grid {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    border-top: 1px solid var(--color-border);
+    border-left: 1px solid var(--color-border);
+  }
+  .grid li {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding: 32px;
+    border-right: 1px solid var(--color-border);
+    border-bottom: 1px solid var(--color-border);
+  }
+  .icon { width: 52px; height: 52px; border-radius: 14px; display: flex; align-items: center; justify-content: center; color: var(--color-navy); }
+  .name { font-family: var(--font-heading); font-weight: 800; font-size: 19px; }
+  .text { font-size: 15.5px; line-height: 1.6; color: var(--color-text); }
+
+  @media (max-width: 900px) {
+    .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 560px) {
+    .grid { grid-template-columns: minmax(0, 1fr); }
+    .grid li { padding: 24px; }
+  }
+</style>

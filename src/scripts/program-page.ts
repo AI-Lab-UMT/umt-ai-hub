@@ -1,28 +1,11 @@
 /**
  * Program page motion:
- * - reveal: adds "in" to each [data-reveal] section once it enters the viewport
+ * - reveal: see ./reveal.ts
  * - sticky bar: shows [data-sticky-bar] after the header is scrolled past
  * - parallax: the header photo ([data-parallax]) drifts slower than the page
  * All of it is skipped (content shown at once) when the user prefers reduced motion.
  */
-const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-const sections = document.querySelectorAll<HTMLElement>('[data-reveal]');
-if (reduceMotion || !('IntersectionObserver' in window)) {
-  sections.forEach((el) => el.classList.add('in'));
-} else {
-  const observer = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        if (!entry.isIntersecting) return;
-        entry.target.classList.add('in');
-        observer.unobserve(entry.target);
-      });
-    },
-    { threshold: 0.15 },
-  );
-  sections.forEach((el) => observer.observe(el));
-}
+import { reduceMotion } from './reveal';
 
 const bar = document.querySelector<HTMLElement>('[data-sticky-bar]');
 const photo = document.querySelector<HTMLElement>('[data-parallax]');

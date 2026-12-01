@@ -1,0 +1,242 @@
+---
+/**
+ * "Një plan për çdo ekip": tabs by organisation type, each showing team lanes with
+ * program blocks under "Hapi 1" and "Hapi 2". Blocks grow from the left when the
+ * section appears and when a tab is chosen. Data: src/data/organization-plans.ts.
+ * Without JavaScript all three plans are shown one under another.
+ */
+import { getCollection } from 'astro:content';
+import Icon from '../Icon.astro';
+import { BLOCK_LABELS, PLANS } from '../../data/organization-plans';
+
+const programs = new Map((await getCollection('programs')).map((p) => [p.id, p.data]));
+const COLUMN = { step1: '2', step2: '3', both: '2 / 4' } as const;
+---
+<section id="plani" class="plan" data-reveal data-plan>
+  <div class="container inner">
+    <header class="head rv">
+      <div class="title">
+        <span class="eyebrow">Një plan për çdo ekip</span>
+        <h2>Çdo ekip merr programin që i duhet.</h2>
+      </div>
+      <p>Zgjidhni llojin e organizatës për të parë një plan tipik. Planin e vërtetë e ndërtojmë bashkë.</p>
+    </header>
+
+    <div class="tabs rv" role="tablist" aria-label="Lloji i organizatës" data-tabs>
+      {PLANS.map((plan, i) => (
+        <button
+          class="tab"
+          type="button"
+          role="tab"
+          id={`tab-${plan.id}`}
+          aria-controls={`panel-${plan.id}`}
+          aria-selected={i === 0 ? 'true' : 'false'}
+          tabindex={i === 0 ? 0 : -1}
+        >
+          {plan.label}
+        </button>
+      ))}
+    </div>
+
+    <div class="board rv">
+      {PLANS.map((plan, i) => (
+        <div class="panel" role="tabpanel" id={`panel-${plan.id}`} aria-labelledby={`tab-${plan.id}`} data-panel hidden={i !== 0}>
+          <div class="lane lane-head" aria-hidden="true">
+            <span>Ekipi</span><span>Hapi 1</span><span>Hapi 2</span>
+          </div>
+          <ul class="lanes">
+            {plan.lanes.map((lane, li) => (
+              <li class="lane">
+                <span class="team">
+                  <span class="team-icon"><Icon name="users" size={20} /></span>
+                  <span class="team-text">
+                    <span class="team-name">{lane.team}</span>
+                    <span class="team-size">{lane.size}</span>
+                  </span>
+                </span>
+                {lane.blocks.map((block, bi) => {
+                  const data = programs.get(block.program)!;
+                  const label = BLOCK_LABELS[block.program];
+                  return (
+                    <span
+                      class:list={['blk', { dark: data.color.dark }]}
+                      style={`grid-column: ${COLUMN[block.column]}; background: ${data.color.surface}; --meta: ${data.color.secondaryText}; transition-delay: ${li * 0.12 + bi * 0.25}s`}
+                    >
+                      <span class="blk-name">{label.label}</span>
+                      <span class="blk-dur">{label.duration}</span>
+                    </span>
+                  );
+                })}
+              </li>
+            ))}
+          </ul>
+          <p class="note"><Icon name="bulb" size={18} strokeWidth={1.9} class="note-icon" />{plan.note}</p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .plan { background: var(--color-surface-pale); }
+  .inner { display: flex; flex-direction: column; gap: 40px; padding-block: var(--section-y); }
+  .head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 28px; }
+  .title { display: flex; flex-direction: column; gap: 14px; max-width: 640px; }
+  h2 { font-size: var(--text-h2); line-height: 1.08; letter-spacing: -0.03em; }
+  .head p { margin: 0; max-width: 420px; font-size: 17px; line-height: 1.6; color: var(--color-text); }
+
+  .tabs {
+    align-self: flex-start;
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    padding: 6px;
+    border-radius: var(--radius-pill);
+    background: var(--color-white);
+    box-shadow: 0 1px 2px rgba(11, 17, 60, .06);
+  }
+  .tab {
+    border: 0;
+    cursor: pointer;
+    min-height: 44px;
+    padding: 10px 18px;
+    border-radius: var(--radius-pill);
+    background: transparent;
+    color: var(--color-text);
+    font-family: var(--font-heading);
+    font-weight: 600;
+    font-size: 15px;
+    transition: background .25s, color .25s;
+  }
+  .tab:hover { color: var(--color-navy); background: var(--color-surface-pale); }
+  .tab[aria-selected='true'] { background: var(--color-navy); color: var(--color-white); }
+  .tab:focus-visible { outline: 3px solid var(--color-sky); outline-offset: 2px; }
+
+  .board {
+    padding: 28px 32px 32px;
+    border-radius: var(--radius-card);
+    background: var(--color-white);
+    box-shadow: 0 1px 2px rgba(11, 17, 60, .04);
+  }
+  .lanes { list-style: none; margin: 0; padding: 0; }
+  .lane {
+    display: grid;
+    grid-template-columns: 240px minmax(0, 1fr) minmax(0, 1fr);
+    gap: 14px;
+    align-items: center;
+    padding: 16px 0;
+    border-bottom: 1px solid #EDF0F5;
+  }
+  .lanes .lane:last-child { border-bottom: 0; }
+  .lane-head {
+    padding: 0 0 12px;
+    font-family: var(--font-heading);
+    font-weight: 700;
+    font-size: 12px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--color-meta);
+  }
+  .team { grid-column: 1; display: flex; align-items: center; gap: 12px; }
+  .team-icon {
+    flex-shrink: 0;
+    width: 40px;
+    height: 40px;
+    border-radius: var(--radius-pill);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--color-surface-pale);
+    color: var(--color-navy);
+  }
+  .team-text { display: flex; flex-direction: column; gap: 2px; }
+  .team-name { font-family: var(--font-heading); font-weight: 700; font-size: 16px; }
+  .team-size { font-size: 13px; color: var(--color-meta); }
+  .blk {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    min-height: 52px;
+    padding: 10px 16px;
+    border-radius: 12px;
+    color: var(--color-navy);
+    transform-origin: left center;
+    transition: transform .9s var(--ease-out), opacity .5s;
+  }
+  .blk.dark { color: var(--color-white); }
+  .blk-name { font-family: var(--font-heading); font-weight: 700; font-size: 15px; }
+  .blk-dur { font-size: 13px; color: var(--meta); white-space: nowrap; }
+  :global(.js) .blk { transform: scaleX(0); opacity: 0; }
+  :global(.js) .panel:global(.grow) .blk { transform: none; opacity: 1; }
+
+  .note { margin: 14px 0 0; display: flex; align-items: center; gap: 10px; font-size: 14.5px; color: var(--color-text-secondary); }
+  .note :global(.note-icon) { flex-shrink: 0; color: var(--color-sky-text); }
+
+  /* Without JavaScript the tabs do nothing, so show every plan. */
+  :global(html:not(.js)) .tabs { display: none; }
+  :global(html:not(.js)) .panel[hidden] { display: block; margin-top: 32px; }
+
+  @media (max-width: 900px) {
+    .board { padding: 20px; }
+    .lane { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+    .lane-head { display: none; }
+    .blk { grid-column: 1 !important; }
+  }
+  @media (max-width: 600px) {
+    .tabs { align-self: stretch; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-radius: 16px; }
+    .tab { padding: 8px 6px; border-radius: 12px; font-size: 14px; line-height: 1.2; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .blk, .tab { transition: none; }
+    :global(.js) .blk { transform: none; opacity: 1; }
+  }
+</style>
+
+<script>
+  const section = document.querySelector<HTMLElement>('[data-plan]');
+  if (section) {
+    const tabs = Array.from(section.querySelectorAll<HTMLButtonElement>('[role="tab"]'));
+    const panels = Array.from(section.querySelectorAll<HTMLElement>('[data-panel]'));
+    let visible = false;
+
+    const grow = (panel: HTMLElement) => {
+      panel.classList.remove('grow');
+      // Two frames so the browser registers the reset before growing again.
+      requestAnimationFrame(() => requestAnimationFrame(() => panel.classList.add('grow')));
+    };
+
+    const select = (index: number, focus = false) => {
+      tabs.forEach((tab, i) => {
+        const on = i === index;
+        tab.setAttribute('aria-selected', String(on));
+        tab.tabIndex = on ? 0 : -1;
+        panels[i].hidden = !on;
+      });
+      if (focus) tabs[index].focus();
+      if (visible) grow(panels[index]);
+    };
+
+    tabs.forEach((tab, i) => {
+      tab.addEventListener('click', () => select(i));
+      tab.addEventListener('keydown', (event) => {
+        if (event.key !== 'ArrowRight' && event.key !== 'ArrowLeft') return;
+        event.preventDefault();
+        const next = (i + (event.key === 'ArrowRight' ? 1 : -1) + tabs.length) % tabs.length;
+        select(next, true);
+      });
+    });
+
+    // Grow the first plan when the section has been revealed (class set by reveal.ts).
+    const start = () => {
+      visible = true;
+      grow(panels[tabs.findIndex((t) => t.getAttribute('aria-selected') === 'true')]);
+    };
+    if (section.classList.contains('in')) start();
+    else new MutationObserver((_, obs) => {
+      if (!section.classList.contains('in')) return;
+      obs.disconnect();
+      start();
+    }).observe(section, { attributes: true, attributeFilter: ['class'] });
+  }
+</script>

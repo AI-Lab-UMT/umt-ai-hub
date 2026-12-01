@@ -1,0 +1,133 @@
+---
+/**
+ * Closing call to action: a compact navy band. Heading, button and email on top,
+ * the three next steps as small horizontal cards underneath.
+ */
+import { meetingHref, site } from '../../lib/site';
+
+const NEXT = [
+  'Plotësoni një formular të shkurtër.',
+  'Ju kontaktojmë për të gjetur një orë që ju përshtatet.',
+  'Pas takimit, merrni propozimin me shkrim.',
+];
+---
+<section class="cta" data-reveal>
+  <div class="container inner">
+    <div class="band rv">
+      <svg class="motif" aria-hidden="true" viewBox="0 0 400 500"><path d="M60 500V60H340V500" /></svg>
+      <div class="top">
+        <div class="text">
+          <span class="eyebrow">Hapi i parë</span>
+          <h2>Le të flasim për ekipin tuaj.</h2>
+          <p>Një takim 30-minutësh, pa detyrim.</p>
+        </div>
+        <div class="actions">
+          <a class="btn-light" href={meetingHref()}>Caktoni një takim <span class="arrow" aria-hidden="true">→</span></a>
+          <span class="mail">ose shkruani te <a href={`mailto:${site.email}`}>{site.email}</a></span>
+        </div>
+      </div>
+      <ol class="next" aria-label="Çfarë ndodh më pas">
+        {NEXT.map((text, i) => (
+          <li><span class="n">{i + 1}</span>{text}</li>
+        ))}
+      </ol>
+    </div>
+  </div>
+</section>
+
+<style>
+  .cta { background: var(--color-white); }
+  .inner { padding-bottom: var(--section-y); }
+  .band {
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    gap: 36px;
+    padding: 52px 56px;
+    border-radius: var(--radius-band);
+    background: var(--color-navy);
+    color: var(--color-white);
+  }
+  .motif {
+    position: absolute;
+    right: -60px;
+    top: -90px;
+    width: 320px;
+    height: 400px;
+    pointer-events: none;
+    fill: none;
+    stroke: var(--color-navy-raised);
+    stroke-width: 56;
+  }
+  .top { position: relative; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 28px; }
+  .text { display: flex; flex-direction: column; gap: 12px; }
+  .text .eyebrow { color: var(--color-brass); }
+  h2 { color: var(--color-white); font-size: clamp(30px, 3.6vw, 46px); line-height: 1.05; letter-spacing: -0.03em; }
+  .text p { margin: 0; font-size: 18px; color: var(--color-on-navy); }
+  .actions { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
+  .btn-light {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 52px;
+    padding: 14px 22px;
+    border-radius: 12px;
+    background: var(--color-white);
+    color: var(--color-navy);
+    font-family: var(--font-heading);
+    font-weight: 700;
+    font-size: 16px;
+    text-decoration: none;
+  }
+  .btn-light:hover { color: var(--color-navy); }
+  .btn-light .arrow { display: inline-block; transition: transform .25s var(--ease-out); }
+  .btn-light:hover .arrow { transform: translateX(4px); }
+  .btn-light:focus-visible { outline: 3px solid var(--color-sky); outline-offset: 3px; }
+  .mail { font-size: 14.5px; color: var(--color-on-navy); }
+  .mail a { color: var(--color-white); }
+
+  .next {
+    position: relative;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .next li {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 16px 18px;
+    border-radius: 14px;
+    background: rgba(255, 255, 255, .06);
+    border: 1px solid var(--color-navy-line);
+    font-size: 15px;
+    line-height: 1.45;
+    color: var(--color-on-navy);
+  }
+  .n {
+    flex-shrink: 0;
+    width: 28px;
+    height: 28px;
+    border-radius: var(--radius-pill);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--color-brass);
+    color: var(--color-navy);
+    font-family: var(--font-heading);
+    font-weight: 800;
+    font-size: 13px;
+  }
+
+  @media (max-width: 900px) {
+    .band { padding: 40px 28px; }
+    .next { grid-template-columns: minmax(0, 1fr); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .btn-light .arrow { transition: none; }
+  }
+</style>

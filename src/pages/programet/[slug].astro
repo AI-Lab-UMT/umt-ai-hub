@@ -11,7 +11,7 @@ import Audience from '../../components/program/Audience.astro';
 import LearningPath from '../../components/program/LearningPath.astro';
 import Takeaways from '../../components/program/Takeaways.astro';
 import Logistics from '../../components/program/Logistics.astro';
-import Faq from '../../components/program/Faq.astro';
+import Faq from '../../components/Faq.astro';
 import MorePrograms from '../../components/program/MorePrograms.astro';
 import '../../styles/motion.css';
 
@@ -41,7 +41,7 @@ const vars = [
     <LearningPath program={program} />
     <Takeaways program={program} />
     <Logistics program={program} />
-    <Faq program={program} />
+    <Faq items={program.data.page.faq} />
     <MorePrograms program={program} />
   </div>
 </BaseLayout>

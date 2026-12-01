@@ -1,0 +1,40 @@
+---
+/**
+ * Organizations page: /organizatat/. Design: canvas board "Faqja për organizatat".
+ * Example plans live in src/data/organization-plans.ts; the meeting form link in src/lib/site.ts.
+ */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import OrgHero from '../components/organizations/OrgHero.astro';
+import PlanBuilder from '../components/organizations/PlanBuilder.astro';
+import HowItWorks from '../components/organizations/HowItWorks.astro';
+import Included from '../components/organizations/Included.astro';
+import Certificates from '../components/organizations/Certificates.astro';
+import Faq from '../components/Faq.astro';
+import OrgCta from '../components/organizations/OrgCta.astro';
+import '../styles/motion.css';
+
+const FAQ = [
+  { q: 'Sa kushton?', a: 'Çmimi përcaktohet në propozim, sipas programeve, numrit të pjesëmarrësve dhe vendit të zhvillimit.' },
+  { q: 'Sa i madh mund të jetë grupi?', a: 'Çdo program ka madhësinë e vet të grupit. Për ekipe më të mëdha, organizojmë disa grupe me radhë.' },
+  { q: 'A mund të zhvillohet në ambientet tona?', a: 'Po. Trajnimi zhvillohet në UMT, Tiranë, ose në ambientet tuaja.' },
+  { q: 'Si mbrohen të dhënat e organizatës?', a: 'Punojmë me të dhëna testimi ose të anonimizuara. Asnjë e dhënë personale nuk ngarkohet në mjete AI gjatë trajnimit.' },
+  { q: 'A mund të kombinojmë programe?', a: 'Po. Plani zakonisht nis me Bazat e AI për të gjithë dhe vazhdon me programin e secilit ekip.' },
+];
+---
+<BaseLayout
+  title="Për organizatat"
+  description="Trajnime AI për kompani, institucione dhe shkolla: një plan për çdo ekip, me rastet tuaja, në UMT ose në ambientet tuaja."
+>
+  <script is:inline slot="head">document.documentElement.classList.add('js');</script>
+  <OrgHero />
+  <PlanBuilder />
+  <HowItWorks />
+  <Included />
+  <Certificates />
+  <Faq items={FAQ} heading="Para takimit." />
+  <OrgCta />
+</BaseLayout>
+
+<script>
+  import '../scripts/reveal.ts';
+</script>

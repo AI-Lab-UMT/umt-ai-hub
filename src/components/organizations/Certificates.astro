@@ -1,0 +1,119 @@
+---
+/**
+ * "Certifikatat": the two UMT certificate levels, drawn side by side on a warm panel.
+ * They settle into a slight tilt on reveal and straighten on hover.
+ */
+import Emblem from '../Emblem.astro';
+
+const CERTS = [
+  { title: 'Certifikatë pjesëmarrjeje', text: 'Për pjesëmarrje të plotë në program.', tilt: -2.5, strong: false },
+  { title: 'Certifikatë aftësie profesionale', text: 'Pas një detyre përfundimtare nga puna, të vlerësuar nga trajnerët.', tilt: 2, strong: true },
+];
+---
+<section class="certificates" data-reveal>
+  <div class="container inner">
+    <div class="panel">
+      <svg class="motif" aria-hidden="true" viewBox="0 0 400 500"><path d="M60 500V60H340V500" /></svg>
+      <div class="intro rv">
+        <span class="eyebrow">Certifikatat</span>
+        <h2>Dy nivele, të dyja nga UMT.</h2>
+        <p>Ju zgjidhni nivelin për çdo ekip, që në propozim.</p>
+      </div>
+      <ul class="certs">
+        {CERTS.map((cert, i) => (
+          <li class:list={['cert', { strong: cert.strong }]} style={`--r: ${cert.tilt}deg; transition-delay: ${i * 0.15}s`}>
+            <Emblem name="bazat" width={44} />
+            <span class="cert-title">{cert.title}</span>
+            <span class="cert-text">{cert.text}</span>
+            <span class="seal" aria-hidden="true"></span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+</section>
+
+<style>
+  .certificates { background: var(--color-white); }
+  .inner { padding-bottom: var(--section-y); }
+  .panel {
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    gap: 56px;
+    align-items: center;
+    padding: 64px 56px;
+    border-radius: var(--radius-band);
+    background: #FBF7EE;
+  }
+  .motif {
+    position: absolute;
+    left: -60px;
+    bottom: -180px;
+    width: 340px;
+    height: 430px;
+    pointer-events: none;
+    fill: none;
+    stroke: #F3EBD8;
+    stroke-width: 56;
+  }
+  .intro { position: relative; flex: 0 1 380px; display: flex; flex-direction: column; gap: 16px; }
+  .intro .eyebrow { color: #8A6A1F; }
+  h2 { font-size: clamp(30px, 3.4vw, 42px); line-height: 1.1; letter-spacing: -0.03em; }
+  .intro p { margin: 0; font-size: 17px; line-height: 1.6; color: #4A4535; }
+  .certs {
+    position: relative;
+    flex: 1 1 600px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 32px;
+  }
+  .cert {
+    position: relative;
+    min-height: 220px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 26px;
+    border-radius: 18px;
+    background: var(--color-white);
+    border: 1.5px solid #E6D3A1;
+    box-shadow: 0 1px 2px rgba(11, 17, 60, .06), 0 18px 36px rgba(11, 17, 60, .10);
+    transform: rotate(var(--r));
+    transition: transform .9s var(--ease-out), opacity .9s var(--ease-out);
+  }
+  .cert.strong { background: #FFFDF7; border-color: var(--color-brass); }
+  :global(.js) .cert { opacity: 0; transform: translateY(30px); }
+  :global(.js) .certificates:global(.in) .cert { opacity: 1; transform: rotate(var(--r)); }
+  :global(.js) .certificates:global(.in) .cert:hover,
+  .cert:hover { transform: rotate(0deg) translateY(-6px); }
+  .cert-title { font-family: var(--font-heading); font-weight: 800; font-size: 20px; line-height: 1.2; }
+  .cert-text { padding-right: 56px; font-size: 15px; line-height: 1.55; color: var(--color-text-secondary); }
+  .seal {
+    position: absolute;
+    right: 22px;
+    bottom: 22px;
+    width: 48px;
+    height: 48px;
+    border-radius: var(--radius-pill);
+    background: #E6D3A1;
+    box-shadow: inset 0 0 0 4px #F3EBD8;
+  }
+  .strong .seal { background: var(--color-brass); box-shadow: inset 0 0 0 4px #E6D3A1; }
+
+  @media (max-width: 1000px) {
+    .panel { flex-direction: column; align-items: stretch; gap: 40px; padding: 48px 32px; }
+    .intro, .certs { flex: none; }
+  }
+  @media (max-width: 600px) {
+    .certs { grid-template-columns: minmax(0, 1fr); }
+    .panel { padding: 40px 22px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .cert { transition: none; }
+    :global(.js) .cert { opacity: 1; transform: rotate(var(--r)); }
+  }
+</style>

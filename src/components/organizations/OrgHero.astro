@@ -1,0 +1,203 @@
+---
+/**
+ * Organizations page header: message and calls to action on the left,
+ * an example "plan for your organisation" card on the right (rows slide in on load).
+ */
+import { getCollection } from 'astro:content';
+import Emblem from '../Emblem.astro';
+import Icon from '../Icon.astro';
+import { url } from '../../lib/url';
+import { meetingHref } from '../../lib/site';
+import { BLOCK_LABELS, HERO_PLAN } from '../../data/organization-plans';
+
+const programs = new Map((await getCollection('programs')).map((p) => [p.id, p.data]));
+const rows = HERO_PLAN.map((row) => {
+  const data = programs.get(row.program)!;
+  return { team: row.team, label: BLOCK_LABELS[row.program].label, emblem: data.emblem, color: data.color };
+});
+const POINTS = ['Në shqip', 'Në UMT ose te ju', 'Certifikata nga UMT'];
+---
+<section class="hero">
+  <svg class="motif" aria-hidden="true" viewBox="0 0 400 600"><path d="M60 600V60H340V600" /></svg>
+  <div class="container inner">
+    <div class="text">
+      <nav class="crumbs" aria-label="Navigimi i faqes">
+        <a href={url('/')}>Ballina</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">Për organizatat</span>
+      </nav>
+      <span class="eyebrow">Për organizatat</span>
+      <h1>AI për ekipin tuaj, mbi <span class="highlight">punën që bëni</span> çdo ditë.</h1>
+      <p class="lead">Për kompani, institucione dhe shkolla. Ndërtojmë një plan për çdo ekip, me rastet tuaja, dhe e zhvillojmë në UMT ose në ambientet tuaja.</p>
+      <div class="actions">
+        <a class="btn-primary" href={meetingHref()}>Caktoni një takim <span class="arrow" aria-hidden="true">→</span></a>
+        <a class="link-underline" href="#plani">Shikoni si ndërtohet plani</a>
+      </div>
+      <ul class="points">
+        {POINTS.map((point) => (
+          <li><Icon name="check" size={18} strokeWidth={2.4} class="point-icon" />{point}</li>
+        ))}
+      </ul>
+    </div>
+
+    <div class="visual">
+      <div class="backdrop" aria-hidden="true"></div>
+      <figure class="card">
+        <figcaption class="card-head">
+          <span class="card-title">
+            <span class="card-eyebrow">Shembull</span>
+            <span class="card-name">Plani për organizatën tuaj</span>
+          </span>
+          <span class="count">{rows.length} ekipe</span>
+        </figcaption>
+        <ul class="rows">
+          {rows.map((row, i) => (
+            <li class="row" style={`animation-delay: ${0.15 + i * 0.15}s`}>
+              <span class="team">{row.team}</span>
+              <Icon name="arrow" size={16} strokeWidth={2} class="row-arrow" />
+              <span
+                class:list={['program', { dark: row.color.dark }]}
+                style={`background: ${row.color.surface}`}
+              >
+                <Emblem name={row.emblem} width={28} />
+                {row.label}
+              </span>
+            </li>
+          ))}
+        </ul>
+        <p class="row foot" style={`animation-delay: ${0.15 + rows.length * 0.15}s`}>
+          <span class="dot" aria-hidden="true"></span>Fillon me një takim njohës, 30 minuta
+        </p>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero { position: relative; overflow: hidden; background: var(--color-white); }
+  .motif {
+    position: absolute;
+    left: -130px;
+    top: 80px;
+    width: 400px;
+    height: 600px;
+    pointer-events: none;
+    fill: none;
+    stroke: #F1F7FC;
+    stroke-width: 56;
+  }
+  .inner {
+    position: relative;
+    display: flex;
+    gap: 64px;
+    align-items: center;
+    padding-top: 48px;
+    padding-bottom: 104px;
+  }
+  .text { flex: 1 1 560px; display: flex; flex-direction: column; gap: 24px; }
+  .crumbs { display: flex; gap: 8px; font-size: 14px; color: var(--color-text-secondary); }
+  .crumbs a { color: var(--color-text-secondary); }
+  h1 { font-size: clamp(42px, 5.2vw, 70px); line-height: 1.02; letter-spacing: -0.04em; }
+  .highlight { background: linear-gradient(transparent 62%, var(--color-highlight) 62%, var(--color-highlight) 92%, transparent 92%); }
+  .lead { margin: 0; max-width: 540px; font-size: 19px; line-height: 1.6; color: var(--color-text); }
+  .actions { display: flex; flex-wrap: wrap; gap: 22px; align-items: center; padding-top: 6px; }
+  .actions .link-underline { font-size: 16px; }
+  .points {
+    list-style: none;
+    margin: 0;
+    padding: 10px 0 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 26px;
+    font-size: 15px;
+    color: var(--color-text);
+  }
+  .points li { display: flex; align-items: center; gap: 8px; }
+  .points :global(.point-icon) { color: #0096DB; }
+
+  .visual { position: relative; flex: 0 1 500px; width: 100%; }
+  .backdrop { position: absolute; inset: 28px -18px -22px 30px; border-radius: 30px; background: var(--color-sky-soft); }
+  .card {
+    position: relative;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding: 26px;
+    border-radius: var(--radius-card);
+    background: var(--color-white);
+    box-shadow: 0 2px 4px rgba(11, 17, 60, .05), 0 30px 60px rgba(11, 17, 60, .14);
+  }
+  .card-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .card-title { display: flex; flex-direction: column; gap: 3px; }
+  .card-eyebrow {
+    font-family: var(--font-heading);
+    font-weight: 700;
+    font-size: 11.5px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--color-sky-text);
+  }
+  .card-name { font-family: var(--font-heading); font-weight: 800; font-size: 19px; }
+  .count { font-size: 13px; color: var(--color-label); background: var(--color-surface-pale); padding: 6px 10px; border-radius: var(--radius-pill); white-space: nowrap; }
+  .rows { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+  .rows li {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 12px 14px;
+    border-radius: 14px;
+    background: var(--color-surface-pale);
+  }
+  .team { width: 104px; flex-shrink: 0; font-size: 14px; color: var(--color-text-secondary); }
+  .rows :global(.row-arrow) { flex-shrink: 0; color: #9AA6BF; }
+  .program {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 12px;
+    border-radius: 10px;
+    color: var(--color-navy);
+    font-family: var(--font-heading);
+    font-weight: 700;
+    font-size: 14.5px;
+  }
+  .program.dark { color: var(--color-white); }
+  .foot {
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding-top: 12px;
+    border-top: 1px dashed var(--color-border);
+    font-size: 14px;
+    color: var(--color-text-secondary);
+  }
+  .dot { width: 8px; height: 8px; border-radius: var(--radius-pill); background: var(--color-brass); }
+
+  /* Rows slide in once on load; only when JavaScript runs and motion is allowed. */
+  @media (prefers-reduced-motion: no-preference) {
+    :global(.js) .row { animation: row-in .7s var(--ease-out) both; }
+  }
+  @keyframes row-in {
+    from { opacity: 0; transform: translateX(18px); }
+    to { opacity: 1; transform: none; }
+  }
+
+  @media (max-width: 1000px) {
+    .inner { flex-direction: column; align-items: stretch; gap: 56px; padding-bottom: 80px; }
+    .visual { flex: none; max-width: 520px; }
+  }
+  @media (max-width: 700px) {
+    .motif { display: none; }
+  }
+  @media (max-width: 480px) {
+    .backdrop { inset: 20px -8px -14px 16px; }
+    .card { padding: 18px; }
+    .team { width: 80px; font-size: 13px; }
+    .rows li { gap: 8px; padding: 10px; }
+    .rows :global(.row-arrow) { display: none; }
+  }
+</style>

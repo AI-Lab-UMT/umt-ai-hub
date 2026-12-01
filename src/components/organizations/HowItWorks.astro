@@ -1,0 +1,102 @@
+---
+/**
+ * "Si funksionon": four steps on a horizontal line (same pattern as the program
+ * learning path). The training step is the key step.
+ */
+import Icon from '../Icon.astro';
+import type { IconName } from '../../lib/icons';
+
+const STEPS: { title: string; text: string; icon: IconName; tag?: string; key?: boolean }[] = [
+  { title: 'Takim njohës', icon: 'chat', tag: '30 minuta', text: 'Njihemi me ekipet, qëllimet dhe mjetet që përdorni. Në UMT, te ju ose online.' },
+  { title: 'Propozim me shkrim', icon: 'doc', text: 'Plan për çdo ekip, me programet, kalendarin, vendin dhe çmimin.' },
+  { title: 'Trajnimi', icon: 'users', key: true, tag: 'Me rastet tuaja', text: 'Në klasë, me detyra nga puna e ekipit. Çdo rezultat e kontrollon njeriu.' },
+  { title: 'Ndjekje', icon: 'award', text: 'Seancë ndjekjeje, certifikata nga UMT dhe një përmbledhje e rezultateve.' },
+];
+---
+<section class="how" data-reveal>
+  <div class="container inner">
+    <header class="head rv">
+      <div class="title">
+        <span class="eyebrow">Si funksionon</span>
+        <h2>Nga takimi i parë, te rezultati i matur.</h2>
+      </div>
+      <p>Katër hapa, me një person kontakti nga UMT gjatë gjithë kohës.</p>
+    </header>
+    <ol class="steps">
+      <li class="line" aria-hidden="true"></li>
+      <li class="line progress" aria-hidden="true"></li>
+      {STEPS.map((step, i) => (
+        <li class:list={['step', 'rv', { key: step.key }]} style={`transition-delay: ${0.1 + i * 0.2}s`}>
+          <span class="circle"><Icon name={step.icon} size={26} /></span>
+          <span class="num">{String(i + 1).padStart(2, '0')}</span>
+          <span class="name">{step.title}</span>
+          <span class="desc">{step.text}</span>
+          {step.tag && <span class="tag">{step.tag}</span>}
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
+
+<style>
+  .how { background: var(--color-white); }
+  .inner { display: flex; flex-direction: column; gap: 64px; padding-block: var(--section-y); }
+  .head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 28px; }
+  .title { display: flex; flex-direction: column; gap: 14px; max-width: 640px; }
+  h2 { font-size: var(--text-h2); line-height: 1.08; letter-spacing: -0.03em; }
+  .head p { margin: 0; max-width: 420px; font-size: 17px; line-height: 1.6; color: var(--color-text); }
+
+  .steps {
+    position: relative;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 28px;
+  }
+  .line { position: absolute; left: 12.5%; right: 12.5%; top: 31px; height: 2px; background: #CFE3F1; }
+  .progress { background: var(--color-sky); transform-origin: left center; transition: transform 1.6s var(--ease-out) .2s; }
+  :global(.js) .progress { transform: scaleX(0); }
+  :global(.js) .how:global(.in) .progress { transform: scaleX(1); }
+
+  .step { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 10px; }
+  .circle {
+    position: relative;
+    z-index: 1;
+    width: 64px;
+    height: 64px;
+    border-radius: var(--radius-pill);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--color-white);
+    border: 1.5px solid #CFE3F1;
+    color: var(--color-navy);
+  }
+  .key .circle { background: var(--color-sky-soft); border-color: var(--color-sky); box-shadow: 0 0 0 8px rgba(0, 172, 253, .10); }
+  .num { padding-top: 6px; font-family: var(--font-heading); font-weight: 700; font-size: 12.5px; color: var(--color-meta); }
+  .name { font-family: var(--font-heading); font-weight: 800; font-size: 22px; letter-spacing: -0.02em; }
+  .desc { max-width: 250px; font-size: 15px; line-height: 1.55; color: var(--color-text-secondary); }
+  .tag {
+    padding: 3px 10px;
+    border-radius: var(--radius-pill);
+    background: #EEF7FC;
+    color: #0B4F7A;
+    font-family: var(--font-heading);
+    font-weight: 700;
+    font-size: 12px;
+  }
+  .key .tag { background: var(--color-sky-soft); }
+
+  @media (max-width: 900px) {
+    .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 48px; }
+    .line { display: none; }
+  }
+  @media (max-width: 520px) {
+    .steps { grid-template-columns: minmax(0, 1fr); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    :global(.js) .progress { transition: none; transform: scaleX(1); }
+  }
+</style>
