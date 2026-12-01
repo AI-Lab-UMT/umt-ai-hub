@@ -1,0 +1,75 @@
+---
+/**
+ * "Pyetje të shpeshta": heading on the left, accordion on the right. The first answer is open.
+ */
+import type { CollectionEntry } from 'astro:content';
+import { site } from '../../lib/site';
+
+interface Props {
+  program: CollectionEntry<'programs'>;
+}
+
+const { program } = Astro.props;
+const faq = program.data.page.faq;
+---
+<section class="faq" data-reveal>
+  <div class="container inner">
+    <div class="intro rv">
+      <span class="eyebrow">Pyetje të shpeshta</span>
+      <h2>Para se të nisni.</h2>
+      <p>Nuk e gjeni përgjigjen? Na shkruani te <a href={`mailto:${site.email}`}>{site.email}</a>.</p>
+    </div>
+    <div class="list rv">
+      {faq.map((item, i) => (
+        <details open={i === 0}>
+          <summary>{item.q}<span class="plus" aria-hidden="true">+</span></summary>
+          <p>{item.a}</p>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .faq { background: var(--color-white); border-top: 1px solid #EEF1F6; }
+  .inner { display: flex; gap: 72px; align-items: flex-start; padding-block: var(--section-y); }
+  .intro { flex: 0 1 360px; display: flex; flex-direction: column; gap: 16px; }
+  h2 { font-size: clamp(30px, 3.4vw, 42px); line-height: 1.1; letter-spacing: -0.03em; }
+  .intro p { margin: 0; font-size: 16px; line-height: 1.6; color: var(--color-text); }
+  .list { flex: 1 1 600px; min-width: 0; border-top: 1px solid var(--color-border); }
+  details { border-bottom: 1px solid var(--color-border); }
+  summary {
+    list-style: none;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    padding: 22px 0;
+    font-family: var(--font-heading);
+    font-weight: 700;
+    font-size: 18px;
+  }
+  summary::-webkit-details-marker { display: none; }
+  .plus {
+    flex-shrink: 0;
+    width: 34px;
+    height: 34px;
+    border-radius: var(--radius-pill);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--p-pale);
+    color: var(--color-sky-text);
+    font-size: 22px;
+    font-weight: 500;
+    transition: transform .25s var(--ease-out);
+  }
+  details[open] .plus { transform: rotate(45deg); }
+  details p { margin: 0 0 22px; max-width: 640px; font-size: 16px; line-height: 1.6; color: var(--color-text); }
+
+  @media (max-width: 900px) {
+    .inner { flex-direction: column; gap: 32px; }
+    .intro, .list { flex: none; width: 100%; }
+  }
+</style>

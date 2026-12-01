@@ -1,0 +1,142 @@
+---
+/**
+ * "Çfarë do të mësoni": four steps on a horizontal line, like the home page method.
+ * The key step (Kontrolloni) gets a filled circle and the "Zemra e metodës" tag.
+ * Motion: steps appear in turn while the line fills from left to right.
+ */
+import type { CollectionEntry } from 'astro:content';
+import Icon from '../Icon.astro';
+
+interface Props {
+  program: CollectionEntry<'programs'>;
+}
+
+const { program } = Astro.props;
+const path = program.data.page.path;
+---
+<section class="path" data-reveal>
+  <svg class="motif draw" aria-hidden="true" viewBox="0 0 400 600">
+    <path d="M60 600V60H340V600" />
+    <path d="M150 230V450H250V230" class="inner-bar" />
+  </svg>
+  <div class="container inner">
+    <header class="head rv">
+      <div class="title">
+        <span class="eyebrow">Çfarë do të mësoni</span>
+        <h2>{path.heading}</h2>
+      </div>
+      <p>{path.text}</p>
+    </header>
+    <ol class="steps">
+      <li class="line" aria-hidden="true"></li>
+      <li class="line progress" aria-hidden="true"></li>
+      {path.stages.map((stage, i) => (
+        <li class:list={['step', 'rv', { key: stage.key }]} style={`transition-delay: ${0.1 + i * 0.2}s`}>
+          <span class="circle"><Icon name={stage.icon} size={26} /></span>
+          <span class="num">{String(i + 1).padStart(2, '0')}</span>
+          <span class="verb">{stage.verb}</span>
+          <span class="desc">{stage.text}</span>
+          {stage.key && <span class="tag">Zemra e metodës</span>}
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
+
+<style>
+  .path { position: relative; overflow: hidden; background: var(--p-pale); }
+  .motif {
+    position: absolute;
+    right: -90px;
+    bottom: -200px;
+    width: 420px;
+    height: 620px;
+    pointer-events: none;
+    fill: none;
+    stroke: color-mix(in srgb, var(--p-accent) 8%, var(--p-pale));
+    stroke-width: 56;
+  }
+  .motif .inner-bar { stroke-width: 40; }
+  .inner {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 64px;
+    padding-block: var(--section-y);
+  }
+  .head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 28px; }
+  .title { display: flex; flex-direction: column; gap: 14px; max-width: 640px; }
+  h2 { font-size: var(--text-h2); line-height: 1.08; letter-spacing: -0.03em; }
+  .head p { margin: 0; max-width: 420px; font-size: 17px; line-height: 1.6; color: var(--color-text); }
+
+  .steps {
+    position: relative;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 28px;
+  }
+  .line {
+    position: absolute;
+    left: 12.5%;
+    right: 12.5%;
+    top: 31px;
+    height: 2px;
+    background: color-mix(in srgb, var(--p-accent) 22%, var(--p-pale));
+  }
+  .progress {
+    background: var(--p-accent);
+    transform-origin: left center;
+    transition: transform 1.6s var(--ease-out) .2s;
+  }
+  /* Hidden only when JavaScript runs, so the line is always there without it. */
+  :global(.js) .progress { transform: scaleX(0); }
+  :global(.js) .path:global(.in) .progress { transform: scaleX(1); }
+
+  .step { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 10px; }
+  .circle {
+    position: relative;
+    z-index: 1;
+    width: 64px;
+    height: 64px;
+    border-radius: var(--radius-pill);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--color-white);
+    border: 1.5px solid color-mix(in srgb, var(--p-accent) 22%, var(--p-pale));
+    color: var(--color-navy);
+  }
+  .key .circle {
+    background: color-mix(in srgb, var(--p-accent) 18%, white);
+    border-color: var(--p-accent);
+    box-shadow: 0 0 0 8px color-mix(in srgb, var(--p-accent) 10%, transparent);
+  }
+  .num { padding-top: 6px; font-family: var(--font-heading); font-weight: 700; font-size: 12.5px; color: var(--color-meta); }
+  .verb { font-family: var(--font-heading); font-weight: 800; font-size: 24px; letter-spacing: -0.02em; }
+  .desc { max-width: 240px; font-size: 15px; line-height: 1.55; color: var(--color-text-secondary); }
+  .tag {
+    padding: 3px 9px;
+    border-radius: var(--radius-pill);
+    background: color-mix(in srgb, var(--p-accent) 18%, white);
+    color: color-mix(in srgb, var(--p-accent) 55%, var(--color-navy));
+    font-family: var(--font-heading);
+    font-weight: 700;
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  @media (max-width: 900px) {
+    .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 48px; }
+    .line { display: none; }
+  }
+  @media (max-width: 520px) {
+    .steps { grid-template-columns: minmax(0, 1fr); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    :global(.js) .progress { transition: none; transform: scaleX(1); }
+  }
+</style>

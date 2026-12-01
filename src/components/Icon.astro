@@ -1,0 +1,30 @@
+---
+/**
+ * Line icons used across custom pages (24x24 grid, stroke only).
+ * Decorative (aria-hidden). Paths live in src/lib/icons.ts.
+ */
+import { PATHS, type IconName } from '../lib/icons';
+interface Props {
+  name: IconName;
+  size?: number;
+  stroke?: string;
+  strokeWidth?: number;
+  class?: string;
+}
+
+
+const { name, size = 22, stroke = 'currentColor', strokeWidth = 1.7, class: className } = Astro.props;
+---
+<svg
+  class={className}
+  aria-hidden="true"
+  width={size}
+  height={size}
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke={stroke}
+  stroke-width={strokeWidth}
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  set:html={PATHS[name]}
+/>

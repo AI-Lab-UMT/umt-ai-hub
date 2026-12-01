@@ -1,0 +1,51 @@
+---
+/**
+ * Program page template: one page per file in src/content/programs/.
+ * URL: /programet/<slug>/. Spec: docs/design-system.md and the design canvas
+ * "Faqja e programit (shabllon)".
+ */
+import { getCollection, type CollectionEntry } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ProgramHero from '../../components/program/ProgramHero.astro';
+import Audience from '../../components/program/Audience.astro';
+import LearningPath from '../../components/program/LearningPath.astro';
+import Takeaways from '../../components/program/Takeaways.astro';
+import Logistics from '../../components/program/Logistics.astro';
+import Faq from '../../components/program/Faq.astro';
+import MorePrograms from '../../components/program/MorePrograms.astro';
+import '../../styles/motion.css';
+
+export async function getStaticPaths() {
+  const programs = await getCollection('programs');
+  return programs.map((program) => ({ params: { slug: program.id }, props: { program } }));
+}
+
+interface Props {
+  program: CollectionEntry<'programs'>;
+}
+
+const { program } = Astro.props;
+const c = program.data.color;
+const vars = [
+  `--p-surface: ${c.surface}`,
+  `--p-text: ${c.secondaryText}`,
+  `--p-accent: ${c.accent}`,
+  `--p-pale: ${c.pale}`,
+].join('; ');
+---
+<BaseLayout title={program.data.name} description={program.data.outcome}>
+  <script is:inline slot="head">document.documentElement.classList.add('js');</script>
+  <div class="program-page" style={vars}>
+    <ProgramHero program={program} />
+    <Audience program={program} />
+    <LearningPath program={program} />
+    <Takeaways program={program} />
+    <Logistics program={program} />
+    <Faq program={program} />
+    <MorePrograms program={program} />
+  </div>
+</BaseLayout>
+
+<script>
+  import '../../scripts/program-page.ts';
+</script>

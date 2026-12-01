@@ -1,0 +1,92 @@
+---
+/**
+ * Closing section: the other four programs as colour cards.
+ * On Bazat e AI it reads "Pas bazave"; on the other pages "Programe të tjera".
+ */
+import { getCollection, type CollectionEntry } from 'astro:content';
+import Emblem from '../Emblem.astro';
+import { url } from '../../lib/url';
+
+interface Props {
+  program: CollectionEntry<'programs'>;
+}
+
+const { program } = Astro.props;
+const others = (await getCollection('programs'))
+  .filter((entry) => entry.id !== program.id)
+  .sort((a, b) => a.data.order - b.data.order);
+
+const isBasics = program.id === 'bazat-e-ai';
+const eyebrow = isBasics ? 'Pas bazave' : 'Programe të tjera';
+const heading = isBasics ? 'Vazhdoni në programin e profesionit tuaj.' : 'Gjeni programin për ekipin tuaj.';
+---
+<section class="more" data-reveal>
+  <div class="container inner">
+    <div class="head rv">
+      <div class="title">
+        <span class="eyebrow">{eyebrow}</span>
+        <h2>{heading}</h2>
+      </div>
+      <a class="link-underline" href={url('/#programet')}>Të gjitha programet</a>
+    </div>
+    <ul class="cards rv">
+      {others.map((entry) => (
+        <li>
+          <a
+            class:list={['card', { dark: entry.data.color.dark }]}
+            href={url(`/programet/${entry.id}/`)}
+            style={`--card-bg: ${entry.data.color.surface}; --card-text: ${entry.data.color.secondaryText}`}
+          >
+            <Emblem name={entry.data.emblem} width={52} />
+            <span class="name">{entry.data.name}</span>
+            <span class="go">Shikoni programin <span aria-hidden="true">→</span></span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .more { background: var(--color-surface-pale); }
+  .inner { display: flex; flex-direction: column; gap: 32px; padding-block: 96px; }
+  .head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 20px; }
+  .title { display: flex; flex-direction: column; gap: 14px; }
+  h2 { font-size: clamp(28px, 3vw, 36px); line-height: 1.12; letter-spacing: -0.025em; }
+  .head .link-underline { font-size: 15px; }
+  .cards {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+  }
+  .card {
+    height: 100%;
+    min-height: 170px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding: 22px;
+    border-radius: 20px;
+    background: var(--card-bg);
+    color: var(--color-navy);
+    text-decoration: none;
+    transition: transform .3s var(--ease-out), box-shadow .3s var(--ease-out);
+  }
+  .card:hover { color: var(--color-navy); transform: translateY(-4px); box-shadow: 0 18px 36px rgba(11, 17, 60, .10); }
+  .card.dark, .card.dark:hover { color: var(--color-white); }
+  .name { font-family: var(--font-heading); font-weight: 800; font-size: 18px; line-height: 1.2; }
+  .go { margin-top: auto; font-family: var(--font-heading); font-weight: 600; font-size: 13px; color: var(--card-text); }
+
+  @media (max-width: 900px) {
+    .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 480px) {
+    .cards { grid-template-columns: minmax(0, 1fr); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .card, .card:hover { transition: none; transform: none; }
+  }
+</style>

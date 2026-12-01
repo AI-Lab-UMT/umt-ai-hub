@@ -1,0 +1,290 @@
+---
+/**
+ * Program page header: photo on the right fading into the program colour,
+ * title, three outcome pills and the "Në një vështrim" ticket card,
+ * which overlaps the next section on wide screens.
+ * Also renders the slim bar that slides in once the header is scrolled past.
+ *
+ * Photo: public/images/programs/<slug>.jpeg. Until the file exists, a tinted
+ * placeholder is shown, so adding the photo needs no code change.
+ */
+import fs from 'node:fs';
+import path from 'node:path';
+import type { CollectionEntry } from 'astro:content';
+import Emblem from '../Emblem.astro';
+import Icon from '../Icon.astro';
+import { url } from '../../lib/url';
+import { interestHref } from '../../lib/site';
+
+interface Props {
+  program: CollectionEntry<'programs'>;
+}
+
+const { program } = Astro.props;
+const d = program.data;
+const p = d.page;
+
+const photoPath = `/images/programs/${program.id}.jpeg`;
+const hasPhoto = fs.existsSync(path.join(process.cwd(), 'public', photoPath));
+
+const FORMAT_LABEL = { 'in-person': 'Në klasë' } as const;
+const facts = [
+  { icon: 'clock', label: 'Kohëzgjatja', value: p.ticket.duration },
+  { icon: 'pin', label: 'Formati', value: FORMAT_LABEL[d.format] },
+  { icon: 'users', label: 'Grupi', value: d.groupSize },
+  { icon: 'award', label: 'Certifikata', value: p.ticket.certificate },
+] as const;
+
+const interest = interestHref(d.name);
+const cohort = d.nextCohort.charAt(0).toLowerCase() + d.nextCohort.slice(1);
+---
+<div class="bar" data-sticky-bar aria-hidden="true">
+  <div class="container bar-inner">
+    <div class="bar-title">
+      <Emblem name={d.emblem} width={36} />
+      <span class="bar-name">{d.name}</span>
+      <span class="bar-meta">{p.ticket.duration} · {FORMAT_LABEL[d.format]} · {d.groupSize}</span>
+    </div>
+    <a class="btn-primary" href={interest} tabindex="-1">Shprehni interesin <span class="arrow" aria-hidden="true">→</span></a>
+  </div>
+</div>
+
+<section class:list={['hero', { dark: d.color.dark }]}>
+  <div class="photo">
+    {hasPhoto ? (
+      <img data-parallax src={url(photoPath)} alt={p.photoAlt} width="1600" height="900" fetchpriority="high" />
+    ) : (
+      <div data-parallax class="photo-placeholder" role="img" aria-label={p.photoAlt}></div>
+    )}
+  </div>
+  <div class="scrim" aria-hidden="true"></div>
+
+  <div class="container content">
+    <nav class="crumbs" aria-label="Navigimi i faqes">
+      <a href={url('/#programet')}>Programet</a>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page">{d.name}</span>
+    </nav>
+    <div class="text">
+      <span class="eyebrow">{p.eyebrow}</span>
+      <h1>{d.name}</h1>
+      <p class="lead">{d.outcome}</p>
+    </div>
+    <ul class="pills" aria-label="Çfarë fitoni">
+      {p.outcomes.map((item) => (
+        <li><Icon name="check" size={18} strokeWidth={2.4} class="pill-icon" />{item}</li>
+      ))}
+    </ul>
+  </div>
+
+  <div class="container ticket-wrap">
+    <aside class="ticket" aria-label="Në një vështrim">
+      <span class="ticket-eyebrow">Në një vështrim</span>
+      <dl class="facts">
+        {facts.map((fact) => (
+          <div class="fact">
+            <dt><Icon name={fact.icon} size={15} strokeWidth={2} />{fact.label}</dt>
+            <dd>{fact.value}</dd>
+          </div>
+        ))}
+      </dl>
+      <ul class="status">
+        <li><span class="pulse" aria-hidden="true"></span>Grupi i radhës: {cohort}</li>
+        <li><span class="dot" aria-hidden="true"></span>Çmimi: sipas kërkesës</li>
+      </ul>
+      <a class="btn-primary ticket-cta" href={interest}>Shprehni interesin <span class="arrow" aria-hidden="true">→</span></a>
+      <a class="link-underline ticket-link" href={url('/organizatat/')}>Për organizatën tuaj</a>
+    </aside>
+  </div>
+</section>
+
+<style>
+  /* Sticky bar */
+  .bar {
+    position: fixed;
+    inset: 0 0 auto 0;
+    z-index: 50;
+    background: rgba(255, 255, 255, .96);
+    border-bottom: 1px solid var(--color-border);
+    transform: translateY(-110%);
+    transition: transform .45s var(--ease-out);
+  }
+  .bar:global(.show) { transform: none; }
+  .bar-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding-block: 10px;
+  }
+  .bar-title { display: flex; align-items: center; gap: 14px; min-width: 0; }
+  .bar-name { font-family: var(--font-heading); font-weight: 800; font-size: 17px; white-space: nowrap; }
+  .bar-meta { font-size: 14px; color: var(--color-label); white-space: nowrap; }
+  .bar .btn-primary { min-height: 40px; padding: 9px 16px; white-space: nowrap; }
+
+  /* Header */
+  .hero {
+    position: relative;
+    min-height: 500px;
+    background: var(--p-surface);
+    color: var(--color-navy);
+  }
+  .photo {
+    position: absolute;
+    inset: 0 0 0 auto;
+    width: 64%;
+    overflow: hidden;
+  }
+  .photo img,
+  .photo-placeholder {
+    position: absolute;
+    inset: -60px 0;
+    width: 100%;
+    height: calc(100% + 120px);
+    object-fit: cover;
+    will-change: transform;
+  }
+  .photo-placeholder {
+    background: color-mix(in srgb, var(--p-surface) 84%, var(--p-text));
+  }
+  .scrim {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      90deg,
+      var(--p-surface) 0%,
+      var(--p-surface) 36%,
+      color-mix(in srgb, var(--p-surface) 86%, transparent) 50%,
+      transparent 80%
+    );
+  }
+
+  .content {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 26px;
+    padding-top: 34px;
+    padding-bottom: 80px;
+  }
+  .crumbs { display: flex; gap: 8px; font-size: 14px; color: var(--p-text); }
+  .crumbs a { color: var(--p-text); }
+  .text { max-width: 600px; display: flex; flex-direction: column; gap: 20px; }
+  .text .eyebrow { color: color-mix(in srgb, var(--p-text) 70%, var(--color-sky-text)); }
+  h1 {
+    font-size: clamp(46px, 6vw, 84px);
+    line-height: .98;
+    letter-spacing: -0.04em;
+  }
+  .lead { margin: 0; font-size: 20px; line-height: 1.55; color: color-mix(in srgb, var(--p-text) 75%, var(--color-navy)); }
+  .pills {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    max-width: 640px;
+  }
+  .pills li {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 16px 10px 12px;
+    border-radius: var(--radius-pill);
+    background: var(--color-white);
+    font-family: var(--font-heading);
+    font-weight: 600;
+    font-size: 15px;
+  }
+  .pills :global(.pill-icon) { color: var(--p-accent); flex-shrink: 0; }
+
+  /* Dark program (Drejtuesit) */
+  .dark { color: var(--color-white); }
+  .dark h1 { color: var(--color-white); }
+  .dark .crumbs, .dark .crumbs a { color: var(--color-on-navy); }
+  .dark .text .eyebrow { color: var(--color-brass); }
+  .dark .lead { color: var(--color-on-navy); }
+  .dark .pills li { background: rgba(255, 255, 255, .08); color: var(--color-white); }
+  .dark .pills :global(.pill-icon) { color: var(--color-brass); }
+  .dark .photo-placeholder { background: var(--color-navy-raised); }
+
+  /* Ticket */
+  .ticket-wrap {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -104px;
+    z-index: 4;
+    display: flex;
+    justify-content: flex-end;
+    pointer-events: none;
+  }
+  .ticket {
+    pointer-events: auto;
+    width: 336px;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    border-radius: var(--radius-card);
+    background: var(--color-white);
+    color: var(--color-navy);
+    box-shadow: 0 2px 4px rgba(11, 17, 60, .05), 0 28px 56px rgba(11, 17, 60, .14);
+  }
+  .ticket-eyebrow {
+    font-family: var(--font-heading);
+    font-weight: 700;
+    font-size: 11.5px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--color-sky-text);
+  }
+  .facts {
+    margin: 0;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    border-radius: 14px;
+    background: var(--color-surface-pale);
+    overflow: hidden;
+  }
+  .fact { padding: 14px; display: flex; flex-direction: column; gap: 6px; }
+  .fact:nth-child(odd) { border-right: 1px solid var(--color-white); }
+  .fact:nth-child(-n + 2) { border-bottom: 1px solid var(--color-white); }
+  .fact dt { display: flex; align-items: center; gap: 6px; font-size: 12.5px; color: var(--color-label); }
+  .fact dd { margin: 0; font-family: var(--font-heading); font-weight: 700; font-size: 15.5px; line-height: 1.3; }
+  .status { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; font-size: 14px; color: var(--color-text-secondary); }
+  .status li { display: flex; align-items: center; gap: 10px; }
+  .dot { flex-shrink: 0; width: 8px; height: 8px; border-radius: var(--radius-pill); background: var(--color-border-strong); }
+  .pulse {
+    flex-shrink: 0;
+    width: 8px;
+    height: 8px;
+    border-radius: var(--radius-pill);
+    background: var(--color-brass);
+    animation: pulse 2.4s ease-in-out infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(211, 177, 96, .5); }
+    50% { box-shadow: 0 0 0 6px rgba(211, 177, 96, 0); }
+  }
+  .ticket-cta { justify-content: center; min-height: 50px; font-size: 16px; border-radius: 12px; }
+  .ticket-link { align-self: center; font-size: 15px; }
+
+  @media (max-width: 1079px) {
+    .hero { min-height: 0; }
+    .photo { width: 100%; opacity: .35; }
+    .content { padding-bottom: 32px; }
+    .ticket-wrap { position: relative; bottom: auto; padding-bottom: 32px; justify-content: flex-start; }
+    .ticket { width: 100%; max-width: 480px; }
+  }
+  @media (max-width: 640px) {
+    .bar-meta { display: none; }
+    .bar :global(svg) { display: none; }
+    .lead { font-size: 18px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .pulse { animation: none; }
+    .bar { transition: none; }
+  }
+</style>

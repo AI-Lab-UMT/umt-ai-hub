@@ -1,0 +1,96 @@
+---
+/**
+ * "Me çfarë largoheni": heading on the left, four tilted objects on a dotted "desk".
+ * Objects settle into their tilt on reveal and straighten on hover.
+ */
+import type { CollectionEntry } from 'astro:content';
+import TakeawayObject from './TakeawayObject.astro';
+
+interface Props {
+  program: CollectionEntry<'programs'>;
+}
+
+const { program } = Astro.props;
+const t = program.data.page.takeaways;
+const TILTS = [-3, 2.5, 2, -2.5];
+---
+<section class="takeaways" data-reveal>
+  <div class="container inner">
+    <div class="intro rv">
+      <span class="eyebrow">Me çfarë largoheni</span>
+      <h2>{t.heading}</h2>
+      <p>{t.text}</p>
+    </div>
+    <div class="desk">
+      <ul class="objects">
+        {t.items.map((item, i) => (
+          <li>
+            <div
+              class:list={['obj', { certificate: item.type === 'certificate' }]}
+              style={`--r: ${TILTS[i % TILTS.length]}deg; transition-delay: ${i * 0.12}s`}
+            >
+              <TakeawayObject item={item} />
+            </div>
+            <span class="caption">{item.caption}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+</section>
+
+<style>
+  .takeaways { background: var(--color-white); }
+  .inner {
+    display: flex;
+    align-items: center;
+    gap: 64px;
+    padding-block: 112px;
+  }
+  .intro { flex: 0 1 380px; display: flex; flex-direction: column; gap: 18px; }
+  h2 { font-size: clamp(30px, 3.4vw, 42px); line-height: 1.1; letter-spacing: -0.03em; }
+  .intro p { margin: 0; font-size: 17px; line-height: 1.6; color: var(--color-text); }
+
+  .desk {
+    position: relative;
+    flex: 1 1 640px;
+    min-width: 0;
+    padding: 48px 40px;
+    border-radius: var(--radius-band);
+    background-color: var(--color-surface-pale);
+    background-image: radial-gradient(#D5DDE8 1.3px, transparent 1.4px);
+    background-size: 22px 22px;
+  }
+  .objects {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 40px 34px;
+  }
+  .objects li { display: flex; flex-direction: column; gap: 14px; }
+  .obj {
+    padding: 18px;
+    border-radius: 16px;
+    background: var(--color-white);
+    box-shadow: 0 1px 2px rgba(11, 17, 60, .06), 0 16px 32px rgba(11, 17, 60, .10);
+    transform: rotate(var(--r));
+    transition: opacity .9s var(--ease-out), transform .9s var(--ease-out);
+  }
+  .obj.certificate { background: #FFFDF7; border: 1.5px solid #E6D3A1; }
+  :global(.js) .obj { opacity: 0; transform: translateY(30px) rotate(0deg); }
+  :global(.js) .takeaways:global(.in) .obj { opacity: 1; transform: rotate(var(--r)); }
+  :global(.js) .takeaways:global(.in) .obj:hover,
+  .obj:hover { transform: rotate(0deg) translateY(-6px); }
+  .caption { font-family: var(--font-heading); font-weight: 700; font-size: 16px; }
+
+  @media (max-width: 1000px) {
+    .inner { flex-direction: column; align-items: stretch; gap: 40px; padding-block: 88px; }
+    .intro { flex: none; }
+  }
+  @media (max-width: 560px) {
+    .desk { padding: 32px 20px; }
+    .objects { grid-template-columns: minmax(0, 1fr); }
+  }
+</style>

@@ -27,6 +27,7 @@ const pageTitle = title === 'UMT AI Hub' ? title : `${title} | UMT AI Hub`;
     <title>{pageTitle}</title>
     <meta name="description" content={description} />
     <link rel="icon" href={url('/favicon.svg')} />
+    <slot name="head" />
   </head>
   <body>
     <a class="skip-link" href="#main">Kalo te përmbajtja</a>
