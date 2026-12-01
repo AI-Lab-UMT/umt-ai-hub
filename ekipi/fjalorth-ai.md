@@ -1,6 +1,8 @@
-# Fjalorthi i AI
+# AI glossary (English to Albanian)
 
-| Anglisht | Shqip | Shënim |
+One fixed Albanian term per concept, used everywhere on the site.
+
+| English | Albanian | Note |
 |---|---|---|
 | prompt | | |
 | large language model (LLM) | | |

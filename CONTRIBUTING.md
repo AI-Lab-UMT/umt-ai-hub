@@ -1,7 +1,12 @@
-# Si kontribuohet
+# Contributing
 
-1. Çdo njësi ka një issue në GitHub.
-2. Puna bëhet në një degë të veçantë, p.sh. `njesi/bazat-03-verifikimi`.
-3. Ndryshimet dorëzohen me pull request dhe miratohen nga drejtuesi i kurrikulës.
-4. Përdor shabllonin te `ekipi/shablloni-i-njesise.md` dhe termat te `ekipi/fjalorth-ai.md`.
-5. Para dorëzimit: `npm run build` duhet të kalojë pa gabime.
+1. Every unit has a GitHub issue.
+2. Work on a separate branch, e.g. `unit/basics-03-verification`.
+3. Submit changes as a pull request; the curriculum lead reviews and approves every change.
+4. Follow the unit template in `ekipi/shablloni-i-njesise.md` and the terms in `ekipi/fjalorth-ai.md`.
+5. Before submitting: `npm run build` must pass without errors.
+
+## Language rules
+- Public content (everything under `src/content/`): Albanian.
+- Commits, branches, issues, pull requests, code comments and docs: English.
+- File and folder names: lowercase ASCII only (no ë or ç), words separated by hyphens.

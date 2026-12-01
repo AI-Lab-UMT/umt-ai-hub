@@ -1,8 +1,8 @@
-## Çfarë ndryshon
-<!-- Njësia ose faqja që shtohet ose ndryshohet -->
+## What changes
+<!-- The unit or page added or changed -->
 
-## Kontrolli para dorëzimit
-- [ ] Njësia ndjek shabllonin me 7 pjesë
-- [ ] Termat ndjekin fjalorthin e AI
-- [ ] Asnjë e dhënë reale personale, vetëm raste të shpikura
-- [ ] U kontrollua lokalisht me `npm run build`
+## Checklist
+- [ ] The unit follows the 7-part template
+- [ ] Terms follow the AI glossary
+- [ ] No real personal data, only invented cases
+- [ ] `npm run build` passes locally

@@ -1,3 +1,3 @@
-# Udhëzuesi i stilit
+# Style guide
 
-Në zhvillim.
+To be written.

@@ -1,24 +1,30 @@
 # UMT AI Hub
 
-Trajnime praktike në Inteligjencë Artificiale për profesionistë dhe organizata,
-nga Universiteti Metropolitan Tirana.
+Practical AI training for professionals and organizations, by University Metropolitan Tirana (UMT).
+The public site is in Albanian; all developer-facing material is in English.
 
-**Kurrikula:** Dr. Evis Plaku
+**Curriculum lead:** Dr. Evis Plaku
 
-## Programet
-- Bazat e AI
-- AI për Mësuesit
-- Agjentë AI për Profesionet e Zyrës
-- Agjentë AI për Ekipet Teknike
-- AI për Drejtuesit
+## Programs
+- Bazat e AI (AI Basics)
+- AI për Mësuesit (AI for Teachers)
+- Agjentë AI për Profesionet e Zyrës (AI Agents for Office Professions)
+- Agjentë AI për Ekipet Teknike (AI Agents for Technical Teams)
+- AI për Drejtuesit (AI for Leaders)
 
-## Statusi
-Në zhvillim.
-## Zhvillimi
+## Development
 
 ```bash
 nvm use
 npm install
 npm run dev      # http://localhost:4321/umt-ai-hub/
-npm run build    # kontroll para dorëzimit
+npm run build    # run before every pull request
 ```
+
+## Structure
+- `src/content/docs/` public site content (Albanian)
+- `src/styles/` site styling
+- `ekipi/` internal team documents (not published)
+- `.github/` workflows and contribution templates
+
+See `CONTRIBUTING.md` for the workflow.
