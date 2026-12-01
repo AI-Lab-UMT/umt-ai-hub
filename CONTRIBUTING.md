@@ -3,7 +3,7 @@
 1. Every unit has a GitHub issue.
 2. Work on a separate branch, e.g. `unit/basics-03-verification`.
 3. Submit changes as a pull request; the curriculum lead reviews and approves every change.
-4. Follow the unit template in `ekipi/shablloni-i-njesise.md` and the terms in `ekipi/fjalorth-ai.md`.
+4. Follow the unit template in `docs/curriculum/shablloni-i-njesise.md` and the terms in `docs/curriculum/fjalorth-ai.md`.
 5. Before submitting: `npm run build` must pass without errors.
 
 ## Language rules

@@ -24,7 +24,7 @@ npm run build    # run before every pull request
 ## Structure
 - `src/content/docs/` public site content (Albanian)
 - `src/styles/` site styling
-- `ekipi/` internal team documents (not published)
+- `docs/curriculum/` internal team documents (not published)
 - `.github/` workflows and contribution templates
 
 See `CONTRIBUTING.md` for the workflow.
