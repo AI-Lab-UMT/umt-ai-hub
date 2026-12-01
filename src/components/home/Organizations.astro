@@ -1,0 +1,136 @@
+---
+/**
+ * Home page organizations band: tailored training for teams.
+ * Spec: docs/design-system.md (Components: Organizations band).
+ */
+import { url } from '../../lib/url';
+
+const steps = [
+  { title: 'Takim njohës.', text: 'Kuptojmë nevojat dhe proceset tuaja.' },
+  { title: 'Program i përshtatur.', text: 'Raste nga puna e ekipit tuaj.' },
+  { title: 'Trajnim dhe ndjekje.', text: 'Në klasë, me seancë ndjekjeje.' },
+];
+---
+<section id="organizatat" class="organizations">
+  <div class="container inner">
+    <div class="band">
+      <svg class="motif" aria-hidden="true" viewBox="0 0 400 500">
+        <path d="M60 500V60H340V500" fill="none" stroke="currentColor" stroke-width="56" />
+      </svg>
+
+      <div class="text">
+        <span class="eyebrow">Për organizatat</span>
+        <h2>Trajnim i përshtatur për ekipin tuaj.</h2>
+        <p>
+          Për shkolla, kompani dhe institucione. Ndërtojmë programin mbi proceset tuaja dhe e
+          zhvillojmë në ambientet tuaja ose në UMT.
+        </p>
+        <a class="btn-primary" href={url('/organizatat/')}>
+          Caktoni një takim <span class="arrow" aria-hidden="true">→</span>
+        </a>
+      </div>
+
+      <ol class="steps">
+        {steps.map((step, index) => (
+          <li class="step">
+            <span class="number" aria-hidden="true">{index + 1}</span>
+            <span><strong>{step.title}</strong> {step.text}</span>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </div>
+</section>
+
+<style>
+  .organizations { background: var(--color-white); }
+  .inner { padding-block: var(--section-y); }
+
+  .band {
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 48px;
+    padding: clamp(36px, 5vw, 64px) clamp(24px, 4.5vw, 56px);
+    border-radius: var(--radius-band);
+    background: var(--color-sky-soft);
+  }
+  .motif {
+    position: absolute;
+    right: -40px;
+    top: -60px;
+    width: 340px;
+    height: 420px;
+    color: var(--motif-band);
+    pointer-events: none;
+  }
+
+  .text {
+    position: relative;
+    display: flex;
+    flex: 1 1 460px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 18px;
+  }
+  .text .eyebrow { color: #0B4F7A; }
+  h2 {
+    font-size: clamp(30px, 3.6vw, 44px);
+    line-height: 1.08;
+    letter-spacing: -0.03em;
+  }
+  .text p {
+    max-width: 520px;
+    margin: 0;
+    font-size: var(--text-body-lg);
+    line-height: 1.6;
+    color: #24365A;
+  }
+  .text .btn-primary {
+    margin-top: 8px;
+    font-size: 16px;
+    padding: 14px 22px;
+  }
+
+  .steps {
+    position: relative;
+    display: flex;
+    flex: 1 1 380px;
+    flex-direction: column;
+    gap: 12px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .step {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    padding: 18px 22px;
+    border-radius: 16px;
+    background: var(--color-white);
+    font-size: var(--text-body);
+    line-height: 1.45;
+    color: var(--color-navy);
+  }
+  .step strong {
+    font-family: var(--font-heading);
+    font-weight: 700;
+  }
+  .number {
+    flex-shrink: 0;
+    width: 24px;
+    font-family: var(--font-heading);
+    font-weight: 800;
+    font-size: 22px;
+    color: #0096DB;
+  }
+
+  /* Small screens: drop the motif so it never sits behind text */
+  @media (max-width: 700px) {
+    .motif { display: none; }
+  }
+</style>

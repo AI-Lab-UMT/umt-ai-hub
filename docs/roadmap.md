@@ -37,7 +37,7 @@ Update this file at the end of every work session: move finished tasks, add new 
 - [x] Add `src/styles/tokens.css` from `docs/design-system.md`; load Plus Jakarta Sans and Inter
 - [x] Build the shared header and footer
 - [ ] Create the programs content collection with the five program files
-- [ ] Build the home page sections, starting with the hero and hand of cards
+- [x] Build the home page sections, starting with the hero and hand of cards
 - [ ] Build the program page template
 - [ ] Build the organizations page and the 404 page
 - [ ] Translate Starlight interface strings to Albanian
