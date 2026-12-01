@@ -1,0 +1,220 @@
+---
+/**
+ * Home page programs section: one detailed card per program, MIT style.
+ * Spec: docs/design-system.md (Components: Program detail cards).
+ * All facts come from src/content/programs/*.md.
+ */
+import { getCollection } from 'astro:content';
+import Emblem from '../Emblem.astro';
+import { url } from '../../lib/url';
+
+const programs = (await getCollection('programs')).sort((a, b) => a.data.order - b.data.order);
+
+const FORMAT_LABEL = { 'in-person': 'Në klasë' } as const;
+---
+<section id="programet" class="programs">
+  <div class="container inner">
+    <header class="head">
+      <div class="title">
+        <span class="eyebrow">Programet</span>
+        <h2>Zgjidhni programin tuaj.</h2>
+      </div>
+      <p>Të gjitha programet zhvillohen në klasë, në shqip, dhe nisin me Bazat e AI.</p>
+    </header>
+
+    <div class="grid">
+      {programs.map((program) => {
+        const d = program.data;
+        const details = [
+          { label: 'Për kë', value: d.audience },
+          { label: 'Kohëzgjatja', value: d.duration },
+          { label: 'Grupi', value: d.groupSize },
+          { label: 'Certifikata', value: d.certificate },
+          { label: 'Gjuha', value: d.language },
+          { label: 'Grupi i radhës', value: d.nextCohort },
+        ];
+        return (
+          <article
+            class:list={['card', { dark: d.color.dark }]}
+            style={`--band-bg: ${d.color.surface}`}
+          >
+            <div class="band">
+              <div class="band-title">
+                <Emblem name={d.emblem} width={56} />
+                <h3>{d.name}</h3>
+              </div>
+              <span class="badge">{FORMAT_LABEL[d.format]}</span>
+            </div>
+            <div class="body">
+              <p class="outcome">{d.outcome}</p>
+              <dl class="details">
+                {details.map((item) => (
+                  <div class="detail">
+                    <dt>{item.label}</dt>
+                    <dd>{item.value}</dd>
+                  </div>
+                ))}
+              </dl>
+              <div class="actions">
+                <a class="btn-primary" href={url(`/programet/${program.id}/`)}>
+                  Shikoni programin <span class="arrow" aria-hidden="true">→</span>
+                </a>
+                <a class="link-underline" href={url('/organizatat/')}>Për organizatën tuaj</a>
+              </div>
+            </div>
+          </article>
+        );
+      })}
+    </div>
+  </div>
+</section>
+
+<style>
+  .programs { background: var(--color-white); }
+  .inner {
+    display: flex;
+    flex-direction: column;
+    gap: 44px;
+    padding-block: var(--section-y);
+  }
+
+  .head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 24px;
+  }
+  .title {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  h2 {
+    font-size: var(--text-h2);
+    line-height: 1.08;
+    letter-spacing: -0.03em;
+  }
+  .head p {
+    max-width: 420px;
+    margin: 0;
+    font-size: 17px;
+    line-height: 1.6;
+    color: var(--color-text);
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+  }
+
+  .card {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-card);
+    background: var(--color-white);
+    transition: transform .3s var(--ease-out), box-shadow .3s var(--ease-out);
+  }
+  .card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 20px 40px rgba(11, 17, 60, .10);
+  }
+  .card.dark { grid-column: 1 / -1; }
+
+  .band {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    padding: 22px 26px;
+    background: var(--band-bg);
+  }
+  .band-title {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  .band h3 {
+    font-size: 23px;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+  }
+  .card.dark .band h3 { color: var(--color-white); }
+  .badge {
+    flex-shrink: 0;
+    padding: 6px 12px;
+    border-radius: var(--radius-pill);
+    background: var(--color-white);
+    font-family: var(--font-heading);
+    font-weight: 600;
+    font-size: 12.5px;
+    color: var(--color-navy);
+  }
+  .card.dark .badge {
+    background: #1E2766;
+    color: var(--color-white);
+  }
+
+  .body {
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+    gap: 20px;
+    padding: 24px 26px 26px;
+  }
+  .outcome {
+    margin: 0;
+    font-size: var(--text-body);
+    line-height: 1.6;
+    color: var(--color-text);
+  }
+
+  .details {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px 24px;
+    margin: 0;
+  }
+  .card.dark .details { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .detail {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+  dt {
+    font-family: var(--font-heading);
+    font-weight: 700;
+    font-size: 11.5px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--color-label);
+  }
+  dd {
+    margin: 0;
+    font-size: 15px;
+    color: var(--color-navy);
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 20px;
+    margin-top: auto;
+    padding-top: 18px;
+    border-top: 1px solid #EDF0F5;
+  }
+  .actions .link-underline { font-size: 15px; }
+
+  @media (max-width: 900px) {
+    .grid { grid-template-columns: minmax(0, 1fr); }
+    .card.dark .details { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 480px) {
+    .band { flex-wrap: wrap; }
+    .band h3 { font-size: 20px; }
+  }
+</style>
