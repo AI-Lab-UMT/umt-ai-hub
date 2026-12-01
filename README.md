@@ -14,3 +14,11 @@ nga Universiteti Metropolitan Tirana.
 
 ## Statusi
 Në zhvillim.
+## Zhvillimi
+
+```bash
+nvm use
+npm install
+npm run dev      # http://localhost:4321/umt-ai-hub/
+npm run build    # kontroll para dorëzimit
+```
