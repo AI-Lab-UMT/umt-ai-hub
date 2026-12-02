@@ -11,6 +11,7 @@ import Included from '../components/organizations/Included.astro';
 import Certificates from '../components/organizations/Certificates.astro';
 import Faq from '../components/Faq.astro';
 import OrgCta from '../components/organizations/OrgCta.astro';
+import { meetingHref } from '../lib/site';
 import '../styles/motion.css';
 
 const FAQ = [
@@ -30,7 +31,7 @@ const FAQ = [
   <HowItWorks />
   <Included />
   <Certificates />
-  <Faq items={FAQ} heading="Para takimit." />
+  <Faq items={FAQ} heading="Para takimit." cta={{ label: 'Caktoni një takim', href: meetingHref() }} />
   <OrgCta />
 </BaseLayout>
 

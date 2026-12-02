@@ -1,25 +1,46 @@
 ---
 /**
- * "Pyetje të shpeshta": heading on the left, accordion on the right. The first answer is open.
- * Used on program pages and the organizations page. The "+" buttons take their tint
- * from --p-pale when the page sets it, otherwise pale sky.
+ * "Pyetje të shpeshta": heading and a small contact card on the left (pinned while the
+ * list scrolls on wide screens), accordion on the right. The first answer is open.
+ * A light line drawing (the UMT U with a question mark) sits above the card and draws
+ * itself on reveal.
+ * Used on program pages and the organizations page. The "+" buttons and the card take
+ * their tint from --p-pale when the page sets it, otherwise pale sky.
  */
+import Icon from './Icon.astro';
 import { site } from '../lib/site';
 
 interface Props {
   items: { q: string; a: string }[];
   heading?: string;
+  /** The page's main action, repeated in the contact card. */
+  cta: { label: string; href: string };
 }
 
-const { items, heading = 'Para se të nisni.' } = Astro.props;
+const { items, heading = 'Para se të nisni.', cta } = Astro.props;
 ---
 <section class="faq" data-reveal>
   <div class="container inner">
     <div class="intro rv">
       <span class="eyebrow">Pyetje të shpeshta</span>
       <h2>{heading}</h2>
-      <p>Nuk e gjeni përgjigjen? Na shkruani te <a href={`mailto:${site.email}`}>{site.email}</a>.</p>
+
+      <svg class="mark draw" viewBox="0 0 120 96" aria-hidden="true">
+        <path class="u" d="M14 94V8H106V94" />
+        <path class="q" d="M48 38C48 29 54 24 61 24C68 24 74 29 74 36C74 44 66 46 61 51V58" />
+        <path class="dot" d="M61 70V72" />
+      </svg>
+
+      <div class="ask">
+        <span class="ask-title">Keni një pyetje tjetër?</span>
+        <a class="ask-mail" href={`mailto:${site.email}`}>
+          <Icon name="mail" size={18} strokeWidth={1.8} />
+          {site.email}
+        </a>
+        <a class="btn-primary ask-cta" href={cta.href}>{cta.label} <span class="arrow" aria-hidden="true">→</span></a>
+      </div>
     </div>
+
     <div class="list rv">
       {items.map((item, i) => (
         <details open={i === 0}>
@@ -34,9 +55,55 @@ const { items, heading = 'Para se të nisni.' } = Astro.props;
 <style>
   .faq { background: var(--color-white); border-top: 1px solid #EEF1F6; }
   .inner { display: flex; gap: 72px; align-items: flex-start; padding-block: var(--section-y); }
-  .intro { flex: 0 1 360px; display: flex; flex-direction: column; gap: 16px; }
+  .intro {
+    position: sticky;
+    top: 96px;
+    flex: 0 1 360px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
   h2 { font-size: clamp(30px, 3.4vw, 42px); line-height: 1.1; letter-spacing: -0.03em; }
-  .intro p { margin: 0; font-size: 16px; line-height: 1.6; color: var(--color-text); }
+
+  /* Light drawing: the UMT U outline holding a question mark. */
+  .mark {
+    width: 92px;
+    height: auto;
+    margin-top: 16px;
+    fill: none;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .mark .u { stroke: color-mix(in srgb, var(--p-accent, #0096DB) 22%, white); stroke-width: 8; stroke-linecap: butt; stroke-linejoin: miter; }
+  .mark .q, .mark .dot { stroke: var(--p-accent, #0096DB); stroke-width: 7; }
+  /* Own dash length, so the short strokes draw over the whole reveal, not only at its end. */
+  :global(.js) [data-reveal] .mark:global(.draw) path {
+    stroke-dasharray: 320;
+    stroke-dashoffset: 320;
+    transition: stroke-dashoffset 1.4s var(--ease-out) .3s;
+  }
+  :global(.js) [data-reveal]:global(.in) .mark:global(.draw) path { stroke-dashoffset: 0; }
+
+  .ask {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 22px;
+    border-radius: var(--radius-card-sm);
+    background: var(--p-pale, #EEF7FC);
+  }
+  .ask-title { font-family: var(--font-heading); font-weight: 800; font-size: 18px; }
+  .ask-mail {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 15.5px;
+    color: var(--color-sky-text);
+  }
+  .ask-mail :global(svg) { color: var(--color-label); }
+  .ask-cta { margin-top: 4px; }
+
   .list { flex: 1 1 600px; min-width: 0; border-top: 1px solid var(--color-border); }
   details { border-bottom: 1px solid var(--color-border); }
   summary {
@@ -70,7 +137,15 @@ const { items, heading = 'Para se të nisni.' } = Astro.props;
   details p { margin: 0 0 22px; max-width: 640px; font-size: 16px; line-height: 1.6; color: var(--color-text); }
 
   @media (max-width: 900px) {
-    .inner { flex-direction: column; gap: 32px; }
-    .intro, .list { flex: none; width: 100%; }
+    /* Narrow screens: one column, and the contact card moves below the questions. */
+    .inner { flex-direction: column; gap: 16px; }
+    .intro { display: contents; }
+    .list { flex: none; width: 100%; margin-top: 16px; order: 1; }
+    .ask { order: 2; margin-top: 24px; align-self: stretch; }
+    .mark { display: none; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .plus { transition: none; }
+    :global(.js) [data-reveal] .mark:global(.draw) path { stroke-dashoffset: 0; transition: none; }
   }
 </style>

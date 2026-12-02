@@ -15,6 +15,7 @@ import Takeaways from '../../components/program/Takeaways.astro';
 import Logistics from '../../components/program/Logistics.astro';
 import Faq from '../../components/Faq.astro';
 import MorePrograms from '../../components/program/MorePrograms.astro';
+import { interestHref } from '../../lib/site';
 import '../../styles/motion.css';
 
 export async function getStaticPaths() {
@@ -45,7 +46,7 @@ const vars = [
     <LearningPath program={program} />
     <Takeaways program={program} />
     <Logistics program={program} />
-    <Faq items={program.data.page.faq} />
+    <Faq items={program.data.page.faq} cta={{ label: 'Shprehni interesin', href: interestHref(program.data.name) }} />
     <MorePrograms program={program} />
   </div>
 </BaseLayout>
