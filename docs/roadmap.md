@@ -4,48 +4,63 @@ Update this file at the end of every work session: move finished tasks, add new 
 
 ## Phases
 **Phase 0: Foundation (done)**
-- Repository in the AI-Lab-UMT organization, Astro + Starlight skeleton, automatic deployment
+- Repository in the AI-Lab-UMT organization, Astro skeleton, automatic deployment
 - Conventions: language policy, unit template, contribution workflow
-- Home page design locked (2026-12-01)
 - Project docs: vision, design system, site map, roadmap, decision records
 
-**Phase 1: Site v1**
-- Design tokens and fonts; shared header and footer
+**Phase 1: Site v1 (done, 2026-12-02)**
+- Design tokens and fonts; shared header (compact menu on phones) and footer
 - Home page: hero with hand of cards, about, programs, method, organizations
-- Programs content collection and the five program pages
-- Organizations page; Albanian interface strings for Starlight; custom 404
-- Quality pass: phones, keyboard, reduced motion, page speed
+- Programs content collection and the five program pages, with header photos
+- Organizations page with the plan builder; custom 404; share previews
+- Albanian language pass on every public page
 
-**Phase 2: First content and pilot**
-- Bazat e AI: six units, case packs, trainer guide (private repository)
-- AI për Mësuesit: units and subject case packs, reviewed by practicing teachers
+**Phase 2: First content and pilot (in progress)**
+- Learning materials platform: overview and unit pages, unit components (done, see ADR 0005)
+- Bazat e AI: units 02 to 06, final task, glossary page, after-training page
+- Language pass on unit 01, then on each new unit
 - Pilot with UMT staff; revise from feedback
+- AI për Mësuesit materials, reviewed by practicing teachers
 
 **Phase 3: Launch**
-- `ai.umt.edu.al` domain, real photography, contact form
+- `ai.umt.edu.al` domain, Microsoft Forms for interest and meetings
+- Real training photos from the pilot, first quotes and numbers
 - First paid cohort
 
 **Phase 4: Growth**
 - Profesionet e Zyrës, Ekipet Teknike and AI për Drejtuesit materials
-- Library, numbers and testimonials, English version
+- Trainer kits (private repository), certificate verification page
+- Later ideas: a mascot for the unit callouts, an assistant that answers only from the materials
 
 ## Current status
-- **Date:** 2026-12-01
-- **Phase:** 0 complete, phase 1 starting
+- **Date:** 2026-12-02
+- **Phase:** 1 complete; phase 2 started with the materials MVP (Bazat e AI overview and unit 01)
+- **Live:** https://ai-lab-umt.github.io/umt-ai-hub/
 
-## Next tasks (phase 1)
-- [x] Add `src/styles/tokens.css` from `docs/design-system.md`; load Plus Jakarta Sans and Inter
-- [x] Build the shared header and footer
-- [ ] Create the programs content collection with the five program files
-- [x] Build the home page sections, starting with the hero and hand of cards
-- [ ] Build the program page template
-- [ ] Build the organizations page and the 404 page
-- [ ] Translate Starlight interface strings to Albanian
-- [ ] Quality pass and first review by the curriculum lead
+## Next tasks (phase 2)
+- [ ] Language pass on unit 01 (numbered line list, options, curriculum lead chooses)
+- [ ] One-page outline for unit 02 "Ku ndihmon, ku gabon", approved before writing
+- [ ] Write unit 02, then 03 to 06, one at a time, each with its own outline first
+- [ ] Final task page ("Detyra përfundimtare")
+- [ ] Glossary page (`/materiale/fjalorth/`) from `docs/curriculum/fjalorth-ai.md`
+- [ ] After-training page ("Pas trajnimit"): three small tasks over two weeks
+- [ ] Remove the old Starlight placeholder pages (`src/content/docs/`) and, if nothing else
+      uses it, the Starlight integration
+- [ ] Add the Microsoft Forms links in `src/lib/site.ts` once the forms exist
+
+## Done (phases 1 and 2)
+- [x] Tokens, fonts, header, footer
+- [x] Home page sections
+- [x] Programs collection and the program page template
+- [x] Organizations page, 404, Albanian Starlight strings, share previews, link check
+- [x] Language pass on all public pages
+- [x] Materials MVP: `/materiale/`, Bazat e AI overview, unit 01 with three visuals,
+      exercise, quiz, rule card and per-browser progress
 
 ## Open questions
 - Subdomain approval and DNS records from UMT IT (`ai.umt.edu.al`)
-- Photo session at UMT for real training photos
+- Pilot date and participants (UMT staff)
+- Photo session at the pilot for real training photos
 - Private repository for trainer guides
 - Content license for public materials
 - Pricing, invoicing and the UMT unit that issues certificates

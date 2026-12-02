@@ -2,92 +2,88 @@
 
 URLs are shown relative to the site root. While the site runs on the temporary GitHub Pages
 address, every URL is prefixed with `/umt-ai-hub`; on `ai.umt.edu.al` there is no prefix.
+All links go through `url()` in `src/lib/url.ts`, so the prefix is handled in one place.
 All slugs are lowercase ASCII with hyphens.
 
 ## Pages and URLs
-| URL | Page | Built with | Phase |
+| URL | Page | Source | Status |
 |---|---|---|---|
-| `/` | Home | Custom Astro page | 1 |
-| `/programet/` | Programs overview | Custom Astro page | 1 |
-| `/programet/bazat-e-ai/` | Program page: Bazat e AI | Custom Astro page from the programs collection | 1 |
-| `/programet/ai-per-mesuesit/` | Program page: AI për Mësuesit | same | 1 |
-| `/programet/profesionet-e-zyres/` | Program page: Agjentë AI për Profesionet e Zyrës | same | 1 |
-| `/programet/ekipet-teknike/` | Program page: Agjentë AI për Ekipet Teknike | same | 1 |
-| `/programet/ai-per-drejtuesit/` | Program page: AI për Drejtuesit | same | 1 |
-| `/organizatat/` | For organizations, with contact form link | Custom Astro page | 1 |
-| `/materiale/<program>/<unit>/` | Learner materials (units) | Starlight | 2 |
-| `/metoda/` | The method in detail | Custom Astro page | 2 |
-| `/rreth/` | About UMT AI Hub | Custom Astro page | 2 |
-| `/biblioteka/` | Library: prompts, case packs, templates | Custom Astro page | 3 |
-| `/404` | Not found | Custom Astro page | 1 |
+| `/` | Home | `src/pages/index.astro` | live |
+| `/programet/<slug>/` | Program page (five programs) | `src/pages/programet/[slug].astro` + programs collection | live |
+| `/organizatat/` | For organizations | `src/pages/organizatat.astro` | live |
+| `/materiale/` | Programs with materials | `src/pages/materiale/index.astro` | live |
+| `/materiale/<program>/` | Materials overview of a program | `src/pages/materiale/[program]/index.astro` | live (Bazat e AI) |
+| `/materiale/<program>/<unit>/` | Unit page | `src/pages/materiale/[program]/[unit].astro` + units collection | live (unit 01) |
+| `/404` | Not found | `src/pages/404.astro` | live |
+| `/materiale/fjalorth/` | Glossary | planned | phase 2 |
+| `/materiale/<program>/pas-trajnimit/` | After-training tasks | planned | phase 2 |
 
-Planned change: the current Starlight folders `src/content/docs/bazat-e-ai/` and
-`src/content/docs/ai-per-mesuesit/` move under `src/content/docs/materiale/` when the first
-units are written.
+There is no separate `/programet/` page: "Programet" links go to the programs section of the
+home page (`/#programet`). Program slugs: `bazat-e-ai`, `ai-per-mesuesit`,
+`profesionet-e-zyres`, `ekipet-teknike`, `ai-per-drejtuesit`.
+
+The Starlight placeholder pages in `src/content/docs/` are no longer used and will be removed.
 
 ## Home page sections (in order)
 1. Header
-2. Hero: question, profile chips, hand of cards
+2. Hero: question with highlighter, subtitle, hand of five program cards
 3. About ("Çfarë është UMT AI Hub"): photo background, text, three proof cards
-4. Programs ("Programet"): detailed program cards
+4. Programs ("Programet"): shared facts as pills, whole-card links to the program pages,
+   one line to the organizations page under the grid
 5. Method ("Metoda"): seven-step horizontal timeline
 6. For organizations ("Për organizatat"): band with three steps
 7. Footer
 
-Later additions, without changing the layout: library preview, numbers and testimonials
-inside the about section.
+## Program page sections (in order)
+1. Header: photo with fade, title, outcome, three outcome pills, "Në një vështrim" facts bar
+2. Për kë është: heading and text, four audience tiles with one line each, entry note
+3. Çfarë do të mësoni: four stages on a line (the third, Kontrolloni, is the key step);
+   link to the materials when the program has them
+4. Çfarë përfitoni: four drawn takeaway objects on a dotted desk
+5. Si zhvillohet: four logistics tiles on a program-coloured panel
+6. Pyetje të shpeshta: contact card on the left, questions on the right
+7. Other programs
+
+## Organizations page sections (in order)
+Header with an example plan card; plan builder with tabs (company, public institution,
+school; data in `src/data/organization-plans.ts`); how it works (four steps); what is
+included; the two certificate levels; FAQ; closing band.
 
 ## Content model: programs
-One Markdown file per program in `src/content/programs/`. The home page cards, the hand of
-cards and the program pages all read from these files, so program facts live in one place.
+One Markdown file per program in `src/content/programs/<slug>.md`. The home page, the hand of
+cards and the program pages all read from these files. The schema is in
+`src/content.config.ts`; the main groups are:
+
+- Home page fields: `order`, `handPosition`, `name`, `short`, `outcome`, `cardMeta`,
+  `audience`, `duration`, `groupSize`, `certificate`, `nextCohort`, `requiresBasics`,
+  `emblem`, `color` (`surface`, `secondaryText`, `dark`, `accent`, `pale`).
+- `page`: everything the program page needs: `eyebrow`, `photoAlt`, `outcomes` (3),
+  `ticket`, `audience` (heading, text, 4 tiles with `label`, `icon`, `text`, optional note),
+  `path` (heading, text, 4 stages), `takeaways` (4 drawn objects), `logistics`, `faq`.
+
+Header photos: `public/images/programs/<slug>.jpeg` (16:9). Without the file a tinted
+placeholder is shown.
+
+## Content model: learning materials
+**Plan:** `src/data/materials.ts`, one entry per program: lead text, stages, what you make,
+the running example (Elira, an invented character), and the ordered list of units with
+`number`, `slug`, `title`, `idea`, `stage`, `minutes`.
+
+**Units:** one MDX file per unit in `src/content/units/<program>/<slug>.mdx`:
 
 ```yaml
 ---
-slug: bazat-e-ai
-order: 1
-name: "Bazat e AI"
-short: "Si funksionojnë modelet, ku gabojnë dhe si verifikohet një përgjigje."
-outcome: "Si funksionojnë modelet dhe ku gabojnë, si verifikohet një përgjigje dhe çfarë nuk ngarkohet kurrë."
-cardMeta: "Program · 6 njësi · 1 ditë"
-audience: "Të gjithë"
-format: "in-person"
-duration: "1 ditë, 7 orë"
-groupSize: "Deri në 25"
-certificate: "Pjesëmarrje"
-language: "Shqip"
-nextCohort: "Në përgatitje"
-requiresBasics: false
-emblem: "bazat"            # bazat | mesuesit | zyra | teknike | drejtuesit
-color:
-  surface: "#D7EDF9"
-  secondaryText: "#2F4766"
-  dark: false              # true only for AI për Drejtuesit (navy card)
-profileChip: "Sapo po filloj"
----
-Program page body (Albanian): who it is for, what you will learn, outline by day,
-outcomes, practical details, FAQ.
-```
-
-## Content model: units
-One Markdown file per unit in `src/content/docs/materiale/<program>/`, named
-`NN-short-slug.md` (for example `04-verifikimi.md`).
-
-```yaml
----
-title: "Si verifikohet një përgjigje"
-description: "Si kontrollohen faktet e një përgjigjeje kundrejt burimit."
-program: "bazat-e-ai"
-unit: 4
-durationMinutes: 60
-status: "draft"            # draft | review | published
-sidebar:
-  order: 4
+program: bazat-e-ai
+slug: si-funksionon-ai
+makes: Rregullin tuaj të parë për AI
+headline: AI nuk e kërkon përgjigjen. E parashikon, fjalë pas fjale.
+description: "Short description for search results and sharing."
+stepMinutes: [5, 10, 8, 10, 7, 5, 5]
 ---
 ```
 
-The body always uses the seven headings from `docs/curriculum/shablloni-i-njesise.md`,
-in Albanian and in order: Pse ka rëndësi, Ideja kryesore, Demonstrim, Ushtrim, Kontrollo,
-Merre me vete, Ku gabon.
+The body has seven `<Step n={1..7} title="...">` sections built from the components in
+`src/components/unit/` (see `docs/curriculum/shablloni-i-njesise.md`).
 
 Trainer guides, answer keys and assessment cases are not part of this repository.
 They will live in a separate private repository.

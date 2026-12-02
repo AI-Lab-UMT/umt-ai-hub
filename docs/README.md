@@ -7,4 +7,4 @@ Read in this order:
 3. [site-map.md](site-map.md): pages, sections and the content model
 4. [roadmap.md](roadmap.md): phases, status and next tasks
 5. [decisions/](decisions/): why key choices were made
-6. [curriculum/](curriculum/): unit template, style guide, AI glossary
+6. [curriculum/](curriculum/): unit template, style guide for Albanian text, AI glossary

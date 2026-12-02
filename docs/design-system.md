@@ -1,6 +1,7 @@
 # Design system
 
-**Status:** locked on 2026-12-01 (home page design "Ballina v2").
+**Status:** locked on 2026-12-01 (home page design "Ballina v2"); updated 2026-12-02 with the
+program, organizations and learning materials patterns.
 Do not introduce new colors, fonts or visual styles without a decision record in `docs/decisions/`.
 The reference mockup is a private design canvas owned by the curriculum lead; ask for access.
 
@@ -49,6 +50,23 @@ The reference mockup is a private design canvas owned by the curriculum lead; as
 | Ekipet Teknike | #E0E1F5 | #5457A6 + navy | #3B3E66 |
 | AI për Drejtuesit | #0B113C (navy) | #D3B160 (brass), #3A4580 | #C9D0EA, title white |
 
+Each program also has an `accent` (checks, progress lines, the key step) and a `pale` tint
+(learning path and FAQ backgrounds), set in its content file: Bazat #0096DB / #EEF7FC,
+Mësuesit #B4644F / #FBF1EC, Zyra #2F7A6C / #EDF6F3, Teknike #5457A6 / #F1F1FA,
+Drejtuesit #B8913A / #F3F1EA.
+
+### Learning materials: visual language
+Four signs with a fixed meaning in every unit and diagram (shown to learners on the overview):
+| Sign | Look | Meaning |
+|---|---|---|
+| AI output | white card, 1.5px sky (#00ACFD) border | a proposal, not a fact |
+| Your check | #FFFDF7 card, brass (#D3B160) border and mark | something the person verifies |
+| Your decision | navy (#0B113C) | the step the person takes |
+| Personal data | #FBEDE7 with dashed #D9876F border, text #9A4A36 | never given to AI |
+
+Other materials colors: callout "Kujdes" #FFF6E8 with #E0A040 bar; "Ku gabon" tiles #FFF9F0
+with #F2DFC0 border; done and correct states #2F7A6C on #E6F3EF.
+
 Emblems are line drawings built from the thick U-bars of the UMT logo
 (viewBox 0 0 120 90, stroke width 9 to 12, square ends):
 - Bazat e AI: an outer frame with an inner U (the UMT mark, simplified).
@@ -82,35 +100,49 @@ Emblems are line drawings built from the thick U-bars of the UMT logo
 ## Motif: UMT U-bars
 - Large U-bar shapes from the UMT logo, drawn as thick strokes in very pale tints
   (#EEF7FC, #F5F1FB, #E6EEF7; #C6E4F5 inside the sky band; #141B4D on navy).
-- Cropped at section edges, never behind running text, never animated, at most two per section.
+- Cropped at section edges, never behind running text, at most two per section. It may draw
+  itself once when its section appears; it never moves after that.
 - Not used on dense navy areas (it read as noise in an earlier version).
 
 ## Components
 1. **Header:** color UMT logo, divider, "AI Hub" wordmark, navigation, navy "Për organizatat" button.
 2. **Hero:** centered question (H1) with a highlighter on the key phrase, one-line subtitle,
-   profile chips, and the hand of cards.
-3. **Hand of cards:** five program cards (248 x 340px) fanned like a hand of playing cards:
-   rotation 16 degrees per card around a pivot below the cards (transform-origin 50% 215%),
-   stacked left to right. In the hand, cards show only emblem and name. The selected card
-   lifts 70px, comes to the front and reveals description and metadata
-   ("Program · 6 njësi · 1 ditë"). On load the cards open from a single stack.
-   Chips and card clicks both change the selection. On small screens the hand scales down.
-4. **Profile chips:** pill buttons, min height 44px; inactive white with #D3DAE6 border,
-   active navy with white text; use `aria-pressed`.
+   and the hand of cards. Everything fits above the fold at 1366x768.
+3. **Hand of cards:** five program cards in a flat arc, each showing emblem, name, a short
+   line and metadata ("Program · 1 ditë"). Hover or focus straightens and lifts a card. On
+   load the cards spread from a stack (wide screens only). Below 1024px they become a
+   horizontal swipe row.
+4. **Profile chips:** removed from the hero (2026-12-01).
 5. **About section:** pale background with a photo covering the right side and a left-to-right
    scrim (the only allowed gradient besides the highlighter); text left; three white proof
    cards in a row below.
-6. **Program detail cards:** program-colored header band with emblem, title and an "In person"
-   badge; outcome line; six label/value fields (audience, duration, group, certificate,
-   language, next cohort); primary button plus text link. Two per row; the leaders card
-   spans the full row in navy.
+6. **Program detail cards:** program-colored header band with emblem, title and a path badge
+   ("Për të gjithë", "Pas Bazave", "Program më vete"); outcome line; four label/value fields
+   (audience, duration, group, certificate). The whole card is one link (the button's
+   `::after` covers the card). Shared facts sit once above the grid as pills. Two per row;
+   the leaders card spans the full row in navy.
 7. **Method timeline:** seven steps in a horizontal row on a thin line: line icon (22px,
-   stroke 1.7) in a 48px circle, number, title, one-line description. Step 5 "Kontrollo"
-   uses sky-soft and carries the tag "ZEMRA E METODËS". Stacks vertically on small screens.
+   stroke 1.7) in a 48px circle, number, title, one-line description. Step 5 "Kontrolloni"
+   uses sky-soft and carries the tag "Hapi më i rëndësishëm" (sentence case). Stacks
+   vertically on small screens.
 8. **Organizations band:** sky-soft rounded band with heading, text, navy button, and three
    numbered steps in white cards.
 9. **Footer:** navy, white UMT logo, short description, curriculum credit in brass
    (the only place the credit appears), link columns, copyright.
+
+10. **Program page:** photo header (photo on the right 70%, eased fade from the program
+    surface), outcome pills, "Në një vështrim" facts bar overlapping the next section;
+    audience tiles with a program-colour line drawn across the top on reveal; learning path
+    on a line (same pattern as the method timeline); drawn takeaway objects tilted on a dotted
+    desk; logistics panel; FAQ with a pinned contact card and a light U-with-question-mark
+    drawing.
+11. **Organizations page:** plan card in the header; plan builder (tabs, team lanes, program
+    blocks that grow on tab change); horizontal steps; bordered inclusion grid; two drawn
+    certificates on a warm panel; compact navy closing band.
+12. **Learning materials:** materials header (logo, "Materialet" pill, links); overview with a
+    progress card, unit map by stage, visual-language legend; unit page with a stage-grouped
+    sidebar, unit header with the big idea in a white card, seven step sections, and a right
+    rail that lights the step being read. Unit components live in `src/components/unit/`.
 
 ### Buttons and links
 - **Primary:** navy background, white text, Plus Jakarta Sans 600, 15 to 16px, radius 10px,
@@ -119,7 +151,10 @@ Emblems are line drawings built from the thick U-bars of the UMT logo
 
 ## Motion
 - Hand of cards: 0.9s, `cubic-bezier(.2,.8,.2,1)`. Card hover lift: 0.35s.
-- Motion runs once or on interaction; nothing loops.
+- Motion runs once or on interaction. The only loops are tiny and functional: the pulsing
+  "next group" dot, the text caret in the word visual, and the drifting piece on the 404 page.
+- Scroll reveal: sections marked `data-reveal` get the class `in`; children with `.rv` fade
+  and rise (`src/styles/motion.css`, `src/scripts/reveal.ts`).
 - `prefers-reduced-motion: reduce` turns all transitions and the opening animation off.
 
 ## Accessibility
