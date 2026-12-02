@@ -2,7 +2,7 @@
 order: 2
 handPosition: 0
 name: "AI për Mësuesit"
-short: "Planifikoni, diferenconi dhe vlerësoni me AI, me mësuesin në kontroll."
+short: "Më pak kohë për letra, më shumë kohë për nxënësit."
 outcome: "Planifikim mësimi, materiale të diferencuara, vlerësim dhe një politikë për AI në klasë."
 cardMeta: "Program · Bazat + 2 ditë"
 audience: "Mësues dhe drejtues shkollash"

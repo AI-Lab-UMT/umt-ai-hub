@@ -2,9 +2,9 @@
 order: 1
 handPosition: 2
 name: "Bazat e AI"
-short: "Si funksionojnë modelet, ku gabojnë dhe si verifikohet një përgjigje."
+short: "Çfarë di të bëjë AI, ku gabon dhe si mos t’i besoni verbërisht."
 outcome: "Si funksionojnë modelet dhe ku gabojnë, si verifikohet një përgjigje dhe çfarë nuk ngarkohet kurrë."
-cardMeta: "Program · 6 njësi · 1 ditë"
+cardMeta: "Program · 1 ditë"
 audience: "Të gjithë"
 format: "in-person"
 duration: "1 ditë, 7 orë"

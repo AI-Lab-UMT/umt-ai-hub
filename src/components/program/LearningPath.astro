@@ -1,7 +1,7 @@
 ---
 /**
  * "Çfarë do të mësoni": four steps on a horizontal line, like the home page method.
- * The key step (Kontrolloni) gets a filled circle and the "Zemra e metodës" tag.
+ * The key step (Kontrolloni) gets a filled circle and the "Hapi më i rëndësishëm" tag.
  * Motion: steps appear in turn while the line fills from left to right.
  */
 import type { CollectionEntry } from 'astro:content';
@@ -36,7 +36,7 @@ const path = program.data.page.path;
           <span class="num">{String(i + 1).padStart(2, '0')}</span>
           <span class="verb">{stage.verb}</span>
           <span class="desc">{stage.text}</span>
-          {stage.key && <span class="tag">Zemra e metodës</span>}
+          {stage.key && <span class="tag">Hapi më i rëndësishëm</span>}
         </li>
       ))}
     </ol>
@@ -124,9 +124,8 @@ const path = program.data.page.path;
     color: color-mix(in srgb, var(--p-accent) 55%, var(--color-navy));
     font-family: var(--font-heading);
     font-weight: 700;
-    font-size: 11px;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
+    font-size: 12px;
+    white-space: nowrap;
   }
 
   @media (max-width: 900px) {

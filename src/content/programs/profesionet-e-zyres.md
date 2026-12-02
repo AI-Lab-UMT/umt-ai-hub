@@ -2,7 +2,7 @@
 order: 3
 handPosition: 1
 name: "Agjentë AI për Profesionet e Zyrës"
-short: "Automatizoni një proces real pune, me miratim njerëzor."
+short: "Detyrat e përsëritura i bën AI, vendimin e merrni ju."
 outcome: "Një proces real pune i automatizuar në mjedis testimi, me miratim njerëzor në çdo hap."
 cardMeta: "Program · Bazat + 3 ditë"
 audience: "Kontabilitet, HR, administratë"

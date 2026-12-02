@@ -2,23 +2,23 @@
 /**
  * Home page method section: the seven-part unit structure as a horizontal timeline.
  * Spec: docs/design-system.md (Components: Method timeline).
- * Step names match docs/curriculum/shablloni-i-njesise.md.
+ * Step names follow the unit template in docs/curriculum/.
  */
 
 const steps = [
   { title: 'Pse ka rëndësi', text: 'Një situatë reale nga puna juaj.', icon: 'briefcase' },
   { title: 'Ideja kryesore', text: 'Koncepti, i shpjeguar në një faqe.', icon: 'bulb' },
-  { title: 'Demonstrim', text: 'Shembull i gjallë, me rezultatin e pritur.', icon: 'screen' },
+  { title: 'Demonstrim', text: 'Një shembull konkret, me rezultatin që prisni.', icon: 'screen' },
   { title: 'Ushtrim', text: 'Hap pas hapi, me raste nga profesioni.', icon: 'pencil' },
-  { title: 'Kontrollo', text: 'Çfarë propozoi AI, çfarë u verifikua, çfarë miratuat ju.', icon: 'shield', key: true },
-  { title: 'Merre me vete', text: 'Një shabllon për ta përdorur të nesërmen.', icon: 'bookmark' },
+  { title: 'Kontrolloni', text: 'Çfarë propozoi AI, çfarë u verifikua, çfarë miratuat ju.', icon: 'shield', key: true },
+  { title: 'Si ta përdorni në punën tuaj', text: 'Një model gati për detyrat tuaja.', icon: 'bookmark' },
   { title: 'Ku gabon', text: 'Kufijtë e AI dhe çfarë të shmangni.', icon: 'alert' },
 ];
 
 const principles = [
   { label: 'AI propozon', key: false },
-  { label: 'Rregulli kontrollon', key: false },
-  { label: 'Njeriu miraton', key: true },
+  { label: 'Ju kontrolloni', key: false },
+  { label: 'Ju vendosni', key: true },
 ];
 ---
 <section id="metoda" class="method">
@@ -29,7 +29,7 @@ const principles = [
         <h2>Çdo njësi, e njëjta strukturë.</h2>
       </div>
       <div class="intro">
-        <p>AI propozon, një rregull kontrollon, një person miraton. Kjo ndarje përsëritet në çdo ushtrim, në çdo program.</p>
+        <p>Çdo njësi ndjek të njëjtat hapa, që ta dini gjithmonë ku jeni.</p>
         <ul class="principles">
           {principles.map((item) => (
             <li class:list={['principle', { key: item.key }]}>{item.label}</li>
@@ -93,7 +93,7 @@ const principles = [
             <span class="number">{String(index + 1).padStart(2, '0')}</span>
             <span class="step-title">{step.title}</span>
             <span class="step-desc">{step.text}</span>
-            {step.key && <span class="tag">Zemra e metodës</span>}
+            {step.key && <span class="tag">Hapi më i rëndësishëm</span>}
           </span>
         </li>
       ))}
@@ -235,9 +235,8 @@ const principles = [
     background: var(--color-sky-soft);
     font-family: var(--font-heading);
     font-weight: 700;
-    font-size: 11px;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
+    font-size: 12px;
+    white-space: nowrap;
     color: #0B4F7A;
   }
 

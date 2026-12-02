@@ -2,7 +2,7 @@
 order: 4
 handPosition: 3
 name: "Agjentë AI për Ekipet Teknike"
-short: "Asistentë mbi dokumentet e organizatës, me citime dhe leje."
+short: "Asistentë që punojnë me dokumentet e organizatës, të sigurt dhe të testuar."
 outcome: "Asistentë mbi dokumentet e organizatës, me citime, leje dhe miratim njerëzor."
 cardMeta: "Program · 5 ditë + projekt"
 audience: "Zhvillues, QA, ekipe IT"

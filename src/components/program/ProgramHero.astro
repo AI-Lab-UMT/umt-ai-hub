@@ -28,7 +28,7 @@ const p = d.page;
 const photoPath = `/images/programs/${program.id}.jpeg`;
 const hasPhoto = fs.existsSync(path.join(process.cwd(), 'public', photoPath));
 
-const FORMAT_LABEL = { 'in-person': 'Në klasë' } as const;
+const FORMAT_LABEL = { 'in-person': 'Ballë për ballë' } as const;
 const facts = [
   { icon: 'clock', label: 'Kohëzgjatja', value: p.ticket.duration },
   { icon: 'pin', label: 'Formati', value: FORMAT_LABEL[d.format] },

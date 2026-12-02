@@ -3,8 +3,7 @@
  * Home page "about" section: what UMT AI Hub is, with a photo background and three proof cards.
  * Spec: docs/design-system.md (Components: About section).
  *
- * PHOTO: replace the placeholder with a real UMT training photo before public launch.
- * Photo: public/images/about-workshop.jpeg. Fallback placeholder: public/images/about-placeholder.svg.
+ * Photo: public/images/about-workshop.jpeg (placeholder fallback: about-placeholder.svg).
  */
 import { url } from '../../lib/url';
 
@@ -23,8 +22,8 @@ const proofs = [
     icon: 'lab',
   },
   {
-    title: 'AI propozon, njeriu vendos',
-    text: 'Çdo ushtrim ndan atë që sugjeron AI, atë që kontrollon një rregull dhe atë që miraton një person.',
+    title: 'Kontrolli mbetet te ju',
+    text: 'AI ndihmon me draftin, ju e kontrolloni dhe e miratoni.',
     icon: 'check',
   },
 ];
@@ -38,11 +37,11 @@ const proofs = [
   <div class="container inner">
     <div class="text">
       <span class="eyebrow">Çfarë është UMT AI Hub</span>
-      <h2>AI në punë, me gjykim njerëzor.</h2>
+      <h2>Si ta përdorni AI në punë, pa i besuar verbërisht.</h2>
       <p>
-        UMT AI Hub është programi i Universitetit Metropolitan të Tiranës për trajnime praktike në
-        Inteligjencë Artificiale. Punojmë me raste nga profesioni juaj, në shqip, dhe mësojmë si ta
-        përdorni AI me siguri: çfarë t’i besoni, çfarë të kontrolloni dhe kur të vendosni vetë.
+        UMT AI Hub është programi i Universitetit Metropolitan Tirana për trajnime praktike në AI.
+        Duam që ju dhe ekipi juaj ta përdorni AI me besim në punë. Më pak kohë për detyrat e
+        përsëritura, më shumë për punën që kërkon gjykimin tuaj.
       </p>
     </div>
 

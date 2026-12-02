@@ -6,11 +6,19 @@
  */
 import { getCollection } from 'astro:content';
 import Emblem from '../Emblem.astro';
+import Icon from '../Icon.astro';
 import { url } from '../../lib/url';
 
 const programs = (await getCollection('programs')).sort((a, b) => a.data.order - b.data.order);
 
-const FORMAT_LABEL = { 'in-person': 'Në klasë' } as const;
+// Facts shared by every program, said once above the cards.
+const SHARED = ['Në shqip', 'Ballë për ballë', 'Në UMT ose te ju'];
+
+// The badge shows where a program sits on the path.
+function pathBadge(id: string, requiresBasics: boolean): string {
+  if (id === 'bazat-e-ai') return 'Për të gjithë';
+  return requiresBasics ? 'Pas Bazave' : 'Program më vete';
+}
 ---
 <section id="programet" class="programs">
   <div class="container inner">
@@ -19,7 +27,11 @@ const FORMAT_LABEL = { 'in-person': 'Në klasë' } as const;
         <span class="eyebrow">Programet</span>
         <h2>Zgjidhni programin tuaj.</h2>
       </div>
-      <p>Të gjitha programet zhvillohen në klasë, në shqip, dhe nisin me Bazat e AI.</p>
+      <ul class="shared" aria-label="Për të gjitha programet">
+        {SHARED.map((fact) => (
+          <li><Icon name="check" size={18} strokeWidth={2.4} class="shared-icon" />{fact}</li>
+        ))}
+      </ul>
     </header>
 
     <div class="grid">
@@ -30,8 +42,6 @@ const FORMAT_LABEL = { 'in-person': 'Në klasë' } as const;
           { label: 'Kohëzgjatja', value: d.duration },
           { label: 'Grupi', value: d.groupSize },
           { label: 'Certifikata', value: d.certificate },
-          { label: 'Gjuha', value: d.language },
-          { label: 'Grupi i radhës', value: d.nextCohort },
         ];
         return (
           <article
@@ -43,7 +53,7 @@ const FORMAT_LABEL = { 'in-person': 'Në klasë' } as const;
                 <Emblem name={d.emblem} width={56} />
                 <h3>{d.name}</h3>
               </div>
-              <span class="badge">{FORMAT_LABEL[d.format]}</span>
+              <span class="badge">{pathBadge(program.id, d.requiresBasics)}</span>
             </div>
             <div class="body">
               <p class="outcome">{d.outcome}</p>
@@ -95,13 +105,27 @@ const FORMAT_LABEL = { 'in-person': 'Në klasë' } as const;
     line-height: 1.08;
     letter-spacing: -0.03em;
   }
-  .head p {
-    max-width: 420px;
+  .shared {
+    list-style: none;
     margin: 0;
-    font-size: 17px;
-    line-height: 1.6;
-    color: var(--color-text);
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
   }
+  .shared li {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 15px 9px 11px;
+    border-radius: var(--radius-pill);
+    background: var(--color-surface-pale);
+    font-family: var(--font-heading);
+    font-weight: 600;
+    font-size: 14.5px;
+    color: var(--color-navy);
+  }
+  .shared :global(.shared-icon) { color: #0096DB; flex-shrink: 0; }
 
   .grid {
     display: grid;
@@ -178,7 +202,7 @@ const FORMAT_LABEL = { 'in-person': 'Në klasë' } as const;
     gap: 14px 24px;
     margin: 0;
   }
-  .card.dark .details { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .card.dark .details { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .detail {
     display: flex;
     flex-direction: column;

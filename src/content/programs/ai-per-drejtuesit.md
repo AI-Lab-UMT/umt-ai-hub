@@ -2,7 +2,7 @@
 order: 5
 handPosition: 4
 name: "AI për Drejtuesit"
-short: "Dilni me një plan 90-ditor për AI në organizatën tuaj."
+short: "Vendosni ku ia vlen AI në organizatë dhe si ta nisni."
 outcome: "Ku sjell vlerë AI në organizatën tuaj, rreziqet dhe një plan 90-ditor për ta nisur."
 cardMeta: "Program · 1–2 ditë"
 audience: "Drejtues kompanish, institucionesh, shkollash"
