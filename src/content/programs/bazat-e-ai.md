@@ -36,10 +36,10 @@ page:
     heading: "Për këdo që do ta bëjë AI pjesë të punës së përditshme."
     text: "Nuk ju duhen njohuri teknike. Mjafton të punoni rregullisht me kompjuter, email dhe dokumente."
     tiles:
-      - { label: "Administratë", icon: "doc" }
-      - { label: "Mësues", icon: "book" }
-      - { label: "Specialistë", icon: "briefcase" }
-      - { label: "Drejtues", icon: "compass" }
+      - { label: "Administratë", icon: "doc", text: "Shkresa, email dhe raporte, më shpejt." }
+      - { label: "Mësues", icon: "book", text: "Materiale mësimi dhe komente për nxënësit." }
+      - { label: "Specialistë", icon: "briefcase", text: "Analiza dhe përmbledhje për punën e përditshme." }
+      - { label: "Drejtues", icon: "compass", text: "Të kuptoni ku ia vlen AI për ekipin." }
     note: "Është hapi i parë për programet e tjera. E ndiqni vetëm një herë."
   path:
     heading: "Nga të kuptuarit, te zbatimi."

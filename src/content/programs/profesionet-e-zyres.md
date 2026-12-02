@@ -36,10 +36,10 @@ page:
     heading: "Për ekipe që humbin orë me detyra të përsëritura."
     text: "Nuk kërkohet programim. Sillni një proces që e bëni çdo javë dhe e automatizojmë bashkë."
     tiles:
-      - { label: "Kontabilitet", icon: "calculator" }
-      - { label: "Burime njerëzore", icon: "users" }
-      - { label: "Administratë", icon: "doc" }
-      - { label: "Shërbim klienti", icon: "chat" }
+      - { label: "Kontabilitet", icon: "calculator", text: "Fatura, pagesa dhe raporte mujore." }
+      - { label: "Burime njerëzore", icon: "users", text: "Kontrata, njoftime dhe pyetjet e stafit." }
+      - { label: "Administratë", icon: "doc", text: "Shkresa, protokoll dhe arkivim." }
+      - { label: "Shërbim klienti", icon: "chat", text: "Përgjigje të shpejta për pyetjet e zakonshme." }
   path:
     heading: "Nga procesi në letër, te procesi që punon."
     text: "Punoni me një proces të vërtetë të organizatës suaj, nga planifikimi deri te matja e rezultatit."

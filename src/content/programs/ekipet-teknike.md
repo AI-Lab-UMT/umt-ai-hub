@@ -36,10 +36,10 @@ page:
     heading: "Për ekipe që ndërtojnë mjete për organizatën."
     text: "Për zhvillues dhe ekipe IT që duan asistentë të besueshëm për përdorim të përditshëm."
     tiles:
-      - { label: "Zhvillues", icon: "code" }
-      - { label: "QA", icon: "test" }
-      - { label: "Ekipe IT", icon: "server" }
-      - { label: "Analistë të dhënash", icon: "chart" }
+      - { label: "Zhvillues", icon: "code", text: "Asistentë dhe agjentë që lidhen me sistemet tuaja." }
+      - { label: "QA", icon: "test", text: "Teste për përgjigjet dhe sjelljen e agjentëve." }
+      - { label: "Ekipe IT", icon: "server", text: "Akses, siguri dhe vendosje në infrastrukturë." }
+      - { label: "Analistë të dhënash", icon: "chart", text: "Kërkim dhe përmbledhje në të dhënat e organizatës." }
     note: "Kërkohet përvojë pune në programim, mundësisht në Python."
   path:
     heading: "Nga dokumentet, te asistenti në pilot."

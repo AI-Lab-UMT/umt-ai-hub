@@ -36,10 +36,10 @@ page:
     heading: "Për ata që vendosin ku shkon AI në organizatë."
     text: "Nuk kërkohet njohuri teknike. Sillni pyetjet dhe sfidat e organizatës suaj."
     tiles:
-      - { label: "Drejtues kompanish", icon: "briefcase" }
-      - { label: "Drejtues institucionesh", icon: "building" }
-      - { label: "Drejtues shkollash", icon: "school" }
-      - { label: "Menaxherë departamentesh", icon: "users" }
+      - { label: "Drejtues kompanish", icon: "briefcase", text: "Ku sjell AI kursim kohe dhe rritje." }
+      - { label: "Drejtues institucionesh", icon: "building", text: "Shërbime më të mira, me rregulla të qarta." }
+      - { label: "Drejtues shkollash", icon: "school", text: "Një qëndrim i qartë për AI në mësim." }
+      - { label: "Menaxherë departamentesh", icon: "users", text: "Si ta përdorë ekipi juaj AI çdo ditë." }
     note: "Program më vete. Mund ta ndiqni pa Bazat e AI."
   path:
     heading: "Nga pyetja, te plani."

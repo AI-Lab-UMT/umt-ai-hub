@@ -77,7 +77,8 @@ const programs = defineCollection({
       audience: z.object({
         heading: z.string(),
         text: z.string(),
-        tiles: z.array(z.object({ label: z.string(), icon })).length(4),
+        // Each tile: who, an icon and one short line on where AI helps them.
+        tiles: z.array(z.object({ label: z.string(), icon, text: z.string() })).length(4),
         note: z.string().optional(),
       }),
       path: z.object({
