@@ -3,7 +3,7 @@ order: 5
 handPosition: 4
 name: "AI për Drejtuesit"
 short: "Vendosni ku ia vlen AI në organizatë dhe si ta nisni."
-outcome: "Ku sjell vlerë AI në organizatën tuaj, rreziqet dhe një plan 90-ditor për ta nisur."
+outcome: "Kuptoni ku ia vlen AI në organizatën tuaj, si i menaxhoni rreziqet dhe nisni me një plan 90-ditor."
 cardMeta: "Program · 1–2 ditë"
 audience: "Drejtues kompanish, institucionesh, shkollash"
 format: "in-person"
@@ -26,7 +26,7 @@ page:
   eyebrow: "Program · Për drejtuesit"
   photoAlt: "Drejtues në një diskutim rreth tavolinës"
   outcomes:
-    - "Rastet me vlerë reale"
+    - "Ku ia vlen AI"
     - "Rreziqet nën kontroll"
     - "Plan 90-ditor"
   ticket:
@@ -43,15 +43,15 @@ page:
     note: "Program më vete. Mund ta ndiqni pa Bazat e AI."
   path:
     heading: "Nga pyetja, te plani."
-    text: "Dilni me vendime të qarta: ku nisni, cilat rreziqe menaxhoni dhe si e matni rezultatin."
+    text: "Merrni vendime të qarta për ku nisni, cilat rreziqe menaxhoni dhe si e matni rezultatin."
     stages:
-      - { verb: "Kuptoni", icon: "bulb", text: "Çfarë mund të bëjë AI sot dhe çfarë jo, pa zhurmë." }
+      - { verb: "Kuptoni", icon: "bulb", text: "Çfarë mund të bëjë AI sot dhe çfarë jo, pa ekzagjerime." }
       - { verb: "Zgjidhni", icon: "target", text: "Rastet ku AI sjell vlerë reale në organizatën tuaj." }
-      - { verb: "Kontrolloni", icon: "shield", key: true, text: "Rreziqet, të dhënat dhe rregullat për përdorim të sigurt." }
+      - { verb: "Kontrolloni", icon: "shield", key: true, text: "Rreziqet dhe rregullat që mbrojnë të dhënat dhe organizatën." }
       - { verb: "Planifikoni", icon: "calendar", text: "Një plan 90-ditor me përgjegjës, burime dhe matje." }
   takeaways:
     heading: "Vendime të qarta për organizatën."
-    text: "Largoheni me një plan, një hartë rreziqesh dhe një draft politike për AI."
+    text: "Merrni një plan, një hartë rreziqesh dhe një draft politike për AI."
     items:
       - type: "plan"
         caption: "Plan 90-ditor"
@@ -59,7 +59,7 @@ page:
         phases:
           - { day: "30", text: "Pilot" }
           - { day: "60", text: "Matje" }
-          - { day: "90", text: "Shtrirje" }
+          - { day: "90", text: "Zgjerim" }
       - type: "checklist"
         caption: "Hartë e rreziqeve"
         label: "Rreziqet"
@@ -71,7 +71,7 @@ page:
         caption: "Draft politike për AI"
         label: "Rregullat e organizatës"
         allow: ["Drafte të brendshme"]
-        deny: ["Vendime pa njeri"]
+        deny: ["Vendime pa miratim"]
       - type: "certificate"
         caption: "Certifikatë nga UMT"
   logistics:
@@ -81,7 +81,7 @@ page:
     bring: "Pyetjet dhe prioritetet e organizatës suaj"
     tools: "Nuk kërkohen mjete teknike"
   faq:
-    - q: "A duhet njohuri teknike?"
+    - q: "A duhen njohuri teknike?"
       a: "Jo. Programi flet për vendime, rreziqe dhe organizim, jo për mjete."
     - q: "A mund ta zhvillojmë për ekipin drejtues?"
       a: "Po, në UMT ose në ambientet tuaja, me rastet e organizatës suaj."

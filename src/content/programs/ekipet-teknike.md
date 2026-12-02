@@ -3,7 +3,7 @@ order: 4
 handPosition: 3
 name: "Agjentë AI për Ekipet Teknike"
 short: "Asistentë që punojnë me dokumentet e organizatës, të sigurt dhe të testuar."
-outcome: "Asistentë mbi dokumentet e organizatës, me citime, leje dhe miratim njerëzor."
+outcome: "Ndërtoni asistentë që punojnë me dokumentet e organizatës, tregojnë burimin dhe kërkojnë miratim para çdo veprimi."
 cardMeta: "Program · 5 ditë + projekt"
 audience: "Zhvillues, QA, ekipe IT"
 format: "in-person"
@@ -34,7 +34,7 @@ page:
     certificate: "Aftësie profesionale"
   audience:
     heading: "Për ekipe që ndërtojnë mjete për organizatën."
-    text: "Për zhvillues dhe ekipe IT që duan asistentë të besueshëm, jo vetëm demonstrime."
+    text: "Për zhvillues dhe ekipe IT që duan asistentë të besueshëm për përdorim të përditshëm."
     tiles:
       - { label: "Zhvillues", icon: "code" }
       - { label: "QA", icon: "test" }
@@ -43,15 +43,15 @@ page:
     note: "Kërkohet përvojë pune në programim, mundësisht në Python."
   path:
     heading: "Nga dokumentet, te asistenti në pilot."
-    text: "Ndërtoni hap pas hapi një asistent që citon burimet, respekton lejet dhe kërkon miratim."
+    text: "Ndërtoni hap pas hapi një asistent që tregon burimin dhe kërkon miratim para se të veprojë."
     stages:
-      - { verb: "Ndërtoni", icon: "code", text: "Një asistent mbi dokumentet e organizatës, me kërkim dhe citime." }
-      - { verb: "Lidhni", icon: "link", text: "Mjete, leje dhe veprime, me agjentë që punojnë hap pas hapi." }
-      - { verb: "Kontrolloni", icon: "shield", key: true, text: "Teste vlerësimi, regjistrim i çdo veprimi dhe miratim njerëzor." }
+      - { verb: "Ndërtoni", icon: "code", text: "Një asistent që kërkon në dokumentet e organizatës dhe tregon burimin." }
+      - { verb: "Lidhni", icon: "link", text: "Agjentë që përdorin mjete dhe kryejnë veprime, brenda lejeve që u jepni." }
+      - { verb: "Kontrolloni", icon: "shield", key: true, text: "Testoni përgjigjet, regjistroni çdo veprim dhe miratoni ato që kanë rëndësi." }
       - { verb: "Dorëzoni", icon: "rocket", text: "Një projekt real në 2 deri në 3 javë, gati për pilot." }
   takeaways:
-    heading: "Një asistent i vërtetë, i testuar."
-    text: "Ekipi largohet me kod, teste dhe rregulla që mund t’i çojë në pilot."
+    heading: "Një asistent i testuar, gati për pilot."
+    text: "Ekipi merr kodin, testet dhe rregullat për ta çuar në pilot."
     items:
       - type: "flow"
         caption: "Asistent me citime"
@@ -69,16 +69,16 @@ page:
       - type: "certificate"
         caption: "Certifikatë aftësie nga UMT"
   logistics:
-    heading: "Ndërtim i vërtetë, me mentorim."
+    heading: "Projekt i vërtetë, me mentorim."
     place: "Në UMT, Tiranë, ose në ambientet tuaja"
     time: "Pesë ditë, pastaj 2 deri në 3 javë projekt"
     bring: "Laptopin, mjedisin e zhvillimit dhe dokumente testimi"
-    tools: "Python, API të modeleve dhe mjete të hapura"
+    tools: "Python, API të modeleve AI dhe mjete open source"
   faq:
-    - q: "Çfarë niveli programimi duhet?"
+    - q: "Sa programim duhet të di?"
       a: "Njohuri pune në Python ose JavaScript dhe përvojë me API."
-    - q: "Mbi cilat dokumente ndërtojmë?"
-      a: "Mbi një grup dokumentesh testimi nga organizata juaj, ose mbi të dhëna shembull."
+    - q: "Me cilat dokumente punojmë?"
+      a: "Me një grup dokumentesh testimi nga organizata juaj, ose me të dhëna shembull."
     - q: "Çfarë është projekti?"
       a: "Pas pesë ditëve, ekipi ndërton në 2 deri në 3 javë një asistent për një rast real, me mentorim."
     - q: "Sa kushton?"

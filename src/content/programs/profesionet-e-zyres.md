@@ -3,7 +3,7 @@ order: 3
 handPosition: 1
 name: "Agjentë AI për Profesionet e Zyrës"
 short: "Detyrat e përsëritura i bën AI, vendimin e merrni ju."
-outcome: "Një proces real pune i automatizuar në mjedis testimi, me miratim njerëzor në çdo hap."
+outcome: "Zgjidhni një detyrë që ju harxhon orë të shumta çdo javë dhe automatizojeni, pa humbur kontrollin."
 cardMeta: "Program · Bazat + 3 ditë"
 audience: "Kontabilitet, HR, administratë"
 format: "in-person"
@@ -26,9 +26,9 @@ page:
   eyebrow: "Program · Për profesionet e zyrës"
   photoAlt: "Profesionistë zyre duke punuar së bashku mbi një proces"
   outcomes:
-    - "Një proces i automatizuar"
-    - "Miratim njerëzor në çdo hap"
-    - "Kohë e kursyer, e matur"
+    - "Më pak punë manuale"
+    - "Ju miratoni rezultatin"
+    - "E dini sa kohë kurseni"
   ticket:
     duration: "Bazat + 3 ditë"
     certificate: "Pjesëmarrjeje ose aftësie"
@@ -42,20 +42,20 @@ page:
       - { label: "Shërbim klienti", icon: "chat" }
   path:
     heading: "Nga procesi në letër, te procesi që punon."
-    text: "Punoni mbi një proces real të organizatës suaj, nga hartëzimi deri te matja e rezultatit."
+    text: "Punoni me një proces të vërtetë të organizatës suaj, nga planifikimi deri te matja e rezultatit."
     stages:
-      - { verb: "Hartëzoni", icon: "map", text: "Zgjidhni një proces real dhe shënoni çdo hap, çdo hyrje dhe çdo dalje." }
+      - { verb: "Hartëzoni", icon: "map", text: "Zgjidhni një proces dhe përshkruani çdo hap të tij." }
       - { verb: "Automatizoni", icon: "bolt", text: "AI lexon, nxjerr të dhëna dhe përgatit drafte në mjedis testimi." }
       - { verb: "Kontrolloni", icon: "shield", key: true, text: "Rregulla që kapin gabimet dhe një person që miraton çdo rezultat." }
       - { verb: "Matni", icon: "chart", text: "Sa kohë kursehet, sa gabime kapen dhe çfarë mbetet manuale." }
   takeaways:
-    heading: "Një proces që punon, jo vetëm një ide."
-    text: "Largoheni me procesin tuaj të automatizuar dhe me rregullat që e mbajnë nën kontroll."
+    heading: "Një proces që punon vërtet."
+    text: "Merrni procesin tuaj të automatizuar dhe rregullat që e mbajnë nën kontroll."
     items:
       - type: "flow"
         caption: "Procesi juaj i automatizuar"
         label: "Procesi · Faturat"
-        steps: ["Email", "AI nxjerr", "Rregull", "Miratim"]
+        steps: ["Email", "AI lexon", "Rregull", "Miratim"]
       - type: "checklist"
         caption: "Rregulla kontrolli"
         label: "Lista e kontrollit"
@@ -64,13 +64,13 @@ page:
           - { text: "Furnitori ekziston", done: true }
           - { text: "E miraton përgjegjësi", done: false }
       - type: "prompt"
-        caption: "Udhëzime të testuara"
-        label: "Udhëzim · Nxjerrje"
-        lines: ["Nxirr numrin, datën, shumën.", "Nëse mungon, shëno MUNGON.", "Mos hamendëso."]
+        caption: "Prompt-e të testuara"
+        label: "Prompt · Faturat"
+        lines: ["Gjej numrin, datën, shumën.", "Nëse mungon, shëno MUNGON.", "Mos hamendëso."]
       - type: "certificate"
         caption: "Certifikatë nga UMT"
   logistics:
-    heading: "Mbi procesin tuaj, në mjedis testimi."
+    heading: "Me procesin tuaj, në mjedis testimi."
     place: "Në UMT, Tiranë, ose në ambientet tuaja"
     time: "Tri ditë pas Bazave të AI, plus një seancë ndjekjeje"
     bring: "Laptopin dhe një proces që e bëni çdo javë"
