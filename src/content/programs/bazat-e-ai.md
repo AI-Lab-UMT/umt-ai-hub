@@ -3,7 +3,7 @@ order: 1
 handPosition: 2
 name: "Bazat e AI"
 short: "Çfarë di të bëjë AI, ku gabon dhe si mos t’i besoni verbërisht."
-outcome: "Si funksionojnë modelet dhe ku gabojnë, si verifikohet një përgjigje dhe çfarë nuk ngarkohet kurrë."
+outcome: "Mësoni çfarë di të bëjë AI, ku gabon dhe si ta përdorni pa rrezikuar të dhënat tuaja."
 cardMeta: "Program · 1 ditë"
 audience: "Të gjithë"
 format: "in-person"
@@ -26,39 +26,39 @@ page:
   eyebrow: "Program · Për të gjithë"
   photoAlt: "Pjesëmarrës të ndryshëm në një trajnim për AI në UMT"
   outcomes:
-    - "Përdorni AI me siguri"
-    - "Verifikoni çdo përgjigje"
+    - "Përdorni AI me besim"
+    - "Kontrolloni çdo përgjigje"
     - "Mbroni të dhënat"
   ticket:
     duration: "1 ditë"
     certificate: "Pjesëmarrjeje"
   audience:
-    heading: "Për këdo që do ta përdorë AI në punë, me siguri."
-    text: "Nuk kërkohet asnjë njohuri teknike, vetëm përdorim i rehatshëm i kompjuterit, emailit dhe dokumenteve."
+    heading: "Për këdo që do ta bëjë AI pjesë të punës së përditshme."
+    text: "Nuk ju duhen njohuri teknike. Mjafton të punoni rregullisht me kompjuter, email dhe dokumente."
     tiles:
       - { label: "Administratë", icon: "doc" }
       - { label: "Mësues", icon: "book" }
-      - { label: "Profesionistë", icon: "briefcase" }
+      - { label: "Specialistë", icon: "briefcase" }
       - { label: "Drejtues", icon: "compass" }
-    note: "Hyrja e përbashkët për të gjitha programet profesionale. E ndiqni një herë."
+    note: "Është hapi i parë për programet e tjera. E ndiqni vetëm një herë."
   path:
     heading: "Nga të kuptuarit, te zbatimi."
-    text: "Çdo hap ndërtohet mbi të mëparshmin dhe përfundon me diçka që e përdorni në punë."
+    text: "Hapat vijnë njëri pas tjetrit dhe secili mbyllet me diçka që e përdorni në punë."
     stages:
-      - { verb: "Kuptoni", icon: "bulb", text: "Çfarë është AI gjeneruese dhe pse tingëllon e sigurt edhe kur gabon." }
-      - { verb: "Përdorni", icon: "pen", text: "Si shkruhen udhëzime të mira dhe si punohet me dokumentet tuaja." }
-      - { verb: "Kontrolloni", icon: "shield", key: true, text: "Si verifikohet një përgjigje dhe çfarë nuk ngarkohet kurrë." }
-      - { verb: "Zbatoni", icon: "briefcase", text: "Një detyrë reale nga puna juaj, deri te rezultati i miratuar." }
+      - { verb: "Kuptoni", icon: "bulb", text: "Çfarë është AI dhe pse duket e bindur edhe kur gabon." }
+      - { verb: "Përdorni", icon: "pen", text: "Si shkruhet një prompt i mirë dhe si punohet me dokumentet tuaja." }
+      - { verb: "Kontrolloni", icon: "shield", key: true, text: "Si kontrollohet një përgjigje dhe çfarë nuk duhet ndarë kurrë me AI." }
+      - { verb: "Zbatoni", icon: "briefcase", text: "Një detyrë reale nga puna juaj, nga fillimi deri në fund." }
   takeaways:
-    heading: "Mjete që i përdorni të nesërmen."
-    text: "Çdo pjesëmarrës largohet me materiale të gatshme për punën e vet, jo vetëm me shënime."
+    heading: "Gati për t’u përdorur në punë."
+    text: "Çdo pjesëmarrës merr materiale të gatshme për punën e vet."
     items:
       - type: "prompt"
-        caption: "Bibliotekë personale udhëzimesh"
-        label: "Udhëzim · Përmbledhje"
+        caption: "Prompt-e të gatshme për punën tuaj"
+        label: "Prompt · Përmbledhje"
         lines: ["Përdor vetëm dokumentin.", "Përmbledhe në 5 pika.", "Shëno faqen për çdo pikë."]
       - type: "checklist"
-        caption: "Listë kontrolli për verifikim"
+        caption: "Listë kontrolli për çdo përgjigje"
         label: "Lista e kontrollit"
         items:
           - { text: "Ka burim në dokument", done: true }
@@ -72,7 +72,7 @@ page:
       - type: "certificate"
         caption: "Certifikatë nga UMT"
   logistics:
-    heading: "Praktike, në klasë, me laptopin tuaj."
+    heading: "Punë praktike, me laptopin tuaj."
     place: "Në UMT, Tiranë, ose në ambientet tuaja"
     time: "Një ditë e plotë, me pushime"
     bring: "Laptopin dhe një detyrë reale nga puna"
