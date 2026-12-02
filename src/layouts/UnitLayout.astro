@@ -1,0 +1,326 @@
+---
+/**
+ * Unit page layout: program sidebar (left), unit content (centre), the seven method
+ * steps lit while reading (right), and the end of unit (mark as finished, prev/next).
+ * Design: canvas board "Njësia 01 · Si funksionon AI".
+ */
+import BaseLayout from './BaseLayout.astro';
+import Emblem from '../components/Emblem.astro';
+import Icon from '../components/Icon.astro';
+import { url } from '../lib/url';
+import { MATERIALS, UNIT_STEPS, type PlannedUnit } from '../data/materials';
+import '../styles/motion.css';
+
+interface Props {
+  program: string;
+  programName: string;
+  emblem: 'bazat' | 'mesuesit' | 'zyra' | 'teknike' | 'drejtuesit';
+  colors: { surface: string; accent: string; pale: string };
+  unit: PlannedUnit;
+  makes: string;
+  /** The unit's big idea for the header; defaults to the one-line idea from the plan. */
+  headline?: string;
+  description: string;
+  stepMinutes: number[];
+  /** Slugs of units that have a page. */
+  written: string[];
+}
+
+const { program, programName, emblem, colors, unit, makes, headline, description, stepMinutes, written } = Astro.props;
+const plan = MATERIALS[program];
+const stageName = plan.stages.find((s) => s.id === unit.stage)!.name;
+const index = plan.units.findIndex((u) => u.slug === unit.slug);
+const prev = plan.units[index - 1];
+const next = plan.units[index + 1];
+const unitHref = (slug: string) => url(`/materiale/${program}/${slug}/`);
+const overviewHref = url(`/materiale/${program}/`);
+const isWritten = (slug: string) => written.includes(slug);
+const vars = `--p-surface: ${colors.surface}; --p-accent: ${colors.accent}; --p-pale: ${colors.pale}`;
+---
+<BaseLayout
+  title={`${unit.number} · ${unit.title} | ${programName}`}
+  description={description}
+  chrome="materials"
+  programHref={url(`/programet/${program}/`)}
+>
+  <div class="unit-page" style={vars} data-unit-page data-program={program} data-slug={unit.slug} data-minutes={stepMinutes.join(',')}>
+
+    <aside class="side" aria-label="Njësitë e programit">
+      <details class="side-box" open data-side>
+        <summary class="side-summary">
+          <span class="side-program"><Emblem name={emblem} width={30} /><b>{programName}</b></span>
+          <span class="side-toggle">Njësitë</span>
+        </summary>
+        <a class="side-progress" href={overviewHref}>
+          <span class="bars" aria-hidden="true">{plan.units.map((u) => <span data-side-seg={u.slug}></span>)}</span>
+          <span class="side-progress-text"><span data-side-count>0</span> nga {plan.units.length} të përfunduara · Përmbledhja</span>
+        </a>
+        <nav class="side-nav">
+          {plan.stages.map((stage) => (
+            <div class="side-group">
+              <span class="side-stage">{stage.name}</span>
+              {plan.units.filter((u) => u.stage === stage.id).map((u) => {
+                const current = u.slug === unit.slug;
+                const available = isWritten(u.slug);
+                return available ? (
+                  <a class:list={['side-unit', { current }]} href={unitHref(u.slug)} aria-current={current ? 'page' : undefined} data-side-unit={u.slug}>
+                    <span class="side-num">{u.number}</span>
+                    <span class="side-title">{u.title}</span>
+                    <span class="side-done" aria-label="E përfunduar"><Icon name="check" size={11} strokeWidth={3.4} /></span>
+                  </a>
+                ) : (
+                  <span class="side-unit soon">
+                    <span class="side-num">{u.number}</span>
+                    <span class="side-title">{u.title}</span>
+                    <span class="side-soon">Së shpejti</span>
+                  </span>
+                );
+              })}
+            </div>
+          ))}
+        </nav>
+      </details>
+    </aside>
+
+    <div class="content">
+      <nav class="crumbs" aria-label="Navigimi">
+        <a href={url('/materiale/')}>Materialet</a><span aria-hidden="true">/</span>
+        <a href={overviewHref}>{programName}</a><span aria-hidden="true">/</span>
+        <span aria-current="page">Njësia {unit.number}</span>
+      </nav>
+
+      <header class="uhead">
+        <svg class="uhead-motif" aria-hidden="true" viewBox="0 0 400 500"><path d="M60 500V60H340V500" /><path class="in-u" d="M150 230V450H250V230" /></svg>
+        <div class="uhead-top">
+          <span class="eyebrow">Njësia {unit.number} · {stageName}</span>
+          <span class="time"><Icon name="clock" size={14} strokeWidth={2} />≈ {unit.minutes} minuta</span>
+        </div>
+        <h1>{unit.title}</h1>
+        <div class="idea">
+          <span class="idea-bar" aria-hidden="true"></span>
+          <span class="idea-text"><span class="idea-label">Ideja e njësisë</span><span class="idea-line">{headline ?? unit.idea}</span></span>
+        </div>
+        <div class="uhead-meta">
+          <div><span class="m-icon"><Icon name="shield" size={17} strokeWidth={1.8} /></span><span><span class="m-label">Do të krijoni</span><b>{makes}</b></span></div>
+          <div><span class="m-icon"><Icon name="laptop" size={17} strokeWidth={1.8} /></span><span><span class="m-label">Ju duhen</span><b>{plan.needs}, cilido qoftë</b></span></div>
+        </div>
+      </header>
+
+      <div class="body">
+        <slot />
+      </div>
+
+      <section class="end">
+        <div class="finish" data-finish>
+          <span class="finish-text">
+            <b data-finish-title>E përfunduat njësinë?</b>
+            <span data-finish-sub>Shënojeni, që ta gjeni përparimin tuaj herën tjetër.</span>
+          </span>
+          <button class="finish-btn" type="button" aria-pressed="false" data-finish-btn>Shënojeni si të përfunduar</button>
+        </div>
+        <div class="pn">
+          {prev && isWritten(prev.slug) ? (
+            <a class="pn-card" href={unitHref(prev.slug)}><span class="pn-label">← Njësia e mëparshme</span><b>{prev.number} · {prev.title}</b></a>
+          ) : (
+            <a class="pn-card" href={overviewHref}><span class="pn-label">← Kthehuni</span><b>Përmbledhja e materialeve</b></a>
+          )}
+          {next && (isWritten(next.slug) ? (
+            <a class="pn-card right" href={unitHref(next.slug)}><span class="pn-label">Njësia tjetër →</span><b>{next.number} · {next.title}</b></a>
+          ) : (
+            <div class="pn-card right soon"><span class="pn-label">Njësia tjetër · së shpejti</span><b>{next.number} · {next.title}</b></div>
+          ))}
+        </div>
+      </section>
+    </div>
+
+    <aside class="rail" aria-label="Hapat e njësisë">
+      <span class="rail-label">Në këtë njësi</span>
+      <ol class="rail-list">
+        {UNIT_STEPS.map((step, i) => (
+          <li><a href={`#hapi-${i + 1}`} data-rail={i}><span class="rail-dot" aria-hidden="true"></span>{step.label}</a></li>
+        ))}
+      </ol>
+      <div class="rail-time"><span>Mbetur nga kjo njësi</span><b>≈ <span data-rail-left>{unit.minutes}</span> minuta</b></div>
+    </aside>
+  </div>
+</BaseLayout>
+
+<script>
+  import '../scripts/reveal.ts';
+  import { finishedUnits, setUnitFinished } from '../scripts/progress.ts';
+
+  const page = document.querySelector<HTMLElement>('[data-unit-page]');
+  if (page) {
+    const program = page.dataset.program!;
+    const slug = page.dataset.slug!;
+
+    // Progress in the sidebar and the finish button.
+    const render = () => {
+      const done = finishedUnits(program);
+      page.querySelectorAll<HTMLElement>('[data-side-seg]').forEach((s) => s.classList.toggle('on', done.has(s.dataset.sideSeg!)));
+      page.querySelectorAll<HTMLElement>('[data-side-unit]').forEach((a) => a.classList.toggle('done', done.has(a.dataset.sideUnit!)));
+      page.querySelector('[data-side-count]')!.textContent = String(done.size);
+      const finished = done.has(slug);
+      const box = page.querySelector<HTMLElement>('[data-finish]')!;
+      const btn = page.querySelector<HTMLButtonElement>('[data-finish-btn]')!;
+      box.classList.toggle('is-finished', finished);
+      btn.setAttribute('aria-pressed', String(finished));
+      btn.textContent = finished ? '✓ E përfunduar' : 'Shënojeni si të përfunduar';
+      page.querySelector('[data-finish-title]')!.textContent = finished ? 'Njësia u përfundua.' : 'E përfunduat njësinë?';
+      page.querySelector('[data-finish-sub]')!.textContent = finished
+        ? 'U shënua në përparimin tuaj. Mund ta hiqni shenjën kur të doni.'
+        : 'Shënojeni, që ta gjeni përparimin tuaj herën tjetër.';
+    };
+    page.querySelector('[data-finish-btn]')!.addEventListener('click', () => {
+      setUnitFinished(program, slug, !finishedUnits(program).has(slug));
+      render();
+    });
+    render();
+
+    // Sidebar folds on small screens.
+    const side = page.querySelector<HTMLDetailsElement>('[data-side]');
+    if (side && window.matchMedia('(max-width: 999px)').matches) side.open = false;
+
+    // Right rail: light the step being read and show the minutes left.
+    const minutes = page.dataset.minutes!.split(',').map(Number);
+    const railLinks = Array.from(page.querySelectorAll<HTMLElement>('[data-rail]'));
+    const left = page.querySelector('[data-rail-left]')!;
+    const setActive = (i: number) => {
+      railLinks.forEach((a, j) => {
+        a.classList.toggle('past', j < i);
+        a.classList.toggle('current', j === i);
+        if (j === i) a.setAttribute('aria-current', 'step');
+        else a.removeAttribute('aria-current');
+      });
+      left.textContent = String(minutes.slice(i).reduce((a, b) => a + b, 0));
+    };
+    setActive(0);
+    if ('IntersectionObserver' in window) {
+      const spy = new IntersectionObserver(
+        (entries) => entries.forEach((e) => e.isIntersecting && setActive(Number((e.target as HTMLElement).dataset.step))),
+        { rootMargin: '-35% 0px -60% 0px' },
+      );
+      page.querySelectorAll('[data-step]').forEach((el) => spy.observe(el));
+    }
+  }
+</script>
+
+<style>
+  .unit-page {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 32px;
+    display: grid;
+    grid-template-columns: 256px minmax(0, 1fr) 216px;
+    gap: 48px;
+    align-items: start;
+  }
+
+  /* Left sidebar */
+  .side { position: sticky; top: 0; max-height: 100vh; overflow-y: auto; padding: 28px 0 40px; }
+  .side-box { display: block; }
+  .side-summary { list-style: none; display: flex; align-items: center; justify-content: space-between; padding: 16px 16px 4px; border-radius: 16px 16px 0 0; background: var(--color-surface-pale); pointer-events: none; }
+  .side-summary::-webkit-details-marker { display: none; }
+  .side-program { display: flex; align-items: center; gap: 10px; }
+  .side-program b { font-family: var(--font-heading); font-size: 16px; }
+  .side-toggle { display: none; }
+  .side-progress { display: flex; flex-direction: column; gap: 10px; padding: 8px 16px 16px; margin-bottom: 22px; border-radius: 0 0 16px 16px; background: var(--color-surface-pale); color: var(--color-meta); font-size: 12.5px; text-decoration: none; }
+  .side-progress:hover { color: var(--color-navy); }
+  .bars { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; }
+  .bars span { height: 5px; border-radius: 9px; background: #DDE6EF; }
+  .bars span:global(.on) { background: var(--color-sky); }
+  .side-nav { display: flex; flex-direction: column; gap: 18px; }
+  .side-group { display: flex; flex-direction: column; gap: 3px; }
+  .side-stage { padding: 0 12px 4px; font-family: var(--font-heading); font-weight: 700; font-size: 11.5px; letter-spacing: 0.14em; text-transform: uppercase; color: #8A92B0; }
+  .side-unit { display: flex; align-items: center; gap: 10px; padding: 9px 12px; border-radius: 10px; color: var(--color-navy); text-decoration: none; font-size: 14.5px; line-height: 1.35; }
+  a.side-unit:hover { background: var(--color-surface-pale); color: var(--color-navy); }
+  .side-unit.current { background: #EEF7FC; box-shadow: inset 3px 0 0 var(--color-sky); font-weight: 700; }
+  .side-num { width: 18px; flex-shrink: 0; font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 12px; color: #8A92B0; }
+  .current .side-num { color: var(--color-sky-text); }
+  .side-title { flex: 1; }
+  .side-done { display: none; width: 16px; height: 16px; border-radius: var(--radius-pill); background: #2F7A6C; color: var(--color-white); align-items: center; justify-content: center; }
+  .side-unit:global(.done) .side-done { display: inline-flex; }
+  .side-unit.soon { color: #8A92B0; }
+  .side-soon { font-size: 11px; color: #A3AAC4; }
+
+  /* Centre */
+  .content { min-width: 0; padding: 28px 0 96px; display: flex; flex-direction: column; gap: 18px; }
+  .crumbs { display: flex; flex-wrap: wrap; gap: 8px; font-size: 14px; color: var(--color-text-secondary); }
+  .crumbs a { color: var(--color-text-secondary); }
+  .uhead { position: relative; overflow: hidden; display: flex; flex-direction: column; gap: 22px; padding: 36px 36px 30px; border-radius: 26px; background: var(--p-surface); }
+  .uhead > *:not(svg) { position: relative; }
+  .uhead-motif { position: absolute; right: -40px; top: -70px; width: 300px; height: 380px; fill: none; stroke: color-mix(in srgb, var(--p-surface) 88%, var(--p-accent)); stroke-width: 56; pointer-events: none; }
+  .uhead-motif .in-u { stroke-width: 40; }
+  .uhead-top { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+  .uhead-top .eyebrow { color: #0B4F7A; }
+  .time { display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px; border-radius: var(--radius-pill); background: rgba(255, 255, 255, .7); font-size: 13px; color: #2F4766; }
+  h1 { font-size: clamp(38px, 4.6vw, 60px); line-height: 1.02; letter-spacing: -0.04em; }
+  .idea { display: flex; gap: 16px; padding: 20px 22px; border-radius: 16px; background: var(--color-white); box-shadow: 0 1px 2px rgba(11, 17, 60, .05); }
+  .idea-bar { flex-shrink: 0; width: 4px; border-radius: 4px; background: var(--color-sky); }
+  .idea-text { display: flex; flex-direction: column; gap: 6px; }
+  .idea-label { font-family: var(--font-heading); font-weight: 700; font-size: 11.5px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--color-sky-text); }
+  .idea-line { font-family: var(--font-heading); font-weight: 700; font-size: 22px; line-height: 1.35; letter-spacing: -0.01em; }
+  .uhead-meta { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .uhead-meta > div { display: flex; gap: 12px; align-items: flex-start; }
+  .uhead-meta > div > span:last-child { display: flex; flex-direction: column; gap: 2px; }
+  .uhead-meta b { font-family: var(--font-heading); font-size: 15px; }
+  .m-icon { flex-shrink: 0; width: 34px; height: 34px; border-radius: 10px; background: rgba(255, 255, 255, .75); display: flex; align-items: center; justify-content: center; color: var(--color-navy); }
+  .m-label { font-size: 12.5px; color: #2F4766; }
+
+  .body { display: flex; flex-direction: column; gap: 72px; padding-top: 46px; }
+
+  /* End of unit */
+  .end { display: flex; flex-direction: column; gap: 18px; padding-top: 64px; }
+  .finish { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; padding: 22px 24px; border-radius: 20px; background: var(--color-surface-pale); border: 1.5px solid var(--color-surface-pale); transition: background .3s, border-color .3s; }
+  .finish:global(.is-finished) { background: #F1F8F6; border-color: #2F7A6C; }
+  .finish-text { display: flex; flex-direction: column; gap: 4px; font-size: 14.5px; color: var(--color-text-secondary); }
+  .finish-text b { font-family: var(--font-heading); font-size: 18px; color: var(--color-navy); }
+  .finish-btn { cursor: pointer; border: 0; min-height: 46px; padding: 12px 18px; border-radius: 12px; background: var(--color-navy); color: var(--color-white); font-family: var(--font-heading); font-weight: 700; font-size: 15px; }
+  .finish:global(.is-finished) .finish-btn { background: #2F7A6C; }
+  .finish-btn:focus-visible { outline: 3px solid var(--color-sky); outline-offset: 3px; }
+  .pn { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .pn-card { display: flex; flex-direction: column; gap: 4px; padding: 18px 20px; border: 1px solid var(--color-border); border-radius: 18px; color: var(--color-navy); text-decoration: none; transition: transform .3s var(--ease-out), box-shadow .3s; }
+  a.pn-card:hover { color: var(--color-navy); transform: translateY(-3px); box-shadow: 0 14px 30px rgba(11, 17, 60, .09); }
+  .pn-card.right { text-align: right; }
+  .pn-card.soon { background: #FAFBFD; border-style: dashed; color: var(--color-meta); }
+  .pn-label { font-size: 13px; color: var(--color-meta); }
+  .pn-card b { font-family: var(--font-heading); font-size: 16.5px; }
+
+  /* Right rail */
+  .rail { position: sticky; top: 0; padding: 40px 0; display: flex; flex-direction: column; gap: 18px; }
+  .rail-label { font-family: var(--font-heading); font-weight: 700; font-size: 11.5px; letter-spacing: 0.14em; text-transform: uppercase; color: #8A92B0; }
+  .rail-list { position: relative; list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 2px; }
+  .rail-list::before { content: ''; position: absolute; left: 7px; top: 12px; bottom: 12px; width: 2px; background: #EDF0F5; }
+  .rail-list a { position: relative; display: flex; align-items: center; gap: 12px; padding: 7px 0; color: #8A92B0; font-size: 14px; font-weight: 500; text-decoration: none; transition: color .3s; }
+  .rail-list a:hover { color: var(--color-navy); }
+  .rail-dot { position: relative; z-index: 1; flex-shrink: 0; width: 16px; height: 16px; border-radius: var(--radius-pill); background: var(--color-white); border: 2px solid #D5DDE8; transition: background .3s, border-color .3s, box-shadow .3s; }
+  .rail-list a:global(.past) { color: var(--color-text); }
+  .rail-list a:global(.past) .rail-dot { background: var(--color-navy); border-color: var(--color-navy); }
+  .rail-list a:global(.current) { color: var(--color-navy); font-weight: 700; }
+  .rail-list a:global(.current) .rail-dot { background: var(--color-sky); border-color: var(--color-sky); box-shadow: 0 0 0 5px rgba(0, 172, 253, .15); }
+  .rail-time { display: flex; flex-direction: column; gap: 6px; padding: 14px; border-radius: 14px; background: var(--color-surface-pale); font-size: 12.5px; color: var(--color-meta); }
+  .rail-time b { font-family: var(--font-heading); font-size: 16px; color: var(--color-navy); }
+
+  @media (max-width: 1239px) {
+    .unit-page { grid-template-columns: 240px minmax(0, 1fr); gap: 40px; }
+    .rail { display: none; }
+  }
+  @media (max-width: 999px) {
+    .unit-page { grid-template-columns: minmax(0, 1fr); gap: 0; padding: 0 20px; }
+    .side { position: static; max-height: none; padding: 16px 0 0; }
+    .side-summary { pointer-events: auto; cursor: pointer; padding: 14px 16px; border-radius: 16px; }
+    .side-box[open] .side-summary { border-radius: 16px 16px 0 0; }
+    .side-toggle { display: inline-flex; align-items: center; gap: 6px; font-family: var(--font-heading); font-weight: 600; font-size: 14px; color: var(--color-sky-text); }
+    .side-toggle::after { content: '+'; font-size: 18px; }
+    .side-box[open] .side-toggle::after { content: '–'; }
+    .uhead { padding: 26px 22px; }
+    .uhead-motif { display: none; }
+    .uhead-meta { grid-template-columns: minmax(0, 1fr); }
+    .idea-line { font-size: 19px; }
+    .pn { grid-template-columns: minmax(0, 1fr); }
+    .pn-card.right { text-align: left; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .finish, .pn-card, .rail-list a, .rail-dot { transition: none; }
+  }
+</style>

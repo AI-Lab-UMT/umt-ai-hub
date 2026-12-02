@@ -4,6 +4,7 @@ import '@fontsource-variable/inter';
 import '../styles/tokens.css';
 import '../styles/global.css';
 import Header from '../components/Header.astro';
+import MaterialsHeader from '../components/materials/MaterialsHeader.astro';
 import Footer from '../components/Footer.astro';
 import { url } from '../lib/url';
 
@@ -12,12 +13,18 @@ interface Props {
   description?: string;
   /** Share image path inside public/, used by social networks and messaging apps. */
   image?: string;
+  /** "site" for the offer pages; "materials" for the learning materials. */
+  chrome?: 'site' | 'materials';
+  /** Materials only: link back to the program page. */
+  programHref?: string;
 }
 
 const {
   title = 'UMT AI Hub',
   description = 'Trajnime praktike në Inteligjencë Artificiale nga Universiteti Metropolitan Tirana.',
   image = '/images/social-card.png',
+  chrome = 'site',
+  programHref,
 } = Astro.props;
 
 const pageTitle = title === 'UMT AI Hub' ? title : `${title} | UMT AI Hub`;
@@ -56,7 +63,7 @@ const imageUrl = new URL(url(image), Astro.site).href;
   </head>
   <body>
     <a class="skip-link" href="#main">Kalo te përmbajtja</a>
-    <Header />
+    {chrome === 'materials' ? <MaterialsHeader programHref={programHref} /> : <Header />}
     <main id="main">
       <slot />
     </main>

@@ -1,0 +1,71 @@
+---
+/**
+ * Header for the learning materials: logo, "Materialet" context and two links
+ * (all programs, and this program's page). Lighter than the site header, so the
+ * materials feel like a workspace rather than the offer.
+ */
+import { url } from '../../lib/url';
+
+interface Props {
+  /** Link back to the program's own page, when inside a program's materials. */
+  programHref?: string;
+}
+
+const { programHref } = Astro.props;
+---
+<header class="mheader">
+  <div class="inner">
+    <a class="brand" href={url('/')} aria-label="UMT AI Hub, faqja kryesore">
+      <img src={url('/images/umt-logo-color.png')} alt="University Metropolitan Tirana" width="130" height="34" />
+      <span class="divider" aria-hidden="true"></span>
+      <span class="wordmark">AI Hub</span>
+    </a>
+    <a class="pill" href={url('/materiale/')}>Materialet</a>
+    <nav class="links" aria-label="Lidhje">
+      <a class="plain" href={url('/#programet')}>Programet</a>
+      {programHref && <a class="outline" href={programHref}>Faqja e programit</a>}
+    </nav>
+  </div>
+</header>
+
+<style>
+  .mheader { position: relative; z-index: 30; background: var(--color-white); border-bottom: 1px solid #EDF0F5; }
+  .inner {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 14px 32px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .brand { display: flex; align-items: center; gap: 14px; color: var(--color-navy); text-decoration: none; }
+  .brand img { height: 34px; width: auto; }
+  .divider { width: 1px; height: 26px; background: var(--color-border-strong); }
+  .wordmark { font-family: var(--font-heading); font-weight: 800; font-size: 17px; }
+  .pill {
+    font-family: var(--font-heading);
+    font-weight: 600;
+    font-size: 13px;
+    color: #0B4F7A;
+    background: #EEF7FC;
+    padding: 5px 10px;
+    border-radius: var(--radius-pill);
+    text-decoration: none;
+  }
+  .pill:hover { background: var(--color-sky-soft); color: #0B4F7A; }
+  .links { margin-left: auto; display: flex; align-items: center; gap: 22px; font-family: var(--font-heading); font-weight: 600; font-size: 14.5px; }
+  .links a { color: var(--color-navy); text-decoration: none; }
+  .plain:hover { color: var(--color-sky-text); }
+  .outline { border: 1.5px solid var(--color-border); border-radius: 10px; padding: 9px 14px; white-space: nowrap; }
+  .outline:hover { border-color: var(--color-sky); }
+
+  @media (max-width: 640px) {
+    .inner { padding: 12px 20px; }
+    .brand img { height: 28px; }
+    .divider, .wordmark, .plain { display: none; }
+  }
+  @media (max-width: 360px) {
+    .pill { display: none; }
+    .outline { padding: 7px 11px; font-size: 13.5px; }
+  }
+</style>

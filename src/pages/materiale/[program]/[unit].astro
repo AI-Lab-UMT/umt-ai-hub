@@ -1,0 +1,43 @@
+---
+/**
+ * Unit page: /materiale/<program>/<unit>/, one per MDX file in src/content/units/.
+ */
+import { getCollection, getEntry, render, type CollectionEntry } from 'astro:content';
+import UnitLayout from '../../../layouts/UnitLayout.astro';
+import { MATERIALS } from '../../../data/materials';
+
+export async function getStaticPaths() {
+  const units = await getCollection('units');
+  return units.map((entry) => ({
+    params: { program: entry.data.program, unit: entry.data.slug },
+    props: { entry, written: units.filter((u) => u.data.program === entry.data.program).map((u) => u.data.slug) },
+  }));
+}
+
+interface Props {
+  entry: CollectionEntry<'units'>;
+  written: string[];
+}
+
+const { entry, written } = Astro.props;
+const { program, slug, makes, headline, description, stepMinutes } = entry.data;
+const plan = MATERIALS[program];
+const planned = plan?.units.find((u) => u.slug === slug);
+if (!plan || !planned) throw new Error(`Unit ${program}/${slug} is not in src/data/materials.ts`);
+const programEntry = (await getEntry('programs', program))!;
+const { Content } = await render(entry);
+---
+<UnitLayout
+  program={program}
+  programName={programEntry.data.name}
+  emblem={programEntry.data.emblem}
+  colors={programEntry.data.color}
+  unit={planned}
+  makes={makes}
+  headline={headline}
+  description={description}
+  stepMinutes={stepMinutes}
+  written={written}
+>
+  <Content />
+</UnitLayout>

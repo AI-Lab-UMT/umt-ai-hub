@@ -1,0 +1,27 @@
+---
+/**
+ * "Ku gabon": numbered areas where the AI fails, in a 2-column grid.
+ */
+interface Props {
+  items: { title: string; text: string }[];
+}
+
+const { items } = Astro.props;
+---
+<ul class="risks">
+  {items.map((r, i) => (
+    <li class="rv" style={`transition-delay: ${i * 0.1}s`}>
+      <span class="n">{i + 1}</span>
+      <span class="t"><b>{r.title}</b><span>{r.text}</span></span>
+    </li>
+  ))}
+</ul>
+
+<style>
+  .risks { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+  li { display: flex; gap: 14px; align-items: flex-start; padding: 20px; border-radius: 18px; background: #FFF9F0; border: 1px solid #F2DFC0; }
+  .n { flex-shrink: 0; width: 26px; font-family: var(--font-heading); font-weight: 800; font-size: 22px; color: #C88A2E; }
+  .t { display: flex; flex-direction: column; gap: 4px; font-size: 15px; line-height: 1.55; color: #4A4535; }
+  .t b { font-family: var(--font-heading); font-size: 16.5px; color: var(--color-navy); }
+  @media (max-width: 640px) { .risks { grid-template-columns: minmax(0, 1fr); } }
+</style>

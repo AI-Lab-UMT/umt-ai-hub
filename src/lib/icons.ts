@@ -35,6 +35,12 @@ export const PATHS = {
   school: '<path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c2 2 10 2 12 0v-5"/>',
   copy: '<rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/>',
   mail: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 6.5L12 13l8.5-6.5"/>',
+  lock: '<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',
+  screen: '<rect x="3" y="4" width="18" height="13" rx="2"/><path d="M10 8.5l4 2-4 2z"/><path d="M8 21h8"/>',
+  bookmark: '<path d="M6 3h12v18l-6-4-6 4z"/>',
+  alert: '<path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18h.01"/>',
+  info: '<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/>',
+  arrowLeft: '<path d="M19 12H5M11 6l-6 6 6 6"/>',
 } as const;
 
 export type IconName = keyof typeof PATHS;

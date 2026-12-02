@@ -1,0 +1,59 @@
+---
+/**
+ * /materiale/: the programs that already have learning materials.
+ */
+import { getEntry } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Emblem from '../../components/Emblem.astro';
+import { url } from '../../lib/url';
+import { MATERIALS } from '../../data/materials';
+
+const programs = await Promise.all(
+  Object.keys(MATERIALS).map(async (id) => ({ id, entry: (await getEntry('programs', id))!, plan: MATERIALS[id] })),
+);
+---
+<BaseLayout title="Materialet" description="Materialet e programeve të UMT AI Hub." chrome="materials">
+  <section class="list">
+    <div class="wrap">
+      <span class="eyebrow">Materialet</span>
+      <h1>Materialet e programeve</h1>
+      <p class="lead">Njësitë që përdorni gjatë trajnimit dhe pas tij. Programet e tjera shtohen me radhë.</p>
+      <ul>
+        {programs.map(({ id, entry, plan }) => (
+          <li>
+            <a href={url(`/materiale/${id}/`)} style={`--bg: ${entry.data.color.surface}`}>
+              <Emblem name={entry.data.emblem} width={56} />
+              <span class="name">{entry.data.name}</span>
+              <span class="meta">{plan.units.filter((u) => !u.final).length} njësi + 1 detyrë</span>
+              <span class="go">Hapni materialet <span aria-hidden="true">→</span></span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .wrap { max-width: 1360px; margin: 0 auto; padding: 64px 32px 110px; display: flex; flex-direction: column; gap: 16px; }
+  h1 { font-size: clamp(40px, 5vw, 64px); line-height: 1.02; letter-spacing: -0.04em; }
+  .lead { margin: 0 0 24px; max-width: 620px; font-size: 18px; line-height: 1.6; color: var(--color-text); }
+  ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 18px; }
+  a {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    min-height: 220px;
+    padding: 24px;
+    border-radius: var(--radius-card);
+    background: var(--bg);
+    color: var(--color-navy);
+    text-decoration: none;
+    transition: transform .3s var(--ease-out), box-shadow .3s var(--ease-out);
+  }
+  a:hover { color: var(--color-navy); transform: translateY(-4px); box-shadow: 0 18px 36px rgba(11, 17, 60, .10); }
+  .name { font-family: var(--font-heading); font-weight: 800; font-size: 24px; }
+  .meta { font-size: 15px; color: var(--color-text-secondary); }
+  .go { margin-top: auto; font-family: var(--font-heading); font-weight: 600; font-size: 14.5px; }
+  @media (prefers-reduced-motion: reduce) { a { transition: none; } }
+</style>

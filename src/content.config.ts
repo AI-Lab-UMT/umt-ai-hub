@@ -105,9 +105,30 @@ const programs = defineCollection({
   }),
 });
 
+/**
+ * Learning units: one MDX file per unit in src/content/units/<program>/<slug>.mdx.
+ * The unit's place in its program (title, idea, stage, order) comes from
+ * src/data/materials.ts; the frontmatter holds what only the unit page needs.
+ */
+const units = defineCollection({
+  loader: glob({ pattern: '**/*.mdx', base: './src/content/units' }),
+  schema: z.object({
+    program: z.string(),
+    slug: z.string(),
+    /** What the participant makes in this unit (shown in the header). */
+    makes: z.string(),
+    /** The big idea shown in the unit header (fuller than the one-line idea in the plan). */
+    headline: z.string().optional(),
+    /** Minutes per method step, in order; used for "time left" in the right rail. */
+    stepMinutes: z.array(z.number()).length(7),
+    description: z.string(),
+  }),
+});
+
 export const collections = {
   docs: defineCollection({ loader: docsLoader(), schema: docsSchema() }),
   // Albanian labels for the Starlight interface (src/content/i18n/sq.json).
   i18n: defineCollection({ loader: i18nLoader(), schema: i18nSchema() }),
   programs,
+  units,
 };

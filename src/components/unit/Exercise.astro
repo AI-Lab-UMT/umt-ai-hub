@@ -1,0 +1,68 @@
+---
+/**
+ * Hands-on exercise: time, format and steps that can be ticked while working.
+ * Ticks stay on the page only (not saved). Optional warning about personal data.
+ */
+import Icon from '../Icon.astro';
+
+interface Props {
+  minutes: number;
+  /** For example "Në çift" or "Vetëm". */
+  mode: string;
+  steps: { title: string; text: string }[];
+  warning?: string;
+}
+
+const { minutes, mode, steps, warning } = Astro.props;
+---
+<div class="ex rv" data-exercise>
+  <div class="ex-meta">
+    <span><Icon name="clock" size={16} strokeWidth={2} />{minutes} minuta</span>
+    <span><Icon name="users" size={16} strokeWidth={2} />{mode}</span>
+    <span class="ex-count" aria-live="polite"><span data-ex-count>0</span> nga {steps.length}</span>
+  </div>
+  <ol class="ex-steps">
+    {steps.map((s) => (
+      <li>
+        <button type="button" class="tick" aria-pressed="false" aria-label={`Shënoje si të bërë: ${s.title}`} data-ex-tick>
+          <Icon name="check" size={15} strokeWidth={3} />
+        </button>
+        <span class="ex-text"><b>{s.title}</b><span>{s.text}</span></span>
+      </li>
+    ))}
+  </ol>
+  {warning && (
+    <p class="ex-warning"><Icon name="lock" size={17} strokeWidth={2} />{warning}</p>
+  )}
+</div>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-exercise]').forEach((box) => {
+    const ticks = Array.from(box.querySelectorAll<HTMLButtonElement>('[data-ex-tick]'));
+    const count = box.querySelector('[data-ex-count]')!;
+    ticks.forEach((t) =>
+      t.addEventListener('click', () => {
+        t.setAttribute('aria-pressed', String(t.getAttribute('aria-pressed') !== 'true'));
+        count.textContent = String(ticks.filter((x) => x.getAttribute('aria-pressed') === 'true').length);
+      }),
+    );
+  });
+</script>
+
+<style>
+  .ex { border: 1px solid var(--color-border); border-radius: 22px; overflow: hidden; }
+  .ex-meta { display: flex; flex-wrap: wrap; gap: 10px 22px; padding: 16px 22px; background: #FAFBFD; border-bottom: 1px solid #EDF0F5; font-size: 14px; color: var(--color-text); }
+  .ex-meta > span { display: inline-flex; align-items: center; gap: 6px; }
+  .ex-count { margin-left: auto; font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 12.5px; color: var(--color-meta); }
+  .ex-steps { list-style: none; margin: 0; padding: 8px 22px; }
+  .ex-steps li { display: flex; gap: 14px; align-items: flex-start; padding: 16px 0; border-bottom: 1px solid #EDF0F5; }
+  .ex-steps li:last-child { border-bottom: 0; }
+  .tick { flex-shrink: 0; cursor: pointer; width: 26px; height: 26px; margin-top: 1px; padding: 0; border-radius: 8px; border: 1.5px solid #C7D0DD; background: var(--color-white); color: transparent; display: flex; align-items: center; justify-content: center; transition: background .2s, border-color .2s, color .2s; }
+  .tick[aria-pressed='true'] { background: #2F7A6C; border-color: #2F7A6C; color: var(--color-white); }
+  .tick:focus-visible { outline: 3px solid var(--color-sky); outline-offset: 2px; }
+  .ex-text { display: flex; flex-direction: column; gap: 4px; font-size: 15px; line-height: 1.55; color: var(--color-text-secondary); }
+  .ex-text b { font-family: var(--font-heading); font-size: 16px; color: var(--color-navy); }
+  .ex-warning { display: flex; align-items: center; gap: 10px; margin: 0 22px 20px; padding: 12px 14px; border-radius: 12px; background: #FBEDE7; border: 1.5px dashed #D9876F; font-size: 14.5px; color: #7A3A2A; }
+  .ex-warning :global(svg) { flex-shrink: 0; color: #9A4A36; }
+  @media (prefers-reduced-motion: reduce) { .tick { transition: none; } }
+</style>

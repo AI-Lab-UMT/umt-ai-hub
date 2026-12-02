@@ -1,0 +1,84 @@
+---
+/**
+ * "Kontrolloni veten": short workplace questions. Choosing an option marks it right
+ * or wrong and shows a short explanation. Nothing is graded or saved.
+ */
+interface Question {
+  q: string;
+  options: string[];
+  /** Index of the right option. */
+  correct: number;
+  /** Explanation when the right option is chosen. */
+  ok: string;
+  /** Explanation when a wrong option is chosen. */
+  no: string;
+}
+
+interface Props {
+  questions: Question[];
+}
+
+const { questions } = Astro.props;
+---
+<div class="quiz">
+  {questions.map((item, qi) => (
+    <fieldset class="question rv" style={`transition-delay: ${qi * 0.1}s`} data-question data-correct={item.correct} data-ok={item.ok} data-no={item.no}>
+      <legend><span class="qn">0{qi + 1}</span><span class="qt">{item.q}</span></legend>
+      <div class="options">
+        {item.options.map((o, oi) => (
+          <button type="button" class="option" data-option={oi} aria-pressed="false">
+            <span class="dot" aria-hidden="true"></span>
+            <span>{o}</span>
+          </button>
+        ))}
+      </div>
+      <p class="feedback" data-feedback aria-live="polite" hidden><b data-fb-title></b> <span data-fb-text></span></p>
+    </fieldset>
+  ))}
+</div>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-question]').forEach((q) => {
+    const correct = Number(q.dataset.correct);
+    const options = Array.from(q.querySelectorAll<HTMLButtonElement>('[data-option]'));
+    const fb = q.querySelector<HTMLElement>('[data-feedback]')!;
+    options.forEach((btn) =>
+      btn.addEventListener('click', () => {
+        const picked = Number(btn.dataset.option);
+        const right = picked === correct;
+        options.forEach((o, i) => {
+          o.classList.toggle('is-right', i === correct);
+          o.classList.toggle('is-wrong', i === picked && !right);
+          o.setAttribute('aria-pressed', String(i === picked));
+          o.querySelector('.dot')!.textContent = i === correct ? '✓' : i === picked ? '✕' : '';
+        });
+        fb.hidden = false;
+        fb.classList.toggle('right', right);
+        fb.querySelector('[data-fb-title]')!.textContent = right ? 'E saktë.' : 'Jo tamam.';
+        fb.querySelector('[data-fb-text]')!.textContent = right ? q.dataset.ok! : q.dataset.no!;
+      }),
+    );
+  });
+</script>
+
+<style>
+  .quiz { display: flex; flex-direction: column; gap: 16px; }
+  .question { margin: 0; min-width: 0; display: flex; flex-direction: column; gap: 14px; padding: 22px; border: 1px solid var(--color-border); border-radius: 20px; }
+  legend { float: left; width: 100%; padding: 0; margin-bottom: 14px; display: flex; gap: 12px; align-items: baseline; }
+  .options { clear: both; display: flex; flex-direction: column; gap: 8px; }
+  .qn { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 13px; color: var(--color-meta); }
+  .qt { font-family: var(--font-heading); font-weight: 700; font-size: 17px; line-height: 1.45; }
+  .option { cursor: pointer; text-align: left; display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 12px; border: 1.5px solid var(--color-border); background: var(--color-white); font-family: var(--font-body); font-size: 15px; line-height: 1.5; color: var(--color-navy); transition: background .2s, border-color .2s; }
+  .option:hover { border-color: #9FD4F2; }
+  .option:focus-visible { outline: 3px solid var(--color-sky); outline-offset: 2px; }
+  .dot { flex-shrink: 0; width: 22px; height: 22px; border-radius: var(--radius-pill); border: 1.5px solid #C7D0DD; display: flex; align-items: center; justify-content: center; color: var(--color-white); font-size: 12px; font-weight: 700; }
+  .option:global(.is-right) { border-color: #2F7A6C; background: #F1F8F6; }
+  .option:global(.is-right) .dot { border-color: #2F7A6C; background: #2F7A6C; }
+  .option:global(.is-wrong) { border-color: #D9876F; background: #FDF4F0; }
+  .option:global(.is-wrong) .dot { border-color: #D9876F; background: #D9876F; }
+  .feedback { margin: 0; padding: 14px 16px; border-radius: 12px; background: #FBEDE7; font-size: 14.5px; line-height: 1.55; color: #2E3555; }
+  .feedback b { font-family: var(--font-heading); color: #9A4A36; }
+  .feedback:global(.right) { background: #E6F3EF; }
+  .feedback:global(.right) b { color: #2F7A6C; }
+  @media (prefers-reduced-motion: reduce) { .option { transition: none; } }
+</style>

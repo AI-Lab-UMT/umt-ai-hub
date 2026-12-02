@@ -1,0 +1,72 @@
+---
+/**
+ * "Si ta përdorni në punën tuaj": the unit's rule on a navy card, with a prompt
+ * the participant can copy. Line breaks in `rule` are kept.
+ */
+interface Props {
+  eyebrow?: string;
+  rule: string;
+  text: string;
+  promptLabel: string;
+  prompt: string;
+  /** Placeholder inside the prompt to highlight, for example "[ngjitni emailin tuaj]". */
+  placeholder?: string;
+}
+
+const { eyebrow = 'Rregulli juaj', rule, text, promptLabel, prompt, placeholder } = Astro.props;
+const promptParts = placeholder && prompt.includes(placeholder) ? prompt.split(placeholder) : [prompt];
+---
+<div class="rule rv">
+  <svg class="motif" aria-hidden="true" viewBox="0 0 400 500"><path d="M60 500V60H340V500" /></svg>
+  <span class="eyebrow">{eyebrow}</span>
+  <p class="rule-text">{rule.split('\n').map((line, i) => <>{i > 0 && <br />}{line}</>)}</p>
+  <p class="rule-sub">{text}</p>
+  <div class="prompt" data-copy-box>
+    <div class="prompt-head">
+      <span class="prompt-label">{promptLabel}</span>
+      <button type="button" class="copy" data-copy><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2" /><path d="M5 15V5a2 2 0 0 1 2-2h10" /></svg><span data-copy-label>Kopjo</span></button>
+    </div>
+    <pre data-copy-text>{promptParts.length === 2 ? <>{promptParts[0]}<span class="ph">{placeholder}</span>{promptParts[1]}</> : prompt}</pre>
+  </div>
+</div>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-copy-box]').forEach((box) => {
+    const btn = box.querySelector<HTMLButtonElement>('[data-copy]')!;
+    const label = box.querySelector('[data-copy-label]')!;
+    let timer: number | undefined;
+    btn.addEventListener('click', async () => {
+      const text = box.querySelector<HTMLElement>('[data-copy-text]')!.innerText;
+      try {
+        await navigator.clipboard.writeText(text);
+        label.textContent = 'U kopjua';
+      } catch {
+        label.textContent = 'Kopjojeni me dorë';
+      }
+      btn.classList.add('done');
+      window.clearTimeout(timer);
+      timer = window.setTimeout(() => {
+        label.textContent = 'Kopjo';
+        btn.classList.remove('done');
+      }, 1800);
+    });
+  });
+</script>
+
+<style>
+  .rule { position: relative; overflow: hidden; display: flex; flex-direction: column; gap: 22px; padding: 34px; border-radius: 24px; background: var(--color-navy); color: var(--color-white); }
+  .rule > *:not(svg) { position: relative; }
+  .motif { position: absolute; right: -50px; top: -80px; width: 280px; height: 350px; fill: none; stroke: var(--color-navy-raised); stroke-width: 56; pointer-events: none; }
+  .eyebrow { color: var(--color-brass); }
+  .rule-text { margin: 0; font-family: var(--font-heading); font-weight: 800; font-size: clamp(30px, 3.4vw, 38px); line-height: 1.1; letter-spacing: -0.03em; }
+  .rule-sub { margin: 0; max-width: 560px; font-size: 16.5px; line-height: 1.65; color: var(--color-on-navy); }
+  .prompt { border-radius: 16px; background: var(--color-white); color: var(--color-navy); overflow: hidden; }
+  .prompt-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 12px 16px; border-bottom: 1px solid #EDF0F5; }
+  .prompt-label { font-family: var(--font-heading); font-weight: 700; font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--color-sky-text); }
+  .copy { cursor: pointer; display: inline-flex; align-items: center; gap: 6px; min-height: 34px; padding: 6px 10px; border-radius: 8px; border: 1.5px solid var(--color-border); background: var(--color-white); color: var(--color-navy); font-family: var(--font-heading); font-weight: 600; font-size: 13px; transition: background .2s, color .2s, border-color .2s; }
+  .copy:global(.done) { background: #E6F3EF; color: #2F7A6C; border-color: #2F7A6C; }
+  .copy:focus-visible { outline: 3px solid var(--color-sky); outline-offset: 2px; }
+  pre { margin: 0; padding: 18px 16px; white-space: pre-wrap; font-family: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace; font-size: 14px; line-height: 1.75; color: #24304F; }
+  .ph { padding: 1px 4px; border-radius: 4px; background: #EEF7FC; color: var(--color-sky-text); }
+  @media (max-width: 640px) { .rule { padding: 24px 20px; } }
+</style>

@@ -1,0 +1,32 @@
+---
+/**
+ * Short highlighted note inside a unit.
+ *   kujdes: a common trap (amber)   ide: a useful tip (sky)   shenim: background info (grey)
+ */
+interface Props {
+  type?: 'kujdes' | 'ide' | 'shenim';
+}
+
+const { type = 'kujdes' } = Astro.props;
+const LABEL = { kujdes: 'Kujdes', ide: 'Ide', shenim: 'Shënim' } as const;
+---
+<aside class:list={['callout', type]}>
+  <span class="label">{LABEL[type]}</span>
+  <div class="text"><slot /></div>
+</aside>
+
+<style>
+  .callout { display: flex; gap: 14px; padding: 18px 20px; border-radius: 16px; border-left: 4px solid; }
+  .label { flex-shrink: 0; padding-top: 3px; font-family: var(--font-heading); font-weight: 800; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; }
+  .text { font-size: 16px; line-height: 1.6; }
+  .text :global(p) { margin: 0; }
+  .kujdes { background: #FFF6E8; border-color: #E0A040; }
+  .kujdes .label { color: #9A6312; }
+  .kujdes .text { color: #4A3B1E; }
+  .ide { background: #EEF7FC; border-color: var(--color-sky); }
+  .ide .label { color: var(--color-sky-text); }
+  .ide .text { color: #24365A; }
+  .shenim { background: var(--color-surface-pale); border-color: #B8C2D3; }
+  .shenim .label { color: var(--color-label); }
+  .shenim .text { color: var(--color-text); }
+</style>

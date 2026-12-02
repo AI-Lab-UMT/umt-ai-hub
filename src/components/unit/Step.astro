@@ -1,0 +1,48 @@
+---
+/**
+ * One of the seven method steps in a unit. Usage in MDX:
+ *   <Step n={2} title="AI shkruan fjalën që ka më shumë gjasa të vijë."> ... </Step>
+ * The label and icon come from UNIT_STEPS, so every unit uses the same names.
+ * The right rail follows these sections (data-step) and links to them (#hapi-n).
+ */
+import Icon from '../Icon.astro';
+import { UNIT_STEPS } from '../../data/materials';
+
+interface Props {
+  n: 1 | 2 | 3 | 4 | 5 | 6 | 7;
+  title: string;
+}
+
+const { n, title } = Astro.props;
+const step = UNIT_STEPS[n - 1];
+const key = 'key' in step && step.key;
+---
+<section class="step" id={`hapi-${n}`} data-step={n - 1} data-reveal>
+  <div class="step-head">
+    <span class:list={['step-icon', { key }]}><Icon name={step.icon} size={19} strokeWidth={1.8} /></span>
+    <span class="step-num">0{n}</span>
+    <span class="step-label">{step.label}</span>
+    {key && <span class="step-key">Hapi më i rëndësishëm</span>}
+    <span class="step-rule" aria-hidden="true"></span>
+  </div>
+  <h2>{title}</h2>
+  <div class="step-body">
+    <slot />
+  </div>
+</section>
+
+<style>
+  .step { display: flex; flex-direction: column; gap: 22px; scroll-margin-top: 24px; }
+  .step-head { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+  .step-icon { width: 40px; height: 40px; border-radius: var(--radius-pill); display: flex; align-items: center; justify-content: center; background: var(--color-white); border: 1.5px solid #CFE3F1; color: var(--color-navy); }
+  .step-icon.key { background: var(--color-sky-soft); border-color: var(--color-sky); box-shadow: 0 0 0 6px rgba(0, 172, 253, .10); }
+  .step-num { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 13px; color: var(--color-meta); }
+  .step-label { font-family: var(--font-heading); font-weight: 700; font-size: 13px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--color-sky-text); }
+  .step-key { padding: 3px 10px; border-radius: var(--radius-pill); background: var(--color-sky-soft); color: #0B4F7A; font-family: var(--font-heading); font-weight: 700; font-size: 12px; }
+  .step-rule { flex: 1; min-width: 24px; height: 1px; background: #EDF0F5; }
+  h2 { font-size: clamp(26px, 2.6vw, 32px); line-height: 1.15; letter-spacing: -0.025em; }
+  .step-body { display: flex; flex-direction: column; gap: 22px; }
+  /* Plain paragraphs written in MDX */
+  .step-body :global(> p) { margin: 0; max-width: 680px; font-size: 18px; line-height: 1.7; color: #2E3555; }
+  .step-body :global(> p strong) { color: var(--color-navy); }
+</style>

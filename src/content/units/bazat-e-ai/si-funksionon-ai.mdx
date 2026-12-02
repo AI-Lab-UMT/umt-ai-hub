@@ -1,0 +1,165 @@
+---
+program: bazat-e-ai
+slug: si-funksionon-ai
+makes: Rregullin tuaj të parë për AI
+headline: AI nuk e kërkon përgjigjen. E parashikon, fjalë pas fjale.
+description: "Njësia 01 e Bazave të AI: AI nuk e kërkon përgjigjen, e parashikon fjalë pas fjale. Pse tingëllon e sigurt edhe kur gabon."
+stepMinutes: [5, 10, 8, 10, 7, 5, 5]
+---
+import Step from '../../../components/unit/Step.astro';
+import Chat from '../../../components/unit/Chat.astro';
+import Callout from '../../../components/unit/Callout.astro';
+import NextWordDemo from '../../../components/unit/NextWordDemo.astro';
+import ThreeAnswers from '../../../components/unit/ThreeAnswers.astro';
+import SearchVsAi from '../../../components/unit/SearchVsAi.astro';
+import Exercise from '../../../components/unit/Exercise.astro';
+import Quiz from '../../../components/unit/Quiz.astro';
+import RuleCard from '../../../components/unit/RuleCard.astro';
+import Risks from '../../../components/unit/Risks.astro';
+
+<Step n={1} title="Një pyetje e thjeshtë, një përgjigje e sigurt.">
+
+Elira ka një pyetje për rregulloren e brendshme të kompanisë. E pyet AI-n dhe përgjigjja vjen menjëherë.
+
+<Chat
+  question="Sipas rregullores sonë të brendshme, sa ditë më parë duhet kërkuar leja vjetore?"
+  answer="Sipas rregullores, leja vjetore duhet kërkuar të paktën 15 ditë para datës së fillimit. Kërkesa dorëzohet me shkrim te përgjegjësi i drejtpërdrejtë."
+  highlight="15 ditë"
+  checkLead="Elira e kontrollon:"
+  check="rregullorja thotë 10 ditë. AI nuk e kishte parë kurrë këtë rregullore."
+/>
+
+Përgjigjja ishte e qartë, e sigurt dhe e gabuar. AI nuk e kishte rregulloren, por nuk tha “nuk e di”. Për të kuptuar pse, duhet parë si e shkruan AI një përgjigje.
+
+</Step>
+
+<Step n={2} title="AI shkruan fjalën që ka më shumë gjasa të vijë.">
+
+Një model AI ka lexuar sasi të mëdha teksti. Prej tyre ka mësuar cila fjalë vjen zakonisht pas cilës. Kur i bëni një pyetje, nuk shkon ta kërkojë përgjigjen diku. E shkruan fjalë pas fjale, duke zgjedhur atë që ka më shumë gjasa të vijë më pas.
+
+<NextWordDemo
+  prefix="Leja vjetore duhet kërkuar të paktën"
+  rounds={[
+    { options: [['15', 34], ['30', 27], ['7', 17], ['dy', 12], ['një', 10]], chosen: '15' },
+    { options: [['ditë', 88], ['javë', 8], ['orë', 4]], chosen: 'ditë' },
+  ]}
+  captions={[
+    'AI sheh tekstin deri këtu dhe duhet të shkruajë fjalën tjetër.',
+    'Për çdo fjalë të mundshme, llogarit sa gjasa ka të vijë. Këto gjasa vijnë nga tekstet që ka lexuar, jo nga rregullorja juaj.',
+    'Zgjedh një nga fjalët më të mundshme. Jo më të vërtetën, por më të mundshmen.',
+    'Pastaj bën të njëjtën gjë për fjalën pasardhëse, deri në fund të përgjigjes. Askund nuk pyet nëse është e vërtetë.',
+  ]}
+/>
+
+<Callout type="kujdes">AI nuk kontrollon nëse fjala është e vërtetë. Kontrollon vetëm nëse tingëllon e mundshme.</Callout>
+
+</Step>
+
+<Step n={3} title="E njëjta pyetje, tri herë.">
+
+Elira e bën të njëjtën pyetje në tri biseda të reja. Shikoni sa ndryshojnë përgjigjet, dhe sa pak ndryshon toni.
+
+<ThreeAnswers
+  answers={[
+    { value: '15 ditë', text: 'Leja vjetore kërkohet të paktën 15 ditë para fillimit, me shkrim te përgjegjësi.' },
+    { value: '30 ditë', text: 'Sipas rregullores, kërkesa bëhet jo më vonë se 30 ditë para datës së lejes.' },
+    { value: '7 ditë', text: 'Punonjësi duhet ta njoftojë përgjegjësin të paktën 7 ditë pune përpara.' },
+  ]}
+  checkLead="Rregullorja thotë 10 ditë."
+  check="Asnjë nga të tria nuk e ka lexuar."
+  caption="Tri përgjigje të ndryshme, i njëjti ton i sigurt. Toni nuk tregon asgjë për saktësinë."
+/>
+
+Kjo është arsyeja pse AI nuk ngjan me një motor kërkimi, edhe kur përdoret njësoj.
+
+<SearchVsAi>
+  Disa mjete AI kërkojnë edhe në internet. Edhe atëherë, përgjigjen e shkruan modeli, prandaj duhet kontrolluar.
+</SearchVsAi>
+
+</Step>
+
+<Step n={4} title="Provojeni me punën tuaj.">
+
+<Exercise
+  minutes={10}
+  mode="Në çift"
+  steps={[
+    { title: 'Pyesni për një fakt nga puna juaj', text: 'Zgjidhni diçka që gjendet vetëm në një dokument të brendshëm, si një afat ose një procedurë.' },
+    { title: 'Bëjeni të njëjtën pyetje në një bisedë të re', text: 'Krahasoni dy përgjigjet. A përputhen? Sa i sigurt është toni?' },
+    { title: 'Kërkojini të rishkruajë një email tuajin', text: 'Një email që e keni shkruar vetë. Vini re sa më e lehtë është kjo detyrë për të.' },
+    { title: 'Shënoni çfarë vutë re', text: 'Ku ju ndihmoi dhe ku duhej ta kontrollonit? Do t’ju duhet në njësinë tjetër.' },
+  ]}
+  warning="Mos përdorni emra ose të dhëna personale të kolegëve dhe klientëve."
+/>
+
+</Step>
+
+<Step n={5} title="Kontrolloni veten.">
+
+Tri situata nga puna. Zgjidhni përgjigjen që do të jepnit ju. Nuk ka notë, vetëm shpjegim.
+
+<Quiz
+  questions={[
+    {
+      q: 'Elira e pyet AI-n për një afat nga rregullorja e kompanisë, por nuk ia jep rregulloren. Çfarë ka më shumë gjasa të ndodhë?',
+      options: [
+        'AI e gjen rregulloren në internet dhe jep afatin e saktë.',
+        'AI shkruan një afat që tingëllon i besueshëm, por mund të jetë i shpikur.',
+        'AI thotë gjithmonë “nuk e di” kur nuk e ka dokumentin.',
+      ],
+      correct: 1,
+      ok: 'AI nuk e ka rregulloren tuaj. Shkruan atë që ka më shumë gjasa të vijë, dhe një afat në ditë tingëllon i mundshëm.',
+      no: 'Rregullorja e brendshme nuk është në internet, dhe AI rrallë thotë “nuk e di”. Shkruan atë që tingëllon e mundshme.',
+    },
+    {
+      q: 'Cila nga këto detyra i përshtatet më mirë AI-t, pa kontroll të veçantë faktesh?',
+      options: [
+        'Të japë numrin e saktë të një neni ligjor.',
+        'Të llogarisë pagat e muajit për ekipin.',
+        'Të rishkruajë më qartë një email që e keni shkruar vetë.',
+      ],
+      correct: 2,
+      ok: 'Faktet janë tuajat, AI vetëm ndryshon formën. Këtu është më i forti.',
+      no: 'Kjo kërkon fakte ose llogari të sakta, aty ku AI gabon më shpesh. Rishkrimi i tekstit tuaj është detyra më e sigurt.',
+    },
+    {
+      q: 'Një përgjigje e AI është shumë e qartë dhe shumë e sigurt. Çfarë tregon kjo për saktësinë e saj?',
+      options: [
+        'Që ka shumë gjasa të jetë e saktë.',
+        'Asgjë. Toni është gjithmonë i sigurt.',
+        'Që AI e ka kontrolluar burimin.',
+      ],
+      correct: 1,
+      ok: 'Toni i sigurt vjen nga mënyra si shkruan AI, jo nga faktet. Saktësinë e tregon vetëm burimi.',
+      no: 'Në demonstrim, tri përgjigje të ndryshme kishin të njëjtin ton të sigurt.',
+    },
+  ]}
+/>
+
+</Step>
+
+<Step n={6} title="Rregulli që merrni me vete.">
+
+<RuleCard
+  eyebrow="Rregulli juaj i parë"
+  rule={'AI për formën.\nBurimi për faktet.'}
+  text="Përdoreni AI-n për të shkruar më qartë, më shkurt ose më mirë atë që e dini vetë. Datat, shifrat dhe rregullat merrini gjithmonë nga burimi."
+  promptLabel="Prompt · Rishkrim i sigurt"
+  prompt={'Rishkruaje këtë email më qartë dhe më shkurt.\nMos shto data, shifra ose fakte që nuk janë në tekstin tim.\n\nTeksti: [ngjitni emailin tuaj]'}
+  placeholder="[ngjitni emailin tuaj]"
+/>
+
+</Step>
+
+<Step n={7} title="Katër vende ku duhet kujdes i veçantë.">
+
+<Risks
+  items={[
+    { title: 'Data dhe afate', text: 'I shpik me siguri të plotë kur nuk i ka në dokument.' },
+    { title: 'Shifra dhe llogari', text: 'Llogarit me fjalë, jo si makinë llogaritëse. Kontrollojini gjithmonë.' },
+    { title: 'Ligje dhe rregullore', text: 'Mund të citojë nene që nuk thonë atë që pretendon.' },
+    { title: 'Ngjarje të fundit', text: 'Nuk di çfarë ka ndodhur pas kohës kur është trajnuar.' },
+  ]}
+/>
+
+</Step>
