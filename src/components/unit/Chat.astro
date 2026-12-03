@@ -4,6 +4,8 @@
  * the question, the AI answer (blue frame) and, optionally, the person's check (gold).
  *   <Chat question="..." answer="..." highlight="15 ditë" checkLead="Elira e kontrollon:" check="..." checkOk={false} />
  * The check appears shortly after the section scrolls into view.
+ * `checkTone="neutral"` is for a check that confirms part of the answer and adds what it
+ * leaves out: a neutral "i" mark instead of ✓ or ✕.
  */
 interface Props {
   question: string;
@@ -14,9 +16,13 @@ interface Props {
   check?: string;
   /** true: the check confirms the answer; false: it shows the answer is wrong. */
   checkOk?: boolean;
+  /** Overrides checkOk: neutral marks a check that is neither a plain yes nor a plain no. */
+  checkTone?: 'ok' | 'wrong' | 'neutral';
 }
 
-const { question, answer, highlight, checkLead, check, checkOk = false } = Astro.props;
+const { question, answer, highlight, checkLead, check, checkOk = false, checkTone } = Astro.props;
+const tone = checkTone ?? (checkOk ? 'ok' : 'wrong');
+const MARK = { ok: '✓', wrong: '✕', neutral: 'i' } as const;
 const parts = highlight && answer.includes(highlight) ? answer.split(highlight) : [answer];
 ---
 <figure class="chat">
@@ -26,8 +32,8 @@ const parts = highlight && answer.includes(highlight) ? answer.split(highlight) 
     <span>{parts.length === 2 ? <>{parts[0]}<mark>{highlight}</mark>{parts[1]}</> : answer}</span>
   </div>
   {check && (
-    <div class:list={['check', 'rv', { ok: checkOk }]} style="transition-delay: .5s">
-      <span class="check-mark" aria-hidden="true">{checkOk ? '✓' : '✕'}</span>
+    <div class:list={['check', 'rv', { ok: tone === 'ok', neutral: tone === 'neutral' }]} style="transition-delay: .5s">
+      <span class="check-mark" aria-hidden="true">{MARK[tone]}</span>
       <span>{checkLead && <b>{checkLead} </b>}{check}</span>
     </div>
   )}
@@ -44,6 +50,7 @@ const parts = highlight && answer.includes(highlight) ? answer.split(highlight) 
   .check b { color: var(--color-navy); }
   .check-mark { flex-shrink: 0; width: 28px; height: 28px; border-radius: var(--radius-pill); display: flex; align-items: center; justify-content: center; background: var(--color-white); border: 2px solid var(--color-brass); color: #9A4A36; font-weight: 800; font-size: 14px; }
   .check.ok .check-mark { color: #2F7A6C; }
+  .check.neutral .check-mark { color: var(--color-navy); font-family: var(--font-heading); }
   @media (max-width: 640px) {
     .chat { padding: 18px; }
     .q, .a, .check { max-width: 100%; }

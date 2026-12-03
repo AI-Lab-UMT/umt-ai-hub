@@ -1,0 +1,26 @@
+---
+/**
+ * A standalone text link inside a unit, on its own line, in the secondary text-link style
+ * (navy text, sky underline) with a trailing arrow. `href` is a site path; it goes through
+ * url(), so MDX does not need to import it.
+ *   <TextLink href="/materiale/bazat-e-ai/rregullorja-shembull/">Hapni rregulloren shembull</TextLink>
+ */
+import { url } from '../../lib/url';
+
+interface Props {
+  href: string;
+}
+
+const { href } = Astro.props;
+---
+<p class="text-link"><a class="link-underline" href={url(href)}><slot /> <span class="arrow" aria-hidden="true">→</span></a></p>
+
+<style>
+  .text-link { margin: 0; }
+  /* 44px tall hit area without moving the line. */
+  a { display: inline-block; padding-block: 10px; margin-block: -10px; }
+  a:focus-visible { outline: 3px solid var(--color-sky); outline-offset: 2px; border-radius: 4px; }
+  .arrow { display: inline-block; transition: transform .25s var(--ease-out); }
+  a:hover .arrow { transform: translateX(4px); }
+  @media (prefers-reduced-motion: reduce) { .arrow { transition: none; } }
+</style>

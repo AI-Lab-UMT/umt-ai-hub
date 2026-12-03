@@ -1,0 +1,169 @@
+---
+/**
+ * Visual: where each sentence of an AI answer comes from. Left, the answer (sky frame);
+ * right, the document (navy, a clean paper page). Each sentence is a button: selecting it
+ * lights its passage in the document and shows the passage's reference next to the
+ * sentence, or, for a sentence with no passage, the `missing` tag, marked like the
+ * "e shtoi AI" fact in AnswerLayers.
+ *   <SourceMatch
+ *     answerTitle="Përgjigjja e AI" documentTitle="Rregullorja"
+ *     sentences={[{ text: '...', passage: 'b' }, { text: '...' }]}
+ *     document={[
+ *       { kind: 'heading', text: 'Neni 12. Leja vjetore' },
+ *       { kind: 'text', text: '...' },
+ *       { kind: 'passage', id: 'b', ref: 'Neni 12, pika 2', text: '...' },
+ *     ]}
+ *     missing="nuk gjendet në dokument" more
+ *   />
+ * The first sentence is selected at start. Tags are always in the text (visually hidden
+ * on the other sentences), after a hidden comma, so screen readers hear the sentence, a
+ * short pause, then its source. Without JavaScript every tag and passage label shows.
+ */
+interface Sentence {
+  text: string;
+  /** id of the matching passage; none when the sentence is not in the document. */
+  passage?: string;
+}
+
+type Block =
+  | { kind: 'heading'; text: string }
+  | { kind: 'text'; text: string }
+  | { kind: 'passage'; id: string; ref: string; text: string };
+
+interface Props {
+  answerTitle: string;
+  documentTitle: string;
+  sentences: Sentence[];
+  document: Block[];
+  /** Tag for a sentence that is not in the document. */
+  missing: string;
+  /** Show a faded "…" after the excerpt (the document goes on). */
+  more?: boolean;
+}
+
+const { answerTitle, documentTitle, sentences, document, missing, more = false } = Astro.props;
+const refs = new Map(document.flatMap((b) => (b.kind === 'passage' ? [[b.id, b.ref] as const] : [])));
+for (const s of sentences) {
+  if (s.passage && !refs.has(s.passage)) throw new Error(`SourceMatch: no passage "${s.passage}"`);
+}
+---
+<figure class="sm" data-sm>
+  <div class="sm-answer">
+    <span class="sm-title ai">{answerTitle}</span>
+    <p class="sm-text">
+      {sentences.map((s, i) => (
+        <>
+          {i > 0 && ' '}
+          <button type="button" class:list={['sm-sentence', { added: !s.passage }]} aria-pressed="false" data-sm-sentence={s.passage ?? ''}>
+            <span class="sm-sentence-text">{s.text}</span>
+            <span class="sm-tag">
+              <span class="visually-hidden">, </span>
+              <span class="sm-tag-mark" aria-hidden="true">{s.passage ? '✓' : '!'}</span>
+              <span>{s.passage ? refs.get(s.passage) : missing}</span>
+            </span>
+          </button>
+        </>
+      ))}
+    </p>
+  </div>
+
+  <div class="sm-doc">
+    <span class="sm-title doc">{documentTitle}</span>
+    <div class="paper">
+      {document.map((b) =>
+        b.kind === 'heading' ? (
+          <p class="doc-heading">{b.text}</p>
+        ) : b.kind === 'text' ? (
+          <p class="doc-text">{b.text}</p>
+        ) : (
+          <p class="passage" data-sm-passage={b.id}>
+            <span class="passage-ref">{b.ref}</span>
+            <span class="passage-text">{b.text}</span>
+          </p>
+        ),
+      )}
+      {more && <p class="doc-more" aria-hidden="true">…</p>}
+    </div>
+  </div>
+</figure>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-sm]').forEach((root) => {
+    const sentences = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-sm-sentence]'));
+    const passages = Array.from(root.querySelectorAll<HTMLElement>('[data-sm-passage]'));
+    const select = (btn: HTMLButtonElement) => {
+      sentences.forEach((s) => s.setAttribute('aria-pressed', String(s === btn)));
+      passages.forEach((p) => p.classList.toggle('lit', p.dataset.smPassage === btn.dataset.smSentence));
+    };
+    sentences.forEach((s) => s.addEventListener('click', () => select(s)));
+    root.classList.add('ready');
+    select(sentences[0]);
+  });
+</script>
+
+<style>
+  .sm { margin: 0; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 18px; align-items: start; padding: 24px; border-radius: 24px; background: var(--color-surface-pale); }
+  .sm-title { display: block; margin-bottom: 12px; font-family: var(--font-heading); font-weight: 700; font-size: 11.5px; letter-spacing: 0.12em; text-transform: uppercase; }
+  .sm-title.ai { color: var(--color-sky-text); }
+
+  /* The answer: AI output, white card with a sky frame. */
+  .sm-answer { padding: 20px; border-radius: 18px; background: var(--color-white); border: 1.5px solid var(--color-sky); }
+  /* Each sentence is a row button; the selected one gets the sky tint of the highlight in Chat. */
+  .sm-text { margin: 0; display: flex; flex-direction: column; gap: 8px; font-size: 17px; line-height: 1.65; color: #2E3555; }
+  .sm-sentence {
+    display: block;
+    width: 100%;
+    margin: 0;
+    padding: 10px 12px;
+    border: 1.5px solid transparent;
+    border-radius: 12px;
+    background: transparent;
+    font: inherit;
+    line-height: inherit;
+    color: inherit;
+    text-align: left;
+    transition: background .25s, border-color .25s;
+  }
+  .ready .sm-sentence { cursor: pointer; border-color: var(--color-border); }
+  .ready .sm-sentence:hover { background: #EEF7FC; }
+  .ready .sm-sentence[aria-pressed='true'] { background: var(--color-sky-soft); border-color: var(--color-sky); color: var(--color-navy); }
+  .sm-sentence:focus-visible { outline: 3px solid var(--color-sky); outline-offset: 2px; }
+
+  /* The source tag: a reference (navy, the document) or "not in the document" (as in AnswerLayers). */
+  .sm-tag { display: inline-flex; align-items: center; gap: 5px; margin: 0 2px 0 4px; padding: 1px 8px 1px 3px; border-radius: var(--radius-pill); vertical-align: 1px; font-family: var(--font-heading); font-weight: 700; font-size: 12.5px; line-height: 1.6; white-space: nowrap; background: #EEF0F6; border: 1.5px solid var(--color-navy); color: var(--color-navy); }
+  .sm-tag-mark { color: #2F7A6C; width: 18px; height: 18px; border-radius: var(--radius-pill); display: inline-flex; align-items: center; justify-content: center; background: var(--color-white); border: 1.5px solid var(--color-navy); font-size: 11px; font-weight: 800; }
+  .added .sm-tag { background: var(--color-sky-soft); border-color: var(--color-sky); color: #0B4F7A; }
+  .added .sm-tag-mark { color: #9A4A36; border-color: var(--color-sky); }
+  /* With JavaScript only the selected sentence shows its tag; the others keep it for screen readers. */
+  .ready .sm-sentence[aria-pressed='false'] .sm-tag { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; border: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .ready .sm-sentence[aria-pressed='true'] .sm-tag { animation: sm-tag-in .35s var(--ease-out); }
+  @keyframes sm-tag-in { from { opacity: 0; transform: translateY(3px); } }
+
+  /* The document: a clean paper page in the source colour (navy). */
+  .sm-doc { padding: 20px; border-radius: 18px; background: var(--color-navy); }
+  .sm-title.doc { color: var(--color-white); }
+  .paper { display: flex; flex-direction: column; gap: 10px; padding: 22px 22px 18px; border-radius: 10px; background: var(--color-white); box-shadow: 0 1px 2px rgba(11, 17, 60, .2); }
+  .paper p { margin: 0; }
+  .paper .doc-heading { margin-top: 6px; font-family: var(--font-heading); font-weight: 800; font-size: 15px; color: var(--color-navy); }
+  .paper .doc-heading:first-child { margin-top: 0; }
+  .doc-text, .passage-text { font-size: 14.5px; line-height: 1.6; color: var(--color-text); }
+  .paper .passage { display: flex; flex-direction: column; gap: 6px; margin-inline: -10px; padding: 8px 10px; border-radius: 8px; transition: background .3s, box-shadow .3s; }
+  .passage-ref { align-self: flex-start; padding: 1px 9px; border-radius: var(--radius-pill); background: #EEF0F6; color: var(--color-navy); font-family: var(--font-heading); font-weight: 700; font-size: 12px; }
+  .ready .passage-ref { background: var(--color-surface-pale); color: var(--color-meta); transition: background .3s, color .3s; }
+  .ready .passage:global(.lit) { background: #EEF0F6; box-shadow: inset 3px 0 0 var(--color-navy); }
+  .ready .passage:global(.lit) .passage-ref { background: var(--color-navy); color: var(--color-white); }
+  .ready .passage:global(.lit) .passage-text { color: var(--color-navy); }
+  .doc-more { font-size: 18px; line-height: 1; letter-spacing: 0.1em; color: #B8C2D3; }
+
+  @media (max-width: 760px) {
+    .sm { grid-template-columns: minmax(0, 1fr); padding: 16px; }
+    .sm-answer, .sm-doc { padding: 16px; }
+    .paper { padding: 18px 16px 14px; }
+    .sm-text { font-size: 16.5px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .sm-sentence, .passage { transition: none; }
+    .ready .passage-ref { transition: none; }
+    .ready .sm-sentence[aria-pressed='true'] .sm-tag { animation: none; }
+  }
+</style>

@@ -7,11 +7,11 @@ Reference unit: `src/content/units/bazat-e-ai/si-funksionon-ai.mdx`.
 | # | Step (on the site) | What it does | Usual components |
 |---|---|---|---|
 | 1 | Pse ka rëndësi | A real situation from the running example where the misconception causes a problem | `Chat` (question, AI answer, the person's check) |
-| 2 | Ideja kryesore | The one big idea, shown visually | an interactive visual (for example `NextWordDemo`, `AnswerLayers` or `PromptLayers`), `Callout` |
-| 3 | Demonstrim | The idea at work, with the expected result | `ThreeAnswers`, `SearchVsAi`, `TaskSorter`, `ContextBox`, `Conversation` or a new visual |
+| 2 | Ideja kryesore | The one big idea, shown visually | an interactive visual (for example `NextWordDemo`, `AnswerLayers`, `PromptLayers` or `SourceMatch`), `Callout` |
+| 3 | Demonstrim | The idea at work, with the expected result | `ThreeAnswers`, `SearchVsAi`, `TaskSorter`, `ContextBox`, `Conversation`, `QuoteCheck` or a new visual |
 | 4 | Ushtrim | Hands-on work with the participant's own tasks | `Exercise` (minutes, mode, 3 to 5 steps, data warning), optionally a tool such as `TaskMap` or `PromptBuilder` |
 | 5 | Kontrolloni | Two or three workplace questions with explanations (two from unit 03 on), at least one about checking AI output; the key step of the method | `Quiz` |
-| 6 | Si ta përdorni në punën tuaj | The rule of the unit and a model the participant keeps | `RuleCard` (rule and a copyable prompt), optionally `PromptLibrary` under a `###` sub-heading |
+| 6 | Si ta përdorni në punën tuaj | The rule of the unit and a model the participant keeps | `RuleCard` (rule and a copyable prompt), optionally `PromptLibrary` under a `###` sub-heading; from unit 04 on, a `Callout type="puna"` ("Në punën tuaj") with one or two other workplaces |
 | 7 | Ku gabon | Where AI fails for this topic and what to avoid | `Risks` |
 
 Interactive components and what they show:
@@ -28,6 +28,13 @@ Interactive components and what they show:
 - `Conversation`: a conversation of several turns, shown one at a time (unit 03).
 - `PromptBuilder`: the participant builds a prompt from four parts and copies it (unit 03).
 - `PromptLibrary`: ready-made prompts to copy (unit 03).
+- `SourceMatch`: each sentence of an AI answer matched to its passage in a document, or
+  marked as not in the document (unit 04).
+- `QuoteCheck`: the three steps for checking a quote, with a document snippet (unit 04).
+- `TextLink`: a standalone link to another page, for example a sample document (unit 04).
+
+Exercises that need a document use an invented sample document page
+(`src/data/sample-documents.ts`), never a real internal document.
 
 ## Before writing a unit
 Write a one-page outline and get it approved by the curriculum lead:

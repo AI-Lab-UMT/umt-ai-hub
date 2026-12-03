@@ -2,13 +2,14 @@
 /**
  * Short highlighted note inside a unit.
  *   kujdes: a common trap (amber)   ide: a useful tip (sky)   shenim: background info (grey)
+ *   puna: the idea applied in other workplaces (white, navy bar), in step 6 from unit 04 on
  */
 interface Props {
-  type?: 'kujdes' | 'ide' | 'shenim';
+  type?: 'kujdes' | 'ide' | 'shenim' | 'puna';
 }
 
 const { type = 'kujdes' } = Astro.props;
-const LABEL = { kujdes: 'Kujdes', ide: 'Ide', shenim: 'Shënim' } as const;
+const LABEL = { kujdes: 'Kujdes', ide: 'Ide', shenim: 'Shënim', puna: 'Në punën tuaj' } as const;
 ---
 <aside class:list={['callout', type]}>
   <span class="label">{LABEL[type]}</span>
@@ -29,4 +30,11 @@ const LABEL = { kujdes: 'Kujdes', ide: 'Ide', shenim: 'Shënim' } as const;
   .shenim { background: var(--color-surface-pale); border-color: #B8C2D3; }
   .shenim .label { color: var(--color-label); }
   .shenim .text { color: var(--color-text); }
+  .puna { background: var(--color-white); border: 1px solid var(--color-border); border-left: 4px solid var(--color-navy); }
+  .puna .label { color: var(--color-navy); }
+  .puna .text { color: var(--color-text); }
+  @media (max-width: 640px) {
+    /* The longer label sits above the text on phones. */
+    .puna { flex-direction: column; gap: 6px; }
+  }
 </style>
