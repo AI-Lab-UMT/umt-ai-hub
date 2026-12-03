@@ -56,6 +56,7 @@ Update this file at the end of every work session: move finished tasks, add new 
 - [x] Language pass on all public pages
 - [x] Materials MVP: `/materiale/`, Bazat e AI overview, unit 01 with three visuals,
       exercise, quiz, rule card and per-browser progress
+- [x] "Materialet" in the main menu, the phone menu and the footer (2026-12-03)
 
 ## Open questions
 - Subdomain approval and DNS records from UMT IT (`ai.umt.edu.al`)
