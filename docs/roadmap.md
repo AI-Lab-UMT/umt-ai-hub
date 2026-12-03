@@ -34,13 +34,14 @@ Update this file at the end of every work session: move finished tasks, add new 
 
 ## Current status
 - **Date:** 2026-12-03
-- **Phase:** 1 complete; phase 2 in progress (Bazat e AI overview, units 01 and 02)
+- **Phase:** 1 complete; phase 2 in progress (Bazat e AI overview, units 01 to 03)
 - **Live:** https://ai-lab-umt.github.io/umt-ai-hub/
 
 ## Next tasks (phase 2)
 - [ ] Language pass on unit 01 (numbered line list, options, curriculum lead chooses)
 - [ ] Language pass on unit 02
-- [ ] Write units 03 to 06, one at a time, each with its own outline first
+- [ ] Language pass on unit 03
+- [ ] Write units 04 to 06, one at a time, each with its own outline first
 - [ ] Stage reviews: a short quiz at the end of Kuptoni, Përdorni and Kontrolloni, drawing on
       questions from all units of the stage.
 - [ ] Final task page ("Detyra përfundimtare")
@@ -65,6 +66,9 @@ Update this file at the end of every work session: move finished tasks, add new 
       (2026-12-03)
 - [x] Bazat e AI unit 02 "Ku ndihmon, ku gabon" from the approved outline, with three new
       components: AnswerLayers, TaskSorter, TaskMap (2026-12-03)
+- [x] Bazat e AI unit 03 "Prompt-i i mirë" from the approved outline, with five new
+      components: PromptLayers, ContextBox, Conversation, PromptLibrary, PromptBuilder
+      (2026-12-03)
 
 ## Open questions
 - Subdomain approval and DNS records from UMT IT (`ai.umt.edu.al`)
