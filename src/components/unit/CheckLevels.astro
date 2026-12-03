@@ -1,0 +1,55 @@
+---
+/**
+ * Static diagram: how deep to check, in levels that grow in weight from light to strong
+ * (pale, brass, navy) with a small bar meter. Side by side on wide screens, stacked on
+ * phones; they appear in turn when the step scrolls into view.
+ *   <CheckLevels levels={[{ title: 'Gabimi kushton pak', examples: '...', action: '...' }, ...]} />
+ * Built for three levels; the same levels feed ChecklistCard.
+ */
+interface Props {
+  levels: { title: string; examples: string; action: string }[];
+}
+
+const { levels } = Astro.props;
+const TONES = ['light', 'mid', 'strong'] as const;
+---
+<ol class="cl">
+  {levels.map((l, i) => (
+    <li class:list={['cl-level', 'rv', TONES[Math.min(i, TONES.length - 1)]]} style={`transition-delay: ${0.1 + i * 0.18}s`}>
+      <span class="cl-meter" aria-hidden="true">
+        {levels.map((_, j) => <span class:list={{ on: j <= i }}></span>)}
+      </span>
+      <b class="cl-title">{l.title}</b>
+      <span class="cl-examples">{l.examples}</span>
+      <span class="cl-action">{l.action}</span>
+    </li>
+  ))}
+</ol>
+
+<style>
+  .cl { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; align-items: stretch; }
+  .cl-level { display: flex; flex-direction: column; gap: 10px; padding: 20px; border-radius: 18px; }
+  .cl-meter { display: flex; align-items: flex-end; gap: 4px; height: 22px; margin-bottom: 4px; }
+  .cl-meter span { width: 8px; border-radius: 3px; background: var(--meter-off); }
+  .cl-meter span:nth-child(1) { height: 10px; }
+  .cl-meter span:nth-child(2) { height: 16px; }
+  .cl-meter span:nth-child(3) { height: 22px; }
+  .cl-meter span.on { background: var(--meter-on); }
+  .cl-title { font-family: var(--font-heading); font-size: 18px; line-height: 1.25; letter-spacing: -0.01em; }
+  .cl-examples { font-size: 14.5px; line-height: 1.55; }
+  .cl-action { margin-top: auto; padding-top: 12px; border-top: 1px solid var(--rule); font-family: var(--font-heading); font-weight: 700; font-size: 15px; line-height: 1.4; }
+
+  /* Light: a quick read is enough. */
+  .light { --meter-on: #A3AAC4; --meter-off: var(--color-border-strong); --rule: var(--color-border); background: var(--color-surface-pale); border: 1px solid var(--color-border); color: var(--color-text-secondary); }
+  .light .cl-title, .light .cl-action { color: var(--color-navy); }
+  /* Middle: the full routine, the person's check (brass). */
+  .mid { --meter-on: var(--color-brass); --meter-off: #E6D3A1; --rule: #F3EBD8; background: #FFFDF7; border: 1.5px solid var(--color-brass); color: #4A4535; }
+  .mid .cl-title, .mid .cl-action { color: var(--color-navy); }
+  /* Strong: the full routine, the official source and a second pair of eyes (navy). */
+  .strong { --meter-on: var(--color-brass); --meter-off: var(--color-navy-line); --rule: var(--color-navy-line); background: var(--color-navy); border: 1.5px solid var(--color-navy); color: var(--color-on-navy); box-shadow: var(--shadow-card); }
+  .strong .cl-title, .strong .cl-action { color: var(--color-white); }
+
+  @media (max-width: 760px) {
+    .cl { grid-template-columns: minmax(0, 1fr); }
+  }
+</style>

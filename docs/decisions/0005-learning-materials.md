@@ -18,7 +18,8 @@ without accounts. Starlight's layout could only reach this through many componen
 - Units are built only from shared components in `src/components/unit/`: `Step`, `Chat`,
   `Callout`, `TextLink`, `NextWordDemo`, `ThreeAnswers`, `SearchVsAi`, `AnswerLayers`,
   `TaskSorter`, `PromptLayers`, `ContextBox`, `Conversation`, `SourceMatch`, `QuoteCheck`,
-  `Exercise`, `TaskMap`, `PromptBuilder`, `Quiz`, `RuleCard`, `PromptLibrary`, `Risks`. New visuals become new components,
+  `CheckRoutine`, `CheckLevels`, `ErrorHunt`, `Exercise`, `TaskMap`, `PromptBuilder`, `Quiz`,
+  `RuleCard`, `ChecklistCard`, `PromptLibrary`, `Risks`. New visuals become new components,
   reviewed through the approved written outline of the unit; the design canvas is used for a
   new kind of page or a large new pattern.
 - Visuals are SVG and HTML drawn in code, with prepared example data. No AI model runs in the

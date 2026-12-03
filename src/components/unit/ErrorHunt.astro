@@ -1,0 +1,304 @@
+---
+/**
+ * Exercise visual: find the errors in an AI text by comparing it with the source notes.
+ * Two panels: the text (sky, AI output) and the notes (navy, the source); on phones the
+ * notes come first. Each sentence is a toggle button (aria-pressed) to mark it as suspect.
+ * A sentence can start as already found (`found`, brass tag), not clickable.
+ * "Shikoni gabimet" reveals every sentence:
+ *   error marked      "E gjetët."            + type + why
+ *   error not marked  "Ju shpëtoi."          + type + why
+ *   correct, marked   "Kjo ishte e saktë."   + (whyMarked ?? why)
+ *   correct           why, quietly
+ * and lights the notes line behind each error; the sentence in focus (or under the pointer)
+ * lights its own line more strongly. The summary counts the errors found, without the
+ * ones that started as found. "Provoni sërish" resets.
+ *   <ErrorHunt
+ *     reportTitle="Raporti" notesTitle="Shënimet e Elirës · Tetor"
+ *     notes={[{ id: 'n1', text: '...' }, ...]}
+ *     sentences={[{ id: 'r1', text: '...', error: 'Shifër e gabuar', note: 'n1', why: '...' },
+ *                 { id: 'r4', ..., found: 'E gjeti drejtoresha' }, { id: 'r2', ..., whyMarked: '...' }]}
+ *   />
+ * Without JavaScript every sentence is shown revealed (type and explanation), with no buttons.
+ * Screen readers: the state is in aria-pressed; after the reveal each sentence is described
+ * by its result, and the summary is read from a live region.
+ */
+interface Note {
+  id: string;
+  text: string;
+}
+
+interface Sentence {
+  id: string;
+  text: string;
+  /** Type of error; none when the sentence is correct. */
+  error?: string;
+  /** id of the matching notes line, if there is one. */
+  note?: string;
+  why: string;
+  /** For a correct sentence the person marked, when it should read differently from `why`. */
+  whyMarked?: string;
+  /** The sentence starts as found, with this tag (for example "E gjeti drejtoresha"). */
+  found?: string;
+}
+
+interface Props {
+  reportTitle: string;
+  notesTitle: string;
+  notes: Note[];
+  sentences: Sentence[];
+}
+
+const { reportTitle, notesTitle, notes, sentences } = Astro.props;
+const noteIds = new Set(notes.map((n) => n.id));
+for (const s of sentences) {
+  if (s.note && !noteIds.has(s.note)) throw new Error(`ErrorHunt: no notes line "${s.note}"`);
+}
+const errorNotes = new Set(sentences.filter((s) => s.error && s.note).map((s) => s.note));
+const toFind = sentences.filter((s) => s.error && !s.found).length;
+---
+<div class="eh" data-eh data-total={toFind}>
+  <div class="eh-panels">
+    <div class="eh-report">
+      <span class="eh-title ai">{reportTitle}</span>
+      <ol class="eh-list">
+        {sentences.map((s) => (
+          <li
+            class:list={['row', s.error ? 'is-error' : 'is-correct', { found: s.found }]}
+            data-row={s.id}
+            data-note={s.note ?? ''}
+            data-error={s.error ? 'true' : 'false'}
+            data-why={s.why}
+            data-why-marked={s.whyMarked ?? s.why}
+          >
+            <span class="row-main" data-row-main>
+              <span class="tick" aria-hidden="true">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5L10 17L19 7.5" /></svg>
+              </span>
+              <span class="row-text" data-row-text>{s.text}</span>
+              {s.found && <span class="found-tag">{s.found}</span>}
+            </span>
+            <p class="result" id={`eh-${s.id}`} data-result>
+              <b class="lead" data-lead></b>
+              {s.error && <span class="type"><span class="type-mark" aria-hidden="true">!</span>{s.error}</span>}
+              <span class="why" data-why>{s.why}</span>
+            </p>
+          </li>
+        ))}
+      </ol>
+    </div>
+
+    <div class="eh-notes">
+      <span class="eh-title doc">{notesTitle}</span>
+      <ul class="notes">
+        {notes.map((n) => (
+          <li class:list={['note', { lit: errorNotes.has(n.id) }]} data-note-line={n.id}>{n.text}</li>
+        ))}
+      </ul>
+    </div>
+  </div>
+
+  <div class="eh-foot" data-foot hidden>
+    <button type="button" class="btn primary" data-reveal-btn>Shikoni gabimet</button>
+    <p class="summary" data-summary aria-live="polite" tabindex="-1"></p>
+    <button type="button" class="btn" data-reset hidden>Provoni sërish</button>
+  </div>
+</div>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-eh]').forEach((root) => {
+    const total = Number(root.dataset.total);
+    const rows = Array.from(root.querySelectorAll<HTMLElement>('[data-row]'));
+    const lines = Array.from(root.querySelectorAll<HTMLElement>('[data-note-line]'));
+    const foot = root.querySelector<HTMLElement>('[data-foot]')!;
+    const revealBtn = root.querySelector<HTMLButtonElement>('[data-reveal-btn]')!;
+    const resetBtn = root.querySelector<HTMLButtonElement>('[data-reset]')!;
+    const summary = root.querySelector<HTMLElement>('[data-summary]')!;
+    let revealed = false;
+
+    // With JavaScript: each sentence that can be marked becomes a toggle button.
+    const buttons = new Map<HTMLElement, HTMLButtonElement>();
+    rows.forEach((row) => {
+      if (row.classList.contains('found')) return;
+      const main = row.querySelector<HTMLElement>('[data-row-main]')!;
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = main.className;
+      btn.setAttribute('aria-pressed', 'false');
+      btn.append(...Array.from(main.childNodes));
+      // Keep Astro's scoping attribute so the component styles still apply.
+      Array.from(main.attributes).forEach((a) => a.name.startsWith('data-astro-cid') && btn.setAttribute(a.name, a.value));
+      main.replaceWith(btn);
+      buttons.set(row, btn);
+      btn.addEventListener('click', () => {
+        if (revealed) return light(row);
+        btn.setAttribute('aria-pressed', String(btn.getAttribute('aria-pressed') !== 'true'));
+      });
+      btn.addEventListener('focus', () => revealed && light(row));
+    });
+    rows.forEach((row) => row.addEventListener('pointerenter', () => revealed && light(row)));
+
+    const light = (row: HTMLElement | null) =>
+      lines.forEach((l) => l.classList.toggle('current', !!row && l.dataset.noteLine === row.dataset.note));
+
+    const reset = () => {
+      revealed = false;
+      root.classList.remove('revealed');
+      rows.forEach((row) => {
+        row.classList.remove('hit', 'miss', 'false-alarm', 'quiet');
+        const btn = buttons.get(row);
+        if (btn) {
+          btn.setAttribute('aria-pressed', 'false');
+          btn.removeAttribute('aria-describedby');
+          btn.removeAttribute('aria-disabled');
+        }
+      });
+      lines.forEach((l) => l.classList.remove('lit', 'current'));
+      summary.textContent = '';
+      revealBtn.hidden = false;
+      resetBtn.hidden = true;
+    };
+
+    const reveal = () => {
+      revealed = true;
+      root.classList.add('revealed');
+      let found = 0;
+      rows.forEach((row) => {
+        const btn = buttons.get(row);
+        const marked = btn?.getAttribute('aria-pressed') === 'true';
+        const isError = row.dataset.error === 'true';
+        const lead = row.querySelector<HTMLElement>('[data-lead]')!;
+        const why = row.querySelector<HTMLElement>('[data-why]')!;
+        if (isError && btn) {
+          if (marked) found++;
+          row.classList.add(marked ? 'hit' : 'miss');
+          lead.textContent = marked ? 'E gjetët.' : 'Ju shpëtoi.';
+        } else if (!isError && marked) {
+          row.classList.add('false-alarm');
+          lead.textContent = 'Kjo ishte e saktë.';
+          why.textContent = row.dataset.whyMarked!;
+        } else {
+          if (!isError) row.classList.add('quiet');
+          lead.textContent = '';
+        }
+        if (!marked) why.textContent = row.dataset.why!;
+        if (btn) {
+          btn.setAttribute('aria-describedby', row.querySelector('[data-result]')!.id);
+          btn.setAttribute('aria-disabled', 'true');
+        }
+      });
+      lines.forEach((l) =>
+        l.classList.toggle('lit', rows.some((r) => r.dataset.error === 'true' && r.dataset.note === l.dataset.noteLine)),
+      );
+      summary.textContent = `Gjetët ${found} nga ${total} gabimet.`;
+      revealBtn.hidden = true;
+      resetBtn.hidden = false;
+      resetBtn.focus();
+    };
+
+    revealBtn.addEventListener('click', reveal);
+    resetBtn.addEventListener('click', () => {
+      reset();
+      buttons.values().next().value?.focus();
+    });
+
+    foot.hidden = false;
+    root.classList.add('ready');
+    reset();
+  });
+</script>
+
+<style>
+  .eh { display: flex; flex-direction: column; gap: 16px; padding: 24px; border-radius: 24px; background: var(--color-surface-pale); }
+  .eh-panels { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); gap: 16px; align-items: start; }
+  .eh-title { display: block; margin-bottom: 12px; font-family: var(--font-heading); font-weight: 700; font-size: 11.5px; letter-spacing: 0.12em; text-transform: uppercase; }
+  .eh-title.ai { color: var(--color-sky-text); }
+  .eh-title.doc { color: var(--color-white); }
+
+  /* The report: AI output, white card with a sky frame. */
+  .eh-report { padding: 18px; border-radius: 18px; background: var(--color-white); border: 1.5px solid var(--color-sky); }
+  .eh-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+  .row { display: flex; flex-direction: column; gap: 0; border-radius: 12px; }
+  .row-main {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    width: 100%;
+    margin: 0;
+    padding: 10px 12px;
+    border: 1.5px solid transparent;
+    border-radius: 12px;
+    background: transparent;
+    font: inherit;
+    font-size: 16px;
+    line-height: 1.55;
+    color: #2E3555;
+    text-align: left;
+    transition: background .2s, border-color .2s;
+  }
+  .tick { display: none; }
+  .found-tag { flex-shrink: 0; align-self: center; padding: 1px 9px; border-radius: var(--radius-pill); background: #FFFDF7; border: 1.5px solid var(--color-brass); color: #4A4535; font-family: var(--font-heading); font-weight: 700; font-size: 12px; white-space: nowrap; }
+  .found .row-main { flex-wrap: wrap; }
+
+  /* States: without JavaScript the rows are shown revealed. With JavaScript (.ready) the
+     results stay hidden until "Shikoni gabimet" (.revealed). */
+  .ready:not(.revealed) .result { display: none; }
+
+  /* Before the reveal: calm row buttons with an empty square; a marked row turns brass. */
+  .ready button.row-main { cursor: pointer; border-color: var(--color-border); }
+  .ready button.row-main:hover { background: #FAFBFD; }
+  .ready button.row-main:focus-visible { outline: 3px solid var(--color-sky); outline-offset: 2px; }
+  .ready button.row-main .tick { flex-shrink: 0; display: flex; align-items: center; justify-content: center; width: 22px; height: 22px; margin-top: 2px; border-radius: 6px; border: 1.5px solid #C7D0DD; background: var(--color-white); color: transparent; transition: background .2s, border-color .2s, color .2s; }
+  .ready button.row-main[aria-pressed='true'] { background: #FFFDF7; border-color: var(--color-brass); }
+  .ready button.row-main[aria-pressed='true'] .tick { background: var(--color-brass); border-color: var(--color-brass); color: var(--color-navy); }
+
+  /* Errors look like "e shtoi AI": the found one from the start, the others once revealed. */
+  .found .row-main,
+  .eh:not(.ready) .is-error .row-main,
+  .revealed .is-error .row-main { background: var(--color-sky-soft); border-color: var(--color-sky); }
+  .revealed .false-alarm .row-main { background: #FFFDF7; border-color: var(--color-brass); }
+  .revealed .quiet .row-main { border-color: #EDF0F5; }
+
+  /* The result under a sentence. */
+  .result { margin: 0; padding: 6px 12px 8px; font-size: 14.5px; line-height: 1.55; color: var(--color-text-secondary); }
+  .is-correct .result { color: var(--color-meta); }
+  .lead { margin-right: 6px; font-family: var(--font-heading); }
+  .lead:empty { display: none; }
+  .hit .lead { color: #2F7A6C; }
+  .miss .lead { color: #9A4A36; }
+  .false-alarm .lead { color: var(--color-navy); }
+  .revealed .false-alarm .result { color: var(--color-text-secondary); }
+  .type { display: inline-flex; align-items: center; gap: 5px; margin-right: 6px; padding: 1px 8px 1px 3px; border-radius: var(--radius-pill); vertical-align: 1px; background: var(--color-sky-soft); border: 1.5px solid var(--color-sky); color: #0B4F7A; font-family: var(--font-heading); font-weight: 700; font-size: 12.5px; line-height: 1.6; white-space: nowrap; }
+  .type-mark { width: 18px; height: 18px; border-radius: var(--radius-pill); display: inline-flex; align-items: center; justify-content: center; background: var(--color-white); border: 1.5px solid var(--color-sky); color: #9A4A36; font-size: 11px; font-weight: 800; }
+  .revealed .result { animation: eh-in .45s var(--ease-out) both; }
+  @keyframes eh-in { from { opacity: 0; transform: translateY(-3px); } }
+
+  /* The notes: the source (navy frame around a white card). */
+  .eh-notes { position: sticky; top: 24px; padding: 18px; border-radius: 18px; background: var(--color-navy); }
+  .notes { list-style: none; margin: 0; padding: 14px 16px; display: flex; flex-direction: column; gap: 4px; border-radius: 10px; background: var(--color-white); }
+  .note { margin-inline: -8px; padding: 8px; border-radius: 8px; font-size: 14.5px; line-height: 1.5; color: var(--color-text); transition: background .3s, box-shadow .3s, color .3s; }
+  .note + .note { border-top: 1px dashed #EDF0F5; }
+  .note:global(.lit) { background: #EEF0F6; box-shadow: inset 3px 0 0 var(--color-navy); color: var(--color-navy); }
+  .note:global(.current) { background: var(--color-navy); box-shadow: none; color: var(--color-white); }
+
+  .eh-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; }
+  .eh-foot[hidden] { display: none; }
+  .btn { cursor: pointer; min-height: 44px; padding: 10px 18px; border-radius: 12px; border: 1.5px solid var(--color-border); background: var(--color-white); color: var(--color-navy); font-family: var(--font-heading); font-weight: 700; font-size: 15px; transition: background .2s; }
+  .btn.primary { border-color: var(--color-navy); background: var(--color-navy); color: var(--color-white); }
+  .btn[hidden] { display: none; }
+  .btn:focus-visible { outline: 3px solid var(--color-sky); outline-offset: 2px; }
+  .summary { margin: 0; font-family: var(--font-heading); font-weight: 800; font-size: 18px; color: var(--color-navy); }
+  .summary:empty { display: none; }
+  .summary:focus { outline: none; }
+
+  @media (max-width: 760px) {
+    .eh { padding: 16px; }
+    .eh-panels { grid-template-columns: minmax(0, 1fr); }
+    .eh-notes { order: -1; position: static; padding: 14px; }
+    .eh-report { padding: 12px; }
+    .row-main { padding: 10px; font-size: 15.5px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .row-main, .tick, .note, .btn { transition: none; }
+    .revealed .result { animation: none; }
+  }
+</style>

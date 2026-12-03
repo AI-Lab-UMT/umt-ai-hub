@@ -148,7 +148,8 @@ Emblems are line drawings built from the thick U-bars of the UMT logo
 12. **Learning materials:** materials header (logo, "Materialet" pill, links); overview with a
     progress card, unit map by stage, visual-language legend; unit page with a stage-grouped
     sidebar, unit header with the big idea in a white card, seven step sections, and a right
-    rail that lights the step being read. Unit components live in `src/components/unit/`.
+    rail that lights the step being read. The key unit (`key: true` in `materials.ts`) carries
+    the "Hapi më i rëndësishëm" pill (white, sky border) next to its eyebrow. Unit components live in `src/components/unit/`.
     Interactive visuals take their content as props, work without JavaScript and follow the
     four signs:
     - `AnswerLayers`: an AI answer (white card, sky border) with a "Forma | Faktet" switch
@@ -192,6 +193,26 @@ Emblems are line drawings built from the thick U-bars of the UMT logo
       from unit 04 on.
     - `TextLink`: a standalone link on its own line in the text-link style, with a trailing
       arrow and a 44px hit area.
+    - `CheckRoutine`: the check routine as numbered white cards on the pale panel, brass
+      number circles joined by a brass line that draws once on reveal; four in a row on wide
+      screens, two by two on tablets, stacked on phones (line running down).
+    - `CheckLevels`: three levels side by side (stacked on phones) that grow in weight: pale
+      card, brass-bordered #FFFDF7 card, navy card; a small three-bar meter fills with the
+      level. Title, examples, and the action under a thin rule.
+    - `ErrorHunt`: the AI text (sky frame) and the source notes (navy frame around a white
+      card; first on phones, sticky beside the text on wide screens). Sentences are row
+      buttons with an empty square; marking one turns it brass. A pre-found sentence shows
+      the "e shtoi AI" tint with a brass tag. After "Shikoni gabimet": errors get the
+      "e shtoi AI" tint and a type pill (! on sky-soft), with "E gjetët." in #2F7A6C or
+      "Ju shpëtoi." in #9A4A36; a correct sentence that was marked stays brass with
+      "Kjo ishte e saktë."; the other correct ones get a quiet meta line. The notes line
+      behind each error is lit (#EEF0F6, navy bar); the sentence in focus lights its line in
+      navy. Summary and "Provoni sërish" below. Without JavaScript: revealed, no buttons.
+    - `ChecklistCard`: a light card (white, standard border, 4px brass top line, small brass
+      U mark): title, the routine with empty tick squares and brass numbers, a #FFFDF7
+      "Sa thellë kontrolloni" box with the level meters, and a small footer. "Printojeni"
+      prints only the card (black and white, about half an A4 page); "Kopjoni" copies it as
+      plain text. Buttons hidden without JavaScript.
     - `RuleCard` takes `highlightBrackets` to highlight every [ ... ] in a template prompt.
     - A sub-heading inside a step is written as `###` in MDX and uses the card H3 role (22px).
     - Sample document page (`/materiale/<program>/<document>/`): materials header, narrow

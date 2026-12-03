@@ -7,11 +7,11 @@ Reference unit: `src/content/units/bazat-e-ai/si-funksionon-ai.mdx`.
 | # | Step (on the site) | What it does | Usual components |
 |---|---|---|---|
 | 1 | Pse ka rëndësi | A real situation from the running example where the misconception causes a problem | `Chat` (question, AI answer, the person's check) |
-| 2 | Ideja kryesore | The one big idea, shown visually | an interactive visual (for example `NextWordDemo`, `AnswerLayers`, `PromptLayers` or `SourceMatch`), `Callout` |
-| 3 | Demonstrim | The idea at work, with the expected result | `ThreeAnswers`, `SearchVsAi`, `TaskSorter`, `ContextBox`, `Conversation`, `QuoteCheck` or a new visual |
+| 2 | Ideja kryesore | The one big idea, shown visually | an interactive visual (for example `NextWordDemo`, `AnswerLayers`, `PromptLayers` or `SourceMatch`) or a static diagram (`CheckRoutine`, `CheckLevels`), `Callout` |
+| 3 | Demonstrim | The idea at work, with the expected result | `ThreeAnswers`, `SearchVsAi`, `TaskSorter`, `ContextBox`, `Conversation`, `QuoteCheck`, `ErrorHunt` or a new visual |
 | 4 | Ushtrim | Hands-on work with the participant's own tasks | `Exercise` (minutes, mode, 3 to 5 steps, data warning), optionally a tool such as `TaskMap` or `PromptBuilder` |
 | 5 | Kontrolloni | Two or three workplace questions with explanations (two from unit 03 on), at least one about checking AI output; the key step of the method | `Quiz` |
-| 6 | Si ta përdorni në punën tuaj | The rule of the unit and a model the participant keeps | `RuleCard` (rule and a copyable prompt), optionally `PromptLibrary` under a `###` sub-heading; from unit 04 on, a `Callout type="puna"` ("Në punën tuaj") with one or two other workplaces |
+| 6 | Si ta përdorni në punën tuaj | The rule of the unit and a model the participant keeps | `RuleCard` (rule and a copyable prompt), optionally `ChecklistCard` or `PromptLibrary` under `###` sub-headings; from unit 04 on, a `Callout type="puna"` ("Në punën tuaj") with one or two other workplaces |
 | 7 | Ku gabon | Where AI fails for this topic and what to avoid | `Risks` |
 
 Interactive components and what they show:
@@ -32,6 +32,15 @@ Interactive components and what they show:
   marked as not in the document (unit 04).
 - `QuoteCheck`: the three steps for checking a quote, with a document snippet (unit 04).
 - `TextLink`: a standalone link to another page, for example a sample document (unit 04).
+- `CheckRoutine`: the four check questions as a numbered diagram (unit 05).
+- `CheckLevels`: how deep to check, in three levels from light to strong (unit 05).
+- `ErrorHunt`: find the errors in an AI text against the source notes, then see every
+  sentence explained (unit 05).
+- `ChecklistCard`: the routine and the levels on one card to print or copy (unit 05).
+
+When several components show the same content (for example the check questions in
+`CheckRoutine` and `ChecklistCard`, or the notes in `Chat` and `ErrorHunt`), define it once
+as an `export const` in the unit's MDX and pass it to each.
 
 Exercises that need a document use an invented sample document page
 (`src/data/sample-documents.ts`), never a real internal document.

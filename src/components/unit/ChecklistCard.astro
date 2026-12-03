@@ -1,0 +1,195 @@
+---
+/**
+ * A checklist the participant keeps: a light card with the check routine (each step with an
+ * empty tick square), how deep to check, and a small footer. Under it, "Printojeni" prints
+ * only the card (about half an A4 page, readable in black and white) and "Kopjoni" copies it
+ * as plain text, like the prompt in RuleCard.
+ *   <ChecklistCard
+ *     title="Para se t’i besoni një përgjigjeje"
+ *     steps={[{ q: 'Çfarë faktesh ka?', text: '...' }, ...]}
+ *     levelsTitle="Sa thellë kontrolloni"
+ *     levels={[{ title: 'Gabimi kushton pak', action: 'Mjafton një lexim.' }, ...]}
+ *     footer="UMT AI Hub · Bazat e AI"
+ *   />
+ * Steps and levels are the same data as CheckRoutine and CheckLevels; each level reads
+ * "<title>: <action>". Without JavaScript the buttons are hidden and the card stays.
+ * Printing: the button copies the card into a print-only container and sets a class on
+ * <html> until `afterprint`, so a normal print of the page is not affected.
+ */
+interface Props {
+  title: string;
+  steps: { q: string; text: string }[];
+  levelsTitle: string;
+  levels: { title: string; action: string }[];
+  footer: string;
+}
+
+const { title, steps, levelsTitle, levels, footer } = Astro.props;
+const lowerFirst = (text: string) => text.charAt(0).toLocaleLowerCase('sq') + text.slice(1);
+const levelLines = levels.map((l) => `${l.title}: ${lowerFirst(l.action)}`);
+const copyText = [
+  title,
+  ...steps.map((s, i) => `${i + 1}. ${s.q} ${s.text}`),
+  `${levelsTitle}:`,
+  ...levelLines.map((l) => `- ${l}`),
+].join('\n');
+---
+<div class="ccard-wrap" data-ccard>
+  <article class="ccard" data-ccard-card>
+    <header class="cc-head">
+      <svg class="cc-mark" aria-hidden="true" viewBox="0 0 120 90"><path d="M22 84V10H98V84" /><path d="M48 40V70H72V40" /></svg>
+      <h4 class="cc-title">{title}</h4>
+    </header>
+    <ol class="cc-steps">
+      {steps.map((s, i) => (
+        <li>
+          <span class="cc-box" aria-hidden="true"></span>
+          <span class="cc-num" aria-hidden="true">{i + 1}</span>
+          <span class="cc-text"><b>{s.q}</b> {s.text}</span>
+        </li>
+      ))}
+    </ol>
+    <section class="cc-levels">
+      <h5>{levelsTitle}</h5>
+      <ul>
+        {levelLines.map((line, i) => (
+          <li>
+            <span class="cc-meter" aria-hidden="true">{levels.map((_, j) => <span class:list={{ on: j <= i }}></span>)}</span>
+            <span>{line}</span>
+          </li>
+        ))}
+      </ul>
+    </section>
+    <footer class="cc-foot">{footer}</footer>
+  </article>
+
+  <div class="cc-actions">
+    <button type="button" class="btn" data-ccard-print>
+      <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 9V3h10v6" /><rect x="3" y="9" width="18" height="8" rx="2" /><path d="M7 14h10v7H7z" /></svg>
+      Printojeni
+    </button>
+    <button type="button" class="btn" data-ccard-copy data-text={copyText}>
+      <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2" /><path d="M5 15V5a2 2 0 0 1 2-2h10" /></svg>
+      <span data-ccard-copy-label>Kopjoni</span>
+    </button>
+  </div>
+</div>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-ccard]').forEach((root) => {
+    const card = root.querySelector<HTMLElement>('[data-ccard-card]')!;
+    const printBtn = root.querySelector<HTMLButtonElement>('[data-ccard-print]')!;
+    const copyBtn = root.querySelector<HTMLButtonElement>('[data-ccard-copy]')!;
+    const copyLabel = root.querySelector<HTMLElement>('[data-ccard-copy-label]')!;
+    const copyText = copyLabel.textContent!;
+
+    // Print only the card: a copy of it in a top-level container, shown alone while
+    // html.print-card is set. Removed again after printing.
+    printBtn.addEventListener('click', () => {
+      document.querySelectorAll('.print-card-root').forEach((old) => old.remove());
+      const holder = document.createElement('div');
+      holder.className = 'print-card-root';
+      holder.append(card.cloneNode(true));
+      document.body.append(holder);
+      document.documentElement.classList.add('print-card');
+      const cleanUp = () => {
+        document.documentElement.classList.remove('print-card');
+        holder.remove();
+        window.removeEventListener('afterprint', cleanUp);
+      };
+      window.addEventListener('afterprint', cleanUp);
+      window.print();
+    });
+
+    // Copy as plain text, like the prompt in RuleCard.
+    let timer: number | undefined;
+    copyBtn.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(copyBtn.dataset.text!);
+        copyLabel.textContent = 'U kopjua';
+      } catch {
+        copyLabel.textContent = 'Kopjojeni me dorë';
+      }
+      copyBtn.classList.add('done');
+      window.clearTimeout(timer);
+      timer = window.setTimeout(() => {
+        copyLabel.textContent = copyText;
+        copyBtn.classList.remove('done');
+      }, 1800);
+    });
+  });
+</script>
+
+<style>
+  .ccard-wrap { display: flex; flex-direction: column; gap: 14px; }
+
+  /* A calm, light card (your check: brass), clearly apart from the navy RuleCard. */
+  .ccard { max-width: 620px; display: flex; flex-direction: column; gap: 20px; padding: 28px 30px 22px; border-radius: 20px; background: var(--color-white); border: 1.5px solid var(--color-border); box-shadow: inset 0 4px 0 var(--color-brass), 0 1px 2px rgba(11, 17, 60, .05), 0 12px 28px rgba(11, 17, 60, .06); }
+  .cc-head { display: flex; align-items: center; gap: 14px; }
+  .cc-mark { flex-shrink: 0; width: 34px; height: 26px; fill: none; stroke: var(--color-brass); stroke-width: 11; }
+  .cc-title { font-size: 22px; line-height: 1.2; letter-spacing: -0.02em; color: var(--color-navy); }
+
+  .cc-steps { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+  .cc-steps li { display: grid; grid-template-columns: 22px 18px minmax(0, 1fr); gap: 10px; align-items: start; padding: 12px 0; border-top: 1px solid #EDF0F5; }
+  .cc-steps li:last-child { border-bottom: 1px solid #EDF0F5; }
+  .cc-box { width: 20px; height: 20px; margin-top: 2px; border-radius: 5px; border: 1.5px solid #9AA3BF; background: var(--color-white); }
+  .cc-num { font-family: var(--font-heading); font-weight: 800; font-size: 15px; line-height: 1.6; color: #8A6A1F; }
+  .cc-text { font-size: 15px; line-height: 1.6; color: var(--color-text-secondary); }
+  .cc-text b { font-family: var(--font-heading); color: var(--color-navy); }
+
+  .cc-levels { display: flex; flex-direction: column; gap: 10px; padding: 16px 18px; border-radius: 14px; background: #FFFDF7; border: 1px solid #F3EBD8; }
+  .cc-levels h5 { margin: 0; font-family: var(--font-heading); font-weight: 700; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: #8A6A1F; }
+  .cc-levels ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+  .cc-levels li { display: flex; align-items: center; gap: 12px; font-size: 14.5px; line-height: 1.5; color: #4A4535; }
+  .cc-meter { flex-shrink: 0; display: flex; align-items: flex-end; gap: 3px; height: 14px; }
+  .cc-meter span { width: 5px; border-radius: 2px; background: #E6D3A1; }
+  .cc-meter span:nth-child(1) { height: 6px; }
+  .cc-meter span:nth-child(2) { height: 10px; }
+  .cc-meter span:nth-child(3) { height: 14px; }
+  .cc-meter span.on { background: var(--color-navy); }
+  .cc-foot { font-family: var(--font-heading); font-weight: 600; font-size: 12px; letter-spacing: 0.04em; color: var(--color-meta); }
+
+  .cc-actions { display: none; flex-wrap: wrap; gap: 10px; }
+  :global(.js) .cc-actions { display: flex; }
+  .btn { cursor: pointer; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 10px 16px; border-radius: 12px; border: 1.5px solid var(--color-border); background: var(--color-white); color: var(--color-navy); font-family: var(--font-heading); font-weight: 700; font-size: 14.5px; transition: background .2s, color .2s, border-color .2s; }
+  .btn:hover { border-color: var(--color-sky-soft-border); }
+  .btn:global(.done) { background: #E6F3EF; color: #2F7A6C; border-color: #2F7A6C; }
+  .btn:focus-visible { outline: 3px solid var(--color-sky); outline-offset: 2px; }
+
+  @media (max-width: 640px) {
+    .ccard { padding: 22px 18px 18px; }
+    .cc-title { font-size: 20px; }
+    .cc-levels { padding: 14px; }
+    .cc-levels li { align-items: flex-start; }
+    .cc-meter { margin-top: 4px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .btn { transition: none; }
+  }
+
+  /* Printing only the card (html.print-card, set by the button). Black and white friendly. */
+  @media screen {
+    :global(.print-card-root) { display: none; }
+  }
+  @media print {
+    :global(html.print-card body > *:not(.print-card-root)) { display: none !important; }
+    :global(html.print-card .print-card-root) { display: block; padding: 0; }
+    :global(html.print-card .print-card-root) .ccard { max-width: 165mm; margin: 0 auto; padding: 9mm 10mm 7mm; gap: 5mm; border: 1.2pt solid #000; border-radius: 4mm; box-shadow: none; background: #fff; color: #000; }
+    :global(html.print-card .print-card-root) .cc-title { font-size: 17pt; color: #000; }
+    :global(html.print-card .print-card-root) .cc-mark { stroke: #000; }
+    :global(html.print-card .print-card-root) .cc-steps li { padding: 2.6mm 0; border-color: #999; }
+    :global(html.print-card .print-card-root) .cc-box { border: 1.2pt solid #000; }
+    :global(html.print-card .print-card-root) .cc-num,
+    :global(html.print-card .print-card-root) .cc-text,
+    :global(html.print-card .print-card-root) .cc-text b,
+    :global(html.print-card .print-card-root) .cc-levels h5,
+    :global(html.print-card .print-card-root) .cc-levels li,
+    :global(html.print-card .print-card-root) .cc-foot { color: #000; }
+    :global(html.print-card .print-card-root) .cc-text { font-size: 10.5pt; }
+    :global(html.print-card .print-card-root) .cc-levels { background: #fff; border: 0.8pt solid #000; padding: 3mm 4mm; }
+    :global(html.print-card .print-card-root) .cc-levels li { font-size: 10pt; }
+    :global(html.print-card .print-card-root) .cc-meter span { background: #fff; border: 0.6pt solid #000; }
+    :global(html.print-card .print-card-root) .cc-meter span.on { background: #000; }
+    :global(html.print-card .print-card-root) .cc-foot { font-size: 8.5pt; }
+  }
+</style>
