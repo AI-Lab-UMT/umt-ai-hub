@@ -34,13 +34,13 @@ Update this file at the end of every work session: move finished tasks, add new 
 
 ## Current status
 - **Date:** 2026-12-03
-- **Phase:** 1 complete; phase 2 started with the materials MVP (Bazat e AI overview and unit 01)
+- **Phase:** 1 complete; phase 2 in progress (Bazat e AI overview, units 01 and 02)
 - **Live:** https://ai-lab-umt.github.io/umt-ai-hub/
 
 ## Next tasks (phase 2)
 - [ ] Language pass on unit 01 (numbered line list, options, curriculum lead chooses)
-- [ ] One-page outline for unit 02 "Ku ndihmon, ku gabon", approved before writing
-- [ ] Write unit 02, then 03 to 06, one at a time, each with its own outline first
+- [ ] Language pass on unit 02
+- [ ] Write units 03 to 06, one at a time, each with its own outline first
 - [ ] Final task page ("Detyra përfundimtare")
 - [ ] Glossary page (`/materiale/fjalorth/`) from `docs/curriculum/fjalorth-ai.md`
 - [ ] After-training page ("Pas trajnimit"): three small tasks over two weeks
@@ -61,6 +61,8 @@ Update this file at the end of every work session: move finished tasks, add new 
       "Shikoni materialet" in the facts bar (programs with materials only) (2026-12-03)
 - [x] FAQ redesigned as a panel with question cards, icons per question and smooth opening
       (2026-12-03)
+- [x] Bazat e AI unit 02 "Ku ndihmon, ku gabon" from the approved outline, with three new
+      components: AnswerLayers, TaskSorter, TaskMap (2026-12-03)
 
 ## Open questions
 - Subdomain approval and DNS records from UMT IT (`ai.umt.edu.al`)

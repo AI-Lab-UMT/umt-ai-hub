@@ -58,7 +58,7 @@ export const MATERIALS: Record<string, ProgramMaterials> = {
     },
     units: [
       { number: '01', slug: 'si-funksionon-ai', title: 'Si funksionon AI', idea: 'Parashikon fjalën tjetër. Nuk e kërkon faktin.', stage: 'kuptoni', minutes: 50 },
-      { number: '02', slug: 'ku-ndihmon-ku-gabon', title: 'Ku ndihmon, ku gabon', idea: 'I fortë në formë, i dobët në fakte dhe shifra.', stage: 'kuptoni', minutes: 50 },
+      { number: '02', slug: 'ku-ndihmon-ku-gabon', title: 'Ku ndihmon, ku gabon', idea: 'Pyetja e parë: kush i sjell faktet?', stage: 'kuptoni', minutes: 50 },
       { number: '03', slug: 'prompt-i-i-mire', title: 'Prompt-i i mirë', idea: 'Kontekst, detyrë, format dhe një shembull.', stage: 'perdorni', minutes: 50 },
       { number: '04', slug: 'ai-me-dokumentet-tuaja', title: 'AI me dokumentet tuaja', idea: 'Punoni nga dokumenti, jo nga kujtesa e AI.', stage: 'perdorni', minutes: 50 },
       { number: '05', slug: 'si-kontrollohet-nje-pergjigje', title: 'Si kontrollohet një përgjigje', idea: 'Një rutinë e shkurtër para se t’i besoni.', stage: 'kontrolloni', minutes: 50, key: true },
