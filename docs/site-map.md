@@ -13,7 +13,7 @@ All slugs are lowercase ASCII with hyphens.
 | `/organizatat/` | For organizations | `src/pages/organizatat.astro` | live |
 | `/materiale/` | Programs with materials | `src/pages/materiale/index.astro` | live |
 | `/materiale/<program>/` | Materials overview of a program | `src/pages/materiale/[program]/index.astro` | live (Bazat e AI) |
-| `/materiale/<program>/<unit>/` | Unit page | `src/pages/materiale/[program]/[unit].astro` + units collection | live (Bazat e AI units 01 to 04) |
+| `/materiale/<program>/<unit>/` | Unit page | `src/pages/materiale/[program]/[unit].astro` + units collection | live (Bazat e AI units 01 to 05) |
 | `/materiale/bazat-e-ai/rregullorja-shembull/` | Sample regulation for the unit 04 exercise (invented) | `src/pages/materiale/bazat-e-ai/rregullorja-shembull.astro` + `src/data/sample-documents.ts` | live |
 | `/404` | Not found | `src/pages/404.astro` | live |
 | `/materiale/fjalorth/` | Glossary | planned | phase 2 |

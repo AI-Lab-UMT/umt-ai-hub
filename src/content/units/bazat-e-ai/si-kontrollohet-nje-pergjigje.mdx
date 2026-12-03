@@ -1,0 +1,216 @@
+---
+program: bazat-e-ai
+slug: si-kontrollohet-nje-pergjigje
+makes: Listën tuaj të kontrollit
+headline: Një përgjigje që tingëllon mirë nuk është ende e kontrolluar.
+description: "Njësia 05 e Bazave të AI: një rutinë me katër pyetje për të kontrolluar çdo përgjigje të AI, dhe si ta dini sa thellë të kontrolloni."
+stepMinutes: [5, 10, 11, 10, 4, 6, 4]
+---
+import Step from '../../../components/unit/Step.astro';
+import Chat from '../../../components/unit/Chat.astro';
+import Callout from '../../../components/unit/Callout.astro';
+import CheckRoutine from '../../../components/unit/CheckRoutine.astro';
+import CheckLevels from '../../../components/unit/CheckLevels.astro';
+import ErrorHunt from '../../../components/unit/ErrorHunt.astro';
+import Exercise from '../../../components/unit/Exercise.astro';
+import Quiz from '../../../components/unit/Quiz.astro';
+import RuleCard from '../../../components/unit/RuleCard.astro';
+import ChecklistCard from '../../../components/unit/ChecklistCard.astro';
+import PromptLibrary from '../../../components/unit/PromptLibrary.astro';
+import Risks from '../../../components/unit/Risks.astro';
+
+export const NOTES = [
+  { id: 'n1', text: 'Dërgesa: 1.240 (shtator: 1.180)' },
+  { id: 'n2', text: 'Me vonesë: 38' },
+  { id: 'n3', text: 'Ankesa: 6, nga të cilat 5 të zgjidhura dhe 1 ende e hapur' },
+  { id: 'n4', text: 'Magazina e mbyllur 2 ditë për inventar' },
+  { id: 'n5', text: 'Kamioni i ri nis punë më 1 nëntor, nëse miratohet buxheti' },
+];
+
+export const REPORT = [
+  { id: 'r1', text: 'Në tetor realizuam 1.420 dërgesa.', error: 'Shifër e gabuar', note: 'n1', why: 'Shënimet thonë 1.240. Dy shifra të ndërruara, në një raport që duket i saktë.' },
+  { id: 'r2', text: 'Krahasuar me shtatorin, kjo është një rritje prej rreth 5%.', note: 'n1', why: 'E saktë. Shtatori është në shënime: nga 1.180 në 1.240 është rreth 5%. Këtë herë faktin e dha Elira.', whyMarked: 'Shtatori është në shënime: nga 1.180 në 1.240 është rreth 5%. Këtë herë faktin e dha Elira.' },
+  { id: 'r3', text: 'Vetëm 38 dërgesa patën vonesë.', note: 'n2', why: 'Përputhet me shënimet.' },
+  { id: 'r4', text: 'Të 6 ankesat e klientëve u zgjidhën brenda muajit.', error: 'Pohim i tepruar', note: 'n3', found: 'E gjeti drejtoresha', why: 'Shënimet thonë 5 nga 6. “Të gjitha” tingëllon më mirë, por nuk është e vërtetë.' },
+  { id: 'r5', text: 'Klientët e vlerësuan shërbimin me 4,6 nga 5.', error: 'Fakt i shtuar', why: 'Në shënime nuk ka asnjë vlerësim nga klientët. AI e shtoi sepse raportet shpesh kanë një të tillë.' },
+  { id: 'r6', text: 'Magazina qëndroi e mbyllur 2 ditë për inventar.', note: 'n4', why: 'Përputhet me shënimet.' },
+  { id: 'r7', text: 'Nga 1 nëntori nis punë kamioni i ri.', error: 'Kusht që mungon', note: 'n5', why: 'Shënimet thonë “nëse miratohet buxheti”. Pa kushtin, një plan bëhet premtim.' },
+];
+
+export const CHECKS = [
+  { q: 'Çfarë faktesh ka?', text: 'Shënoni çdo shifër, datë, emër dhe pohim.' },
+  { q: 'Nga vjen secili?', text: 'Nga ju, nga dokumenti, apo e shtoi AI?' },
+  { q: 'A përputhet me burimin?', text: 'Krahasoni një nga një, dhe lexoni fjalinë para dhe pas.' },
+  { q: 'Çfarë mungon?', text: 'Një kusht, një përjashtim, një “por” që ishte në burim.' },
+];
+
+export const LEVELS = [
+  { title: 'Gabimi kushton pak', examples: 'Ide, tituj, një draft për veten.', action: 'Mjafton një lexim.' },
+  { title: 'Gabimi bie në sy', examples: 'Emaile për klientë, raporte, njoftime.', action: 'Rutina e plotë.' },
+  { title: 'Gabimi kushton shumë', examples: 'Kontrata, paga, afate ligjore.', action: 'Rutina e plotë, te burimi zyrtar, dhe një sy i dytë.' },
+];
+
+<Step n={1} title="E rilexoi. Tingëllonte mirë. E dërgoi.">
+
+Elira i jep AI-t shënimet e tetorit dhe i kërkon raportin e muajit. E rilexon, i pëlqen dhe ia dërgon drejtoreshës.
+
+<Chat
+  question="Shkruaj raportin e tetorit për drejtoreshën, vetëm nga shënimet e mia. Shënimet: 1.240 dërgesa (shtator 1.180), 38 me vonesë, 6 ankesa, 5 të zgjidhura dhe 1 ende e hapur, magazina e mbyllur 2 ditë për inventar, kamioni i ri nis punë më 1 nëntor nëse miratohet buxheti."
+  answer={REPORT.map((r) => r.text).join(' ')}
+  highlight="Të 6 ankesat e klientëve u zgjidhën brenda muajit"
+  checkLead="Përgjigjja e drejtoreshës:"
+  check="“Kujdes, një ankesë është ende e hapur.” Shënimet e Elirës thoshin 5 nga 6."
+/>
+
+Raporti lexohej mirë, prandaj Elira nuk pa asgjë të gabuar. Rileximi i tregoi që forma ishte në rregull. Për faktet nuk i tregoi asgjë. Drejtoresha gjeti një gabim. Në hapin 3 do të shihni që nuk ishte i vetmi.
+
+</Step>
+
+<Step n={2} title="Katër pyetje para se t’i besoni.">
+
+Kontrolli nuk kërkon shumë kohë, por kërkon një rend. Këto katër pyetje e bëjnë kontrollin njësoj çdo herë, për çdo lloj teksti.
+
+<CheckRoutine steps={CHECKS} />
+
+Jo çdo tekst kërkon të njëjtin kontroll. Një ide për një titull nuk ka nevojë për kujdesin që kërkon një përgjigje për një kontratë. Pyetja që vendos është e thjeshtë: sa kushton një gabim?
+
+<CheckLevels levels={LEVELS} />
+
+<Callout type="kujdes">Rileximi kontrollon formën. Vetëm burimi kontrollon faktet.</Callout>
+
+</Step>
+
+<Step n={3} title="Gjeni gabimet në raportin e Elirës.">
+
+Ky është raporti që Elira dërgoi, me shënimet e saj në krah. Drejtoresha gjeti një gabim. Përdorni katër pyetjet dhe shënoni fjalitë që nuk përputhen me shënimet. Kujdes: jo çdo fjali që duket e dyshimtë është e gabuar.
+
+<ErrorHunt
+  reportTitle="Raporti"
+  notesTitle="Shënimet e Elirës · Tetor"
+  notes={NOTES}
+  sentences={REPORT}
+/>
+
+<Callout type="ide">Asnjë nga gabimet nuk ishte i madh: një shifër e ndërruar, një “të gjitha”, një vlerësim i shtuar dhe një kusht i humbur. Pikërisht ato që rileximi nuk i kap.</Callout>
+
+</Step>
+
+<Step n={4} title="Rutina mbi punën tuaj.">
+
+<Exercise
+  minutes={10}
+  mode="Vetëm, pastaj në çift"
+  steps={[
+    { title: 'Merrni një përgjigje të AI', text: 'Nga njësitë e mëparshme, ose një të re nga puna juaj. Mund të përdorni edhe rregulloren shembull.' },
+    { title: 'Vendosni nivelin', text: 'Sa kushton një gabim këtu: pak, bie në sy, apo shumë?' },
+    { title: 'Bëni katër pyetjet', text: 'Shënoni çdo fakt dhe krahasojeni me burimin.' },
+    { title: 'Shkëmbejeni me partnerin', text: 'Kontrolloni tekstin e njëri-tjetrit. Çfarë gjeti partneri që ju kishte shpëtuar?' },
+  ]}
+  warning="Mos përdorni emra ose të dhëna personale të kolegëve dhe klientëve."
+/>
+
+</Step>
+
+<Step n={5} title="Kontrolloni veten.">
+
+Dy situata nga puna. Zgjidhni përgjigjen që do të jepnit ju. Nuk ka notë, vetëm shpjegim.
+
+<Quiz
+  questions={[
+    {
+      q: 'Elira e pyet AI-n: “A je i sigurt që shifrat janë të sakta?” AI përgjigjet: “Po, shifrat janë të sakta.” A mjafton kjo?',
+      options: [
+        'Po, sepse AI e ka rilexuar tekstin e vet.',
+        'Jo. AI konfirmon me të njëjtin ton të sigurt. Shifrat kontrollohen te shënimet.',
+        'Po, nëse e pyet dy herë dhe përgjigjet njësoj.',
+      ],
+      correct: 1,
+      ok: 'Pyetja “A je i sigurt?” nuk e çon AI-n te burimi. Konfirmimi vjen vetëm nga krahasimi me shënimet.',
+      no: 'AI zakonisht konfirmon atë që ka shkruar, edhe kur e pyesni dy herë. Kontrolli bëhet te burimi.',
+    },
+    {
+      q: 'Cila nga këto kërkon kontrollin më të thellë?',
+      options: [
+        'Pesë ide për titullin e buletinit të brendshëm.',
+        'Një email për kolegët për orarin e mbledhjes.',
+        'Një përgjigje për një klient për gjobën sipas kontratës.',
+      ],
+      correct: 2,
+      ok: 'Një gabim këtu kushton para dhe besim. Rutina e plotë, te kontrata, dhe një sy i dytë.',
+      no: 'Një gabim në një titull ose në një email të brendshëm rregullohet lehtë. Te gjoba e kontratës, një gabim kushton shumë.',
+    },
+  ]}
+/>
+
+</Step>
+
+<Step n={6} title="Rregulli që merrni me vete.">
+
+<RuleCard
+  eyebrow="Rregulli juaj i pestë"
+  rule={'Sa më shumë kushton gabimi,\naq më thellë kontrolloni.'}
+  text="Për një ide, mjafton një lexim. Për një raport ose një email klienti, bëni katër pyetjet. Për kontrata, paga dhe afate, shkoni te burimi zyrtar dhe kërkoni një sy të dytë."
+  promptLabel="Prompt · Listo faktet për kontroll"
+  prompt={'Ky është një tekst që do ta dërgoj. Bëj një tabelë me çdo shifër, datë, emër dhe pohim që përmban.\nPër secilin, shëno fjalinë ku ndodhet.\nMos i ndrysho dhe mos i komento. Kontrollin do ta bëj vetë te burimi.\n\nTeksti: [ngjitni tekstin]'}
+  highlightBrackets
+/>
+
+### Lista juaj e kontrollit
+
+Katër pyetjet dhe tri nivelet në një kartë. Printojeni dhe mbajeni në tavolinë, ose kopjojeni në shënimet tuaja.
+
+<ChecklistCard
+  title="Para se t’i besoni një përgjigjeje"
+  steps={CHECKS}
+  levelsTitle="Sa thellë kontrolloni"
+  levels={LEVELS}
+  footer="UMT AI Hub · Bazat e AI"
+/>
+
+### Katër prompt-e që ju ndihmojnë të kontrolloni
+
+AI mund ta përgatisë kontrollin, por fjalën e fundit e ka burimi. Çdo gjë që gjen AI, konfirmojeni vetë.
+
+<PromptLibrary
+  items={[
+    {
+      icon: 'layers',
+      label: 'Krahaso me burimin',
+      prompt: 'Kontekst: Të kam ngjitur dy tekste: burimin dhe tekstin që është shkruar prej tij.\nDetyrë: Gjej çdo vend ku teksti nuk përputhet me burimin: shifra, data, emra, kushte.\nFormat: Tabelë me kolonat: çfarë thotë teksti, çfarë thotë burimi, ku ndodhet.\n\nMos e korrigjo tekstin. Vetëm trego ndryshimet, që t’i kontrolloj vetë.\n\nBurimi: [ngjitni burimin]\nTeksti: [ngjitni tekstin]',
+    },
+    {
+      icon: 'search',
+      label: 'Çfarë mungon',
+      prompt: 'Kontekst: Të kam ngjitur burimin dhe një përmbledhje të tij.\nDetyrë: Trego cilat pika të rëndësishme të burimit nuk janë në përmbledhje, sidomos kushte, përjashtime dhe afate.\nFormat: Listë e shkurtër, me fjalinë nga burimi për secilën pikë.\n\nBurimi: [ngjitni burimin]\nPërmbledhja: [ngjitni përmbledhjen]',
+    },
+    {
+      icon: 'users',
+      label: 'Lexoje si marrësi',
+      prompt: 'Kontekst: Ky tekst do t’i shkojë [kujt: një klienti, drejtueses, prindërve].\nDetyrë: Lexoje si ai dhe trego çfarë mund të keqkuptohet, çfarë pyetjesh do të bënte dhe çfarë tingëllon si premtim.\nFormat: Deri në pesë pika, secila me fjalinë përkatëse.\n\nMos e rishkruaj tekstin.\n\nTeksti: [ngjitni tekstin]',
+    },
+    {
+      icon: 'chat',
+      label: 'Kontrollo një përkthim',
+      prompt: 'Kontekst: Të kam ngjitur një tekst dhe përkthimin e tij.\nDetyrë: Krahaso të gjitha shifrat, datat, emrat, çmimet dhe njësitë në të dyja.\nFormat: Tabelë me kolonat: në origjinal, në përkthim, a përputhen.\n\nMos e vlerëso stilin e përkthimit. Vetëm faktet.\n\nOrigjinali: [ngjitni origjinalin]\nPërkthimi: [ngjitni përkthimin]',
+    },
+  ]}
+/>
+
+<Callout type="puna">Në një shkollë, para se ta dërgoni njoftimin te prindërit, krahasoni çdo datë me kalendarin e shkollës. Në një zyrë kontabiliteti, çdo shifër e raportit krahasohet me tabelën, jo me kujtesën.</Callout>
+
+</Step>
+
+<Step n={7} title="Kurthet e kontrollit.">
+
+Edhe kur e dini rutinën, katër kurthe e bëjnë kontrollin më të dobët se sa duket.
+
+<Risks
+  items={[
+    { title: '“A je i sigurt?”', text: 'AI zakonisht thotë po. Pyetja nuk është kontroll.' },
+    { title: 'E njohura kalon pa u parë', text: 'Një shifër që duket e arsyeshme rrallë kontrollohet. Pikërisht ajo duhet kontrolluar.' },
+    { title: 'Mungesat nuk duken', text: 'Kontrollojmë atë që është shkruar, jo atë që mungon. Prandaj pyetja e katërt.' },
+    { title: 'Lodhja', text: 'Pas tekstit të dhjetë, kontrollojmë më pak. Rutina e shkurtër dhe niveli ju tregojnë ku të ndaleni.' },
+  ]}
+/>
+
+</Step>

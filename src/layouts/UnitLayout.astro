@@ -93,6 +93,7 @@ const vars = `--p-surface: ${colors.surface}; --p-accent: ${colors.accent}; --p-
         <svg class="uhead-motif" aria-hidden="true" viewBox="0 0 400 500"><path d="M60 500V60H340V500" /><path class="in-u" d="M150 230V450H250V230" /></svg>
         <div class="uhead-top">
           <span class="eyebrow">Njësia {unit.number} · {stageName}</span>
+          {unit.key && <span class="key-tag">Hapi më i rëndësishëm</span>}
           <span class="time"><Icon name="clock" size={14} strokeWidth={2} />≈ {unit.minutes} minuta</span>
         </div>
         <h1>{unit.title}</h1>
@@ -253,6 +254,8 @@ const vars = `--p-surface: ${colors.surface}; --p-accent: ${colors.accent}; --p-
   .uhead-motif .in-u { stroke-width: 40; }
   .uhead-top { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
   .uhead-top .eyebrow { color: #0B4F7A; }
+  /* The key unit (key: true in materials.ts), like its badge on the overview. */
+  .key-tag { padding: 3px 10px; border-radius: var(--radius-pill); background: var(--color-white); border: 1.5px solid var(--color-sky); color: #0B4F7A; font-family: var(--font-heading); font-weight: 700; font-size: 12px; }
   .time { display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px; border-radius: var(--radius-pill); background: rgba(255, 255, 255, .7); font-size: 13px; color: #2F4766; }
   h1 { font-size: clamp(38px, 4.6vw, 60px); line-height: 1.02; letter-spacing: -0.04em; }
   .idea { display: flex; gap: 16px; padding: 20px 22px; border-radius: 16px; background: var(--color-white); box-shadow: 0 1px 2px rgba(11, 17, 60, .05); }
