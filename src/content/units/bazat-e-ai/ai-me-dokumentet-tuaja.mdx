@@ -1,0 +1,208 @@
+---
+program: bazat-e-ai
+slug: ai-me-dokumentet-tuaja
+makes: Prompt-in tuaj për dokumentet
+headline: Dokumenti e ndryshon përgjigjen. Citimi ju tregon nëse ta besoni.
+description: "Njësia 04 e Bazave të AI: si ta pyesni AI-n mbi dokumentet tuaja, si t’i kërkoni citimin dhe si ta kontrolloni në pak sekonda."
+stepMinutes: [5, 10, 11, 10, 4, 6, 4]
+---
+import Step from '../../../components/unit/Step.astro';
+import Chat from '../../../components/unit/Chat.astro';
+import Callout from '../../../components/unit/Callout.astro';
+import TextLink from '../../../components/unit/TextLink.astro';
+import SourceMatch from '../../../components/unit/SourceMatch.astro';
+import QuoteCheck from '../../../components/unit/QuoteCheck.astro';
+import Exercise from '../../../components/unit/Exercise.astro';
+import Quiz from '../../../components/unit/Quiz.astro';
+import RuleCard from '../../../components/unit/RuleCard.astro';
+import PromptLibrary from '../../../components/unit/PromptLibrary.astro';
+import Risks from '../../../components/unit/Risks.astro';
+
+<Step n={1} title="Me rregulloren para, një përgjigje shumë më e mirë. Pothuajse.">
+
+Kujtoni njësinë 01: Elira e pyeti AI-n për lejen vjetore pa i dhënë rregulloren dhe mori 15 ditë në vend të 10. Këtë herë ia ngjit rregulloren dhe shton edhe një pyetje.
+
+<Chat
+  question="Të kam ngjitur rregulloren tonë të brendshme. Sa ditë më parë duhet kërkuar leja vjetore? A kemi të drejtë të punojmë nga shtëpia?"
+  answer="Sipas nenit 12, kërkesa për leje vjetore dorëzohet me shkrim te përgjegjësi i drejtpërdrejtë të paktën 10 ditë para datës së fillimit. Leja vjetore është e paguar, sipas kontratës suaj të punës. Gjithashtu, punonjësit kanë të drejtë për 2 ditë punë nga shtëpia në javë, në marrëveshje me përgjegjësin."
+  highlight="punonjësit kanë të drejtë për 2 ditë punë nga shtëpia në javë"
+  checkLead="Elira e kontrollon:"
+  check="neni 12 thotë 10 ditë, saktë. Puna nga shtëpia nuk përmendet askund në rregullore."
+/>
+
+Afati është i saktë dhe neni është i duhuri. Dokumenti bëri diferencën. Fjalia e fundit, megjithatë, nuk vjen nga rregullorja. AI e shtoi nga ajo që di për kompanitë në përgjithësi, me të njëjtin ton të sigurt.
+
+</Step>
+
+<Step n={2} title="Dy burime: dokumenti dhe kujtesa e AI.">
+
+Kur i jepni një dokument, AI ka dy vende nga ku merr: dokumentin tuaj dhe gjithçka që ka mësuar më parë. Në përgjigje, të dyja duken njësoj. Klikoni çdo fjali për të parë nga vjen.
+
+<SourceMatch
+  answerTitle="Përgjigjja e AI"
+  documentTitle="Rregullorja"
+  sentences={[
+    { text: 'Sipas nenit 12, kërkesa për leje vjetore dorëzohet me shkrim te përgjegjësi i drejtpërdrejtë të paktën 10 ditë para datës së fillimit.', passage: 'b' },
+    { text: 'Leja vjetore është e paguar, sipas kontratës suaj të punës.', passage: 'a' },
+    { text: 'Gjithashtu, punonjësit kanë të drejtë për 2 ditë punë nga shtëpia në javë, në marrëveshje me përgjegjësin.' },
+  ]}
+  document={[
+    { kind: 'heading', text: 'Neni 11. Sjellja në punë' },
+    { kind: 'text', text: 'Punonjësit sillen me respekt ndaj kolegëve dhe klientëve. Ankesat për sjelljen i drejtohen përgjegjësit ose burimeve njerëzore.' },
+    { kind: 'heading', text: 'Neni 12. Leja vjetore' },
+    { kind: 'passage', id: 'a', ref: 'Neni 12, pika 1', text: '1. Punonjësi ka të drejtë për leje vjetore të paguar, sipas kontratës së punës.' },
+    { kind: 'passage', id: 'b', ref: 'Neni 12, pika 2', text: '2. Kërkesa për leje vjetore dorëzohet me shkrim te përgjegjësi i drejtpërdrejtë të paktën 10 ditë para datës së fillimit.' },
+  ]}
+  missing="nuk gjendet në dokument"
+  more
+/>
+
+<Callout type="kujdes">Kur e ka dokumentin, AI mund ta përdorë. Kjo nuk do të thotë që përdor vetëm atë.</Callout>
+
+</Step>
+
+<Step n={3} title="Kërkoni citimin, pastaj kontrollojeni.">
+
+Elira e bën të njëjtën pyetje në një bisedë të re, me rregulloren të ngjitur. Këtë herë i thotë AI-t edhe si të punojë me dokumentin.
+
+<Chat
+  question="Përgjigju vetëm nga rregullorja që të kam ngjitur. Për çdo pohim, cito fjalinë dhe nenin. Nëse diçka nuk gjendet, shkruaj që nuk gjendet. Pyetja: Sa ditë më parë duhet kërkuar leja vjetore? A kemi të drejtë të punojmë nga shtëpia?"
+  answer="Leja vjetore: «Kërkesa për leje vjetore dorëzohet me shkrim te përgjegjësi i drejtpërdrejtë të paktën 10 ditë para datës së fillimit.» (Neni 12, pika 2). Puna nga shtëpia: nuk gjendet në rregullore."
+  checkLead="Elira e kontrollon:"
+  check="citimi është fjalë për fjalë në nenin 12. Por fjalia pas tij thotë diçka që AI nuk e përmendi."
+  checkTone="neutral"
+/>
+
+Me citimin, kontrolli bëhet në pak sekonda. Por citimi tregon vetëm një fjali. Kontrolli i plotë ka edhe një hap.
+
+<QuoteCheck
+  steps={[
+    { icon: 'copy', title: 'Kopjoni disa fjalë nga citimi', text: 'Mjaftojnë tri ose katër fjalë, për shembull “10 ditë para datës”.' },
+    { icon: 'search', title: 'Kërkojini në dokument', text: 'Me Ctrl+F në kompjuter ose me kërkimin në telefon. Nëse nuk i gjeni, citimi nuk është i saktë.' },
+    { icon: 'book', title: 'Lexoni fjalinë para dhe pas', text: 'Aty fshihen përjashtimet dhe kushtet.' },
+  ]}
+  snippet={[
+    { text: '2. Kërkesa për leje vjetore dorëzohet me shkrim te përgjegjësi i drejtpërdrejtë të paktën 10 ditë para datës së fillimit.', tag: 'Citimi', tone: 'quote' },
+    { text: '3. Në raste urgjente, kërkesa mund të bëhet edhe 3 ditë më parë, me miratimin e drejtorit.', tag: 'AI nuk e përmendi', tone: 'check' },
+  ]}
+/>
+
+Pika 3 nuk e kundërshton citimin, por e plotëson. Nëse Elira do t’i thoshte një kolegu “duhen 10 ditë, pa përjashtim”, do ta kishte gabim.
+
+<Callout type="ide">Citimi e bën kontrollin të shpejtë. Fjalia pas tij e bën të plotë.</Callout>
+
+</Step>
+
+<Step n={4} title="Tri pyetje për një dokument.">
+
+Për këtë ushtrim kemi përgatitur një rregullore shembull të kompanisë së Elirës. Kompania dhe rregullat janë të shpikura, prandaj mund ta ngjitni pa problem në çdo mjet AI.
+
+<TextLink href="/materiale/bazat-e-ai/rregullorja-shembull/">Hapni rregulloren shembull</TextLink>
+
+<Exercise
+  minutes={10}
+  mode="Vetëm, pastaj në çift"
+  steps={[
+    { title: 'Ngjitni rregulloren në mjetin AI', text: 'Kopjoni tekstin nga faqja e rregullores shembull, ose përdorni një dokument publik nga puna juaj.' },
+    { title: 'Bëni tri pyetje', text: 'Një me përgjigje të qartë në dokument, një që varet nga një përjashtim dhe një që dokumenti nuk e përmend.' },
+    { title: 'Përdorni modelin e prompt-it', text: 'E gjeni te hapi 6. Kërkoni citimin dhe nenin për çdo përgjigje.' },
+    { title: 'Kontrolloni çdo citim', text: 'Kërkojeni në dokument dhe lexoni fjalinë para dhe pas. Krahasoni me partnerin çfarë gjetët.' },
+  ]}
+  warning="Mos ngjitni dokumente të brendshme pa qenë të sigurt që lejohet. Për këtë ushtrim, përdorni rregulloren shembull."
+/>
+
+<Callout type="shenim">Ide për pyetjet: orari i magazinës të shtunën, sa shpejt njoftohet humbja e një laptopi, sa paguhet puna jashtë orarit.</Callout>
+
+</Step>
+
+<Step n={5} title="Kontrolloni veten.">
+
+Dy situata nga puna. Zgjidhni përgjigjen që do të jepnit ju. Nuk ka notë, vetëm shpjegim.
+
+<Quiz
+  questions={[
+    {
+      q: 'AI i përgjigjet Elirës me një citim nga kontrata me furnitorin. Çfarë bën ajo para se ta përdorë përgjigjen?',
+      options: [
+        'E përdor, sepse përgjigjja ka citim dhe numër neni.',
+        'E gjen citimin në kontratë dhe lexon fjalinë para dhe pas.',
+        'I kërkon AI-t të konfirmojë që citimi është i saktë.',
+      ],
+      correct: 1,
+      ok: 'Citimi e bën kontrollin të shpejtë, por nuk e zëvendëson. Fjalia para dhe pas tregon nëse ka kushte ose përjashtime.',
+      no: 'Një citim mund të jetë i pasaktë ose i paplotë, dhe AI do ta konfirmojë me të njëjtin ton të sigurt. Kontrolli bëhet te dokumenti.',
+    },
+    {
+      q: 'AI thotë që rregullorja nuk e përmend një rregull, por Elira e di që ai rregull është aty. Cila është arsyeja më e mundshme?',
+      options: [
+        'Rregulli është hequr nga rregullorja pa e ditur Elira.',
+        'AI nuk e ka lexuar atë pjesë, sepse dokumenti është i gjatë ose është PDF e skanuar.',
+        'AI e fsheh qëllimisht informacionin.',
+      ],
+      correct: 1,
+      ok: 'AI mund të kalojë pjesë të një dokumenti të gjatë, dhe nga një PDF e skanuar mund të mos lexojë fare tekst. Ngjitni vetë pjesën ose tregojini faqen.',
+      no: 'Shkaku më i shpeshtë është më i thjeshtë: AI nuk e ka lexuar atë pjesë. Ndodh me dokumente të gjata dhe me PDF të skanuara.',
+    },
+  ]}
+/>
+
+</Step>
+
+<Step n={6} title="Rregulli që merrni me vete.">
+
+<RuleCard
+  eyebrow="Rregulli juaj i katërt"
+  rule={'Jepjani dokumentin.\nKërkoni citimin.'}
+  text="Me dokumentin, AI punon nga faktet tuaja. Me citimin, ju e kontrolloni në pak sekonda. Lexoni gjithmonë edhe fjalinë pas citimit."
+  promptLabel="Prompt · Pyetje mbi një dokument"
+  prompt={'Përgjigju vetëm nga dokumenti që të kam ngjitur.\nPër çdo pohim, cito fjalinë dhe trego ku gjendet (neni, faqja ose titulli).\nNëse përgjigjja nuk është në dokument, shkruaj: “Nuk gjendet në dokument.”\nMos shto njohuri nga jashtë dokumentit.\n\nPyetja: [shkruani pyetjen tuaj]'}
+  highlightBrackets
+/>
+
+### Katër prompt-e për dokumentet
+
+Secili kërkon citime dhe e thotë hapur kur diçka nuk gjendet. Kopjojeni, plotësoni kllapat dhe ngjitni dokumentin.
+
+<PromptLibrary
+  items={[
+    {
+      icon: 'book',
+      label: 'Përmbledhje sipas pjesëve',
+      prompt: 'Kontekst: Të kam ngjitur [llojin e dokumentit], që duhet ta njoh shpejt.\nDetyrë: Përmbledhe pjesë pas pjese, sipas titujve ose neneve.\nFormat: Për çdo pjesë, dy ose tri rreshta dhe numri i nenit ose i faqes.\n\nPërdor vetëm dokumentin. Nëse një pjesë nuk është e qartë, shkruaje këtë hapur.',
+    },
+    {
+      icon: 'calendar',
+      label: 'Afatet dhe detyrimet',
+      prompt: 'Kontekst: Të kam ngjitur [kontratën, rregulloren ose vendimin].\nDetyrë: Bëj listën e të gjitha afateve dhe detyrimeve që përmenden.\nFormat: Tabelë me kolonat: kush, çfarë, deri kur, ku është shkruar.\n\nCito fjalinë për çdo rresht. Mos shto afate që nuk janë në dokument.',
+    },
+    {
+      icon: 'layers',
+      label: 'Çfarë ndryshoi',
+      prompt: 'Kontekst: Të kam ngjitur dy versione të [emri i dokumentit]: versionin e vjetër dhe të riun.\nDetyrë: Trego çfarë ka ndryshuar nga versioni i vjetër te i riu.\nFormat: Për çdo ndryshim: neni, si ishte, si është tani.\n\nPërdor vetëm dy dokumentet. Nëse nuk je i sigurt për një ndryshim, shkruaje këtë hapur.',
+    },
+    {
+      icon: 'mail',
+      label: 'Përgjigje klientit nga kushtet tona',
+      prompt: 'Kontekst: Të kam ngjitur kushtet tona të shërbimit. Një klient pyet: [pyetja e klientit].\nDetyrë: Shkruaj një përgjigje të shkurtër për klientin, vetëm sipas kushteve.\nFormat: Deri në 100 fjalë, ton i sjellshëm. Në fund, vetëm për mua, shëno nenet që ke përdorur.\n\nNëse kushtet nuk e përmendin këtë rast, mos shpik. Më thuaj që duhet ta vendos vetë.',
+    },
+  ]}
+/>
+
+<Callout type="puna">Në një shkollë, ngjitni rregulloren e provimeve dhe pyetni për afatet e ankimit, me nenin. Në një bashki, ngjitni një vendim të këshillit dhe kërkoni listën e detyrimeve, me citim.</Callout>
+
+</Step>
+
+<Step n={7} title="Kur dokumenti nuk mjafton.">
+
+Edhe me dokumentin para, ka katër raste që kërkojnë kujdes të veçantë.
+
+<Risks
+  items={[
+    { title: 'PDF e skanuar', text: 'Nëse teksti është fotografi, AI mund të mos e lexojë fare, ose ta lexojë gabim.' },
+    { title: 'Dokumente shumë të gjata', text: 'Mund të kalojë një pjesë. Pyetni për një seksion të caktuar.' },
+    { title: 'Tabelat', text: 'Rreshtat dhe kolonat mund të ngatërrohen. Kontrolloni çdo shifër.' },
+    { title: 'Versionet', text: 'AI punon me dokumentin që i jepni, jo me më të riun. Sigurohuni që është versioni në fuqi.' },
+  ]}
+/>
+
+</Step>

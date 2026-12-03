@@ -64,8 +64,10 @@ Four signs with a fixed meaning in every unit and diagram (shown to learners on 
 | Your decision | navy (#0B113C) | the step the person takes |
 | Personal data | #FBEDE7 with dashed #D9876F border, text #9A4A36 | never given to AI |
 
-Other materials colors: callout "Kujdes" #FFF6E8 with #E0A040 bar; "Ku gabon" tiles #FFF9F0
-with #F2DFC0 border; done and correct states #2F7A6C on #E6F3EF.
+Other materials colors: callout "Kujdes" #FFF6E8 with #E0A040 bar; callout "Në punën tuaj"
+white with the standard border and a navy bar; "Ku gabon" tiles #FFF9F0 with #F2DFC0 border;
+done and correct states #2F7A6C on #E6F3EF. A document or source shown inside a unit is navy
+(navy frame or bar, #EEF0F6 tint for a lit passage, navy reference pills).
 
 Emblems are line drawings built from the thick U-bars of the UMT logo
 (viewBox 0 0 120 90, stroke width 9 to 12, square ends):
@@ -173,8 +175,33 @@ Emblems are line drawings built from the thick U-bars of the UMT logo
       like the RuleCard placeholder; the navy RuleCard stays the focus of the step.
     - `PromptBuilder`: four labelled text areas and a live preview in a navy frame, copy and
       clear buttons, stored in localStorage; without JavaScript a paper version.
+    - `SourceMatch`: an AI answer (sky frame) next to a document (navy frame around a white
+      paper page); stacked on phones, answer first. Each sentence is a row button
+      (`aria-pressed`, sky-soft with a sky border when selected). Selecting one lights its
+      passage (#EEF0F6 with a 3px navy bar; its reference pill turns navy) and shows its tag
+      after the sentence: a navy reference pill with ✓, or "nuk gjendet në dokument" marked
+      like the "e shtoi AI" fact in `AnswerLayers`. Tags stay in the text for screen readers,
+      after a hidden comma. Without JavaScript every tag and reference shows.
+    - `QuoteCheck`: three numbered steps (icon in a sky-soft circle, light number) in a row,
+      stacked on phones, joined by a line that draws once on reveal. Under the last step a
+      small document snippet with a pointer: the quoted line (navy tint, navy "Citimi" pill)
+      and the line after it (brass tint and pill).
+    - `Chat` takes `checkTone="neutral"` for a check that confirms part of the answer: an "i"
+      mark in navy instead of ✓ or ✕.
+    - `Callout` type `puna` ("Në punën tuaj"): the idea applied in other workplaces; in step 6
+      from unit 04 on.
+    - `TextLink`: a standalone link on its own line in the text-link style, with a trailing
+      arrow and a 44px hit area.
     - `RuleCard` takes `highlightBrackets` to highlight every [ ... ] in a template prompt.
     - A sub-heading inside a step is written as `###` in MDX and uses the card H3 role (22px).
+    - Sample document page (`/materiale/<program>/<document>/`): materials header, narrow
+      column, eyebrow, H1, note, a navy "Kopjoni gjithë tekstin" button (hidden without
+      JavaScript) and a back text link; the document is a white paper page (radius 6px,
+      subtle border and shadow, generous margins). Tables become one bordered block per row
+      on phones.
+    - Overview resources: three cards in a row (stacked on phones). A resource that exists is
+      a whole-card link (resting shadow, arrow, hover lift); one that does not is flat and
+      dashed on #FAFBFD with "Së shpejti", like an unwritten unit.
 13. **FAQ panel** (program pages and the organizations page, `src/components/Faq.astro`):
     one rounded panel (radius 28px) in the page's pale tint (`--p-pale`, default #EEF7FC),
     like the logistics panel. Left: eyebrow, heading and a navy contact card (white title,

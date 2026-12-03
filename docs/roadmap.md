@@ -17,7 +17,8 @@ Update this file at the end of every work session: move finished tasks, add new 
 
 **Phase 2: First content and pilot (in progress)**
 - Learning materials platform: overview and unit pages, unit components (done, see ADR 0005)
-- Bazat e AI: units 02 to 06, final task, glossary page, after-training page
+- Bazat e AI: units 02 to 06, final task, glossary page, after-training page (units 02 to 04
+  done)
 - Language pass on unit 01, then on each new unit
 - Pilot with UMT staff; revise from feedback
 - AI për Mësuesit materials, reviewed by practicing teachers
@@ -34,14 +35,16 @@ Update this file at the end of every work session: move finished tasks, add new 
 
 ## Current status
 - **Date:** 2026-12-03
-- **Phase:** 1 complete; phase 2 in progress (Bazat e AI overview, units 01 to 03)
+- **Phase:** 1 complete; phase 2 in progress (Bazat e AI overview, units 01 to 04)
 - **Live:** https://ai-lab-umt.github.io/umt-ai-hub/
 
 ## Next tasks (phase 2)
 - [ ] Language pass on unit 01 (numbered line list, options, curriculum lead chooses)
 - [ ] Language pass on unit 02
 - [ ] Language pass on unit 03
-- [ ] Write units 04 to 06, one at a time, each with its own outline first
+- [ ] Language pass on unit 04
+- [ ] Add a Në punën tuaj callout to units 01 to 03 during their language pass
+- [ ] Write units 05 and 06, one at a time, each with its own outline first
 - [ ] Stage reviews: a short quiz at the end of Kuptoni, Përdorni and Kontrolloni, drawing on
       questions from all units of the stage.
 - [ ] Final task page ("Detyra përfundimtare")
@@ -69,6 +72,9 @@ Update this file at the end of every work session: move finished tasks, add new 
 - [x] Bazat e AI unit 03 "Prompt-i i mirë" from the approved outline, with five new
       components: PromptLayers, ContextBox, Conversation, PromptLibrary, PromptBuilder
       (2026-12-03)
+- [x] Bazat e AI unit 04 "AI me dokumentet tuaja" from the approved outline, with SourceMatch,
+      QuoteCheck, TextLink and the "Në punën tuaj" callout; sample regulation page and a
+      resource card on the overview (2026-12-03)
 
 ## Open questions
 - Subdomain approval and DNS records from UMT IT (`ai.umt.edu.al`)
