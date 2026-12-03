@@ -11,7 +11,8 @@
  *   Faktet: the facts get a brass underline and a small mark with its label
  *           (fact-ok: check, fact-added: alert, like the highlight in Chat).
  * The fact labels are always in the text, visually hidden in the Forma view, so screen
- * readers never depend on colour. Without JavaScript the Faktet view is shown, with no switch.
+ * readers never depend on colour. A hidden comma gives them a short pause
+ * ("tetorit, nga shënimet tuaja"). Without JavaScript the Faktet view is shown, with no switch.
  */
 interface Segment {
   kind: 'form' | 'fact-ok' | 'fact-added';
@@ -44,6 +45,7 @@ const { segments, labels, captions } = Astro.props;
         <span class:list={['fact', s.kind === 'fact-added' ? 'added' : 'ok']}>
           <span class="fact-text">{s.text}</span>
           <span class="tag">
+            <span class="visually-hidden">, </span>
             <span class="tag-mark" aria-hidden="true">{s.kind === 'fact-added' ? '!' : '✓'}</span>
             <span class="tag-label">{s.kind === 'fact-added' ? labels.added : labels.ok}</span>
           </span>

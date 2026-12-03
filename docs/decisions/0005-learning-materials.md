@@ -16,8 +16,10 @@ without accounts. Starlight's layout could only reach this through many componen
 - Units are MDX files in a `units` content collection; the program plan (order, titles,
   stages) lives in `src/data/materials.ts`.
 - Units are built only from shared components in `src/components/unit/`: `Step`, `Chat`,
-  `Callout`, `NextWordDemo`, `ThreeAnswers`, `SearchVsAi`, `Exercise`, `Quiz`, `RuleCard`,
-  `Risks`. New visuals become new components, reviewed on the design canvas first.
+  `Callout`, `NextWordDemo`, `ThreeAnswers`, `SearchVsAi`, `AnswerLayers`, `TaskSorter`,
+  `Exercise`, `TaskMap`, `Quiz`, `RuleCard`, `Risks`. New visuals become new components,
+  reviewed through the approved written outline of the unit; the design canvas is used for a
+  new kind of page or a large new pattern.
 - Visuals are SVG and HTML drawn in code, with prepared example data. No AI model runs in the
   page, so there is no running cost and no risk of a demo misbehaving in class.
 - Progress is kept per browser in localStorage. No accounts and no personal data are stored.

@@ -10,7 +10,7 @@ Reference unit: `src/content/units/bazat-e-ai/si-funksionon-ai.mdx`.
 | 2 | Ideja kryesore | The one big idea, shown visually | an interactive visual (for example `NextWordDemo` or `AnswerLayers`), `Callout` |
 | 3 | Demonstrim | The idea at work, with the expected result | `ThreeAnswers`, `SearchVsAi`, `TaskSorter` or a new visual |
 | 4 | Ushtrim | Hands-on work with the participant's own tasks | `Exercise` (minutes, mode, 3 to 5 steps, data warning), optionally `TaskMap` |
-| 5 | Kontrolloni | Three workplace questions with explanations; the key step of the method | `Quiz` |
+| 5 | Kontrolloni | Two or three workplace questions with explanations (two from unit 03 on), at least one about checking AI output; the key step of the method | `Quiz` |
 | 6 | Si ta përdorni në punën tuaj | The rule of the unit and a model the participant keeps | `RuleCard` (rule and a copyable prompt) |
 | 7 | Ku gabon | Where AI fails for this topic and what to avoid | `Risks` |
 
@@ -30,7 +30,7 @@ Write a one-page outline and get it approved by the curriculum lead:
 3. The running-example moment (what Elira does, and what goes wrong or right).
 4. The visual for step 2: what it shows, step by step.
 5. The exercise, and what the participant makes.
-6. Three quiz situations.
+6. Two or three quiz situations, at least one about checking AI output.
 
 ## Writing rules
 - About 50 minutes per unit in class; set `stepMinutes` so they add up to the unit length.

@@ -41,6 +41,8 @@ Update this file at the end of every work session: move finished tasks, add new 
 - [ ] Language pass on unit 01 (numbered line list, options, curriculum lead chooses)
 - [ ] Language pass on unit 02
 - [ ] Write units 03 to 06, one at a time, each with its own outline first
+- [ ] Stage reviews: a short quiz at the end of Kuptoni, Përdorni and Kontrolloni, drawing on
+      questions from all units of the stage.
 - [ ] Final task page ("Detyra përfundimtare")
 - [ ] Glossary page (`/materiale/fjalorth/`) from `docs/curriculum/fjalorth-ai.md`
 - [ ] After-training page ("Pas trajnimit"): three small tasks over two weeks
