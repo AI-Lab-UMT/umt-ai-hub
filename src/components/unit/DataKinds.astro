@@ -1,0 +1,51 @@
+---
+/**
+ * Static diagram: kinds of information and what to do with each, in columns that appear in
+ * turn when the step scrolls into view (stacked on phones). Tones follow the visual
+ * language: open = sky (public or your own), internal = brass, personal = the
+ * personal-data style (coral, dashed).
+ *   <DataKinds kinds={[{ tone: 'open', title: '...', examples: '...', action: '...' }, ...]} />
+ */
+interface Props {
+  kinds: { tone: 'open' | 'internal' | 'personal'; title: string; examples: string; action: string }[];
+}
+
+const { kinds } = Astro.props;
+---
+<ol class="dk">
+  {kinds.map((k, i) => (
+    <li class:list={['dk-kind', 'rv', k.tone]} style={`transition-delay: ${0.1 + i * 0.18}s`}>
+      <span class="dk-bar" aria-hidden="true"></span>
+      <b class="dk-title">{k.title}</b>
+      <span class="dk-examples">{k.examples}</span>
+      <span class="dk-action"><span class="dk-arrow" aria-hidden="true">→</span><span>{k.action}</span></span>
+    </li>
+  ))}
+</ol>
+
+<style>
+  .dk { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; align-items: stretch; }
+  .dk-kind { position: relative; display: flex; flex-direction: column; gap: 10px; padding: 22px 20px 20px; border-radius: 18px; overflow: hidden; }
+  .dk-bar { position: absolute; left: 0; right: 0; top: 0; height: 4px; background: var(--tone); transform-origin: left center; transition: transform 1s var(--ease-out) .3s; }
+  :global(.js [data-reveal]:not(.in)) .dk-bar { transform: scaleX(0); }
+  .dk-title { font-family: var(--font-heading); font-size: 18px; line-height: 1.25; letter-spacing: -0.01em; color: var(--color-navy); }
+  .dk-examples { font-size: 14.5px; line-height: 1.55; color: var(--color-text-secondary); }
+  .dk-action { margin-top: auto; padding-top: 12px; display: flex; gap: 8px; border-top: 1px solid var(--rule); font-family: var(--font-heading); font-weight: 700; font-size: 15px; line-height: 1.45; color: var(--action); }
+  .dk-arrow { flex-shrink: 0; }
+
+  /* Public or your own: sky. */
+  .open { --tone: var(--color-sky); --rule: #CFE3F1; --action: var(--color-navy); background: #EEF7FC; border: 1.5px solid var(--color-sky); }
+  /* Internal to the organization: brass. */
+  .internal { --tone: var(--color-brass); --rule: #F3EBD8; --action: var(--color-navy); background: #FFFDF7; border: 1.5px solid var(--color-brass); }
+  /* Personal: the personal-data style. */
+  .personal { --tone: #D9876F; --rule: #E8B8A6; --action: #9A4A36; background: #FBEDE7; border: 1.5px dashed #D9876F; }
+  .personal .dk-examples { color: #7A3A2A; }
+
+  @media (max-width: 760px) {
+    .dk { grid-template-columns: minmax(0, 1fr); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .dk-bar { transition: none; }
+    :global(.js [data-reveal]:not(.in)) .dk-bar { transform: none; }
+  }
+</style>

@@ -4,6 +4,8 @@
  * the question, the AI answer (blue frame) and, optionally, the person's check (gold).
  *   <Chat question="..." answer="..." highlight="15 ditë" checkLead="Elira e kontrollon:" check="..." checkOk={false} />
  * The check appears shortly after the section scrolls into view.
+ * `questionMarks` marks parts of the question as personal data (the personal-data style);
+ * with it, the answer gets no highlight.
  * `checkTone="neutral"` is for a check that confirms part of the answer and adds what it
  * leaves out: a neutral "i" mark instead of ✓ or ✕.
  */
@@ -12,6 +14,8 @@ interface Props {
   answer: string;
   /** Part of the answer to mark (the claim that matters). */
   highlight?: string;
+  /** Parts of the question to mark as personal data. Turns off the answer highlight. */
+  questionMarks?: string[];
   checkLead?: string;
   check?: string;
   /** true: the check confirms the answer; false: it shows the answer is wrong. */
@@ -20,13 +24,22 @@ interface Props {
   checkTone?: 'ok' | 'wrong' | 'neutral';
 }
 
-const { question, answer, highlight, checkLead, check, checkOk = false, checkTone } = Astro.props;
+const { question, answer, highlight: answerHighlight, questionMarks, checkLead, check, checkOk = false, checkTone } = Astro.props;
+const highlight = questionMarks ? undefined : answerHighlight;
+// The question split into plain text and marked parts, in order of appearance.
+const questionParts: { text: string; mark: boolean }[] = [];
+if (questionMarks?.length) {
+  const escaped = questionMarks.map((m) => m.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
+  for (const [i, part] of question.split(new RegExp(`(${escaped.join('|')})`)).entries()) {
+    if (part) questionParts.push({ text: part, mark: i % 2 === 1 });
+  }
+}
 const tone = checkTone ?? (checkOk ? 'ok' : 'wrong');
 const MARK = { ok: '✓', wrong: '✕', neutral: 'i' } as const;
 const parts = highlight && answer.includes(highlight) ? answer.split(highlight) : [answer];
 ---
 <figure class="chat">
-  <div class="q"><span class="who">Pyetja</span>{question}</div>
+  <div class="q"><span class="who">Pyetja</span>{questionParts.length ? questionParts.map((p) => (p.mark ? <span class="pd">{p.text}</span> : p.text)) : question}</div>
   <div class="a">
     <span class="who ai">AI</span>
     <span>{parts.length === 2 ? <>{parts[0]}<mark>{highlight}</mark>{parts[1]}</> : answer}</span>
@@ -45,6 +58,8 @@ const parts = highlight && answer.includes(highlight) ? answer.split(highlight) 
   .who.ai { color: var(--color-sky-text); }
   .q { align-self: flex-end; max-width: 78%; padding: 14px 18px; border-radius: 16px 16px 4px 16px; background: #E6ECF3; font-size: 16px; line-height: 1.55; }
   .a { align-self: flex-start; max-width: 84%; padding: 16px 18px; border-radius: 16px 16px 16px 4px; background: var(--color-white); border: 1.5px solid var(--color-sky); font-size: 16px; line-height: 1.6; }
+  /* Personal data in the question (questionMarks). */
+  .pd { padding: 0 4px; border-radius: 4px; background: #FBEDE7; outline: 1.5px dashed #D9876F; outline-offset: -1.5px; color: #9A4A36; font-weight: 600; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
   mark { padding: 0 4px; border-radius: 4px; background: var(--color-sky-soft); color: inherit; font-weight: 700; }
   .check { align-self: flex-start; margin-left: 28px; max-width: 80%; display: flex; align-items: flex-start; gap: 12px; padding: 14px 16px; border-radius: 14px; background: #FFFDF7; border: 1.5px solid var(--color-brass); font-size: 15px; line-height: 1.55; color: #4A4535; }
   .check b { color: var(--color-navy); }

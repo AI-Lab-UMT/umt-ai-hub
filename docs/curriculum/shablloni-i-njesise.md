@@ -7,8 +7,8 @@ Reference unit: `src/content/units/bazat-e-ai/si-funksionon-ai.mdx`.
 | # | Step (on the site) | What it does | Usual components |
 |---|---|---|---|
 | 1 | Pse ka rëndësi | A real situation from the running example where the misconception causes a problem | `Chat` (question, AI answer, the person's check) |
-| 2 | Ideja kryesore | The one big idea, shown visually | an interactive visual (for example `NextWordDemo`, `AnswerLayers`, `PromptLayers` or `SourceMatch`) or a static diagram (`CheckRoutine`, `CheckLevels`), `Callout` |
-| 3 | Demonstrim | The idea at work, with the expected result | `ThreeAnswers`, `SearchVsAi`, `TaskSorter`, `ContextBox`, `Conversation`, `QuoteCheck`, `ErrorHunt` or a new visual |
+| 2 | Ideja kryesore | The one big idea, shown visually | an interactive visual (for example `NextWordDemo`, `AnswerLayers`, `PromptLayers` or `SourceMatch`) or a static diagram (`CheckRoutine`, `CheckLevels`, `DataKinds`), `Callout` |
+| 3 | Demonstrim | The idea at work, with the expected result | `ThreeAnswers`, `SearchVsAi`, `TaskSorter`, `ContextBox`, `Conversation`, `QuoteCheck`, `ErrorHunt`, `RedactDemo` or a new visual |
 | 4 | Ushtrim | Hands-on work with the participant's own tasks | `Exercise` (minutes, mode, 3 to 5 steps, data warning), optionally a tool such as `TaskMap` or `PromptBuilder` |
 | 5 | Kontrolloni | Two or three workplace questions with explanations (two from unit 03 on), at least one about checking AI output; the key step of the method | `Quiz` |
 | 6 | Si ta përdorni në punën tuaj | The rule of the unit and a model the participant keeps | `RuleCard` (rule and a copyable prompt), optionally `ChecklistCard` or `PromptLibrary` under `###` sub-headings; from unit 04 on, a `Callout type="puna"` ("Në punën tuaj") with one or two other workplaces |
@@ -36,7 +36,13 @@ Interactive components and what they show:
 - `CheckLevels`: how deep to check, in three levels from light to strong (unit 05).
 - `ErrorHunt`: find the errors in an AI text against the source notes, then see every
   sentence explained (unit 05).
-- `ChecklistCard`: the routine and the levels on one card to print or copy (unit 05).
+- `ChecklistCard`: a checklist on one card to print or copy, with levels (unit 05) or a
+  closing note (unit 06).
+- `DataKinds`: three kinds of information and what to do with each (unit 06).
+- `RedactDemo`: a request before and after removing personal data, then the answer
+  (unit 06).
+- `TaskSorter` also has a `data` group tone, and `Chat` can mark personal data in the
+  question with `questionMarks` (unit 06).
 
 When several components show the same content (for example the check questions in
 `CheckRoutine` and `ChecklistCard`, or the notes in `Chat` and `ErrorHunt`), define it once

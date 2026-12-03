@@ -10,7 +10,7 @@
  *     summary="..."
  *   />
  * Tones follow the visual language: ai = sky (AI output), check = brass (your check),
- * source = navy (your decision, the source).
+ * source = navy (your decision, the source), data = the personal-data style (never given to AI).
  * Without JavaScript every card shows its correct group and explanation.
  */
 import { stableId } from '../../lib/uid';
@@ -18,7 +18,7 @@ import { stableId } from '../../lib/uid';
 interface Group {
   id: string;
   label: string;
-  tone: 'ai' | 'check' | 'source';
+  tone: 'ai' | 'check' | 'source' | 'data';
 }
 
 interface Task {
@@ -124,6 +124,11 @@ const uid = stableId('ts', tasks);
   .tone-ai { --tone: var(--color-sky); --tone-bg: #EEF7FC; --tone-text: var(--color-sky-text); }
   .tone-check { --tone: var(--color-brass); --tone-bg: #FFFDF7; --tone-text: #8A6A1F; }
   .tone-source { --tone: var(--color-navy); --tone-bg: #EEF0F6; --tone-text: var(--color-navy); }
+  /* Personal data: coral tint with a dashed border, as in the visual language. */
+  .tone-data { --tone: #D9876F; --tone-bg: #FBEDE7; --tone-text: #9A4A36; }
+  .tone-data .swatch { background: #FBEDE7; border: 1.5px dashed #D9876F; }
+  .card.tone-data:global(.answered) { border-style: dashed; }
+  .tone-data .answer-tag, .choice.tone-data:global(.is-right) { border-style: dashed; }
   /* Answered: the card takes the correct group's colour. */
   .card:global(.answered) { border-color: var(--tone); box-shadow: inset 4px 0 0 var(--tone); }
 

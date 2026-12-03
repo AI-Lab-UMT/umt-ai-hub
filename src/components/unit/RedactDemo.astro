@@ -1,0 +1,229 @@
+---
+/**
+ * Stepper visual: the same request before and after removing personal data, then the AI
+ * answer. Same navigation as PromptLayers ("← Prapa", forward button, dots, counter).
+ *   state 1: the paste, personal data marked (personal-data style)
+ *   state 2: each marked part becomes a placeholder chip; parts with `remove` are struck
+ *            through and fade out, then disappear; parts with `add` appear
+ *   state 3: the cleaned paste, and the AI answer below it (sky)
+ *   <RedactDemo
+ *     segments={[{ text: 'Email nga ' }, { text: 'Dritan Lika', personal: true, replace: '[Klienti]' },
+ *                { text: ' Mbaji ...', add: true }, { text: ' Shënim ...', remove: true }, ...]}
+ *     actions={['Hiqni të dhënat personale', 'Shikoni përgjigjen']}
+ *     captions={['...', '...', '...']}
+ *     answer="I nderuar [Klienti], ..."
+ *   />
+ * Placeholders ([ ... ]) look like the fields in RuleCard, in the paste and in the answer.
+ * Without JavaScript the three states are shown one after another, each with its caption.
+ */
+interface Segment {
+  text: string;
+  /** Marked as personal data in state 1. */
+  personal?: boolean;
+  /** Placeholder that takes its place from state 2. */
+  replace?: string;
+  /** Removed from state 2. */
+  remove?: boolean;
+  /** Only from state 2. */
+  add?: boolean;
+}
+
+interface Props {
+  segments: Segment[];
+  /** Labels of the two forward buttons. */
+  actions: [string, string];
+  captions: [string, string, string];
+  answer: string;
+}
+
+const { segments, actions, captions, answer } = Astro.props;
+const answerParts = answer.split(/(\[[^\]]*\])/);
+---
+<figure class="rd" data-rd data-actions={JSON.stringify(actions)} data-captions={JSON.stringify(captions)}>
+  <!-- Interactive version (JavaScript). -->
+  <div class="rd-live" data-state="1">
+    <div class="rd-head">
+      <span class="rd-count">Hapi <span data-rd-num>1</span> nga 3</span>
+    </div>
+    <div class="rd-body">
+      <span class="rd-title prompt">Prompt-i</span>
+      <p class="rd-paste">
+        {segments.map((s) =>
+          s.add ? (
+            <span class="rd-add">{s.text}</span>
+          ) : s.remove ? (
+            <span class="rd-remove" data-rd-remove>{s.personal ? <span class="pd">{s.text}</span> : s.text}</span>
+          ) : s.replace ? (
+            <span class="rd-swap"><span class="pd rd-orig">{s.text}</span><span class="ph rd-ph">{s.replace}</span></span>
+          ) : s.personal ? (
+            <span class="pd">{s.text}</span>
+          ) : (
+            s.text
+          ),
+        )}
+      </p>
+      <div class="rd-answer-wrap">
+        <span class="rd-title ai">Përgjigjja e AI</span>
+        <p class="rd-answer">{answerParts.map((p, i) => (i % 2 === 1 ? <span class="ph">{p}</span> : p))}</p>
+      </div>
+    </div>
+    <p class="rd-caption" data-rd-caption aria-live="polite"></p>
+    <div class="rd-foot">
+      <span class="rd-dots" aria-hidden="true" data-rd-dots><i></i><i></i><i></i></span>
+      <span class="rd-buttons">
+        <button type="button" class="rd-prev" data-rd-prev>← Prapa</button>
+        <button type="button" class="rd-next" data-rd-next>{actions[0]}</button>
+      </span>
+    </div>
+  </div>
+
+  <!-- Without JavaScript: the three states one after another. -->
+  <ol class="rd-static">
+    <li>
+      <span class="rd-title prompt">Prompt-i</span>
+      <p class="rd-paste">
+        {segments.filter((s) => !s.add).map((s) => (s.personal ? <span class="pd">{s.text}</span> : s.text))}
+      </p>
+      <p class="rd-static-caption">{captions[0]}</p>
+    </li>
+    <li>
+      <span class="rd-title prompt">Prompt-i</span>
+      <p class="rd-paste">
+        {segments.filter((s) => !s.remove).map((s) => (s.replace ? <span class="ph">{s.replace}</span> : s.text))}
+      </p>
+      <p class="rd-static-caption">{captions[1]}</p>
+    </li>
+    <li>
+      <span class="rd-title ai">Përgjigjja e AI</span>
+      <p class="rd-answer">{answerParts.map((p, i) => (i % 2 === 1 ? <span class="ph">{p}</span> : p))}</p>
+      <p class="rd-static-caption">{captions[2]}</p>
+    </li>
+  </ol>
+</figure>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-rd]').forEach((root) => {
+    const actions = JSON.parse(root.dataset.actions!) as string[];
+    const captions = JSON.parse(root.dataset.captions!) as string[];
+    const live = root.querySelector<HTMLElement>('.rd-live')!;
+    const removes = Array.from(root.querySelectorAll<HTMLElement>('[data-rd-remove]'));
+    const caption = root.querySelector<HTMLElement>('[data-rd-caption]')!;
+    const num = root.querySelector<HTMLElement>('[data-rd-num]')!;
+    const dots = Array.from(root.querySelectorAll<HTMLElement>('[data-rd-dots] i'));
+    const prev = root.querySelector<HTMLButtonElement>('[data-rd-prev]')!;
+    const next = root.querySelector<HTMLButtonElement>('[data-rd-next]')!;
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let state = 1;
+    let timer: number | undefined;
+
+    const render = (animate = false) => {
+      window.clearTimeout(timer);
+      live.dataset.state = String(state);
+      live.classList.toggle('animate', animate && !reduce.matches);
+      // The removed sentence: struck through and fading on the way into state 2, then gone
+      // (at once under reduced motion, when going back, and in state 3).
+      const strike = animate && state === 2 && !reduce.matches;
+      removes.forEach((r) => {
+        r.classList.remove('removing', 'gone');
+        if (state >= 2) r.classList.add(strike ? 'removing' : 'gone');
+      });
+      if (strike) {
+        timer = window.setTimeout(() => removes.forEach((r) => r.classList.replace('removing', 'gone')), 1300);
+      }
+      caption.textContent = captions[state - 1];
+      num.textContent = String(state);
+      dots.forEach((d, i) => {
+        d.classList.toggle('on', i < state);
+        d.classList.toggle('now', i === state - 1);
+      });
+      prev.disabled = state === 1;
+      next.textContent = state === 3 ? 'Nga fillimi' : actions[state - 1];
+    };
+
+    prev.addEventListener('click', () => {
+      state = Math.max(1, state - 1);
+      render();
+    });
+    next.addEventListener('click', () => {
+      state = state === 3 ? 1 : state + 1;
+      render(state !== 1);
+    });
+    root.classList.add('ready');
+    render();
+  });
+</script>
+
+<style>
+  .rd { margin: 0; border: 1px solid var(--color-border); border-radius: 24px; overflow: hidden; }
+  .rd-live { display: none; }
+  .rd:global(.ready) .rd-live { display: block; }
+  .rd:global(.ready) .rd-static { display: none; }
+
+  .rd-head, .rd-foot { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 14px 22px; background: #FAFBFD; }
+  .rd-head { border-bottom: 1px solid #EDF0F5; }
+  .rd-foot { border-top: 1px solid #EDF0F5; flex-wrap: wrap; }
+  .rd-count { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 12.5px; color: var(--color-meta); }
+
+  .rd-body { display: flex; flex-direction: column; gap: 10px; padding: 22px; }
+  .rd-title { display: block; font-family: var(--font-heading); font-weight: 700; font-size: 11.5px; letter-spacing: 0.12em; text-transform: uppercase; }
+  .rd-title.prompt { color: var(--color-navy); }
+  .rd-title.ai { color: var(--color-sky-text); }
+
+  /* The request: your prompt, navy frame, prompt type. */
+  .rd-paste { margin: 0; padding: 16px 18px; border-radius: 16px; border: 1.5px solid var(--color-navy); background: var(--color-white); font-family: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace; font-size: 14px; line-height: 1.85; color: #24304F; overflow-wrap: anywhere; }
+  /* Personal data: the personal-data style. */
+  .pd { padding: 1px 4px; border-radius: 4px; background: #FBEDE7; outline: 1.5px dashed #D9876F; outline-offset: -1.5px; color: #9A4A36; font-weight: 600; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+  /* Placeholder: a field to fill in, like the [ ... ] in RuleCard. */
+  .ph { padding: 1px 4px; border-radius: 4px; background: #EEF7FC; color: var(--color-sky-text); white-space: nowrap; }
+
+  /* State 1: original text; added line and placeholders not shown. */
+  .rd-add, .rd-ph { display: none; }
+  [data-state='2'] .rd-add, [data-state='3'] .rd-add { display: inline; }
+  [data-state='2'] .rd-orig, [data-state='3'] .rd-orig { display: none; }
+  .animate[data-state='2'] .rd-ph { animation: chip-in .6s var(--ease-out) both; }
+  .animate[data-state='2'] .rd-add { animation: add-in .8s var(--ease-out) .2s both; }
+  @keyframes chip-in { from { opacity: 0; transform: scale(.85); background: #FBEDE7; } }
+  @keyframes add-in { from { opacity: 0; background: #EEF7FC; } }
+  .rd-swap .rd-ph { display: none; }
+  [data-state='2'] .rd-swap .rd-ph, [data-state='3'] .rd-swap .rd-ph { display: inline-block; }
+  .rd-remove:global(.removing) { text-decoration: line-through; text-decoration-color: #9A4A36; text-decoration-thickness: 2px; animation: strike-out 1.3s ease-in forwards; }
+  .rd-remove:global(.gone) { display: none; }
+  @keyframes strike-out { 0%, 35% { opacity: 1; } 100% { opacity: 0; } }
+
+  /* State 3: the answer appears under the request (AI output, sky frame). */
+  .rd-answer-wrap { display: none; margin-top: 8px; flex-direction: column; gap: 10px; }
+  [data-state='3'] .rd-answer-wrap { display: flex; }
+  .animate[data-state='3'] .rd-answer-wrap { animation: answer-in .6s var(--ease-out) both; }
+  @keyframes answer-in { from { opacity: 0; transform: translateY(8px); } }
+  .rd-answer { margin: 0; padding: 16px 18px; border-radius: 16px; border: 1.5px solid var(--color-sky); background: var(--color-white); font-size: 15.5px; line-height: 1.7; color: #2E3555; }
+
+  .rd-caption { margin: 0; padding: 0 22px 20px; min-height: 48px; font-size: 15.5px; line-height: 1.6; color: var(--color-text); }
+
+  .rd-dots { display: flex; gap: 6px; }
+  .rd-dots i { width: 6px; height: 6px; border-radius: 9px; background: #D5DDE8; transition: width .3s var(--ease-out), background .3s; }
+  .rd-dots i:global(.on) { background: var(--color-navy); }
+  .rd-dots i:global(.now) { width: 22px; }
+  .rd-buttons { display: flex; flex-wrap: wrap; gap: 10px; margin-left: auto; }
+  .rd-buttons button { cursor: pointer; min-height: 44px; padding: 10px 16px; border-radius: 10px; font-family: var(--font-heading); font-weight: 600; font-size: 14.5px; }
+  .rd-prev { border: 1.5px solid var(--color-border); background: var(--color-white); color: var(--color-navy); }
+  .rd-prev:disabled { opacity: .4; cursor: default; }
+  .rd-next { border: 0; background: var(--color-navy); color: var(--color-white); }
+  .rd-buttons button:focus-visible { outline: 3px solid var(--color-sky); outline-offset: 2px; }
+
+  /* Without JavaScript. */
+  .rd-static { list-style: none; margin: 0; padding: 22px; display: flex; flex-direction: column; gap: 22px; }
+  .rd-static li { display: flex; flex-direction: column; gap: 10px; }
+  .rd-static li + li { padding-top: 22px; border-top: 1px solid #EDF0F5; }
+  .rd-static-caption { margin: 0; font-size: 15.5px; line-height: 1.6; color: var(--color-text); }
+
+  @media (max-width: 760px) {
+    .rd-body, .rd-static { padding: 16px; }
+    .rd-paste { padding: 14px; font-size: 13.5px; }
+    .rd-caption { padding: 0 16px 16px; }
+    .rd-head, .rd-foot { padding-inline: 16px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .rd-dots i { transition: none; }
+    .rd-ph, .rd-add, .rd-answer-wrap, .rd-remove { animation: none !important; }
+  }
+</style>

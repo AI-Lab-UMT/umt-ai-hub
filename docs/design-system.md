@@ -208,11 +208,23 @@ Emblems are line drawings built from the thick U-bars of the UMT logo
       "Kjo ishte e saktë."; the other correct ones get a quiet meta line. The notes line
       behind each error is lit (#EEF0F6, navy bar); the sentence in focus lights its line in
       navy. Summary and "Provoni sërish" below. Without JavaScript: revealed, no buttons.
+    - `DataKinds`: kinds of information in three columns (stacked on phones) with a 4px top
+      bar that draws on reveal: sky (#EEF7FC, sky border) for public or your own, brass
+      (#FFFDF7, brass border) for internal, the personal-data style (#FBEDE7, dashed
+      #D9876F, #9A4A36 action) for personal. Title, examples, and the action under a rule.
+    - `RedactDemo`: a three-state stepper (PromptLayers navigation). The request sits in a
+      navy prompt frame; personal data is marked in the personal-data style (dashed outline);
+      on the next step each part turns into a placeholder chip (the RuleCard `[ ... ]` look),
+      a removed sentence is struck through in #9A4A36 and fades out, and the AI answer
+      appears below in a sky frame. Without JavaScript: the three states in a row.
+    - `TaskSorter` takes a fourth tone, `data` (personal-data style, dashed), and `Chat` takes
+      `questionMarks` to mark personal data in the question in the same style.
     - `ChecklistCard`: a light card (white, standard border, 4px brass top line, small brass
       U mark): title, the routine with empty tick squares and brass numbers, a #FFFDF7
       "Sa thellë kontrolloni" box with the level meters, and a small footer. "Printojeni"
       prints only the card (black and white, about half an A4 page); "Kopjoni" copies it as
-      plain text. Buttons hidden without JavaScript.
+      plain text. Buttons hidden without JavaScript. The levels are optional; a `note` adds one
+      closing line in a #FFFDF7 box with a brass "!" mark, also copied.
     - `RuleCard` takes `highlightBrackets` to highlight every [ ... ] in a template prompt.
     - A sub-heading inside a step is written as `###` in MDX and uses the card H3 role (22px).
     - Sample document page (`/materiale/<program>/<document>/`): materials header, narrow
