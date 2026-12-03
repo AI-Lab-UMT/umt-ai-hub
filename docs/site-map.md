@@ -35,10 +35,16 @@ The Starlight placeholder pages in `src/content/docs/` are no longer used and wi
 7. Footer
 
 ## Program page sections (in order)
-1. Header: photo with fade, title, outcome, three outcome pills, "Në një vështrim" facts bar
+1. Header: photo with fade, title, outcome, three outcome pills, "Në një vështrim" facts bar;
+   under its button, "Për organizatën tuaj" and, for programs with materials,
+   "Shikoni materialet"
 2. Për kë është: heading and text, four audience tiles with one line each, entry note
-3. Çfarë do të mësoni: four stages on a line (the third, Kontrolloni, is the key step);
-   link to the materials when the program has them
+3. Çfarë do të mësoni: four stages on a line (the third, Kontrolloni, is the key step).
+   For programs with materials: each stage lists its units from `src/data/materials.ts` as
+   chips (matched by order: stage 1 = kuptoni, 2 = perdorni, 3 = kontrolloni, 4 = zbatoni;
+   the final task sits under Zbatoni). A unit with a page links to it; an unwritten unit is
+   muted and shows "Së shpejti". Below the stages: "Hapni materialet e programit" and
+   "Provoni njësinë 01" (the first unit with a page)
 4. Çfarë përfitoni: four drawn takeaway objects on a dotted desk
 5. Si zhvillohet: four logistics tiles on a program-coloured panel
 6. Pyetje të shpeshta: contact card on the left, questions on the right

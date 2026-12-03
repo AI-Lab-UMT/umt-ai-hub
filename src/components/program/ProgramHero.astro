@@ -16,6 +16,7 @@ import Emblem from '../Emblem.astro';
 import Icon from '../Icon.astro';
 import { url } from '../../lib/url';
 import { interestHref } from '../../lib/site';
+import { MATERIALS } from '../../data/materials';
 
 interface Props {
   program: CollectionEntry<'programs'>;
@@ -38,6 +39,8 @@ const facts = [
 
 const interest = interestHref(d.name);
 const cohort = d.nextCohort.charAt(0).toLowerCase() + d.nextCohort.slice(1);
+// Programs with materials get a second link next to the organizations link.
+const hasMaterials = program.id in MATERIALS;
 ---
 <div class="bar" data-sticky-bar aria-hidden="true">
   <div class="container bar-inner">
@@ -79,7 +82,7 @@ const cohort = d.nextCohort.charAt(0).toLowerCase() + d.nextCohort.slice(1);
   </div>
 
   <div class="container ticket-wrap">
-    <aside class="ticket" aria-label="Në një vështrim">
+    <aside class:list={['ticket', { 'has-materials': hasMaterials }]} aria-label="Në një vështrim">
       <dl class="facts">
         {facts.map((fact) => (
           <div class="fact">
@@ -94,7 +97,12 @@ const cohort = d.nextCohort.charAt(0).toLowerCase() + d.nextCohort.slice(1);
       </ul>
       <div class="actions">
         <a class="btn-primary ticket-cta" href={interest}>Shprehni interesin <span class="arrow" aria-hidden="true">→</span></a>
-        <a class="link-underline ticket-link" href={url('/organizatat/')}>Për organizatën tuaj</a>
+        <ul class="ticket-links">
+          <li><a class="link-underline ticket-link" href={url('/organizatat/')}>Për organizatën tuaj</a></li>
+          {hasMaterials && (
+            <li><a class="link-underline ticket-link" href={url(`/materiale/${program.id}/`)}>Shikoni materialet</a></li>
+          )}
+        </ul>
       </div>
     </aside>
   </div>
@@ -242,6 +250,9 @@ const cohort = d.nextCohort.charAt(0).toLowerCase() + d.nextCohort.slice(1);
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }
+  /* With the second text link the actions column is wider, so the facts size to their
+     content instead of four equal columns; short values give room to longer ones. */
+  .has-materials .facts { grid-template-columns: repeat(4, auto); }
   .fact {
     display: flex;
     flex-direction: column;
@@ -277,7 +288,28 @@ const cohort = d.nextCohort.charAt(0).toLowerCase() + d.nextCohort.slice(1);
   }
   .actions { display: flex; flex-direction: column; align-items: center; gap: 10px; }
   .ticket-cta { justify-content: center; min-height: 48px; padding-inline: 22px; font-size: 16px; border-radius: 12px; white-space: nowrap; }
-  .ticket-link { font-size: 14.5px; }
+  /* Text links under the button, side by side with a middle dot between them.
+     On cards too narrow for one line they stack (container query below). */
+  .ticket-links {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 14px 10px;
+  }
+  .ticket-links li { display: flex; align-items: center; gap: 10px; }
+  .ticket-links li + li::before { content: '·'; color: var(--color-meta); font-weight: 700; }
+  /* 44px touch target without changing the layout: padding grows the hit area,
+     the negative margin keeps the line where it was. */
+  .ticket-link { display: inline-block; padding-block: 12px; margin-block: -12px; font-size: 14.5px; white-space: nowrap; }
+  /* Too narrow for both links on one line: stack them, without the dot. */
+  .ticket { container: ticket / inline-size; }
+  @container ticket (max-width: 290px) {
+    .ticket-links { flex-direction: column; align-items: center; }
+    .ticket-links li + li::before { display: none; }
+  }
 
   /* Narrower screens: the bar becomes a regular card under the header text. */
   @media (max-width: 1179px) {
@@ -297,12 +329,11 @@ const cohort = d.nextCohort.charAt(0).toLowerCase() + d.nextCohort.slice(1);
     .bar-meta { display: none; }
     .bar :global(svg) { display: none; }
     .lead { font-size: 18px; }
-    .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 16px; }
+    .facts, .has-materials .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 16px; }
     .fact { padding: 4px 12px; }
     .fact:nth-child(odd) { border-left: 0; padding-left: 4px; }
     .status { white-space: normal; }
     .actions { flex-direction: column; align-items: stretch; }
-    .ticket-link { align-self: center; }
   }
   @media (prefers-reduced-motion: reduce) {
     .pulse { animation: none; }

@@ -57,6 +57,8 @@ Update this file at the end of every work session: move finished tasks, add new 
 - [x] Materials MVP: `/materiale/`, Bazat e AI overview, unit 01 with three visuals,
       exercise, quiz, rule card and per-browser progress
 - [x] "Materialet" in the main menu, the phone menu and the footer (2026-12-03)
+- [x] Program page linked to its materials: unit chips per stage, materials actions, and
+      "Shikoni materialet" in the facts bar (programs with materials only) (2026-12-03)
 
 ## Open questions
 - Subdomain approval and DNS records from UMT IT (`ai.umt.edu.al`)

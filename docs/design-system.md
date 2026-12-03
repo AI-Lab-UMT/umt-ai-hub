@@ -131,11 +131,15 @@ Emblems are line drawings built from the thick U-bars of the UMT logo
    (the only place the credit appears), link columns, copyright.
 
 10. **Program page:** photo header (photo on the right 70%, eased fade from the program
-    surface), outcome pills, "Në një vështrim" facts bar overlapping the next section;
-    audience tiles with a program-colour line drawn across the top on reveal; learning path
-    on a line (same pattern as the method timeline); drawn takeaway objects tilted on a dotted
-    desk; logistics panel; FAQ with a pinned contact card and a light U-with-question-mark
-    drawing.
+    surface), outcome pills, "Në një vështrim" facts bar overlapping the next section (two
+    text links under its button, separated by a middle dot; they stack when the card is too
+    narrow); audience tiles with a program-colour line drawn across the top on reveal;
+    learning path on a line (same pattern as the method timeline). For programs with
+    materials, each stage lists its units as compact rows (radius 14px, 44px tall): a written
+    unit is a white row with an accent arrow, an unwritten one has a dashed outline and the
+    "Së shpejti" badge, as on the materials overview; a centered row below holds the primary
+    button and a text link. Drawn takeaway objects tilted on a dotted desk; logistics panel;
+    FAQ with a pinned contact card and a light U-with-question-mark drawing.
 11. **Organizations page:** plan card in the header; plan builder (tabs, team lanes, program
     blocks that grow on tab change); horizontal steps; bordered inclusion grid; two drawn
     certificates on a warm panel; compact navy closing band.
