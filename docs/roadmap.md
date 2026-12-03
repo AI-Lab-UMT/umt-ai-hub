@@ -33,7 +33,7 @@ Update this file at the end of every work session: move finished tasks, add new 
 - Later ideas: a mascot for the unit callouts, an assistant that answers only from the materials
 
 ## Current status
-- **Date:** 2026-12-02
+- **Date:** 2026-12-03
 - **Phase:** 1 complete; phase 2 started with the materials MVP (Bazat e AI overview and unit 01)
 - **Live:** https://ai-lab-umt.github.io/umt-ai-hub/
 
@@ -59,6 +59,8 @@ Update this file at the end of every work session: move finished tasks, add new 
 - [x] "Materialet" in the main menu, the phone menu and the footer (2026-12-03)
 - [x] Program page linked to its materials: unit chips per stage, materials actions, and
       "Shikoni materialet" in the facts bar (programs with materials only) (2026-12-03)
+- [x] FAQ redesigned as a panel with question cards, icons per question and smooth opening
+      (2026-12-03)
 
 ## Open questions
 - Subdomain approval and DNS records from UMT IT (`ai.umt.edu.al`)

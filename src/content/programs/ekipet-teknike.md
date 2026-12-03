@@ -76,11 +76,15 @@ page:
     tools: "Python, API të modeleve AI dhe mjete open source"
   faq:
     - q: "Sa programim duhet të di?"
+      icon: "code"
       a: "Njohuri pune në Python ose JavaScript dhe përvojë me API."
     - q: "Me cilat dokumente punojmë?"
+      icon: "doc"
       a: "Me një grup dokumentesh testimi nga organizata juaj, ose me të dhëna shembull."
     - q: "Çfarë është projekti?"
+      icon: "rocket"
       a: "Pas pesë ditëve, ekipi ndërton në 2 deri në 3 javë një asistent për një rast real, me mentorim."
     - q: "Sa kushton?"
+      icon: "tag"
       a: "Çmimi përcaktohet sipas kërkesës, në varësi të numrit të pjesëmarrësve dhe vendit të zhvillimit."
 ---

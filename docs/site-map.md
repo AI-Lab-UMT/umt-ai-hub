@@ -47,7 +47,8 @@ The Starlight placeholder pages in `src/content/docs/` are no longer used and wi
    "Provoni njësinë 01" (the first unit with a page)
 4. Çfarë përfitoni: four drawn takeaway objects on a dotted desk
 5. Si zhvillohet: four logistics tiles on a program-coloured panel
-6. Pyetje të shpeshta: contact card on the left, questions on the right
+6. Pyetje të shpeshta: one pale panel; heading and navy contact card on the left, question
+   cards (icon, number, question) on the right
 7. Other programs
 
 ## Organizations page sections (in order)
@@ -65,7 +66,8 @@ cards and the program pages all read from these files. The schema is in
   `emblem`, `color` (`surface`, `secondaryText`, `dark`, `accent`, `pale`).
 - `page`: everything the program page needs: `eyebrow`, `photoAlt`, `outcomes` (3),
   `ticket`, `audience` (heading, text, 4 tiles with `label`, `icon`, `text`, optional note),
-  `path` (heading, text, 4 stages), `takeaways` (4 drawn objects), `logistics`, `faq`.
+  `path` (heading, text, 4 stages), `takeaways` (4 drawn objects), `logistics`, `faq`
+  (each item: `q`, `a` and an optional `icon` from `src/lib/icons.ts`, default `chat`).
 
 Header photos: `public/images/programs/<slug>.jpeg` (16:9). Without the file a tinted
 placeholder is shown.

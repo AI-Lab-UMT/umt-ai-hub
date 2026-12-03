@@ -77,11 +77,15 @@ page:
     tools: "Mjete automatizimi pa kod"
   faq:
     - q: "A duhet të di programim?"
+      icon: "code"
       a: "Jo. Përdorim mjete automatizimi pa kod. Duhet vetëm të njihni mirë procesin tuaj."
     - q: "A punojmë me të dhënat tona reale?"
+      icon: "lock"
       a: "Jo. Punojmë në mjedis testimi, me të dhëna shembull ose të anonimizuara."
     - q: "Çfarë ndodh pas tri ditëve?"
+      icon: "calendar"
       a: "Një seancë ndjekjeje për të parë si funksionon procesi dhe çfarë duhet përmirësuar."
     - q: "Sa kushton?"
+      icon: "tag"
       a: "Çmimi përcaktohet sipas kërkesës, në varësi të numrit të pjesëmarrësve dhe vendit të zhvillimit."
 ---

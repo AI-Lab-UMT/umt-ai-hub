@@ -79,11 +79,15 @@ page:
     tools: "Ato që organizata juaj përdor tashmë"
   faq:
     - q: "A duhet të di programim?"
+      icon: "code"
       a: "Jo. Programi është për këdo që punon me kompjuter, email dhe dokumente. Gjithçka zhvillohet me mjete të zakonshme AI, pa kod."
     - q: "Cilat mjete AI përdorim?"
+      icon: "tool"
       a: "Mjetet që organizata juaj përdor tashmë, ose mjete të njohura me version falas. Metoda vlen për çdo mjet."
     - q: "A mund ta organizojmë për stafin tonë?"
+      icon: "users"
       a: "Po, në UMT ose në ambientet tuaja, me raste nga puna e ekipit tuaj."
     - q: "Sa kushton?"
+      icon: "tag"
       a: "Çmimi përcaktohet sipas kërkesës, në varësi të numrit të pjesëmarrësve dhe vendit të zhvillimit."
 ---

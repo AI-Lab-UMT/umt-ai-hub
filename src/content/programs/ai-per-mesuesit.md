@@ -78,13 +78,18 @@ page:
     tools: "Mjete AI të përshtatshme për shkollën"
   faq:
     - q: "A duhet të kem ndjekur Bazat e AI?"
+      icon: "layers"
       a: "Po. Bazat e AI është hapi i parë. Nëse i keni ndjekur, kaloni direkt në dy ditët e programit."
     - q: "A punojmë me lëndën time?"
+      icon: "book"
       a: "Po. Ushtrimet bëhen me temat, klasat dhe nivelet tuaja."
     - q: "Si mbrohen të dhënat e nxënësve?"
+      icon: "lock"
       a: "Mësoni çfarë nuk duhet ndarë kurrë me AI dhe si punohet pa emra ose të dhëna personale të nxënësve."
     - q: "Çfarë certifikate merrni?"
+      icon: "award"
       a: "Certifikatë pjesëmarrjeje, ose certifikatë aftësie profesionale nëse dorëzoni detyrën përfundimtare."
     - q: "Sa kushton?"
+      icon: "tag"
       a: "Çmimi përcaktohet sipas kërkesës, në varësi të numrit të pjesëmarrësve dhe vendit të zhvillimit."
 ---

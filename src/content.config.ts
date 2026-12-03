@@ -100,7 +100,8 @@ const programs = defineCollection({
         bring: z.string(),
         tools: z.string(),
       }),
-      faq: z.array(z.object({ q: z.string(), a: z.string() })).min(2),
+      // Each question can name an icon for its card (default: chat).
+      faq: z.array(z.object({ q: z.string(), a: z.string(), icon: icon.default('chat') })).min(2),
     }),
   }),
 });

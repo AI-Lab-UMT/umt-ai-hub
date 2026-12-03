@@ -139,7 +139,7 @@ Emblems are line drawings built from the thick U-bars of the UMT logo
     unit is a white row with an accent arrow, an unwritten one has a dashed outline and the
     "Së shpejti" badge, as on the materials overview; a centered row below holds the primary
     button and a text link. Drawn takeaway objects tilted on a dotted desk; logistics panel;
-    FAQ with a pinned contact card and a light U-with-question-mark drawing.
+    FAQ panel (see below).
 11. **Organizations page:** plan card in the header; plan builder (tabs, team lanes, program
     blocks that grow on tab change); horizontal steps; bordered inclusion grid; two drawn
     certificates on a warm panel; compact navy closing band.
@@ -147,6 +147,17 @@ Emblems are line drawings built from the thick U-bars of the UMT logo
     progress card, unit map by stage, visual-language legend; unit page with a stage-grouped
     sidebar, unit header with the big idea in a white card, seven step sections, and a right
     rail that lights the step being read. Unit components live in `src/components/unit/`.
+13. **FAQ panel** (program pages and the organizations page, `src/components/Faq.astro`):
+    one rounded panel (radius 28px) in the page's pale tint (`--p-pale`, default #EEF7FC),
+    like the logistics panel. Left: eyebrow, heading and a navy contact card (white title,
+    email in #C9D0EA, light button: white with navy text), pinned while the list scrolls on
+    wide screens. Right: each question is a white card (radius 18px) with a line icon in a
+    pale circle, its number (01, 02, ...), the question and a +/– toggle. The open card gets
+    the resting card shadow and a 3px accent bar (`--p-accent`) beside the answer; the first
+    question is open. Opening animates its height where `::details-content` and
+    `interpolate-size` are supported, otherwise it opens at once. The U-with-question-mark
+    drawing sits large and cropped in the panel's lower-left corner and draws itself once.
+    Phones: one column, smaller padding, contact card after the questions, no drawing.
 
 ### Buttons and links
 - **Primary:** navy background, white text, Plus Jakarta Sans 600, 15 to 16px, radius 10px,

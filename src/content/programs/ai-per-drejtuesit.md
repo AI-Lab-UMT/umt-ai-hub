@@ -82,11 +82,15 @@ page:
     tools: "Nuk kërkohen mjete teknike"
   faq:
     - q: "A duhen njohuri teknike?"
+      icon: "laptop"
       a: "Jo. Programi flet për vendime, rreziqe dhe organizim, jo për mjete."
     - q: "A mund ta zhvillojmë për ekipin drejtues?"
+      icon: "users"
       a: "Po, në UMT ose në ambientet tuaja, me rastet e organizatës suaj."
     - q: "Çfarë ndodh pas planit 90-ditor?"
+      icon: "map"
       a: "Ekipet që do ta zbatojnë mund të vazhdojnë me programet e tjera të Hub-it."
     - q: "Sa kushton?"
+      icon: "tag"
       a: "Çmimi përcaktohet sipas kërkesës, në varësi të numrit të pjesëmarrësve dhe vendit të zhvillimit."
 ---
