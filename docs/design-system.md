@@ -147,6 +147,19 @@ Emblems are line drawings built from the thick U-bars of the UMT logo
     progress card, unit map by stage, visual-language legend; unit page with a stage-grouped
     sidebar, unit header with the big idea in a white card, seven step sections, and a right
     rail that lights the step being read. Unit components live in `src/components/unit/`.
+    Interactive visuals take their content as props, work without JavaScript and follow the
+    four signs:
+    - `AnswerLayers`: an AI answer (white card, sky border) with a "Forma | Faktet" switch
+      (segmented control, `aria-pressed`). Forma tints the form in sky-soft; Faktet
+      underlines each fact in brass with a small label pill (✓ brass for facts from the
+      person, ! on sky-soft for facts AI added). Without JavaScript: the Faktet view.
+    - `TaskSorter`: task cards (2 columns, 1 on phones) with one 44px button per group. Group
+      tones: AI = sky, check = brass, source = navy. Once answered, the card takes the
+      correct group's colour (border and 4px inset bar) and label; wrong picks use the
+      personal-data tint. Without JavaScript every card shows its answer.
+    - `TaskMap`: rows of task input and three short group buttons, a three-column map below
+      (top bar in the group colour), copy and clear buttons. Stored in localStorage; without
+      JavaScript a one-line paper version is shown.
 13. **FAQ panel** (program pages and the organizations page, `src/components/Faq.astro`):
     one rounded panel (radius 28px) in the page's pale tint (`--p-pale`, default #EEF7FC),
     like the logistics panel. Left: eyebrow, heading and a navy contact card (white title,

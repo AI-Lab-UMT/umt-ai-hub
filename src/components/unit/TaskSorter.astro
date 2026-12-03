@@ -1,0 +1,176 @@
+---
+/**
+ * Exercise visual: sort work tasks into groups (for example: give to AI, AI with a check,
+ * do it yourself from the source). Each card has one button per group; one answer per card.
+ * After the answer: short feedback, the explanation, and the card takes the correct group's
+ * colour and label. When every card is answered, `summary` appears under the cards.
+ *   <TaskSorter
+ *     groups={[{ id: 'ai', label: 'Jepjani AI-t', tone: 'ai' }, ...]}
+ *     tasks={[{ text: '...', group: 'ai', why: '...' }, ...]}
+ *     summary="..."
+ *   />
+ * Tones follow the visual language: ai = sky (AI output), check = brass (your check),
+ * source = navy (your decision, the source).
+ * Without JavaScript every card shows its correct group and explanation.
+ */
+interface Group {
+  id: string;
+  label: string;
+  tone: 'ai' | 'check' | 'source';
+}
+
+interface Task {
+  text: string;
+  /** id of the correct group */
+  group: string;
+  /** Explanation shown after answering. */
+  why: string;
+}
+
+interface Props {
+  groups: Group[];
+  tasks: Task[];
+  /** Line shown when all tasks are answered. */
+  summary?: string;
+}
+
+const { groups, tasks, summary } = Astro.props;
+const groupById = Object.fromEntries(groups.map((g) => [g.id, g]));
+const uid = `ts-${Math.random().toString(36).slice(2, 8)}`;
+---
+<div class="sorter" data-sorter>
+  <ol class="cards">
+    {tasks.map((t, i) => {
+      const right = groupById[t.group];
+      if (!right) throw new Error(`TaskSorter: unknown group "${t.group}"`);
+      return (
+        <li class:list={['card', 'rv', 'answered', `tone-${right.tone}`]} style={`transition-delay: ${(i % 3) * 0.08}s`} data-card data-group={t.group}>
+          <p class="task" id={`${uid}-${i}`}><span class="num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>{t.text}</p>
+          <div class="choices" role="group" aria-labelledby={`${uid}-${i}`}>
+            {groups.map((g) => (
+              <button type="button" class={`choice tone-${g.tone}`} aria-pressed="false" data-choice={g.id}>
+                <span class="swatch" aria-hidden="true"></span>{g.label}
+              </button>
+            ))}
+          </div>
+          <p class="verdict" data-verdict aria-live="polite"></p>
+          <div class="result">
+            <p class="answer-tag"><span class="swatch" aria-hidden="true"></span>{right.label}</p>
+            <p class="why">{t.why}</p>
+          </div>
+        </li>
+      );
+    })}
+  </ol>
+  {summary && <p class="summary" data-summary aria-live="polite">{summary}</p>}
+</div>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-sorter]').forEach((root) => {
+    const cards = Array.from(root.querySelectorAll<HTMLElement>('[data-card]'));
+    const summary = root.querySelector<HTMLElement>('[data-summary]');
+    const labelOf = (id: string) =>
+      root.querySelector<HTMLElement>(`[data-choice="${id}"]`)!.textContent!.trim();
+
+    // With JavaScript: start unanswered.
+    root.classList.add('ready');
+    cards.forEach((c) => c.classList.remove('answered'));
+    // The summary stays in the page as an empty live region and is filled at the end.
+    const summaryText = summary?.textContent ?? '';
+    if (summary) summary.textContent = '';
+
+    cards.forEach((card) => {
+      const right = card.dataset.group!;
+      const buttons = Array.from(card.querySelectorAll<HTMLButtonElement>('[data-choice]'));
+      const verdict = card.querySelector<HTMLElement>('[data-verdict]')!;
+      buttons.forEach((btn) =>
+        btn.addEventListener('click', () => {
+          if (card.classList.contains('answered')) return;
+          const picked = btn.dataset.choice!;
+          const ok = picked === right;
+          buttons.forEach((b) => {
+            b.setAttribute('aria-pressed', String(b === btn));
+            b.classList.toggle('is-right', b.dataset.choice === right);
+            b.classList.toggle('is-wrong', b === btn && !ok);
+            b.disabled = b !== btn;
+          });
+          verdict.textContent = ok ? 'Po, kjo është.' : `Jo krejt. Kjo shkon te: ${labelOf(right)}.`;
+          verdict.classList.toggle('wrong', !ok);
+          card.classList.add('answered');
+          if (summary && cards.every((c) => c.classList.contains('answered'))) summary.textContent = summaryText;
+        }),
+      );
+    });
+  });
+</script>
+
+<style>
+  .sorter { display: flex; flex-direction: column; gap: 18px; }
+  .cards { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+
+  .card {
+    --tone: #CFD8E3;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding: 20px;
+    border-radius: 18px;
+    background: var(--color-white);
+    border: 1px solid var(--color-border);
+    transition: border-color .3s var(--ease-out), box-shadow .3s var(--ease-out);
+  }
+  .tone-ai { --tone: var(--color-sky); --tone-bg: #EEF7FC; --tone-text: var(--color-sky-text); }
+  .tone-check { --tone: var(--color-brass); --tone-bg: #FFFDF7; --tone-text: #8A6A1F; }
+  .tone-source { --tone: var(--color-navy); --tone-bg: #EEF0F6; --tone-text: var(--color-navy); }
+  /* Answered: the card takes the correct group's colour. */
+  .card:global(.answered) { border-color: var(--tone); box-shadow: inset 4px 0 0 var(--tone); }
+
+  .task { margin: 0; display: flex; gap: 12px; font-family: var(--font-heading); font-weight: 700; font-size: 16.5px; line-height: 1.45; color: var(--color-navy); }
+  .num { flex-shrink: 0; padding-top: 2px; font-family: ui-monospace, Menlo, Consolas, monospace; font-weight: 400; font-size: 13px; color: var(--color-meta); }
+
+  .choices { display: none; flex-direction: column; gap: 8px; }
+  .sorter:global(.ready) .choices { display: flex; }
+  .choice {
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 44px;
+    padding: 10px 14px;
+    border-radius: 12px;
+    border: 1.5px solid var(--color-border);
+    background: var(--color-white);
+    color: var(--color-navy);
+    font-family: var(--font-heading);
+    font-weight: 600;
+    font-size: 14.5px;
+    line-height: 1.35;
+    text-align: left;
+    transition: border-color .2s, background .2s;
+  }
+  .choice:hover:not(:disabled) { border-color: var(--tone); }
+  .choice:focus-visible { outline: 3px solid var(--color-sky); outline-offset: 2px; }
+  .choice:disabled { cursor: default; opacity: .45; }
+  .choice:global(.is-right) { opacity: 1; border-color: var(--tone); background: var(--tone-bg); }
+  .choice:global(.is-wrong) { opacity: 1; border-color: #D9876F; background: #FDF4F0; }
+  .swatch { flex-shrink: 0; width: 14px; height: 14px; border-radius: var(--radius-pill); background: var(--tone); }
+
+  .result { display: flex; flex-direction: column; gap: 8px; }
+  .sorter:global(.ready) .card:not(:global(.answered)) .result { display: none; }
+  .verdict:empty { display: none; }
+  .verdict { margin: 0; font-family: var(--font-heading); font-weight: 700; font-size: 14.5px; color: #2F7A6C; }
+  .verdict:global(.wrong) { color: #9A4A36; }
+  .answer-tag { align-self: flex-start; margin: 0; display: inline-flex; align-items: center; gap: 8px; padding: 4px 12px 4px 8px; border-radius: var(--radius-pill); background: var(--tone-bg); border: 1.5px solid var(--tone); font-family: var(--font-heading); font-weight: 700; font-size: 13px; color: var(--tone-text); }
+  .why { margin: 0; font-size: 15px; line-height: 1.6; color: var(--color-text); }
+
+  .summary:empty { display: none; }
+  .summary { margin: 0; padding: 16px 18px; border-radius: 14px; background: #FFFDF7; border: 1.5px solid var(--color-brass); font-family: var(--font-heading); font-weight: 700; font-size: 16px; line-height: 1.5; color: var(--color-navy); }
+
+  @media (max-width: 760px) {
+    .cards { grid-template-columns: minmax(0, 1fr); }
+    .card { padding: 18px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .card, .choice { transition: none; }
+  }
+</style>

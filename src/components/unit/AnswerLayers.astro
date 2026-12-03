@@ -1,0 +1,114 @@
+---
+/**
+ * Visual: one AI answer seen in two layers, its form and its facts.
+ *   <AnswerLayers
+ *     segments={[{ kind: 'form', text: 'Përshëndetje, ...' }, { kind: 'fact-ok', text: 'tetorit' }, ...]}
+ *     labels={{ ok: 'nga shënimet tuaja', added: 'e shtoi AI' }}
+ *     captions={{ form: '...', facts: '...' }}
+ *   />
+ * A two-button switch ("Forma" / "Faktet", aria-pressed) changes the view:
+ *   Forma:  the form segments get a soft sky tint.
+ *   Faktet: the facts get a brass underline and a small mark with its label
+ *           (fact-ok: check, fact-added: alert, like the highlight in Chat).
+ * The fact labels are always in the text, visually hidden in the Forma view, so screen
+ * readers never depend on colour. Without JavaScript the Faktet view is shown, with no switch.
+ */
+interface Segment {
+  kind: 'form' | 'fact-ok' | 'fact-added';
+  text: string;
+}
+
+interface Props {
+  segments: Segment[];
+  /** Labels next to the facts. */
+  labels: { ok: string; added: string };
+  /** One caption per view. */
+  captions: { form: string; facts: string };
+}
+
+const { segments, labels, captions } = Astro.props;
+---
+<figure class="layers" data-layers data-view="facts" data-captions={JSON.stringify(captions)}>
+  <div class="layers-head">
+    <span class="who">AI</span>
+    <span class="switch" data-layers-switch>
+      <button type="button" aria-pressed="false" data-view-btn="form">Forma</button>
+      <button type="button" aria-pressed="true" data-view-btn="facts">Faktet</button>
+    </span>
+  </div>
+  <p class="answer">
+    {segments.map((s) =>
+      s.kind === 'form' ? (
+        <span class="form">{s.text}</span>
+      ) : (
+        <span class:list={['fact', s.kind === 'fact-added' ? 'added' : 'ok']}>
+          <span class="fact-text">{s.text}</span>
+          <span class="tag">
+            <span class="tag-mark" aria-hidden="true">{s.kind === 'fact-added' ? '!' : '✓'}</span>
+            <span class="tag-label">{s.kind === 'fact-added' ? labels.added : labels.ok}</span>
+          </span>
+        </span>
+      ),
+    )}
+  </p>
+  <figcaption class="caption" data-layers-caption aria-live="polite">{captions.facts}</figcaption>
+</figure>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-layers]').forEach((root) => {
+    const captions = JSON.parse(root.dataset.captions!) as { form: string; facts: string };
+    const buttons = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-view-btn]'));
+    const caption = root.querySelector<HTMLElement>('[data-layers-caption]')!;
+    const show = (view: 'form' | 'facts') => {
+      root.dataset.view = view;
+      buttons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.viewBtn === view)));
+      caption.textContent = captions[view];
+    };
+    buttons.forEach((b) => b.addEventListener('click', () => show(b.dataset.viewBtn as 'form' | 'facts')));
+    root.classList.add('ready');
+    show('form');
+  });
+</script>
+
+<style>
+  .layers { margin: 0; display: flex; flex-direction: column; gap: 18px; padding: 24px; border-radius: 22px; background: var(--color-white); border: 1.5px solid var(--color-sky); }
+  .layers-head { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
+  .who { font-family: var(--font-heading); font-weight: 700; font-size: 11.5px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--color-sky-text); }
+
+  /* Segmented switch; only shown when JavaScript runs. */
+  .switch { display: none; padding: 4px; gap: 4px; border-radius: 14px; background: var(--color-surface-pale); }
+  .layers:global(.ready) .switch { display: inline-flex; }
+  .switch button { cursor: pointer; min-height: 44px; min-width: 96px; padding: 10px 18px; border: 0; border-radius: 10px; background: transparent; color: var(--color-label); font-family: var(--font-heading); font-weight: 700; font-size: 15px; transition: background .2s, color .2s, box-shadow .2s; }
+  .switch button[aria-pressed='true'] { background: var(--color-white); color: var(--color-navy); box-shadow: 0 1px 2px rgba(11, 17, 60, .08), 0 4px 12px rgba(11, 17, 60, .08); }
+  .switch button:focus-visible { outline: 3px solid var(--color-sky); outline-offset: 2px; }
+
+  .answer { margin: 0; font-size: 18px; line-height: 2; color: #2E3555; }
+  .form, .fact-text { padding: 3px 1px; border-radius: 4px; -webkit-box-decoration-break: clone; box-decoration-break: clone; transition: background .25s, box-shadow .25s; }
+  .tag { display: none; }
+
+  /* Forma: soft sky tint on the form; fact labels stay for screen readers only. */
+  [data-view='form'] .form { background: var(--color-sky-soft); box-shadow: 0 0 0 1px var(--color-sky-soft); }
+  [data-view='form'] .tag { display: inline; position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+  /* Faktet: brass underline on each fact, and a small mark with its label. */
+  [data-view='facts'] .fact-text { font-weight: 600; color: var(--color-navy); box-shadow: inset 0 -2px 0 var(--color-brass); border-radius: 0; }
+  [data-view='facts'] .tag { display: inline-flex; align-items: center; gap: 5px; margin: 0 4px 0 6px; padding: 1px 8px 1px 3px; border-radius: var(--radius-pill); vertical-align: 1px; font-family: var(--font-heading); font-weight: 700; font-size: 12.5px; line-height: 1.6; white-space: nowrap; background: #FFFDF7; border: 1.5px solid var(--color-brass); color: #4A4535; }
+  .tag-mark { width: 18px; height: 18px; border-radius: var(--radius-pill); display: inline-flex; align-items: center; justify-content: center; background: var(--color-white); border: 1.5px solid var(--color-brass); font-size: 11px; font-weight: 800; }
+  .ok .tag-mark { color: #2F7A6C; }
+  /* The added fact is the one to catch: same mark as the highlight in Chat. */
+  [data-view='facts'] .added .fact-text { background: var(--color-sky-soft); border-radius: 4px 4px 0 0; }
+  .added .tag-mark { color: #9A4A36; border-color: var(--color-sky); }
+  [data-view='facts'] .added .tag { background: var(--color-sky-soft); border-color: var(--color-sky); color: #0B4F7A; }
+
+  .caption { margin: 0; padding-top: 14px; border-top: 1px solid #EDF0F5; font-size: 15.5px; line-height: 1.6; color: var(--color-text); }
+
+  @media (max-width: 640px) {
+    .layers { padding: 18px; }
+    .answer { font-size: 17px; }
+    .switch { width: 100%; }
+    .switch button { flex: 1; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .switch button, .form, .fact-text { transition: none; }
+  }
+</style>

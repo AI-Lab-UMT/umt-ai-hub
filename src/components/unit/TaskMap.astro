@@ -1,0 +1,262 @@
+---
+/**
+ * Exercise tool: the participant's own task map. A few rows, each with a task and one of
+ * the groups (same groups and colours as TaskSorter). Below, the map grouped by group,
+ * updated while typing; it can be copied as plain text or cleared.
+ * Kept per browser in localStorage under `storageKey` (no accounts, nothing sent anywhere).
+ *   <TaskMap groups={[{ id, label, short, tone }]} itemLabel="Detyra" copyTitle="..." noJs="..." storageKey="..." />
+ * Without JavaScript the tool is hidden and `noJs` (a paper version) is shown instead.
+ */
+interface Group {
+  id: string;
+  /** Full name, used in the map and in the copied text. */
+  label: string;
+  /** Short name on the row buttons. */
+  short: string;
+  tone: 'ai' | 'check' | 'source';
+}
+
+interface Props {
+  groups: Group[];
+  rows?: number;
+  /** Label of each row, numbered: "Detyra 1", "Detyra 2", ... */
+  itemLabel: string;
+  /** First line of the copied text. */
+  copyTitle: string;
+  /** Shown instead of the tool when JavaScript does not run. */
+  noJs: string;
+  storageKey: string;
+}
+
+const { groups, rows = 5, itemLabel, copyTitle, noJs, storageKey } = Astro.props;
+const uid = `tm-${Math.random().toString(36).slice(2, 8)}`;
+const config = JSON.stringify({ groups: groups.map(({ id, label }) => ({ id, label })), copyTitle, storageKey, rows });
+---
+<div class="tmap" data-taskmap data-config={config}>
+  <p class="paper">{noJs}</p>
+
+  <div class="tool">
+    <ol class="rows">
+      {Array.from({ length: rows }, (_, i) => (
+        <li class="row">
+          <label class="visually-hidden" for={`${uid}-${i}`}>{itemLabel} {i + 1}</label>
+          <input id={`${uid}-${i}`} type="text" maxlength="140" autocomplete="off" placeholder={`${itemLabel} ${i + 1}`} data-task={i} />
+          <span class="choices" role="group" aria-label={`${itemLabel} ${i + 1}`}>
+            {groups.map((g) => (
+              <button type="button" class={`choice tone-${g.tone}`} aria-pressed="false" data-row={i} data-pick={g.id}>
+                <span class="swatch" aria-hidden="true"></span>{g.short}
+              </button>
+            ))}
+          </span>
+        </li>
+      ))}
+    </ol>
+
+    <div class="map">
+      <span class="map-title">Harta juaj</span>
+      <div class="cols">
+        {groups.map((g) => (
+          <div class={`col tone-${g.tone}`}>
+            <b><span class="swatch" aria-hidden="true"></span>{g.label}</b>
+            <ul data-list={g.id}></ul>
+          </div>
+        ))}
+      </div>
+    </div>
+
+    <div class="actions">
+      <button type="button" class="btn copy" data-copy><span data-copy-label>Kopjoni hartën</span></button>
+      <button type="button" class="btn clear" data-clear>Pastroni</button>
+      <span class="note">Ruhet vetëm në këtë shfletues.</span>
+    </div>
+  </div>
+</div>
+
+<script>
+  type Config = { groups: { id: string; label: string }[]; copyTitle: string; storageKey: string; rows: number };
+  type Saved = { tasks: string[]; picks: (string | null)[] };
+
+  document.querySelectorAll<HTMLElement>('[data-taskmap]').forEach((root) => {
+    const { groups, copyTitle, storageKey, rows } = JSON.parse(root.dataset.config!) as Config;
+    const inputs = Array.from(root.querySelectorAll<HTMLInputElement>('[data-task]'));
+    const buttons = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-pick]'));
+    const copyBtn = root.querySelector<HTMLButtonElement>('[data-copy]')!;
+    const copyLabel = root.querySelector<HTMLElement>('[data-copy-label]')!;
+    const copyText = copyLabel.textContent!;
+
+    // Storage can be blocked or hold anything: read and write defensively, like progress.ts.
+    const load = (): Saved => {
+      const empty: Saved = { tasks: Array(rows).fill(''), picks: Array(rows).fill(null) };
+      try {
+        const data = JSON.parse(window.localStorage.getItem(storageKey) ?? 'null');
+        if (!data || !Array.isArray(data.tasks) || !Array.isArray(data.picks)) return empty;
+        return {
+          tasks: empty.tasks.map((_, i) => (typeof data.tasks[i] === 'string' ? data.tasks[i] : '')),
+          picks: empty.picks.map((_, i) => (groups.some((g) => g.id === data.picks[i]) ? data.picks[i] : null)),
+        };
+      } catch {
+        return empty;
+      }
+    };
+    const save = (data: Saved) => {
+      try {
+        window.localStorage.setItem(storageKey, JSON.stringify(data));
+      } catch {
+        // Storage unavailable: the map simply is not kept.
+      }
+    };
+
+    const state = load();
+
+    const grouped = () =>
+      groups.map((g) => ({
+        ...g,
+        tasks: state.tasks.map((t) => t.trim()).filter((t, i) => t && state.picks[i] === g.id),
+      }));
+
+    const render = () => {
+      inputs.forEach((input, i) => {
+        if (input.value !== state.tasks[i]) input.value = state.tasks[i];
+      });
+      buttons.forEach((b) => b.setAttribute('aria-pressed', String(state.picks[Number(b.dataset.row)] === b.dataset.pick)));
+      grouped().forEach((g) => {
+        const list = root.querySelector<HTMLElement>(`[data-list="${g.id}"]`)!;
+        list.replaceChildren(
+          ...g.tasks.map((t) => {
+            const li = document.createElement('li');
+            li.textContent = t;
+            return li;
+          }),
+        );
+      });
+    };
+
+    inputs.forEach((input, i) =>
+      input.addEventListener('input', () => {
+        state.tasks[i] = input.value;
+        save(state);
+        render();
+      }),
+    );
+    buttons.forEach((b) =>
+      b.addEventListener('click', () => {
+        const row = Number(b.dataset.row);
+        // A second click on the chosen group clears the choice.
+        state.picks[row] = state.picks[row] === b.dataset.pick ? null : b.dataset.pick!;
+        save(state);
+        render();
+      }),
+    );
+
+    root.querySelector('[data-clear]')!.addEventListener('click', () => {
+      state.tasks.fill('');
+      state.picks.fill(null);
+      save(state);
+      render();
+      inputs[0]?.focus();
+    });
+
+    // Copy as plain text, like the prompt in RuleCard.
+    let timer: number | undefined;
+    copyBtn.addEventListener('click', async () => {
+      const text = [copyTitle, ...grouped().map((g) => `${g.label}: ${g.tasks.join('; ')}`)].join('\n');
+      try {
+        await navigator.clipboard.writeText(text);
+        copyLabel.textContent = 'U kopjua';
+      } catch {
+        copyLabel.textContent = 'Kopjojeni me dorë';
+      }
+      copyBtn.classList.add('done');
+      window.clearTimeout(timer);
+      timer = window.setTimeout(() => {
+        copyLabel.textContent = copyText;
+        copyBtn.classList.remove('done');
+      }, 1800);
+    });
+
+    render();
+  });
+</script>
+
+<style>
+  .tmap { border: 1px solid var(--color-border); border-radius: 22px; overflow: hidden; }
+  /* Without JavaScript: only the paper version. */
+  .paper { margin: 0; padding: 18px 22px; font-size: 15.5px; line-height: 1.6; color: var(--color-text); }
+  .tool { display: none; }
+  :global(.js) .paper { display: none; }
+  :global(.js) .tool { display: block; }
+
+  .tone-ai { --tone: var(--color-sky); --tone-bg: #EEF7FC; }
+  .tone-check { --tone: var(--color-brass); --tone-bg: #FFFDF7; }
+  .tone-source { --tone: var(--color-navy); --tone-bg: #EEF0F6; }
+  .swatch { flex-shrink: 0; width: 12px; height: 12px; border-radius: var(--radius-pill); background: var(--tone); }
+
+  .rows { list-style: none; margin: 0; padding: 14px 22px; display: flex; flex-direction: column; gap: 10px; }
+  .row { display: flex; align-items: center; gap: 12px; }
+  input {
+    flex: 1;
+    min-width: 0;
+    min-height: 44px;
+    padding: 10px 14px;
+    border-radius: 12px;
+    border: 1.5px solid var(--color-border);
+    background: var(--color-white);
+    font-family: var(--font-body);
+    font-size: 15px;
+    color: var(--color-navy);
+  }
+  input::placeholder { color: var(--color-meta); }
+  input:focus-visible { outline: 3px solid var(--color-sky); outline-offset: 1px; border-color: var(--color-sky); }
+  .choices { flex-shrink: 0; display: flex; gap: 6px; }
+  .choice {
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    min-height: 44px;
+    padding: 8px 12px;
+    border-radius: 12px;
+    border: 1.5px solid var(--color-border);
+    background: var(--color-white);
+    color: var(--color-label);
+    font-family: var(--font-heading);
+    font-weight: 600;
+    font-size: 13.5px;
+    white-space: nowrap;
+    transition: border-color .2s, background .2s, color .2s;
+  }
+  .choice:hover { border-color: var(--tone); }
+  .choice[aria-pressed='true'] { border-color: var(--tone); background: var(--tone-bg); color: var(--color-navy); }
+  .choice:focus-visible { outline: 3px solid var(--color-sky); outline-offset: 2px; }
+
+  .map { display: flex; flex-direction: column; gap: 12px; padding: 18px 22px; background: #FAFBFD; border-top: 1px solid #EDF0F5; }
+  .map-title { font-family: var(--font-heading); font-weight: 700; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--color-label); }
+  .cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+  .col { display: flex; flex-direction: column; gap: 10px; padding: 14px; border-radius: 14px; background: var(--color-white); border: 1px solid var(--color-border); box-shadow: inset 0 3px 0 var(--tone); }
+  .col b { display: flex; align-items: flex-start; gap: 8px; font-family: var(--font-heading); font-size: 14px; line-height: 1.35; color: var(--color-navy); }
+  .col b .swatch { margin-top: 3px; }
+  .col ul { margin: 0; padding: 0 0 0 18px; display: flex; flex-direction: column; gap: 4px; font-size: 14.5px; line-height: 1.45; color: var(--color-text); overflow-wrap: anywhere; }
+  .col ul:empty { min-height: 24px; border-radius: 8px; border: 1.5px dashed var(--color-border); padding: 0; }
+
+  .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 12px; padding: 14px 22px 18px; background: #FAFBFD; }
+  .btn { cursor: pointer; min-height: 44px; padding: 10px 16px; border-radius: 12px; font-family: var(--font-heading); font-weight: 700; font-size: 14.5px; transition: background .2s, color .2s, border-color .2s; }
+  .copy { border: 0; background: var(--color-navy); color: var(--color-white); }
+  .copy:global(.done) { background: #2F7A6C; }
+  .clear { border: 1.5px solid var(--color-border); background: var(--color-white); color: var(--color-navy); }
+  .btn:focus-visible { outline: 3px solid var(--color-sky); outline-offset: 2px; }
+  .note { margin-left: auto; font-size: 13px; color: var(--color-meta); }
+
+  @media (max-width: 760px) {
+    .row { flex-direction: column; align-items: stretch; gap: 8px; padding-bottom: 10px; border-bottom: 1px solid #EDF0F5; }
+    .row:last-child { border-bottom: 0; padding-bottom: 0; }
+    .choices { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .choice { padding: 8px 6px; }
+    .cols { grid-template-columns: minmax(0, 1fr); }
+    .rows, .map, .actions { padding-inline: 16px; }
+    .note { margin-left: 0; width: 100%; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .choice, .btn { transition: none; }
+  }
+</style>
