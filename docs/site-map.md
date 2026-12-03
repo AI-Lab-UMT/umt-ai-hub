@@ -13,7 +13,8 @@ All slugs are lowercase ASCII with hyphens.
 | `/organizatat/` | For organizations | `src/pages/organizatat.astro` | live |
 | `/materiale/` | Programs with materials | `src/pages/materiale/index.astro` | live |
 | `/materiale/<program>/` | Materials overview of a program | `src/pages/materiale/[program]/index.astro` | live (Bazat e AI) |
-| `/materiale/<program>/<unit>/` | Unit page | `src/pages/materiale/[program]/[unit].astro` + units collection | live (unit 01) |
+| `/materiale/<program>/<unit>/` | Unit page | `src/pages/materiale/[program]/[unit].astro` + units collection | live (Bazat e AI units 01 to 04) |
+| `/materiale/bazat-e-ai/rregullorja-shembull/` | Sample regulation for the unit 04 exercise (invented) | `src/pages/materiale/bazat-e-ai/rregullorja-shembull.astro` + `src/data/sample-documents.ts` | live |
 | `/404` | Not found | `src/pages/404.astro` | live |
 | `/materiale/fjalorth/` | Glossary | planned | phase 2 |
 | `/materiale/<program>/pas-trajnimit/` | After-training tasks | planned | phase 2 |
@@ -92,6 +93,11 @@ stepMinutes: [5, 10, 8, 10, 7, 5, 5]
 
 The body has seven `<Step n={1..7} title="...">` sections built from the components in
 `src/components/unit/` (see `docs/curriculum/shablloni-i-njesise.md`).
+
+**Sample documents:** invented documents for the exercises, in `src/data/sample-documents.ts`.
+Each has its own page under the program's materials; the page and its "Kopjoni gjithë
+tekstin" text are built from the same data. The overview's resources section links to them.
+Unit slugs and sample document slugs share `/materiale/<program>/`, so they must not clash.
 
 Trainer guides, answer keys and assessment cases are not part of this repository.
 They will live in a separate private repository.

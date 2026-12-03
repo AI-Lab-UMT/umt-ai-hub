@@ -179,18 +179,26 @@ const TONES = { ai: '#9FD4F2', check: '#D3B160', data: '#E8B8A6', decision: '#0B
 
     <section class="resources" data-reveal>
       <div class="wrap res-grid">
-        <div class="res rv">
+        <div class="res soon rv">
           <span class="res-icon" style="background: #EEF7FC"><Icon name="book" /></span>
           <b>Fjalorth</b>
           <span>Termat e AI të shpjeguar thjesht, me një shembull për secilin.</span>
           <span class="soon-text">Së shpejti</span>
         </div>
-        <div class="res rv" style="transition-delay: .1s">
+        <div class="res soon rv" style="transition-delay: .1s">
           <span class="res-icon" style="background: #E6F3EF"><Icon name="calendar" /></span>
           <b>Pas trajnimit</b>
           <span>Tri detyra të vogla në dy javë, që AI të bëhet pjesë e punës.</span>
           <span class="soon-text">Së shpejti</span>
         </div>
+        {program === 'bazat-e-ai' && (
+          <a class="res res-link rv" style="transition-delay: .2s" href={url('/materiale/bazat-e-ai/rregullorja-shembull/')}>
+            <span class="res-icon" style="background: #EEF0F6"><Icon name="doc" /></span>
+            <b>Rregullorja shembull</b>
+            <span>Dokument i shpikur për ushtrimet me dokumente.</span>
+            <span class="res-go" aria-hidden="true"><Icon name="arrow" size={18} strokeWidth={2} /></span>
+          </a>
+        )}
       </div>
     </section>
   </div>
@@ -372,11 +380,19 @@ const TONES = { ai: '#9FD4F2', check: '#D3B160', data: '#E8B8A6', decision: '#0B
   .s-data { display: flex; align-items: center; gap: 8px; padding: 8px 12px; border-radius: 10px; background: #FBEDE7; border: 1.5px dashed #D9876F; color: #9A4A36; font-size: 13px; font-weight: 600; }
 
   /* Resources */
-  .res-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; padding-top: 80px; padding-bottom: 96px; }
+  .res-grid { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 18px; padding-top: 80px; padding-bottom: 96px; }
   .res { display: flex; flex-direction: column; gap: 10px; padding: 24px; border: 1px solid var(--color-border); border-radius: 20px; font-size: 14.5px; line-height: 1.55; color: var(--color-text-secondary); }
   .res b { font-family: var(--font-heading); font-size: 18px; color: var(--color-navy); }
   .res-icon { width: 44px; height: 44px; border-radius: 12px; display: flex; align-items: center; justify-content: center; color: var(--color-navy); margin-bottom: 2px; }
   .soon-text { margin-top: auto; padding-top: 6px; font-size: 13.5px; color: var(--color-meta); }
+  /* Not there yet: flat and dashed, like an unwritten unit. A resource that exists is a
+     whole-card link, raised, with an arrow. */
+  .res.soon { background: #FAFBFD; border-style: dashed; }
+  .res-link { position: relative; text-decoration: none; background: var(--color-white); border-color: var(--color-border-strong); box-shadow: 0 1px 2px rgba(11, 17, 60, .05), 0 10px 24px rgba(11, 17, 60, .07); transition: transform .3s var(--ease-out), box-shadow .3s var(--ease-out), border-color .3s; }
+  .res-link:hover { color: var(--color-text-secondary); transform: translateY(-4px); border-color: #9FD4F2; box-shadow: 0 18px 36px rgba(11, 17, 60, .10); }
+  .res-link:focus-visible { outline: 3px solid var(--color-sky); outline-offset: 3px; }
+  .res-go { margin-top: auto; padding-top: 6px; color: var(--color-sky-text); transition: transform .25s var(--ease-out); }
+  .res-link:hover .res-go { transform: translateX(4px); }
 
   @media (max-width: 1100px) {
     .stages { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 36px; }
@@ -393,9 +409,10 @@ const TONES = { ai: '#9FD4F2', check: '#D3B160', data: '#E8B8A6', decision: '#0B
   @media (max-width: 640px) {
     .wrap { padding-inline: 20px; }
     .stages, .res-grid, .makes ul { grid-template-columns: minmax(0, 1fr); }
+    .res-grid { grid-auto-flow: row; }
     .legend ul { grid-template-columns: minmax(0, 1fr); }
   }
   @media (prefers-reduced-motion: reduce) {
-    .seg span, .unit, .line.fill { transition: none; }
+    .seg span, .unit, .line.fill, .res-link, .res-go { transition: none; }
   }
 </style>
