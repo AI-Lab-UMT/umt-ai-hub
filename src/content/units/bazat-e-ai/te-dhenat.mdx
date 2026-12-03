@@ -1,0 +1,206 @@
+---
+program: bazat-e-ai
+slug: te-dhenat
+makes: Rregullat tuaja për të dhënat
+headline: Gabimi me të dhënat nuk duket në përgjigje. Duket te ajo që ngjitni.
+description: "Njësia 06 e Bazave të AI: çfarë mund t’i jepni AI-t, çfarë jo, dhe si të merrni të njëjtën ndihmë pa të dhënat personale të njerëzve."
+stepMinutes: [5, 10, 11, 10, 4, 6, 4]
+---
+import Step from '../../../components/unit/Step.astro';
+import Chat from '../../../components/unit/Chat.astro';
+import Callout from '../../../components/unit/Callout.astro';
+import DataKinds from '../../../components/unit/DataKinds.astro';
+import TaskSorter from '../../../components/unit/TaskSorter.astro';
+import RedactDemo from '../../../components/unit/RedactDemo.astro';
+import Exercise from '../../../components/unit/Exercise.astro';
+import Quiz from '../../../components/unit/Quiz.astro';
+import RuleCard from '../../../components/unit/RuleCard.astro';
+import ChecklistCard from '../../../components/unit/ChecklistCard.astro';
+import Risks from '../../../components/unit/Risks.astro';
+
+export const PASTE = [
+  { text: 'Shkruaj një përgjigje të sjellshme për këtë ankesë.' },
+  { text: ' Mbaji vendmbajtëset siç janë.', add: true },
+  { text: ' Email nga ' },
+  { text: 'Dritan Lika', personal: true, replace: '[Klienti]' },
+  { text: ', tel. ' },
+  { text: '069 123 4567', personal: true, replace: '[telefoni]' },
+  { text: ', ' },
+  { text: 'Lagjja 5, Durrës', personal: true, replace: '[adresa]' },
+  { text: ': “Porosia ime me faturën nr. ' },
+  { text: '2026-0418', personal: true, replace: '[numri i faturës]' },
+  { text: ' erdhi me 4 ditë vonesë dhe askush nuk më lajmëroi.”' },
+  { text: ' Shënim nga kolegia: ', remove: true },
+  { text: 'klienti ka dy fatura të papaguara që nga shtatori', personal: true, remove: true },
+  { text: '.', remove: true },
+];
+
+<Step n={1} title="Përgjigjja ishte e mirë. Problemi ishte te ajo që ngjiti.">
+
+Kujtoni ankesën që mbeti e hapur në njësinë 05. Elira duhet t’i përgjigjet klientit sot. Me nxitim, hap llogarinë e saj personale të AI dhe ngjit gjithë emailin, bashkë me shënimin e kolegës.
+
+<Chat
+  question={PASTE.filter((s) => !s.add).map((s) => s.text).join('')}
+  questionMarks={PASTE.filter((s) => s.personal).map((s) => s.text)}
+  answer="I nderuar z. Lika, ju kërkojmë ndjesë për vonesën e porosisë suaj dhe për mungesën e njoftimit. E kuptojmë sa e bezdisshme është kjo. Po e shqyrtojmë rastin tuaj dhe do t’ju njoftojmë sapo të kemi përgjigje. Faleminderit për durimin."
+  checkLead="Të nesërmen, Elira e kupton:"
+  check="përgjigjja ishte e mirë, por emri, telefoni, adresa dhe borxhi i klientit përfunduan në llogarinë e saj personale. Neni 9 i rregullores së kompanisë e ndalon këtë."
+/>
+
+Në njësitë e tjera, gabimi dukej në përgjigje. Këtu përgjigjja nuk kishte asgjë të gabuar. Gabimi ishte te ajo që Elira ngjiti, dhe ai nuk rregullohet duke e rilexuar përgjigjen.
+
+</Step>
+
+<Step n={2} title="Tri lloje informacioni.">
+
+Para se të ngjitni diçka, mjafton një pyetje: çfarë lloj informacioni është ky? Përgjigjja ju tregon çfarë të bëni.
+
+<DataKinds
+  kinds={[
+    { tone: 'open', title: 'Publike ose e juaja', examples: 'Tekste që i keni shkruar vetë, pa emra të të tjerëve. Rregullore dhe ligje publike. Informacion nga faqja e organizatës.', action: 'Mund ta ngjitni.' },
+    { tone: 'internal', title: 'E brendshme e organizatës', examples: 'Çmime, kontrata, plane, raporte të brendshme.', action: 'Vetëm në mjetin që ka miratuar organizata.' },
+    { tone: 'personal', title: 'Personale', examples: 'Emra me kontakte, adresa, numra identiteti, paga, borxhe, të dhëna shëndetësore.', action: 'Hiqeni ose zëvendësojeni. Të dhënat shëndetësore, pagat dhe numrat e identitetit mos i ngjitni fare.' },
+  ]}
+/>
+
+Ka rëndësi edhe ku i ngjitni. Një llogari pune, e miratuar nga organizata, zakonisht vjen me kushte që i mbrojnë të dhënat. Një llogari personale falas mund të mos i ketë, dhe disa mjete mund ta përdorin atë që shkruani për të përmirësuar modelet e tyre.
+
+Provojeni. Ku do ta vendosnit secilën?
+
+<TaskSorter
+  groups={[
+    { id: 'ok', label: 'Mund ta ngjitni', tone: 'ai' },
+    { id: 'internal', label: 'Vetëm në mjetin e miratuar', tone: 'check' },
+    { id: 'personal', label: 'Hiqeni ose mos e ngjitni', tone: 'data' },
+  ]}
+  tasks={[
+    { text: 'Një email që e keni shkruar vetë, pa emra klientësh.', group: 'ok', why: 'Teksti është i juaji dhe nuk ka të dhëna për të tjerët.' },
+    { text: 'Rregullorja publike e provimeve të një universiteti.', group: 'ok', why: 'Është dokument publik. Mund ta ngjitni dhe të kërkoni citime, si në njësinë 04.' },
+    { text: 'Çmimet dhe kushtet e kontratës me një furnitor.', group: 'internal', why: 'Nuk janë të dhëna personale, por janë sekret i organizatës. Vetëm në mjetin e miratuar nga puna.' },
+    { text: 'Plani i shitjeve për vitin e ardhshëm.', group: 'internal', why: 'Informacion i brendshëm. Në një llogari personale, nuk e dini ku përfundon.' },
+    { text: 'Emri, telefoni dhe adresa e një klienti.', group: 'personal', why: 'AI-t nuk i duhen për detyrën. Zëvendësojini me [Klienti], [telefoni], [adresa].' },
+    { text: 'Raporti mjekësor i një kolegu.', group: 'personal', why: 'E dhënë shëndetësore, nga më të ndjeshmet. Nuk ngjitet.' },
+  ]}
+  summary="Vini re: vetëm dy gjëra shkojnë lirisht. Te të tjerat, pyetja e parë është kujt i përket informacioni."
+/>
+
+<Callout type="kujdes">Pyetja nuk është nëse AI e ruan. Pyetja është nëse keni të drejtë ta jepni.</Callout>
+
+</Step>
+
+<Step n={3} title="E njëjta ndihmë, pa emrat.">
+
+Elira e provon sërish, këtë herë si duhet. Para se ta ngjitë, heq gjithçka që tregon kush është klienti.
+
+<RedactDemo
+  segments={PASTE}
+  actions={['Hiqni të dhënat personale', 'Shikoni përgjigjen']}
+  captions={[
+    'Pesë të dhëna personale. Asnjëra nuk i duhet AI-t për të shkruar përgjigjen.',
+    'Emrat bëhen vendmbajtëse. Shënimi për faturat e papaguara hiqet krejt, sepse nuk ka lidhje me ankesën.',
+    'Përgjigjja është po aq e mirë. Elira e kopjon në emailin e saj dhe vendos vetë emrin e klientit.',
+  ]}
+  answer="I nderuar [Klienti], ju kërkojmë ndjesë për vonesën e porosisë me faturën nr. [numri i faturës] dhe për mungesën e njoftimit. E kuptojmë sa e bezdisshme është kjo. Po e shqyrtojmë rastin tuaj dhe do t’ju njoftojmë sapo të kemi përgjigje. Faleminderit për durimin."
+/>
+
+<Callout type="ide">AI-t i duhet ankesa, jo klienti.</Callout>
+
+</Step>
+
+<Step n={4} title="Pastrojeni para se ta ngjitni.">
+
+<Exercise
+  minutes={10}
+  mode="Vetëm, pastaj në çift"
+  steps={[
+    { title: 'Merrni një tekst nga puna juaj', text: 'Një email ose shënime që përmendin njerëz: klientë, kolegë, nxënës.' },
+    { title: 'Shënoni të dhënat personale', text: 'Në letër, nënvizoni çdo gjë që tregon kush është dikush: emra, kontakte, numra, data lindjeje.' },
+    { title: 'Zëvendësojini dhe provojeni', text: 'Përdorni vendmbajtëse si [Klienti] dhe modelin e prompt-it te hapi 6.' },
+    { title: 'Shkëmbejeni me partnerin', text: 'A ka mbetur diçka që e tregon personin? Ndonjëherë mjafton pozicioni, qyteti dhe një datë.' },
+    { title: 'Gjeni rregullin e organizatës suaj', text: 'A ka rregull për mjetet e AI? Nëse nuk e dini, shkruani pyetjen që do t’i bëni IT-së.' },
+  ]}
+  warning="Në këtë ushtrim, mos ngjitni asnjë tekst në mjetin AI para se ta keni pastruar dhe kontrolluar me partnerin."
+/>
+
+</Step>
+
+<Step n={5} title="Kontrolloni veten.">
+
+Dy situata nga puna. Zgjidhni përgjigjen që do të jepnit ju. Nuk ka notë, vetëm shpjegim.
+
+<Quiz
+  questions={[
+    {
+      q: 'Elira do një përmbledhje të 20 ankesave të klientëve. Ankesat kanë emra dhe numra telefoni. Cila është mënyra më e sigurt?',
+      options: [
+        'I ngjit siç janë, sepse përmbledhja nuk do t’i përmendë emrat.',
+        'Zëvendëson emrat me Klienti 1 deri 20, heq numrat e telefonit dhe pastaj i ngjit.',
+        'I ngjit siç janë dhe e fshin bisedën menjëherë pas.',
+      ],
+      correct: 1,
+      ok: 'Për përmbledhjen, AI-t i duhen ankesat, jo klientët. Me vendmbajtëse, ndihma është e njëjtë dhe të dhënat nuk dalin nga duart tuaja.',
+      no: 'Ajo që ngjitni ka dalë tashmë nga duart tuaja, edhe nëse përgjigjja nuk i përmend emrat ose e fshini bisedën. Pastrimi bëhet para.',
+    },
+    {
+      q: 'Si e merrni vesh nëse lejohet të përdorni një mjet AI me dokumentet e punës?',
+      options: [
+        'Nga faqja e mjetit, ku shkruhet që të dhënat janë të sigurta.',
+        'Nga rregullat e organizatës suaj, ose duke pyetur IT-në ose përgjegjësin e të dhënave.',
+        'Nëse kolegët e përdorin tashmë, lejohet.',
+      ],
+      correct: 1,
+      ok: 'Vendimin e merr organizata, sepse ajo përgjigjet për të dhënat e klientëve dhe të punonjësve. Faqja e mjetit nuk i di rregullat tuaja.',
+      no: 'Premtimet e mjetit dhe zakonet e kolegëve nuk janë leje. Leje jep organizata, me rregullat e saj.',
+    },
+  ]}
+/>
+
+</Step>
+
+<Step n={6} title="Rregulli që merrni me vete.">
+
+<RuleCard
+  eyebrow="Rregulli juaj i gjashtë"
+  rule={'Jepjani AI-t detyrën,\njo njerëzit.'}
+  text="Pothuajse çdo detyrë mund të bëhet pa emra, kontakte dhe numra. Zëvendësojini me vendmbajtëse, dhe vendosini vetë në fund, në tekstin tuaj."
+  promptLabel="Prompt · Me vendmbajtëse"
+  prompt={'Teksti më poshtë ka vendmbajtëse si [Klienti], [Data] dhe [Numri]. Mbaji ashtu siç janë dhe mos shpik emra ose të dhëna.\n\nDetyra: [çfarë duhet të bëjë]\nTeksti: [ngjitni tekstin e pastruar]'}
+  highlightBrackets
+/>
+
+### Rregullat tuaja për të dhënat
+
+Katër pyetje para se të ngjitni çdo gjë. Printojeni dhe mbajeni pranë kompjuterit, ose kopjojeni në shënimet tuaja.
+
+<ChecklistCard
+  title="Para se të ngjitni"
+  steps={[
+    { q: 'A ka emra ose të dhëna që tregojnë kush është dikush?', text: 'Hiqini ose zëvendësojini me vendmbajtëse.' },
+    { q: 'A ka të dhëna të ndjeshme?', text: 'Shëndet, paga, borxhe, dokumente identiteti. Mos i ngjitni.' },
+    { q: 'A është informacion i brendshëm i organizatës?', text: 'Vetëm në mjetin që ka miratuar organizata.' },
+    { q: 'A jam në llogarinë e punës?', text: 'Jo në një llogari personale për punë të organizatës.' },
+  ]}
+  note="Nëse nuk jeni të sigurt, mos e ngjitni. Pyetni më parë."
+  footer="UMT AI Hub · Bazat e AI"
+/>
+
+<Callout type="shenim">Në Shqipëri, të dhënat personale mbrohen me ligjin nr. 124/2024, që ndjek rregullat europiane (GDPR). Për rregullat e organizatës suaj, pyesni përgjegjësin e të dhënave ose IT-në.</Callout>
+
+<Callout type="puna">Në një shkollë, emrat e nxënësve zëvendësohen me Nxënësi 1, 2, 3 para se t’i kërkoni AI-t komente për punimet. Në një klinikë, asnjë e dhënë pacienti nuk shkon në një mjet AI pa rregullat e institucionit.</Callout>
+
+</Step>
+
+<Step n={7} title="Ku rrjedhin të dhënat pa u vënë re.">
+
+Edhe kur i hiqni emrat, të dhënat mund të dalin nga katër vende.
+
+<Risks
+  items={[
+    { title: 'Emri nuk është e vetmja e dhënë', text: 'Pozicioni, qyteti dhe një datë bashkë mund ta tregojnë personin.' },
+    { title: 'Pamjet e ekranit dhe skedarët', text: 'Mbajnë më shumë se sa shihni: adresa emaili, emra në kolona, faqe të tjera.' },
+    { title: 'Llogaria personale për punë', text: 'E shpejtë sot, problem nesër. Përdorni mjetin që ka miratuar organizata.' },
+    { title: 'Fshirja pas', text: 'Fshirja e bisedës nuk ju garanton që të dhënat janë fshirë kudo. Rregulli vlen para se të ngjitni.' },
+  ]}
+/>
+
+</Step>

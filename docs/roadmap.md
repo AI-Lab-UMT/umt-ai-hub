@@ -17,8 +17,8 @@ Update this file at the end of every work session: move finished tasks, add new 
 
 **Phase 2: First content and pilot (in progress)**
 - Learning materials platform: overview and unit pages, unit components (done, see ADR 0005)
-- Bazat e AI: units 02 to 06, final task, glossary page, after-training page (units 02 to 05
-  done)
+- Bazat e AI: units 02 to 06, final task, glossary page, after-training page (units 02 to 06
+  done; final task next)
 - Language pass on unit 01, then on each new unit
 - Pilot with UMT staff; revise from feedback
 - AI për Mësuesit materials, reviewed by practicing teachers
@@ -35,7 +35,8 @@ Update this file at the end of every work session: move finished tasks, add new 
 
 ## Current status
 - **Date:** 2026-12-03
-- **Phase:** 1 complete; phase 2 in progress (Bazat e AI overview, units 01 to 05)
+- **Phase:** 1 complete; phase 2 in progress. Bazat e AI units 01 to 06 are written; the
+  final task is next.
 - **Live:** https://ai-lab-umt.github.io/umt-ai-hub/
 
 ## Next tasks (phase 2)
@@ -44,11 +45,11 @@ Update this file at the end of every work session: move finished tasks, add new 
 - [ ] Language pass on unit 03
 - [ ] Language pass on unit 04
 - [ ] Language pass on unit 05
+- [ ] Language pass on unit 06
 - [ ] Add a Në punën tuaj callout to units 01 to 03 during their language pass
-- [ ] Write unit 06 from its own outline
 - [ ] Stage reviews: a short quiz at the end of Kuptoni, Përdorni and Kontrolloni, drawing on
       questions from all units of the stage.
-- [ ] Final task page ("Detyra përfundimtare")
+- [ ] Final task page ("Detyra përfundimtare"), next after units 01 to 06
 - [ ] Glossary page (`/materiale/fjalorth/`) from `docs/curriculum/fjalorth-ai.md`
 - [ ] After-training page ("Pas trajnimit"): three small tasks over two weeks
 - [ ] Remove the old Starlight placeholder pages (`src/content/docs/`) and, if nothing else
@@ -79,6 +80,9 @@ Update this file at the end of every work session: move finished tasks, add new 
 - [x] Bazat e AI unit 05 "Si kontrollohet një përgjigje" (the key unit) from the approved
       outline, with CheckRoutine, CheckLevels, ErrorHunt and ChecklistCard; the key unit's
       header carries "Hapi më i rëndësishëm" (2026-12-03)
+- [x] Bazat e AI unit 06 "Të dhënat" from the approved outline, with DataKinds and
+      RedactDemo; TaskSorter `data` tone, Chat `questionMarks`, ChecklistCard `note`.
+      All six units are written (2026-12-03)
 
 ## Open questions
 - Subdomain approval and DNS records from UMT IT (`ai.umt.edu.al`)
