@@ -7,6 +7,8 @@
  *   <TaskMap groups={[{ id, label, short, tone }]} itemLabel="Detyra" copyTitle="..." noJs="..." storageKey="..." />
  * Without JavaScript the tool is hidden and `noJs` (a paper version) is shown instead.
  */
+import { stableId } from '../../lib/uid';
+
 interface Group {
   id: string;
   /** Full name, used in the map and in the copied text. */
@@ -29,7 +31,7 @@ interface Props {
 }
 
 const { groups, rows = 5, itemLabel, copyTitle, noJs, storageKey } = Astro.props;
-const uid = `tm-${Math.random().toString(36).slice(2, 8)}`;
+const uid = stableId('tm', { groups, storageKey });
 const config = JSON.stringify({ groups: groups.map(({ id, label }) => ({ id, label })), copyTitle, storageKey, rows });
 ---
 <div class="tmap" data-taskmap data-config={config}>

@@ -45,4 +45,6 @@ const key = 'key' in step && step.key;
   /* Plain paragraphs written in MDX */
   .step-body :global(> p) { margin: 0; max-width: 680px; font-size: 18px; line-height: 1.7; color: #2E3555; }
   .step-body :global(> p strong) { color: var(--color-navy); }
+  /* Sub-heading inside a step (### in MDX): card H3 role, with extra space above. */
+  .step-body :global(> h3) { margin-top: 18px; font-size: 22px; line-height: 1.25; letter-spacing: -0.02em; }
 </style>

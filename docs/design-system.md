@@ -160,6 +160,21 @@ Emblems are line drawings built from the thick U-bars of the UMT logo
     - `TaskMap`: rows of task input and three short group buttons, a three-column map below
       (top bar in the group colour), copy and clear buttons. Stored in localStorage; without
       JavaScript a one-line paper version is shown.
+    - `PromptLayers`: a five-state stepper (NextWordDemo navigation: "← Prapa", forward
+      button, dots, "Hapi n nga 5"). Two columns: "Prompt-i" in a navy frame (prompt type,
+      each piece with a navy label pill that glows briefly when added) and "Përgjigjja e AI"
+      in a sky frame; a caption under both. Without JavaScript: the final state and all
+      captions as a list.
+    - `ContextBox`: what the AI sees, in a white box with a 2px sky border, next to what it
+      does not see, faded (meta text) with a dashed outline. Items appear in turn on reveal.
+    - `Conversation`: Chat-style turns shown one at a time ("Vazhdoni", then "Nga fillimi");
+      a navy pill above a turn names what the person is doing. Without JavaScript: all turns.
+    - `PromptLibrary`: light copyable prompt cards (two per row), every [ ... ] highlighted
+      like the RuleCard placeholder; the navy RuleCard stays the focus of the step.
+    - `PromptBuilder`: four labelled text areas and a live preview in a navy frame, copy and
+      clear buttons, stored in localStorage; without JavaScript a paper version.
+    - `RuleCard` takes `highlightBrackets` to highlight every [ ... ] in a template prompt.
+    - A sub-heading inside a step is written as `###` in MDX and uses the card H3 role (22px).
 13. **FAQ panel** (program pages and the organizations page, `src/components/Faq.astro`):
     one rounded panel (radius 28px) in the page's pale tint (`--p-pale`, default #EEF7FC),
     like the logistics panel. Left: eyebrow, heading and a navy contact card (white title,

@@ -1,0 +1,181 @@
+---
+/**
+ * Exercise tool: build a prompt from labelled parts. The preview joins the filled fields
+ * as "<label>: <text>", one per line, then a blank line and a fixed closing line.
+ * Copy works like the prompt in RuleCard. Kept per browser in localStorage under
+ * `storageKey` (no accounts, nothing sent anywhere).
+ *   <PromptBuilder
+ *     fields={[{ label: 'Kontekst', placeholder: '...' }, ...]}
+ *     title="Prompt-i juaj" closing="..." noJs="..." storageKey="..."
+ *   />
+ * Without JavaScript the tool is hidden and `noJs` (a paper version) is shown instead.
+ */
+import { stableId } from '../../lib/uid';
+
+interface Props {
+  fields: { label: string; placeholder: string }[];
+  /** Title of the preview. */
+  title: string;
+  /** Fixed last line of the prompt. */
+  closing: string;
+  noJs: string;
+  storageKey: string;
+}
+
+const { fields, title, closing, noJs, storageKey } = Astro.props;
+const uid = stableId('pb', { fields, storageKey });
+const config = JSON.stringify({ labels: fields.map((f) => f.label), closing, storageKey });
+---
+<div class="pb" data-pb data-config={config}>
+  <p class="paper">{noJs}</p>
+
+  <div class="tool">
+    <div class="fields">
+      {fields.map((f, i) => (
+        <div class="field">
+          <label for={`${uid}-${i}`}>{f.label}</label>
+          <textarea id={`${uid}-${i}`} rows="3" placeholder={f.placeholder} data-pb-field={i}></textarea>
+        </div>
+      ))}
+    </div>
+
+    <div class="preview">
+      <span class="preview-title" id={`${uid}-title`}>{title}</span>
+      <pre aria-labelledby={`${uid}-title`} data-pb-preview>{closing}</pre>
+    </div>
+
+    <div class="actions">
+      <button type="button" class="btn copy" data-pb-copy><span data-pb-copy-label>Kopjoni prompt-in</span></button>
+      <button type="button" class="btn clear" data-pb-clear>Pastroni</button>
+      <span class="note">Ruhet vetëm në këtë shfletues.</span>
+    </div>
+  </div>
+</div>
+
+<script>
+  type Config = { labels: string[]; closing: string; storageKey: string };
+
+  document.querySelectorAll<HTMLElement>('[data-pb]').forEach((root) => {
+    const { labels, closing, storageKey } = JSON.parse(root.dataset.config!) as Config;
+    const fields = Array.from(root.querySelectorAll<HTMLTextAreaElement>('[data-pb-field]'));
+    const preview = root.querySelector<HTMLElement>('[data-pb-preview]')!;
+    const copyBtn = root.querySelector<HTMLButtonElement>('[data-pb-copy]')!;
+    const copyLabel = root.querySelector<HTMLElement>('[data-pb-copy-label]')!;
+    const copyText = copyLabel.textContent!;
+
+    // Storage can be blocked or hold anything: read and write defensively, like progress.ts.
+    const load = (): string[] => {
+      try {
+        const data = JSON.parse(window.localStorage.getItem(storageKey) ?? 'null');
+        return labels.map((_, i) => (Array.isArray(data) && typeof data[i] === 'string' ? data[i] : ''));
+      } catch {
+        return labels.map(() => '');
+      }
+    };
+    const save = (values: string[]) => {
+      try {
+        window.localStorage.setItem(storageKey, JSON.stringify(values));
+      } catch {
+        // Storage unavailable: the prompt simply is not kept.
+      }
+    };
+
+    const values = load();
+    const promptText = () => {
+      const lines = values
+        .map((v, i) => [labels[i], v.trim().replace(/\s*\n\s*/g, ' ')] as const)
+        .filter(([, v]) => v)
+        .map(([label, v]) => `${label}: ${v}`);
+      return lines.length ? `${lines.join('\n')}\n\n${closing}` : closing;
+    };
+    const render = () => {
+      fields.forEach((f, i) => {
+        if (f.value !== values[i]) f.value = values[i];
+      });
+      preview.textContent = promptText();
+    };
+
+    fields.forEach((f, i) =>
+      f.addEventListener('input', () => {
+        values[i] = f.value;
+        save(values);
+        preview.textContent = promptText();
+      }),
+    );
+    root.querySelector('[data-pb-clear]')!.addEventListener('click', () => {
+      values.fill('');
+      save(values);
+      render();
+      fields[0]?.focus();
+    });
+
+    // Copy as plain text, like the prompt in RuleCard.
+    let timer: number | undefined;
+    copyBtn.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(promptText());
+        copyLabel.textContent = 'U kopjua';
+      } catch {
+        copyLabel.textContent = 'Kopjojeni me dorë';
+      }
+      copyBtn.classList.add('done');
+      window.clearTimeout(timer);
+      timer = window.setTimeout(() => {
+        copyLabel.textContent = copyText;
+        copyBtn.classList.remove('done');
+      }, 1800);
+    });
+
+    render();
+  });
+</script>
+
+<style>
+  .pb { border: 1px solid var(--color-border); border-radius: 22px; overflow: hidden; }
+  /* Without JavaScript: only the paper version. */
+  .paper { margin: 0; padding: 18px 22px; font-size: 15.5px; line-height: 1.6; color: var(--color-text); }
+  .tool { display: none; }
+  :global(.js) .paper { display: none; }
+  :global(.js) .tool { display: block; }
+
+  .fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; padding: 18px 22px; }
+  .field { display: flex; flex-direction: column; gap: 6px; }
+  label { font-family: var(--font-heading); font-weight: 700; font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--color-navy); }
+  textarea {
+    min-height: 88px;
+    padding: 10px 12px;
+    border-radius: 12px;
+    border: 1.5px solid var(--color-border);
+    background: var(--color-white);
+    font-family: var(--font-body);
+    font-size: 15px;
+    line-height: 1.5;
+    color: var(--color-navy);
+    resize: vertical;
+  }
+  textarea::placeholder { color: var(--color-meta); }
+  textarea:focus-visible { outline: 3px solid var(--color-sky); outline-offset: 1px; border-color: var(--color-sky); }
+
+  /* The prompt being built: navy frame, prompt type (your prompt). */
+  .preview { display: flex; flex-direction: column; gap: 10px; padding: 18px 22px; background: #FAFBFD; border-top: 1px solid #EDF0F5; }
+  .preview-title { font-family: var(--font-heading); font-weight: 700; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--color-label); }
+  pre { margin: 0; padding: 16px; border-radius: 14px; border: 1.5px solid var(--color-navy); background: var(--color-white); white-space: pre-wrap; overflow-wrap: anywhere; font-family: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace; font-size: 13.5px; line-height: 1.7; color: #24304F; }
+
+  .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 12px; padding: 0 22px 18px; background: #FAFBFD; }
+  .btn { cursor: pointer; min-height: 44px; padding: 10px 16px; border-radius: 12px; font-family: var(--font-heading); font-weight: 700; font-size: 14.5px; transition: background .2s, color .2s, border-color .2s; }
+  .copy { border: 0; background: var(--color-navy); color: var(--color-white); }
+  .copy:global(.done) { background: #2F7A6C; }
+  .clear { border: 1.5px solid var(--color-border); background: var(--color-white); color: var(--color-navy); }
+  .btn:focus-visible { outline: 3px solid var(--color-sky); outline-offset: 2px; }
+  .note { margin-left: auto; font-size: 13px; color: var(--color-meta); }
+
+  @media (max-width: 760px) {
+    .fields { grid-template-columns: minmax(0, 1fr); padding-inline: 16px; }
+    .preview { padding-inline: 16px; }
+    .actions { padding-inline: 16px; }
+    .note { margin-left: 0; width: 100%; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .btn { transition: none; }
+  }
+</style>

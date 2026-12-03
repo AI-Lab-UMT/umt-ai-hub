@@ -1,0 +1,102 @@
+---
+/**
+ * A conversation of several turns, in the style of Chat: the person's messages on the
+ * right, the AI's answers on the left in a sky frame. Turns appear one at a time with a
+ * "Vazhdoni" button; at the end it reads "Nga fillimi". A turn can carry a short tag that
+ * names what the person is doing.
+ *   <Conversation turns={[{ who: 'person', name: 'Elira', text: '...', tag: '...' }, { who: 'ai', name: 'AI', text: '...' }]} />
+ * Without JavaScript every turn is shown.
+ */
+interface Turn {
+  who: 'person' | 'ai';
+  /** Shown above the message, for example "Elira" or "AI". */
+  name: string;
+  text: string;
+  tag?: string;
+}
+
+interface Props {
+  turns: Turn[];
+}
+
+const { turns } = Astro.props;
+---
+<figure class="conv" data-conv>
+  <ol class="turns" aria-live="polite">
+    {turns.map((t, i) => (
+      <li class:list={['turn', t.who]} data-turn={i}>
+        {t.tag && <span class="tag">{t.tag}</span>}
+        <div class="bubble">
+          <span class="who">{t.name}</span>
+          <span>{t.text}</span>
+        </div>
+      </li>
+    ))}
+  </ol>
+  <div class="conv-foot">
+    <span class="conv-dots" aria-hidden="true" data-conv-dots>{turns.map(() => <i></i>)}</span>
+    <button type="button" class="conv-next" data-conv-next>Vazhdoni</button>
+  </div>
+</figure>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-conv]').forEach((root) => {
+    const turns = Array.from(root.querySelectorAll<HTMLElement>('[data-turn]'));
+    const dots = Array.from(root.querySelectorAll<HTMLElement>('[data-conv-dots] i'));
+    const next = root.querySelector<HTMLButtonElement>('[data-conv-next]')!;
+    let shown = 1;
+
+    const render = (animate: boolean) => {
+      turns.forEach((t, i) => {
+        t.hidden = i >= shown;
+        t.classList.toggle('new', animate && i === shown - 1);
+      });
+      dots.forEach((d, i) => d.classList.toggle('on', i < shown));
+      next.textContent = shown === turns.length ? 'Nga fillimi' : 'Vazhdoni';
+    };
+
+    next.addEventListener('click', () => {
+      shown = shown === turns.length ? 1 : shown + 1;
+      render(shown > 1);
+    });
+    root.classList.add('ready');
+    render(false);
+  });
+</script>
+
+<style>
+  .conv { margin: 0; display: flex; flex-direction: column; gap: 18px; padding: 26px; border-radius: 22px; background: var(--color-surface-pale); }
+  .turns { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 14px; }
+  .turn { display: flex; flex-direction: column; gap: 6px; }
+  .turn[hidden] { display: none; }
+  .turn.person { align-items: flex-end; }
+  .turn.ai { align-items: flex-start; }
+  .bubble { max-width: 80%; padding: 14px 18px; font-size: 16px; line-height: 1.6; }
+  .person .bubble { border-radius: 16px 16px 4px 16px; background: #E6ECF3; }
+  .ai .bubble { border-radius: 16px 16px 16px 4px; background: var(--color-white); border: 1.5px solid var(--color-sky); }
+  .who { display: block; margin-bottom: 6px; font-family: var(--font-heading); font-weight: 700; font-size: 11.5px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--color-meta); }
+  .ai .who { color: var(--color-sky-text); }
+  .tag { padding: 3px 10px; border-radius: var(--radius-pill); background: var(--color-navy); color: var(--color-white); font-family: var(--font-heading); font-weight: 700; font-size: 12px; }
+  /* A turn that has just appeared fades and rises. */
+  .turn:global(.new) { animation: turn-in .45s var(--ease-out); }
+  @keyframes turn-in {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: none; }
+  }
+
+  .conv-foot { display: none; justify-content: space-between; align-items: center; gap: 16px; padding-top: 14px; border-top: 1px solid #E3E8F0; }
+  .conv:global(.ready) .conv-foot { display: flex; }
+  .conv-dots { display: flex; gap: 6px; }
+  .conv-dots i { width: 6px; height: 6px; border-radius: 9px; background: #D5DDE8; }
+  .conv-dots i:global(.on) { background: var(--color-navy); }
+  .conv-next { cursor: pointer; min-height: 44px; padding: 10px 18px; border: 0; border-radius: 10px; background: var(--color-navy); color: var(--color-white); font-family: var(--font-heading); font-weight: 600; font-size: 14.5px; }
+  .conv-next:focus-visible { outline: 3px solid var(--color-sky); outline-offset: 2px; }
+
+  @media (max-width: 640px) {
+    .conv { padding: 18px; }
+    .bubble { max-width: 92%; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .turn:global(.new) { animation: none; }
+  }
+</style>

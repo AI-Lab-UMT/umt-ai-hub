@@ -13,6 +13,8 @@
  * source = navy (your decision, the source).
  * Without JavaScript every card shows its correct group and explanation.
  */
+import { stableId } from '../../lib/uid';
+
 interface Group {
   id: string;
   label: string;
@@ -36,7 +38,7 @@ interface Props {
 
 const { groups, tasks, summary } = Astro.props;
 const groupById = Object.fromEntries(groups.map((g) => [g.id, g]));
-const uid = `ts-${Math.random().toString(36).slice(2, 8)}`;
+const uid = stableId('ts', tasks);
 ---
 <div class="sorter" data-sorter>
   <ol class="cards">

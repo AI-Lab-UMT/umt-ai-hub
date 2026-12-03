@@ -1,0 +1,74 @@
+---
+/**
+ * Ready-made prompts as light, copyable cards (two per row, one on phones).
+ * Every [ ... ] in a prompt is highlighted as a field to fill in. Copy works like the
+ * prompt in RuleCard. Light cards, so the unit's navy RuleCard stays the focus.
+ *   <PromptLibrary items={[{ icon: 'pen', label: 'Rishkrim më i qartë', prompt: '...' }]} />
+ */
+import Icon from '../Icon.astro';
+import type { IconName } from '../../lib/icons';
+
+interface Props {
+  items: { icon: IconName; label: string; prompt: string }[];
+}
+
+const { items } = Astro.props;
+---
+<ul class="lib">
+  {items.map((item, i) => (
+    <li class="card rv" style={`transition-delay: ${(i % 2) * 0.1}s`} data-lib-card>
+      <div class="card-head">
+        <span class="icon"><Icon name={item.icon} size={18} strokeWidth={1.8} /></span>
+        <b class="label">{item.label}</b>
+        <button type="button" class="copy" data-lib-copy>
+          <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2" /><path d="M5 15V5a2 2 0 0 1 2-2h10" /></svg>
+          <span data-lib-label>Kopjo</span>
+          <span class="visually-hidden">: {item.label}</span>
+        </button>
+      </div>
+      <pre data-lib-text>{item.prompt.split(/(\[[^\]]*\])/).map((part, j) => (j % 2 === 1 ? <span class="ph">{part}</span> : part))}</pre>
+    </li>
+  ))}
+</ul>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-lib-card]').forEach((card) => {
+    const btn = card.querySelector<HTMLButtonElement>('[data-lib-copy]')!;
+    const label = card.querySelector('[data-lib-label]')!;
+    let timer: number | undefined;
+    btn.addEventListener('click', async () => {
+      const text = card.querySelector<HTMLElement>('[data-lib-text]')!.innerText;
+      try {
+        await navigator.clipboard.writeText(text);
+        label.textContent = 'U kopjua';
+      } catch {
+        label.textContent = 'Kopjojeni me dorë';
+      }
+      btn.classList.add('done');
+      window.clearTimeout(timer);
+      timer = window.setTimeout(() => {
+        label.textContent = 'Kopjo';
+        btn.classList.remove('done');
+      }, 1800);
+    });
+  });
+</script>
+
+<style>
+  .lib { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+  .card { display: flex; flex-direction: column; min-width: 0; border-radius: 18px; border: 1px solid var(--color-border); background: var(--color-white); overflow: hidden; }
+  .card-head { display: flex; align-items: center; gap: 12px; padding: 12px 14px; background: #FAFBFD; border-bottom: 1px solid #EDF0F5; }
+  .icon { flex-shrink: 0; width: 36px; height: 36px; border-radius: var(--radius-pill); display: flex; align-items: center; justify-content: center; background: #EEF7FC; color: var(--color-navy); }
+  .label { flex: 1; min-width: 0; font-family: var(--font-heading); font-size: 15px; line-height: 1.3; color: var(--color-navy); }
+  .copy { flex-shrink: 0; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 6px 12px; border-radius: 10px; border: 1.5px solid var(--color-border); background: var(--color-white); color: var(--color-navy); font-family: var(--font-heading); font-weight: 600; font-size: 13px; transition: background .2s, color .2s, border-color .2s; }
+  .copy:global(.done) { background: #E6F3EF; color: #2F7A6C; border-color: #2F7A6C; }
+  .copy:focus-visible { outline: 3px solid var(--color-sky); outline-offset: 2px; }
+  pre { flex: 1; margin: 0; padding: 16px; white-space: pre-wrap; overflow-wrap: anywhere; font-family: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace; font-size: 13px; line-height: 1.7; color: #24304F; }
+  .ph { padding: 1px 4px; border-radius: 4px; background: #EEF7FC; color: var(--color-sky-text); }
+  @media (max-width: 760px) {
+    .lib { grid-template-columns: minmax(0, 1fr); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .copy { transition: none; }
+  }
+</style>

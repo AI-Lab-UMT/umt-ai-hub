@@ -2,6 +2,8 @@
 /**
  * "Si ta përdorni në punën tuaj": the unit's rule on a navy card, with a prompt
  * the participant can copy. Line breaks in `rule` are kept.
+ * `placeholder` highlights one placeholder; `highlightBrackets` highlights every [ ... ]
+ * in the prompt (for templates with several fields to fill in).
  */
 interface Props {
   eyebrow?: string;
@@ -11,10 +13,14 @@ interface Props {
   prompt: string;
   /** Placeholder inside the prompt to highlight, for example "[ngjitni emailin tuaj]". */
   placeholder?: string;
+  /** Highlight every [ ... ] in the prompt like the placeholder. */
+  highlightBrackets?: boolean;
 }
 
-const { eyebrow = 'Rregulli juaj', rule, text, promptLabel, prompt, placeholder } = Astro.props;
+const { eyebrow = 'Rregulli juaj', rule, text, promptLabel, prompt, placeholder, highlightBrackets = false } = Astro.props;
 const promptParts = placeholder && prompt.includes(placeholder) ? prompt.split(placeholder) : [prompt];
+// With highlightBrackets: odd indexes are the [ ... ] parts.
+const bracketParts = highlightBrackets ? prompt.split(/(\[[^\]]*\])/) : [];
 ---
 <div class="rule rv">
   <svg class="motif" aria-hidden="true" viewBox="0 0 400 500"><path d="M60 500V60H340V500" /></svg>
@@ -26,7 +32,11 @@ const promptParts = placeholder && prompt.includes(placeholder) ? prompt.split(p
       <span class="prompt-label">{promptLabel}</span>
       <button type="button" class="copy" data-copy><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2" /><path d="M5 15V5a2 2 0 0 1 2-2h10" /></svg><span data-copy-label>Kopjo</span></button>
     </div>
-    <pre data-copy-text>{promptParts.length === 2 ? <>{promptParts[0]}<span class="ph">{placeholder}</span>{promptParts[1]}</> : prompt}</pre>
+    {highlightBrackets ? (
+      <pre data-copy-text>{bracketParts.map((part, i) => (i % 2 === 1 ? <span class="ph">{part}</span> : part))}</pre>
+    ) : (
+      <pre data-copy-text>{promptParts.length === 2 ? <>{promptParts[0]}<span class="ph">{placeholder}</span>{promptParts[1]}</> : prompt}</pre>
+    )}
   </div>
 </div>
 

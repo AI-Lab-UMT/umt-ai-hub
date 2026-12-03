@@ -7,11 +7,11 @@ Reference unit: `src/content/units/bazat-e-ai/si-funksionon-ai.mdx`.
 | # | Step (on the site) | What it does | Usual components |
 |---|---|---|---|
 | 1 | Pse ka rëndësi | A real situation from the running example where the misconception causes a problem | `Chat` (question, AI answer, the person's check) |
-| 2 | Ideja kryesore | The one big idea, shown visually | an interactive visual (for example `NextWordDemo` or `AnswerLayers`), `Callout` |
-| 3 | Demonstrim | The idea at work, with the expected result | `ThreeAnswers`, `SearchVsAi`, `TaskSorter` or a new visual |
-| 4 | Ushtrim | Hands-on work with the participant's own tasks | `Exercise` (minutes, mode, 3 to 5 steps, data warning), optionally `TaskMap` |
+| 2 | Ideja kryesore | The one big idea, shown visually | an interactive visual (for example `NextWordDemo`, `AnswerLayers` or `PromptLayers`), `Callout` |
+| 3 | Demonstrim | The idea at work, with the expected result | `ThreeAnswers`, `SearchVsAi`, `TaskSorter`, `ContextBox`, `Conversation` or a new visual |
+| 4 | Ushtrim | Hands-on work with the participant's own tasks | `Exercise` (minutes, mode, 3 to 5 steps, data warning), optionally a tool such as `TaskMap` or `PromptBuilder` |
 | 5 | Kontrolloni | Two or three workplace questions with explanations (two from unit 03 on), at least one about checking AI output; the key step of the method | `Quiz` |
-| 6 | Si ta përdorni në punën tuaj | The rule of the unit and a model the participant keeps | `RuleCard` (rule and a copyable prompt) |
+| 6 | Si ta përdorni në punën tuaj | The rule of the unit and a model the participant keeps | `RuleCard` (rule and a copyable prompt), optionally `PromptLibrary` under a `###` sub-heading |
 | 7 | Ku gabon | Where AI fails for this topic and what to avoid | `Risks` |
 
 Interactive components and what they show:
@@ -22,6 +22,12 @@ Interactive components and what they show:
   (unit 02).
 - `TaskMap`: the participant's own tasks in groups, copied as text and kept in this browser
   only (unit 02).
+- `PromptLayers`: a prompt that grows piece by piece (context, task, format, example) and
+  the AI answer that changes with it (unit 03).
+- `ContextBox`: what the AI sees in a conversation and what it does not (unit 03).
+- `Conversation`: a conversation of several turns, shown one at a time (unit 03).
+- `PromptBuilder`: the participant builds a prompt from four parts and copies it (unit 03).
+- `PromptLibrary`: ready-made prompts to copy (unit 03).
 
 ## Before writing a unit
 Write a one-page outline and get it approved by the curriculum lead:

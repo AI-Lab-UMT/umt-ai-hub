@@ -1,0 +1,84 @@
+---
+/**
+ * Static diagram: what the AI sees (inside a sky-bordered box) and what it does not see
+ * (outside, faded, dashed). Items appear in turn when the step scrolls into view.
+ *   <ContextBox
+ *     inside={{ title: 'Çfarë sheh AI', items: [{ icon: 'chat', text: 'Mesazhi juaj' }, ...] }}
+ *     outside={{ title: 'Çfarë nuk sheh', items: [...] }}
+ *     note="..."
+ *   />
+ * The two groups sit side by side and stack on phones. Without JavaScript everything shows.
+ */
+import Icon from '../Icon.astro';
+import type { IconName } from '../../lib/icons';
+
+interface Group {
+  title: string;
+  items: { icon: IconName; text: string }[];
+}
+
+interface Props {
+  inside: Group;
+  outside: Group;
+  /** Small note under the diagram. */
+  note?: string;
+}
+
+const { inside, outside, note } = Astro.props;
+---
+<figure class="cb">
+  <div class="cb-groups">
+    <div class="cb-in rv">
+      <span class="cb-title">{inside.title}</span>
+      <ul>
+        {inside.items.map((item, i) => (
+          <li class="rv" style={`transition-delay: ${0.15 + i * 0.12}s`}>
+            <span class="cb-icon"><Icon name={item.icon} size={18} strokeWidth={1.8} /></span>{item.text}
+          </li>
+        ))}
+      </ul>
+    </div>
+    <div class="cb-out rv" style="transition-delay: .5s">
+      <span class="cb-title">{outside.title}</span>
+      <ul>
+        {outside.items.map((item, i) => (
+          <li class="rv" style={`transition-delay: ${0.6 + i * 0.1}s`}>
+            <span class="cb-icon"><Icon name={item.icon} size={18} strokeWidth={1.8} /></span>{item.text}
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+  {note && (
+    <figcaption><Icon name="info" size={18} strokeWidth={1.9} class="cb-note-icon" /><span>{note}</span></figcaption>
+  )}
+</figure>
+
+<style>
+  .cb { margin: 0; display: flex; flex-direction: column; gap: 16px; padding: 24px; border-radius: 24px; background: var(--color-surface-pale); }
+  .cb-groups { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 16px; align-items: stretch; }
+  .cb-title { font-family: var(--font-heading); font-weight: 800; font-size: 17px; }
+  ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+  li { display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 12px; font-size: 15px; line-height: 1.45; }
+  .cb-icon { flex-shrink: 0; width: 36px; height: 36px; border-radius: var(--radius-pill); display: flex; align-items: center; justify-content: center; }
+
+  /* What the AI sees: a clearly bounded box, AI colour. */
+  .cb-in { display: flex; flex-direction: column; gap: 14px; padding: 20px; border-radius: 18px; background: var(--color-white); border: 2px solid var(--color-sky); }
+  .cb-in .cb-title { color: var(--color-navy); }
+  .cb-in li { background: #EEF7FC; color: var(--color-navy); }
+  .cb-in .cb-icon { background: var(--color-white); color: var(--color-sky-text); }
+
+  /* What it does not see: outside the box, faded and dashed. */
+  .cb-out { display: flex; flex-direction: column; gap: 14px; padding: 20px; border-radius: 18px; border: 1.5px dashed #C7D0DD; }
+  .cb-out .cb-title { color: var(--color-label); }
+  .cb-out li { color: var(--color-meta); }
+  .cb-out .cb-icon { border: 1.5px dashed #C7D0DD; color: #A3AAC4; }
+
+  figcaption { display: flex; gap: 10px; align-items: flex-start; font-size: 14.5px; line-height: 1.6; color: var(--color-text-secondary); }
+  figcaption :global(.cb-note-icon) { flex-shrink: 0; margin-top: 2px; color: var(--color-sky-text); }
+
+  @media (max-width: 760px) {
+    .cb { padding: 18px; }
+    .cb-groups { grid-template-columns: minmax(0, 1fr); }
+  }
+</style>

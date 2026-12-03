@@ -1,0 +1,195 @@
+---
+/**
+ * Stepper visual: a prompt that grows one labelled piece at a time, and the AI answer
+ * that changes with it. Same navigation as NextWordDemo (back, forward, dots, counter).
+ *   state 0: the starting prompt and its answer
+ *   state n: piece n added (Kontekst, Detyrë, ...), with its answer
+ * A piece with `replacesStart` takes the place of the starting line (for example the full
+ * task replacing the one-line request).
+ *   <PromptLayers
+ *     start={{ prompt: '...', answer: '...', highlight: '...', caption: '...' }}
+ *     pieces={[{ label: 'Kontekst', action: 'Shtoni kontekstin', text: '...', answer: '...', caption: '...' }, ...]}
+ *   />
+ * Prompt column in navy (your prompt), answer column in sky (AI output).
+ * Without JavaScript: the final state, and every caption in a plain list.
+ */
+interface Piece {
+  label: string;
+  /** Label of the button that adds this piece. */
+  action: string;
+  text: string;
+  answer: string;
+  highlight?: string;
+  caption: string;
+  replacesStart?: boolean;
+}
+
+interface Props {
+  start: { prompt: string; answer: string; highlight?: string; caption: string };
+  pieces: Piece[];
+}
+
+const { start, pieces } = Astro.props;
+const states = [start, ...pieces];
+const last = states.length - 1;
+// The step from which the starting line is replaced (if any piece replaces it).
+const replacedAt = pieces.findIndex((p) => p.replacesStart) + 1 || states.length;
+const split = (text: string, highlight?: string) =>
+  highlight && text.includes(highlight) ? text.split(highlight) : [text];
+const actions = pieces.map((p) => p.action);
+---
+<figure class="pl" data-pl data-actions={JSON.stringify(actions)} data-replaced-at={replacedAt}>
+  <div class="pl-head">
+    <span class="pl-count">Hapi <span data-pl-num>{states.length}</span> nga {states.length}</span>
+  </div>
+  <div class="pl-cols">
+    <div class="pl-col prompt">
+      <span class="pl-title">Prompt-i</span>
+      <div class="pl-prompt">
+        <p class="pl-line start" data-pl-start hidden={replacedAt <= last}>{start.prompt}</p>
+        {pieces.map((p, i) => (
+          <p class="pl-line piece" data-pl-piece={i + 1}>
+            <span class="pl-label">{p.label}</span>
+            <span>{p.text}</span>
+          </p>
+        ))}
+      </div>
+    </div>
+    <div class="pl-col answer">
+      <span class="pl-title">Përgjigjja e AI</span>
+      <div class="pl-answers">
+        {states.map((s, i) => {
+          const parts = split(s.answer, s.highlight);
+          return (
+            <p class="pl-answer" data-pl-answer={i} hidden={i !== last}>
+              {parts.length === 2 ? <>{parts[0]}<mark>{s.highlight}</mark>{parts[1]}</> : s.answer}
+            </p>
+          );
+        })}
+      </div>
+    </div>
+  </div>
+  <p class="pl-caption" data-pl-caption aria-live="polite"></p>
+  <ol class="pl-captions">
+    {states.map((s) => <li>{s.caption}</li>)}
+  </ol>
+  <div class="pl-foot">
+    <span class="pl-dots" aria-hidden="true" data-pl-dots>{states.map(() => <i></i>)}</span>
+    <span class="pl-buttons">
+      <button type="button" class="pl-prev" data-pl-prev>← Prapa</button>
+      <button type="button" class="pl-next" data-pl-next>{actions[0]}</button>
+    </span>
+  </div>
+</figure>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-pl]').forEach((root) => {
+    const actions = JSON.parse(root.dataset.actions!) as string[];
+    const replacedAt = Number(root.dataset.replacedAt);
+    const last = actions.length;
+    const startLine = root.querySelector<HTMLElement>('[data-pl-start]')!;
+    const pieces = Array.from(root.querySelectorAll<HTMLElement>('[data-pl-piece]'));
+    const answers = Array.from(root.querySelectorAll<HTMLElement>('[data-pl-answer]'));
+    const captions = Array.from(root.querySelectorAll<HTMLElement>('.pl-captions li')).map((li) => li.textContent!);
+    const caption = root.querySelector<HTMLElement>('[data-pl-caption]')!;
+    const num = root.querySelector<HTMLElement>('[data-pl-num]')!;
+    const dots = Array.from(root.querySelectorAll<HTMLElement>('[data-pl-dots] i'));
+    const prev = root.querySelector<HTMLButtonElement>('[data-pl-prev]')!;
+    const next = root.querySelector<HTMLButtonElement>('[data-pl-next]')!;
+    let step = 0;
+
+    const render = (added?: number) => {
+      startLine.hidden = step >= replacedAt;
+      pieces.forEach((p) => {
+        const n = Number(p.dataset.plPiece);
+        p.hidden = n > step;
+        p.classList.toggle('fresh', n === added);
+      });
+      // All answers share one grid cell, so the column keeps the height of the longest.
+      answers.forEach((a, i) => a.classList.toggle('current', i === step));
+      caption.textContent = captions[step];
+      num.textContent = String(step + 1);
+      dots.forEach((d, i) => {
+        d.classList.toggle('on', i <= step);
+        d.classList.toggle('now', i === step);
+      });
+      prev.disabled = step === 0;
+      next.textContent = step === last ? 'Nga fillimi' : actions[step];
+    };
+
+    prev.addEventListener('click', () => {
+      step = Math.max(0, step - 1);
+      render();
+    });
+    next.addEventListener('click', () => {
+      step = step === last ? 0 : step + 1;
+      render(step || undefined);
+    });
+    answers.forEach((a) => (a.hidden = false));
+    root.classList.add('ready');
+    render();
+  });
+</script>
+
+<style>
+  .pl { margin: 0; border: 1px solid var(--color-border); border-radius: 24px; overflow: hidden; }
+  .pl-head, .pl-foot { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 14px 22px; background: #FAFBFD; }
+  .pl-head { border-bottom: 1px solid #EDF0F5; }
+  .pl-foot { border-top: 1px solid #EDF0F5; flex-wrap: wrap; }
+  .pl-count { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 12.5px; color: var(--color-meta); }
+
+  .pl-cols { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; gap: 16px; padding: 22px; }
+  .pl-col { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+  .pl-title { font-family: var(--font-heading); font-weight: 700; font-size: 11.5px; letter-spacing: 0.12em; text-transform: uppercase; }
+  .prompt .pl-title { color: var(--color-navy); }
+  .answer .pl-title { color: var(--color-sky-text); }
+
+  /* Your prompt: navy frame, prompt type. */
+  .pl-prompt { display: flex; flex-direction: column; gap: 10px; padding: 16px; border-radius: 16px; border: 1.5px solid var(--color-navy); background: var(--color-white); }
+  .pl-line { margin: 0; padding: 6px 8px; border-radius: 8px; font-family: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace; font-size: 13.5px; line-height: 1.65; color: #24304F; }
+  .pl-line.piece { display: flex; flex-direction: column; gap: 6px; }
+  .pl-line[hidden] { display: none; }
+  .pl-label { align-self: flex-start; padding: 2px 8px; border-radius: var(--radius-pill); background: var(--color-navy); color: var(--color-white); font-family: var(--font-heading); font-weight: 700; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; }
+  /* A piece that has just been added glows briefly. */
+  .pl-line:global(.fresh) { animation: fresh 1.4s var(--ease-out); }
+  @keyframes fresh {
+    from { background: color-mix(in srgb, var(--color-navy) 10%, white); }
+    to { background: transparent; }
+  }
+
+  /* AI output: sky frame. */
+  .pl-answers { display: grid; padding: 16px 18px; border-radius: 16px; border: 1.5px solid var(--color-sky); background: var(--color-white); }
+  .pl-answer { margin: 0; font-size: 15.5px; line-height: 1.65; color: #2E3555; }
+  .pl:global(.ready) .pl-answer { grid-area: 1 / 1; visibility: hidden; opacity: 0; transition: opacity .3s var(--ease-out); }
+  .pl:global(.ready) .pl-answer:global(.current) { visibility: visible; opacity: 1; }
+  mark { padding: 0 4px; border-radius: 4px; background: var(--color-sky-soft); color: inherit; font-weight: 700; }
+
+  .pl-caption { margin: 0; padding: 0 22px 20px; min-height: 48px; font-size: 15.5px; line-height: 1.6; color: var(--color-text); }
+  .pl-captions { margin: 0; padding: 0 22px 20px 44px; display: flex; flex-direction: column; gap: 6px; font-size: 15px; line-height: 1.55; color: var(--color-text); }
+  .pl:not(:global(.ready)) .pl-caption { display: none; }
+  .pl:global(.ready) .pl-captions { display: none; }
+
+  .pl-dots { display: flex; gap: 6px; }
+  .pl-dots i { width: 6px; height: 6px; border-radius: 9px; background: #D5DDE8; transition: width .3s var(--ease-out), background .3s; }
+  .pl-dots i:global(.on) { background: var(--color-navy); }
+  .pl-dots i:global(.now) { width: 22px; }
+  .pl-buttons { display: flex; gap: 10px; margin-left: auto; }
+  .pl-buttons button { cursor: pointer; min-height: 44px; padding: 10px 16px; border-radius: 10px; font-family: var(--font-heading); font-weight: 600; font-size: 14.5px; }
+  .pl-prev { border: 1.5px solid var(--color-border); background: var(--color-white); color: var(--color-navy); }
+  .pl-prev:disabled { opacity: .4; cursor: default; }
+  .pl-next { border: 0; background: var(--color-navy); color: var(--color-white); }
+  .pl-buttons button:focus-visible { outline: 3px solid var(--color-sky); outline-offset: 2px; }
+  /* No navigation without JavaScript. */
+  .pl:not(:global(.ready)) .pl-foot, .pl:not(:global(.ready)) .pl-head { display: none; }
+
+  @media (max-width: 760px) {
+    .pl-cols { grid-template-columns: minmax(0, 1fr); padding: 16px; }
+    .pl-caption { padding: 0 16px 16px; }
+    .pl-captions { padding: 0 16px 16px 36px; }
+    .pl-head, .pl-foot { padding-inline: 16px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .pl-line:global(.fresh) { animation: none; }
+    .pl:global(.ready) .pl-answer, .pl-dots i { transition: none; }
+  }
+</style>
