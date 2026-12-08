@@ -13,7 +13,7 @@ All slugs are lowercase ASCII with hyphens.
 | `/organizatat/` | For organizations | `src/pages/organizatat.astro` | live |
 | `/materiale/` | Programs with materials | `src/pages/materiale/index.astro` | live |
 | `/materiale/<program>/` | Materials overview of a program | `src/pages/materiale/[program]/index.astro` | live (Bazat e AI, AI për Mësuesit) |
-| `/materiale/<program>/<unit>/` | Unit page | `src/pages/materiale/[program]/[unit].astro` + units collection | live (Bazat e AI units 01 to 06) |
+| `/materiale/<program>/<unit>/` | Unit page: tutorial (`TutorialLayout`) or legacy seven steps (`UnitLayout`) | `src/pages/materiale/[program]/[unit].astro` + units collection | live (Bazat e AI units 01 to 06, legacy; AI për Mësuesit unit 01, tutorial) |
 | `/materiale/bazat-e-ai/rregullorja-shembull/` | Sample regulation for the unit 04 exercise (invented) | `src/pages/materiale/bazat-e-ai/rregullorja-shembull.astro` + `src/data/sample-documents.ts` | live |
 | `/404` | Not found | `src/pages/404.astro` | live |
 | `/materiale/fjalorth/` | Glossary | planned | phase 2 |
@@ -31,7 +31,7 @@ The Starlight placeholder pages in `src/content/docs/` are no longer used and wi
 3. About ("Çfarë është UMT AI Hub"): photo background, text, three proof cards
 4. Programs ("Programet"): shared facts as pills, whole-card links to the program pages,
    one line to the organizations page under the grid
-5. Method ("Metoda"): seven-step horizontal timeline
+5. Method ("Metoda"): the six sections of a tutorial unit as a horizontal timeline
 6. For organizations ("Për organizatat"): band with three steps
 7. Footer
 
@@ -82,7 +82,39 @@ the running example (Elira, an invented character), and the ordered list of unit
 both always match. A stage's id is the ASCII slug of its verb ("Përdorni" → `perdorni`), and
 each unit's `stage` must be one of these ids; otherwise the build fails (`src/lib/stages.ts`).
 
-**Units:** one MDX file per unit in `src/content/units/<program>/<slug>.mdx`:
+**Idea map:** optional `ideaMap` in a program's entry (eyebrow, heading, intro, hub, one spoke
+per stage with a line and its units). The overview shows it between "Çfarë krijoni" and the
+unit map; each spoke links to its stage band. Only AI për Mësuesit has one so far.
+
+**Units:** one MDX file per unit in `src/content/units/<program>/<slug>.mdx`, in one of two
+models (decision 0006, `docs/curriculum/shablloni-i-njesise.md`):
+
+Tutorial units, the standard (`model: tutorial`, `TutorialLayout.astro`):
+
+```yaml
+---
+program: ai-per-mesuesit
+slug: plani-i-ores-mesimore
+model: tutorial
+makes: Skeletin për orën tuaj të radhës
+headline: AI e harton planin në një minutë. Programin tuaj nuk e ka parë.
+description: "Short description for search results and sharing."
+readMinutes: 25
+practiceMinutes: 20
+needs: programi i lëndës suaj
+openerNote: "Optional margin note next to the opener."
+sections:
+  - { id: situata, label: Situata, minutes: 3 }
+  - ...
+outcomes: [three lines]
+summary: [three lines]
+---
+```
+
+The body has one `<Section id="..." title="...">` per entry in `sections` (Situata, Pse ndodh,
+Shembull i plotë, Provojeni, Kontrolloni, Merrni me vete), with numbered figures and margin notes.
+
+Legacy units (Bazat e AI until it migrates, `UnitLayout.astro`):
 
 ```yaml
 ---
@@ -96,7 +128,7 @@ stepMinutes: [5, 10, 8, 10, 7, 5, 5]
 ```
 
 The body has seven `<Step n={1..7} title="...">` sections built from the components in
-`src/components/unit/` (see `docs/curriculum/shablloni-i-njesise.md`).
+`src/components/unit/`.
 
 **Sample documents:** invented documents for the exercises, in `src/data/sample-documents.ts`.
 Each has its own page under the program's materials; the page and its "Kopjoni gjithë

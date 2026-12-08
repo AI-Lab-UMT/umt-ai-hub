@@ -1,10 +1,11 @@
 # Prompt for one unit (Claude Code)
 
-Program rules in the program skeleton's 'Program notes' override this template (for example, AI për Mësuesit has no quiz and six steps).
+A fill-in prompt for building one tutorial unit with Claude Code
+(decision [0006](../decisions/0006-tutorial-units.md)). It follows the way AI për Mësuesit
+unit 01, the reference unit, was built. Copy everything under "The prompt" into a new Claude
+Code session, replace every `[bracket]`, and delete the hints in *italics*.
 
-A fill-in prompt for building one unit with Claude Code. It follows the way the Bazat e AI units
-02 to 06 were built. Copy everything under "The prompt" into a new Claude Code session, replace
-every `[bracket]`, and delete the hints in *italics*.
+Program rules in the program skeleton's "Program notes" override this template.
 
 How to use it:
 - Fill in "Unit facts" from the program skeleton (`docs/curriculum/programs/<program>.md`) and
@@ -18,105 +19,120 @@ How to use it:
 
 ## The prompt
 
-Task: build [program name] unit [nn] "[Albanian title]" in `src/content/units/[program]/[slug].mdx`.
+Task: build [program name] unit [nn] "[Albanian title]" as a tutorial unit in
+`src/content/units/[program]/[slug].mdx`.
 
 ### 1. Orientation (no edits yet)
-- Read AGENTS.md, then `docs/curriculum/shablloni-i-njesise.md`, `docs/curriculum/udhezues-stili.md`,
-  `docs/curriculum/fjalorth-ai.md` and `docs/design-system.md` (learning materials and unit components).
-- Read the program skeleton `docs/curriculum/programs/[program].md` and the program's entry in
-  `src/data/materials.ts`.
-- Study the program's existing units in `src/content/units/[program]/` and the Bazat e AI units 02 to
-  06; keep the same structure, title style and use of components.
-- Look at the components in `src/components/unit/` that this unit uses.
+- Read AGENTS.md, then `docs/decisions/0006-tutorial-units.md`, `docs/curriculum/shablloni-i-njesise.md`,
+  `docs/curriculum/udhezues-stili.md` ("Tutorial voice"), `docs/curriculum/fjalorth-ai.md` and
+  `docs/design-system.md` (tutorial units and their components).
+- Read the program skeleton `docs/curriculum/programs/[program].md` (its "Program notes" and this
+  unit's notes) and the program's entry in `src/data/materials.ts`.
+- Study the reference unit `src/content/units/ai-per-mesuesit/plani-i-ores-mesimore.mdx` and the
+  program's other tutorial units; keep the same structure, title style and use of components.
 - Reply with your plan in 5 to 8 bullets and the files you will add or change. If anything is
   unclear, or you would need public text that isn't in this prompt, STOP and ask. Otherwise build.
 
-### 2. Unit facts
-- Program: [program slug, e.g. ai-per-mesuesit]
-- Number: [nn] · Slug: [slug, lowercase ASCII, same as in materials.ts]
-- makes: "[what the participant makes, shown in the header]"
+### 2. Unit facts (frontmatter)
+- program: [program slug] · slug: [slug, lowercase ASCII, same as in materials.ts] · model: tutorial
+- makes: "[what the participant makes]"
 - headline: "[the big idea as one or two sentences, each ending with a full stop]"
 - description: "[one sentence for search results and sharing]"
-- stepMinutes: [[s1], [s2], [s3], [s4], [s5], [s6], [s7]] *(the sum is the unit's minutes in the plan, usually 50)*
+- readMinutes: [n] · practiceMinutes: [n] *(together: the unit's minutes in materials.ts)*
+- needs: "[what the reader needs, after "Ju duhet:"]"
+- openerNote: "[optional margin note next to the opener, for example what the unit builds on]"
+- sections: situata, pse, shembull, provojeni, kontrolloni, merrni, with labels
+  [Situata, Pse ndodh, Shembull i plotë, Provojeni, Kontrolloni, Merrni me vete] and minutes
+  [n, n, n, n, n, n] *(change a label only when the topic needs it)*
+- outcomes (three, completing "Në fund të njësisë do të dini:"): "[...]", "[...]", "[...]"
+- summary (three lines): "[...]", "[...]", "[...]"
 - Running example: [name], [role]. *(Every unit follows the same person from the skeleton.)*
 - Albanian text: [final: use it exactly | fields marked [draft]: draft them following
   udhezues-stili.md, show them to me in your plan, and after I confirm use them exactly]
 
-Shared content: [content that two components show, e.g. the notes in step 1 and step 3, or
-"none"]. Define it once as `export const` in the MDX and pass it to each component.
+Shared content: [content that two components show, for example the AI output in figure 1 and in
+the ErrorHunt, or "none"]. Define it once as `export const` in the MDX and pass it to each.
 
-### 3. The seven steps
-*For each step: the title (a sentence ending with a full stop), the paragraphs (short, two to
-four sentences each), and the components with their content. Name an existing component wherever
-one fits.*
+### 3. The six sections
+*For each section: the title (a full sentence ending with a full stop), the paragraphs (real
+explanation, not captions for the visuals), the margin notes (`Note`), and the figures with
+their number, content and caption. Name an existing component wherever one fits.*
 
-**Step 1: Pse ka rëndësi**
+**1 · Situata** (`<Section id="situata">`)
 - Title: "[title]"
-- Paragraph: "[the situation from the running example]"
-- `Chat`: question "[what the person asks AI]", answer "[the AI answer]", checkLead "[lead]",
-  check "[what the person notices]"
-- Paragraph after: "[why it matters]"
+- Paragraph: "[the work moment, short: what the person asks and what AI gives]"
+- Figure 1: [the AI output, e.g. `PlanTable` label "[...]" with rows "[label / text]", the row
+  to highlight]. Caption: "[what to notice]"
+- Paragraphs: "[what the person notices]", "[the question the next section answers]"
 
-**Step 2: Ideja kryesore**
+**2 · Pse ndodh** (`<Section id="pse">`)
 - Title: "[title]"
-- Paragraphs: "[...]"
-- Visual: [existing component and its content, or "new component", described in section 4]
-- `Callout type="[ide | kujdes | shenim]"`: "[text]" *(optional)*
+- Paragraphs, in real prose: "[why it happens]" *(a link back to an earlier unit goes in a `Note`)*
+- The key figure, Figure 2: [component (`FlowDiagram`, `CompareColumns`, …) and its content].
+  Caption: "[what to notice]"
+- Sub-headings (`###`) and further figures if needed: "[...]"
+- `Callout type="kujdes"` (the unit's one): "[text]"
 
-**Step 3: Demonstrim**
+**3 · Shembull i plotë** (`<Section id="shembull">`)
 - Title: "[title]"
-- Paragraphs: "[...]"
-- Component: [component and its content, with the expected result]
+- Paragraph: "[...]"
+- `AnnotatedPrompt` label "[...]": lines "[text]" with markers [1..n], notes "[title]. [text]"
+- Figure N: the complete result. Caption: "[what changed and why]"
+- Paragraph with a margin note: "[...]" / Note: "[...]"
 
-**Step 4: Ushtrim**
+**4 · Provojeni** (`<Section id="provojeni">`)
 - Title: "[title]"
-- `Exercise`: minutes [n], mode "[e.g. Vetëm, pastaj në çift]", steps (3 to 5, each a title and a
-  text): "[...]", warning "[the data warning for this exercise]"
+- Paragraph: "[time and what you need]"
+- Numbered list (3 to 5 steps) in a `Row`, with the data warning as its `Note`: "[...]"
+- `CopyPrompt` label "[Modeli · ...]", prompt "[the model, with [fields] in brackets]", with a
+  `Note` for pair work in class: "[...]"
 
-**Step 5: Kontrolloni**
-- Title: "Kontrolloni veten."
-- Intro: "Dy situata nga puna. Zgjidhni përgjigjen që do të jepnit ju. Nuk ka notë, vetëm shpjegim."
-- `Quiz`, two questions, at least one about checking AI output. For each: q "[...]", three options,
-  correct [0 | 1 | 2], ok "[why the right answer is right]", no "[what the wrong answers miss]"
-
-**Step 6: Si ta përdorni në punën tuaj**
+**5 · Kontrolloni** (`<Section id="kontrolloni">`, the key section)
 - Title: "[title]"
-- `RuleCard`: eyebrow "Rregulli juaj i [parë | dytë | ...]", rule "[the rule, two short lines]",
-  text "[...]", promptLabel "Prompt · [name]", prompt "[the copyable prompt, with [vendmbajtëse]
-  in brackets]", highlightBrackets
-- Optional, under a `###` sub-heading: `ChecklistCard` or `PromptLibrary` with "[...]"
-- `Callout type="puna"` (Në punën tuaj), where it helps: "[the same idea in another subject or
-  school level]"
+- Paragraph: "[what to look for, and how many problems there are]"
+- Figure N: `ErrorHunt` reportTitle "[...]", notesTitle "[...]", notesCaption "[...]"; for each
+  line: text, error type (or correct), notes lines, explanation; the pre-found one with
+  `found: "[E gjeti ...]"`; one correct line that looks wrong (the trap). Caption: "[...]"
+- Paragraph: "[...]"
+- `ChecklistCard` title "[...]", steps (four: q / text), note "[...]", footer "UMT AI Hub · [program]"
 
-**Step 7: Ku gabon**
+**6 · Merrni me vete** (`<Section id="merrni">`)
 - Title: "[title]"
-- Paragraph: "[one line]"
-- `Risks`: four items, each a title and a text: "[...]"
+- `RuleCard eyebrow="Rregulli" rule="[two short lines]"`
+- `### Përmbledhje` and `<Summary />`
+- `### [Tri prompt-e për ...]`: `PromptList` items (title / one line / the full prompt with
+  context, task and format), with a `Note` if useful
+- `### Ku gabon AI [me ...]`: one paragraph with four bold lead words ("**[Titulli].** [text]"),
+  with a `Note` "**Në punën tuaj.** [the same idea in another subject, school level or workplace]"
 
-#### Example of a filled step
-From Bazat e AI unit 06, step 3:
+#### Example of a filled section
+From AI për Mësuesit unit 01, section 4:
 
-> **Step 3: Demonstrim**
-> - Title: "E njëjta ndihmë, pa emrat."
-> - Paragraph: "Elira e provon sërish, këtë herë si duhet. Para se ta ngjitë, heq gjithçka që tregon kush është klienti."
-> - `RedactDemo`: segments from the shared `PASTE`; actions "Hiqni të dhënat personale" and
->   "Shikoni përgjigjen"; captions:
->   1. "Pesë të dhëna personale. Asnjëra nuk i duhet AI-t për të shkruar përgjigjen."
->   2. "Emrat bëhen vendmbajtëse. Shënimi për faturat e papaguara hiqet krejt, sepse nuk ka lidhje me ankesën."
->   3. "Përgjigjja është po aq e mirë. Elira e kopjon në emailin e saj dhe vendos vetë emrin e klientit."
-> - `Callout type="ide"`: "AI-t i duhet ankesa, jo klienti."
+> **4 · Provojeni**
+> - Title: "Skeleti për orën tuaj të radhës."
+> - Paragraph: "Tani me orën tuaj. Ju duhen dhjetë minuta dhe programi i lëndës."
+> - Numbered list: "Zgjidhni një orë që do ta jepni këtë javë." · "Shkruani rezultatin e të
+>   nxënit me një folje që shihet." · "Kopjoni nga programi rreshtat e temës dhe shënoni çfarë
+>   vjen pas." · "Plotësoni kllapat në modelin më poshtë dhe dërgojeni te mjeti juaj i AI."
+>   Note: "Mos shkruani emra nxënësish. Për klasën mjaftojnë numri, niveli dhe mjetet."
+> - `CopyPrompt` label "Modeli · Skelet për një orë mësimi", with the model prompt.
+>   Note: "Në trajnim: shkëmbejeni skeletin me partnerin dhe kontrollojeni me katër pyetjet e
+>   hapit tjetër."
 
 ### 4. New components
-[none | for each: name, what it shows step by step, its props, its states and motion, and how it
-looks without JavaScript]
+[none | for each: name, what it shows, its props, its states and motion, and how it looks
+without JavaScript]
 
-Only when no existing component fits. Follow "New components" in CONTRIBUTING.md: design
-system only, all text through props, added to `docs/design-system.md` and to the component list in
+Only when no existing one fits. Follow "New components" in CONTRIBUTING.md: design system only,
+all text through props, added to `docs/design-system.md` and to the component list in
 `docs/curriculum/shablloni-i-njesise.md`. Don't change existing components; if one would need
 to change, stop and ask.
 
 ### 5. Rules
 - Follow `docs/design-system.md`. No new colors, fonts or visual styles.
+- The explanation carries the weight; one key figure connects the ideas.
+- Figures numbered in order, each caption saying what to notice. Margin notes instead of boxes.
+  One `Callout type="kujdes"`.
 - All internal links through `url()` (in MDX, the `TextLink` component).
 - Motion plays once or on interaction and respects `prefers-reduced-motion`.
 - The page makes sense without JavaScript.
@@ -127,9 +143,12 @@ to change, stop and ask.
 
 ### 6. Checks
 - `npm run build` and `npm run check:links` pass.
-- Look at the unit at 1440px and at 390px: no horizontal scroll, nothing cut off.
-- Try every interaction: answers, buttons, copy, print, back and forward.
-- JavaScript off: every step still reads well. Reduced motion: nothing animates.
+- Look at the unit at 1440px and at 390px: the opener, the sidebar lighting the section being
+  read, every figure, the margin notes (beside the text on wide screens, under it on phones),
+  no horizontal scroll.
+- Try every interaction: copy (the model and each prompt in the list), the error hunt (all
+  found, only the trap, nothing, reset), the checklist (copy and print), finish, next.
+- JavaScript off: every section reads well, figures included. Reduced motion: nothing animates.
 - The program overview and the program page show the unit as available, with a link.
 - Other units look and behave exactly as before.
 

@@ -3,6 +3,7 @@
 - **Status:** accepted
 - **Date:** 2026-12-02
 - **Supersedes:** the "units in Starlight" part of 0001
+- **Changed by:** 0006 (units as tutorials; the seven steps below stay for Bazat e AI until it migrates)
 
 ## Context
 The units are the core of the Hub and carry its quality standard. The approved design

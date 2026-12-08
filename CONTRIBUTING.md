@@ -72,7 +72,7 @@ If the next unit needs a component that is still in an open pull request, ask be
 on it.
 
 ## Staying consistent with the site
-- Every unit has the seven steps of [the unit template](docs/curriculum/shablloni-i-njesise.md), in order.
+- Every unit is a tutorial with the six sections of [the unit template](docs/curriculum/shablloni-i-njesise.md), in order, modelled on AI për Mësuesit unit 01.
 - Use the existing components in `src/components/unit/` first; the template lists what each one shows.
 - Follow the materials visual language in [the design system](docs/design-system.md): AI output in sky,
   your check in brass, your decision in navy, personal data in dashed coral.

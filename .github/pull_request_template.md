@@ -7,7 +7,7 @@ Closes #
 <!-- For each: name, what it shows, and screenshots at desktop and 390px. Otherwise write "none". -->
 
 ## Checklist
-- [ ] The unit follows the 7-step template
+- [ ] The unit follows the tutorial template (six sections, numbered figures, one key figure, no quiz)
 - [ ] `npm run build` and `npm run check:links` pass
 - [ ] Checked at desktop width and at 390px
 - [ ] Checked with JavaScript off and with reduced motion

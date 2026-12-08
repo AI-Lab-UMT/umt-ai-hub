@@ -70,7 +70,7 @@ npm run check:links    # checks every internal link in dist/
 ## Read these first
 
 1. [AGENTS.md](AGENTS.md): conventions for people and AI agents
-2. [docs/curriculum/shablloni-i-njesise.md](docs/curriculum/shablloni-i-njesise.md): the seven-step unit template
+2. [docs/curriculum/shablloni-i-njesise.md](docs/curriculum/shablloni-i-njesise.md): the unit template (tutorial units)
 3. [docs/curriculum/udhezues-stili.md](docs/curriculum/udhezues-stili.md): how to write the Albanian text
 4. [docs/design-system.md](docs/design-system.md): the locked design (read "Learning materials: visual language" and the unit components)
 

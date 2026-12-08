@@ -123,7 +123,8 @@ Emblems are line drawings built from the thick U-bars of the UMT logo
    (audience, duration, group, certificate). The whole card is one link (the button's
    `::after` covers the card). Shared facts sit once above the grid as pills. Two per row;
    the leaders card spans the full row in navy.
-7. **Method timeline:** seven steps in a horizontal row on a thin line: line icon (22px,
+7. **Method timeline:** the six sections of a tutorial unit in a horizontal row on a thin line
+   (the columns and the line follow the number of steps): line icon (22px,
    stroke 1.7) in a 48px circle, number, title, one-line description. Step 5 "Kontrolloni"
    uses sky-soft and carries the tag "Hapi më i rëndësishëm" (sentence case). Stacks
    vertically on small screens.
@@ -147,7 +148,15 @@ Emblems are line drawings built from the thick U-bars of the UMT logo
     blocks that grow on tab change); horizontal steps; bordered inclusion grid; two drawn
     certificates on a warm panel; compact navy closing band.
 12. **Learning materials:** materials header (logo, "Materialet" pill, links); overview with a
-    progress card, unit map, visual-language legend. The unit map is a syllabus: one band per
+    progress card, "Çfarë krijoni" and the running example, an idea map (programs that have
+    one), the unit map, visual-language legend. The idea map (`IdeaMap.astro`, `ideaMap` in
+    `materials.ts`) sits on a pale band: eyebrow, H2 and intro, then a navy hub (radius 26px,
+    the idea in white, 26px heading) with one white spoke card per stage, two on each side,
+    joined to the hub by 1.5px lines that draw on reveal. A spoke shows the stage circle and
+    verb, what the idea does in that stage and the units (mono); the key stage has a sky
+    border, a sky-soft circle and the "Hapi më i rëndësishëm" tag; each spoke links to its
+    stage band (`#etapa-<stage id>`). Below 760px the hub sits on top and the spokes follow
+    as a list along a vertical line. The unit map is a syllabus: one band per
     stage, separated by hairlines. On the left (260px) the numbered stage circle, the stage name
     and "<n> njësi · ≈ <h> orë <m> min"; the circles are joined by a vertical line that fills
     on reveal. On the right one row per unit, hairlines between rows and no boxes: mono number,
@@ -159,10 +168,27 @@ Emblems are line drawings built from the thick U-bars of the UMT logo
     when its stage has no other unit. Progress (JavaScript only): a finished unit shows a green
     check in place of its number; the next one has a "Vazhdoni këtu" tag and a 3px sky bar on
     its left. Below 760px the stage header sits above its rows and the line runs along the
-    circles; unit page with a stage-grouped
-    sidebar, unit header with the big idea in a white card, seven step sections (six in a
-    six-step unit, whose `stepMinutes` has six numbers: the first six of `UNIT_STEPS`, so step
-    5 stays the key step; AI për Mësuesit), and a right rail that lights the step being read. The key unit (`key: true` in `materials.ts`) carries
+    circles.
+
+    **Tutorial unit page** (`model: tutorial`, `TutorialLayout.astro`, decision 0006): a 3px
+    sky reading-progress line that sticks to the top of the window (JavaScript only); a 220px
+    sticky sidebar with a back link to the program, "Në këtë njësi" (eyebrow style) and the
+    sections as a numbered list on a thin line (24px circles: navy when read, sky for the
+    current one), then "Njësia NN nga N" and "Përparimi ruhet vetëm në këtë shfletues." under a
+    hairline. Main column: the opener (eyebrow "<program> · Njësia NN · <stage>", H1 up to
+    56px, the headline as a 22px heading-font dek, a meta line with reading and practice time
+    and "Ju duhet:", and "Në fund të njësisë do të dini:" in a #EEF7FC block with a 3px sky
+    bar), then the sections, then the finish button "E përfundova këtë njësi" (navy, green when
+    finished) and the previous/next cards. Text sits in a reading column of up to 680px
+    (18px / 1.7, #2E3555) with a 240px margin column (48px gap) for notes; figures span both.
+    No right rail. Below 1200px the notes fall under their paragraph; below 1000px the section
+    list folds into a pale box above the opener.
+
+    **Legacy unit page** (Bazat e AI until it migrates, `UnitLayout.astro`): a stage-grouped
+    sidebar, unit header with the big idea in a white card, seven step sections, and a right
+    rail that lights the step being read.
+
+    The key unit (`key: true` in `materials.ts`) carries
     the "Hapi më i rëndësishëm" pill (white, sky border) next to its eyebrow. Unit components live in `src/components/unit/`.
     Interactive visuals take their content as props, work without JavaScript and follow the
     four signs:
@@ -241,7 +267,37 @@ Emblems are line drawings built from the thick U-bars of the UMT logo
       (navy card, brass title, white and `--color-on-navy` text) for what the person brings;
       sky (white card, sky border, sky-text title) for what AI brings; muted
       (`--color-surface-pale`, standard border, `--color-meta` text) for the weaker example.
-    - `Risks` also closes step 6 under a `###` sub-heading in six-step units.
+      A column can be `struck` (its lines struck through in `--color-border-strong`), and a
+      short line can start with a bold word (`strong`, weight 800), for example the verb.
+    Tutorial units (decision 0006):
+    - `Section`: label "N · LABEL" (13px, eyebrow style, sky-text; the `kontrolloni` section adds
+      the sky-soft "Hapi më i rëndësishëm" tag), the sentence title as H2 (27 to 34px), and a
+      two-column body grid (reading column and margin column). Sub-headings (`###`) use the
+      card H3 role (22px).
+    - `Row` + `Note`: text in the reading column with a note beside it, level with the text. A
+      note is 14.5px / 1.6 in `--color-text-secondary` with a 2px `--color-border-strong` rule
+      on its left, no box; bold lead words in the heading font, navy.
+    - `Figure`: across both columns; caption under it (15px, `--color-text-secondary`, max
+      680px) starting with "Figura N." in bold navy heading font.
+    - `PlanTable`: an AI output as a table in a white card with a 1.5px sky border and a sky-text
+      label; part names in bold heading font (170px column), text 16px, rows on #E4F0F8
+      hairlines; a highlighted row or phrase is a sky-soft mark. On phones the name sits above.
+    - `FlowDiagram`: lanes on a pale panel (radius 22px), each with an uppercase label and nodes
+      (radius 14px, heading font 15px) joined by 1.5px arrows; node tones navy (yours), sky
+      (white, sky border: AI) and muted (white, standard border, meta text). Nodes appear in
+      order and the arrows grow once on reveal; stacked with down arrows below 760px.
+    - `AnnotatedPrompt`: the prompt in a navy frame (prompt type, [ ... ] highlighted) with
+      20px navy number marks in a left gutter; the notes in the margin column with the same
+      marks (two columns under the prompt below 1200px, one on phones).
+    - `CopyPrompt`: a light card (standard border, #FAFBFD head with a sky-text label and a 44px
+      "Kopjoni" button that turns green with "U kopjua"); the prompt in prompt type with
+      [ ... ] highlighted.
+    - `PromptList`: rows between hairlines with a bold title, one line in
+      `--color-text-secondary` and a 44px "Shikoni dhe kopjoni" button with a chevron; it opens
+      a `CopyPrompt` under the row (a `<details>`, so it works without JavaScript).
+    - `Summary`: the three summary lines on hairlines, each with a 26px navy number circle.
+    - `RuleCard` without `text` and prompt: the navy block with the eyebrow ("Rregulli") and the
+      rule only.
     - `RedactDemo`: a three-state stepper (PromptLayers navigation). The request sits in a
       navy prompt frame; personal data is marked in the personal-data style (dashed outline);
       on the next step each part turns into a placeholder chip (the RuleCard `[ ... ]` look),
