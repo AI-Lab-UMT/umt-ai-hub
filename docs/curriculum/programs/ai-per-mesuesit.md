@@ -35,7 +35,7 @@ order, as in Bazat e AI.*
 
 ## Stages
 
-Stages come from the program page: planifikoni, diferenconi, kontrolloni (key), vleresoni. Use these ids in the units table.
+Stages come from the program page: planifikoni, krijoni, kontrolloni (key), vleresoni. Use these ids in the units table.
 
 ## Units
 

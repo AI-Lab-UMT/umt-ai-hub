@@ -45,7 +45,7 @@ page:
     text: "Çdo hap niset nga një detyrë e zakonshme e mësuesit dhe përfundon me material të gatshëm për klasën."
     stages:
       - { verb: "Planifikoni", icon: "calendar", text: "Plane mësimi dhe veprimtari të përshtatura me programin dhe klasën tuaj." }
-      - { verb: "Diferenconi", icon: "layers", text: "Materiale për nivele të ndryshme, pa e rishkruar mësimin nga fillimi." }
+      - { verb: "Krijoni", icon: "layers", text: "Kuize, prezantime dhe materiale për çdo nivel, nga teksti juaj." }
       - { verb: "Kontrolloni", icon: "shield", key: true, text: "Shihni nëse përmbajtja është e saktë, e paanshme dhe pa të dhëna të nxënësve." }
       - { verb: "Vlerësoni", icon: "award", text: "Rubrika, pyetje dhe komente për nxënësit. Notën e fundit e vendosni ju." }
   takeaways:
