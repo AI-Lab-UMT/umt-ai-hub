@@ -8,6 +8,7 @@ import BaseLayout from './BaseLayout.astro';
 import Emblem from '../components/Emblem.astro';
 import Icon from '../components/Icon.astro';
 import { url } from '../lib/url';
+import { getStages } from '../lib/stages';
 import { MATERIALS, UNIT_STEPS, type PlannedUnit } from '../data/materials';
 import '../styles/motion.css';
 
@@ -28,7 +29,8 @@ interface Props {
 
 const { program, programName, emblem, colors, unit, makes, headline, description, stepMinutes, written } = Astro.props;
 const plan = MATERIALS[program];
-const stageName = plan.stages.find((s) => s.id === unit.stage)!.name;
+const stages = await getStages(program);
+const stageName = stages.find((s) => s.id === unit.stage)!.name;
 const index = plan.units.findIndex((u) => u.slug === unit.slug);
 const prev = plan.units[index - 1];
 const next = plan.units[index + 1];
@@ -56,7 +58,7 @@ const vars = `--p-surface: ${colors.surface}; --p-accent: ${colors.accent}; --p-
           <span class="side-progress-text"><span data-side-count>0</span> nga {plan.units.length} të përfunduara · Përmbledhja</span>
         </a>
         <nav class="side-nav">
-          {plan.stages.map((stage) => (
+          {stages.map((stage) => (
             <div class="side-group">
               <span class="side-stage">{stage.name}</span>
               {plan.units.filter((u) => u.stage === stage.id).map((u) => {

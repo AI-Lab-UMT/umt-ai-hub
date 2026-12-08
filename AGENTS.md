@@ -43,10 +43,12 @@ Follow `docs/curriculum/udhezues-stili.md`. The short version:
 
 ## Learning materials
 - Pages: `/materiale/` (list), `/materiale/<program>/` (overview), `/materiale/<program>/<unit>/`.
-- The plan of every program (unit order, titles, one-line ideas, stages) is in
-  `src/data/materials.ts`. A planned unit without a page shows as "Së shpejti".
-- Each unit is one MDX file: `src/content/units/<program>/<slug>.mdx`. Copy
-  `src/content/units/bazat-e-ai/si-funksionon-ai.mdx` as the reference.
+- The plan of every program (unit order, titles, one-line ideas) is in `src/data/materials.ts`.
+  A planned unit without a page shows as "Së shpejti". The stages come from the program page
+  (`page.path.stages`); a unit's `stage` is the ASCII slug of a stage verb, e.g. `perdorni`.
+- Each unit is one MDX file: `src/content/units/<program>/<slug>.mdx`. Use units 02 to 06 of
+  Bazat e AI (`src/content/units/bazat-e-ai/`) as the reference, unit 06 (`te-dhenat.mdx`) as
+  the most complete example, as in `docs/curriculum/prompt-per-njesine.md`.
 - Every unit has exactly seven `<Step n={1..7} title="...">` sections, in the order of
   `docs/curriculum/shablloni-i-njesise.md`. Build units only from the components in
   `src/components/unit/`; propose a new component before inventing ad-hoc HTML.

@@ -10,6 +10,7 @@ import BaseLayout from '../../../layouts/BaseLayout.astro';
 import Emblem from '../../../components/Emblem.astro';
 import Icon from '../../../components/Icon.astro';
 import { url } from '../../../lib/url';
+import { getStages } from '../../../lib/stages';
 import { MATERIALS } from '../../../data/materials';
 import '../../../styles/motion.css';
 
@@ -22,6 +23,7 @@ const plan = MATERIALS[program];
 const entry = await getEntry('programs', program);
 if (!entry) throw new Error(`Unknown program: ${program}`);
 const d = entry.data;
+const stages = await getStages(program);
 
 const written = new Set(
   (await getCollection('units')).filter((u) => u.data.program === program).map((u) => u.data.slug),
@@ -114,7 +116,7 @@ const TONES = { ai: '#9FD4F2', check: '#D3B160', data: '#E8B8A6', decision: '#0B
         <div class="stages">
           <span class="line" aria-hidden="true"></span>
           <span class="line fill" aria-hidden="true"></span>
-          {plan.stages.map((stage, si) => (
+          {stages.map((stage, si) => (
             <div class="stage rv" style={`transition-delay: ${si * 0.12}s`}>
               <div class="stage-head">
                 <span class:list={['stage-dot', { key: stage.key }]}>{si + 1}</span>

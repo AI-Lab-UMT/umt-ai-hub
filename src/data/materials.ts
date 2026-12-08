@@ -2,6 +2,8 @@
  * Learning materials plan, one entry per program that has materials.
  * The plan lists every unit, written or not; a unit page exists once its MDX file
  * is in src/content/units/<program>/<slug>.mdx. Unwritten units show as "Së shpejti".
+ * The stages come from the program page (page.path.stages); each unit's `stage` is the id of
+ * one of them, e.g. 'kontrolloni' (see src/lib/stages.ts). A wrong id fails the build.
  */
 import type { IconName } from '../lib/icons';
 
@@ -20,31 +22,23 @@ export interface PlannedUnit {
   final?: boolean;
 }
 
-export type StageId = 'kuptoni' | 'perdorni' | 'kontrolloni' | 'zbatoni';
+/** The ASCII slug of a stage verb on the program page, e.g. 'perdorni' (see src/lib/stages.ts). */
+export type StageId = string;
 
 export interface ProgramMaterials {
   program: string;
   lead: string;
   needs: string;
-  stages: { id: StageId; name: string; key?: boolean }[];
   makes: { title: string; text: string; icon: IconName; tone: 'ai' | 'check' | 'data' | 'decision' }[];
   example: { name: string; role: string; text: string };
   units: PlannedUnit[];
 }
-
-const STAGES: ProgramMaterials['stages'] = [
-  { id: 'kuptoni', name: 'Kuptoni' },
-  { id: 'perdorni', name: 'Përdorni' },
-  { id: 'kontrolloni', name: 'Kontrolloni', key: true },
-  { id: 'zbatoni', name: 'Zbatoni' },
-];
 
 export const MATERIALS: Record<string, ProgramMaterials> = {
   'bazat-e-ai': {
     program: 'bazat-e-ai',
     lead: 'Gjashtë njësi dhe një detyrë përfundimtare. I përdorni në klasë gjatë trajnimit dhe i rihapni sa herë t’ju duhen në punë.',
     needs: 'Laptop dhe një mjet AI',
-    stages: STAGES,
     makes: [
       { title: 'Prompt-e të gatshme', text: 'Për detyrat që bëni më shpesh', icon: 'pen', tone: 'ai' },
       { title: 'Listë kontrolli', text: 'Para se t’i besoni një përgjigjeje', icon: 'shield', tone: 'check' },
