@@ -46,7 +46,7 @@ final: the final task (one).*
 
 | number | slug | title | one-line idea | stage | minutes | key | final |
 |---|---|---|---|---|---|---|---|
-| 01 | plani-i-ores-mesimore | Plani i një ore mësimi | Nga objektivi te plani 45-minutësh, i krahasuar me programin. | planifikoni | 50 | | |
+| 01 | plani-i-ores-mesimore | Plani i një ore mësimi | Nga rezultati i të nxënit te një skelet plani, sipas programit. | planifikoni | 50 | | |
 | 02 | nga-njesia-te-viti | Nga njësia te viti | AI harton strukturën, programi vendos orët. | planifikoni | 50 | | |
 | 03 | dokumentet-e-shkolles | Dokumentet e shkollës | Raporte dhe analiza më shpejt, me faktet tuaja. | planifikoni | 50 | | |
 | 04 | komunikimi-me-prinderit | Komunikimi me prindërit dhe nxënësit | Mesazhe të qarta dhe të qeta, pa të dhëna të nxënësve. | planifikoni | 50 | | |
@@ -62,6 +62,21 @@ final: the final task (one).*
 
 ## Program notes
 
+Program rules (decided by the curriculum lead; they override the unit template):
+- **No quiz.** Step 5 "Kontrolloni" is a practical check of an AI output, with `ErrorHunt`
+  and/or a checklist.
+- **Six steps.** "Ku gabon" isn't a separate step. It's a short `Risks` list under a `###`
+  sub-heading at the end of step 6. `stepMinutes` has six numbers.
+- **Teachers' own vocabulary:** rezultati i të nxënit, situata e të nxënit, programi i lëndës,
+  orë mësimi, fjalët kyçe. Never "objektivi", "output" or "gjenerim".
+- **One strong "kujdes" callout per unit**, plus the one-line data warning in the exercise.
+- **Plan timing isn't a check.** Teachers adjust timing themselves.
+
+Unit 01 is the reference unit for this program
+(`src/content/units/ai-per-mesuesit/plani-i-ores-mesimore.mdx`): units 02 to 12 follow its
+structure, title style and use of components.
+
+Other notes:
 - The program requires Bazat e AI. Don't re-teach its ideas (next-word prediction, the four-part prompt, the checking routine, data rules). Build on them and refer back, for example "si në Bazat e AI, njësia 05".
 - Two days: day 1 is units 01 to 07, day 2 is units 08 to 12 and the final task.
 - Every exercise carries a data warning: no student names, grades, photos or personal details.
@@ -77,13 +92,13 @@ final: the final task (one).*
 *One block per unit. These guide the "New unit" issue and the unit prompt; they are not shown on
 the site as they are.*
 
-### 01 Plani i një ore mësimi
-- **Big idea** *(one sentence)*: AI drafts a lesson plan in minutes; the objective and the official program decide whether it fits.
-- **Misconception it corrects**: "AI knows the Albanian curriculum and the hours for each topic."
-- **Running-example moment** *(what the teacher does, and what goes wrong or right)*: the teacher asks for a 45-minute plan on the cell for class 10. It looks good, but it includes content from a later grade and gives an activity far more time than the program allows. He compares it with the program.
-- **Ideas for visuals**: the plan as a table next to the program, with the rows that don't match highlighted (similar to SourceMatch).
-- **Makes**: a lesson plan for your class.
-- **Reuse**: the prompts "Plan mësimi për një orë" and "Hyrje që zgjon kuriozitetin".
+### 01 Plani i një ore mësimi (written, the reference unit)
+- **Big idea** *(one sentence)*: AI drafts a lesson skeleton in a minute; the learning outcome gives it direction, the subject program sets its limits and the class makes it workable.
+- **Misconception it corrects**: "AI knows the subject program and what each class learns."
+- **Running-example moment** *(what the teacher does, and what goes wrong or right)*: the teacher asks for a plan on the cell for class 10B. It looks complete, but half of the development covers cell division, which the program places in the next topic, and the organelles the program asks for get one line. In the evening he compares it with the program and his class (28 students, 2 microscopes). Timing is not part of the unit: teachers adjust it themselves.
+- **Visuals (as built)**: `Chat` with the plan; two `CompareColumns` (what you bring and what AI brings; a learning outcome you can't see and one you can); `PromptLayers` adding the learning outcome, the program, the class and the format; `ErrorHunt` on the plan next to the program lines and the class.
+- **Makes**: a lesson skeleton for your next lesson.
+- **Reuse**: the prompts "Skelet për një orë mësimi", "Hyrje që zgjon kuriozitetin", "Pyetje që kontrollojnë rezultatin" and "Situatë e të nxënit nga jeta e nxënësve".
 
 ### 02 Nga njësia te viti
 - **Big idea**: AI builds the structure of a unit or longer-term plan quickly; the hours and order come from the official program.

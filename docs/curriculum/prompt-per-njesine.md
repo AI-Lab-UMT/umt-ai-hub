@@ -1,5 +1,7 @@
 # Prompt for one unit (Claude Code)
 
+Program rules in the program skeleton's 'Program notes' override this template (for example, AI për Mësuesit has no quiz and six steps).
+
 A fill-in prompt for building one unit with Claude Code. It follows the way the Bazat e AI units
 02 to 06 were built. Copy everything under "The prompt" into a new Claude Code session, replace
 every `[bracket]`, and delete the hints in *italics*.
