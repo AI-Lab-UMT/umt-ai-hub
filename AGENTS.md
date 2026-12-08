@@ -37,7 +37,9 @@ Follow `docs/curriculum/udhezues-stili.md`. The short version:
 - Address the reader as "ju". English only for terms people already use in English: AI, prompt.
 - No em dashes. The university is always "Universiteti Metropolitan Tirana".
 - Format of the trainings: "Ballë për ballë" (never "Në klasë" or "On site").
-- When proposing new text, offer two or three options and let the curriculum lead choose.
+- In the curriculum lead's own sessions, propose new text as two or three options and let the
+  curriculum lead choose. Contributors drafting units write one version; the curriculum lead
+  polishes it later in the language pass.
 
 ## Learning materials
 - Pages: `/materiale/` (list), `/materiale/<program>/` (overview), `/materiale/<program>/<unit>/`.
@@ -50,6 +52,14 @@ Follow `docs/curriculum/udhezues-stili.md`. The short version:
   `src/components/unit/`; propose a new component before inventing ad-hoc HTML.
 - Progress is stored per browser in localStorage (`src/scripts/progress.ts`); no accounts.
 - Trainer guides and answer keys do not go in this repository.
+
+## Contributors
+- Units are built on branches (`unit/<program>-<nn>-<slug>`) from an up-to-date `main`, one pull
+  request per unit, after a short "New unit" issue. Never push to `main`.
+- Shared components, other units and design tokens are not changed without asking; new components
+  are allowed when nothing existing fits, and are listed in the pull request with screenshots.
+- The curriculum lead reviews structure and merges; the language pass comes later.
+  See `CONTRIBUTING.md` and the unit prompt `docs/curriculum/prompt-per-njesine.md`.
 
 ## Checks before proposing changes
 1. `npm run build` passes.

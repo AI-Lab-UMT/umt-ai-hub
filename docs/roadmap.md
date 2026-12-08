@@ -34,7 +34,7 @@ Update this file at the end of every work session: move finished tasks, add new 
 - Later ideas: a mascot for the unit callouts, an assistant that answers only from the materials
 
 ## Current status
-- **Date:** 2026-12-03
+- **Date:** 2026-12-08
 - **Phase:** 1 complete; phase 2 in progress. Bazat e AI units 01 to 06 are written; the
   final task is next.
 - **Live:** https://ai-lab-umt.github.io/umt-ai-hub/
@@ -55,6 +55,8 @@ Update this file at the end of every work session: move finished tasks, add new 
 - [ ] Remove the old Starlight placeholder pages (`src/content/docs/`) and, if nothing else
       uses it, the Starlight integration
 - [ ] Add the Microsoft Forms links in `src/lib/site.ts` once the forms exist
+- [ ] AI për Mësuesit materials: skeleton by the curriculum lead, units by the teaching assistant
+      (`docs/curriculum/programs/ai-per-mesuesit.md`, `CONTRIBUTING.md`)
 
 ## Done (phases 1 and 2)
 - [x] Tokens, fonts, header, footer
@@ -83,6 +85,8 @@ Update this file at the end of every work session: move finished tasks, add new 
 - [x] Bazat e AI unit 06 "Të dhënat" from the approved outline, with DataKinds and
       RedactDemo; TaskSorter `data` tone, Chat `questionMarks`, ChecklistCard `note`.
       All six units are written (2026-12-03)
+- [x] Contributor setup: README, CONTRIBUTING, unit prompt template, program skeleton, issue
+      and pull request templates, link check script and "Build check" workflow (2026-12-08)
 
 ## Open questions
 - Subdomain approval and DNS records from UMT IT (`ai.umt.edu.al`)

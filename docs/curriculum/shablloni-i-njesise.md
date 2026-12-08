@@ -52,10 +52,13 @@ Exercises that need a document use an invented sample document page
 (`src/data/sample-documents.ts`), never a real internal document.
 
 ## Before writing a unit
-Write a one-page outline and get it approved by the curriculum lead:
+Write a one-page outline with the six points below. Contributors put it in the "New unit"
+issue, for the record (see `CONTRIBUTING.md`), then build the unit with `prompt-per-njesine.md`.
+
 1. The big idea, in one sentence.
 2. The misconception it corrects (for example "AI searches the internet").
-3. The running-example moment (what Elira does, and what goes wrong or right).
+3. The running-example moment (what the program's running-example person does, Elira in Bazat
+   e AI, and what goes wrong or right).
 4. The visual for step 2: what it shows, step by step.
 5. The exercise, and what the participant makes.
 6. Two or three quiz situations, at least one about checking AI output.

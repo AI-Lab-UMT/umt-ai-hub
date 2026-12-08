@@ -25,3 +25,4 @@ pnpm-debug.log*
 !.env.example
 *.log
 .DS_Store
+*:Zone.Identifier
