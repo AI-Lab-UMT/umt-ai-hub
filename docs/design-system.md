@@ -139,8 +139,8 @@ Emblems are line drawings built from the thick U-bars of the UMT logo
     learning path on a line (same pattern as the method timeline). For programs with
     materials, each stage lists its units as compact rows (radius 14px, 44px tall): a written
     unit is a white row with an accent arrow, an unwritten one is faded (dashed outline on the
-    pale tint, no badge, not a link). When any unit is unwritten, one centered muted line under
-    the stages says "Njësitë e zbehura vijnë së shpejti."; a centered row below holds the
+    pale tint, no badge, not a link). When a regular unit (not the final task) is unwritten,
+    one centered muted line under the stages says "Njësitë e zbehura vijnë së shpejti."; a centered row below holds the
     primary button and a text link. Drawn takeaway objects tilted on a dotted desk; logistics panel;
     FAQ panel (see below).
 11. **Organizations page:** plan card in the header; plan builder (tabs, team lanes, program

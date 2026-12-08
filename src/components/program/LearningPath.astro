@@ -30,7 +30,8 @@ const written = new Set(
 const unitsFor = (verb: string): PlannedUnit[] => (plan ? plan.units.filter((u) => u.stage === stageId(verb)) : []);
 const unitHref = (slug: string) => url(`/materiale/${program.id}/${slug}/`);
 const firstWritten = plan?.units.find((u) => !u.final && written.has(u.slug));
-const anySoon = plan?.units.some((u) => !written.has(u.slug)) ?? false;
+// Same rule as the overview: only regular units count; the final task alone doesn't.
+const anySoon = plan?.units.some((u) => !u.final && !written.has(u.slug)) ?? false;
 ---
 <section class="path" data-reveal>
   <svg class="motif draw" aria-hidden="true" viewBox="0 0 400 600">
