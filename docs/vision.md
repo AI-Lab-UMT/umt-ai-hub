@@ -42,7 +42,7 @@ Expected outcomes:
 1. **AI proposes, a rule checks, a person approves.** Every exercise separates these three roles.
 2. **Real cases from the learner's profession**, never generic examples.
 3. **In Albanian, on the tools organizations already use**, not tied to one vendor.
-4. **One unit structure everywhere:** the seven parts in `docs/curriculum/shablloni-i-njesise.md`.
+4. **One unit structure everywhere:** the tutorial spine in `docs/curriculum/shablloni-i-njesise.md` (decision 0006); Bazat e AI moves to it from the seven-step model.
 5. **Quality gate:** the curriculum lead reviews and approves all content before it is published.
 6. **Invented data only:** no real personal data in materials, exercises or examples.
 

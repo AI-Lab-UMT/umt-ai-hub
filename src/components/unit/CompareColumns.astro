@@ -13,28 +13,32 @@
  *     ]}
  *   />
  * The columns appear in turn when the step scrolls into view (no motion with reduced motion).
+ * A short line can start with a word in bold (`strong`, for example the verb), and a column can
+ * be `struck` through (the example not to follow).
  */
 interface Item {
   /** Bold first line; leave it out for a short line only. */
   title?: string;
+  /** Short lines: a word or two in bold before the text, for example the verb. */
+  strong?: string;
   text: string;
 }
 
 interface Props {
-  columns: { tone: 'navy' | 'sky' | 'muted'; title: string; items: Item[] }[];
+  columns: { tone: 'navy' | 'sky' | 'muted'; title: string; items: Item[]; struck?: boolean }[];
 }
 
 const { columns } = Astro.props;
 ---
 <div class="cmp">
   {columns.map((col, i) => (
-    <section class:list={['cmp-col', 'rv', col.tone]} style={`transition-delay: ${0.1 + i * 0.18}s`}>
+    <section class:list={['cmp-col', 'rv', col.tone, { struck: col.struck }]} style={`transition-delay: ${0.1 + i * 0.18}s`}>
       <b class="cmp-title">{col.title}</b>
       <ul class="cmp-items">
         {col.items.map((item) => (
           <li class:list={{ short: !item.title }}>
             {item.title && <b class="cmp-item-title">{item.title}</b>}
-            <span class="cmp-text">{item.text}</span>
+            <span class="cmp-text">{item.strong && <><b class="cmp-strong">{item.strong}</b>{' '}</>}{item.text}</span>
           </li>
         ))}
       </ul>
@@ -60,6 +64,8 @@ const { columns } = Astro.props;
   /* The weaker example: pale and quiet. */
   .muted { --title: var(--color-label); --strong: var(--color-meta); --text: var(--color-meta); --rule: var(--color-border); background: var(--color-surface-pale); border: 1px solid var(--color-border); }
   .muted .short .cmp-text { font-weight: 500; }
+  .struck .cmp-text { text-decoration: line-through; text-decoration-thickness: 1.5px; text-decoration-color: var(--color-border-strong); }
+  .cmp-strong { font-weight: 800; }
 
   @media (max-width: 760px) {
     .cmp { grid-template-columns: minmax(0, 1fr); }

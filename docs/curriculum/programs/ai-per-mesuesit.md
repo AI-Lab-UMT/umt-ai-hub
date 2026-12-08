@@ -46,7 +46,7 @@ final: the final task (one).*
 
 | number | slug | title | one-line idea | stage | minutes | key | final |
 |---|---|---|---|---|---|---|---|
-| 01 | plani-i-ores-mesimore | Plani i një ore mësimi | Nga rezultati i të nxënit te një skelet plani, sipas programit. | planifikoni | 50 | | |
+| 01 | plani-i-ores-mesimore | Plani i një ore mësimi | Nga rezultati i të nxënit te një skelet plani, sipas programit. | planifikoni | 45 | | |
 | 02 | nga-njesia-te-viti | Nga njësia te viti | AI harton strukturën, programi vendos orët. | planifikoni | 50 | | |
 | 03 | dokumentet-e-shkolles | Dokumentet e shkollës | Raporte dhe analiza më shpejt, me faktet tuaja. | planifikoni | 50 | | |
 | 04 | komunikimi-me-prinderit | Komunikimi me prindërit dhe nxënësit | Mesazhe të qarta dhe të qeta, pa të dhëna të nxënësve. | planifikoni | 50 | | |
@@ -62,14 +62,17 @@ final: the final task (one).*
 
 ## Program notes
 
-Program rules (decided by the curriculum lead; they override the unit template):
-- **No quiz.** Step 5 "Kontrolloni" is a practical check of an AI output, with `ErrorHunt`
-  and/or a checklist.
-- **Six steps.** "Ku gabon" isn't a separate step. It's a short `Risks` list under a `###`
-  sub-heading at the end of step 6. `stepMinutes` has six numbers.
+Program rules (decided by the curriculum lead):
+- **Tutorial units.** Every unit follows the tutorial model of the unit template
+  (`docs/curriculum/shablloni-i-njesise.md`, decision 0006): Situata, Pse ndodh, Shembull i
+  plotë, Provojeni, Kontrolloni, Merrni me vete. "Kontrolloni" is a practical check of an AI
+  output (`ErrorHunt` and/or a checklist), never a quiz; "Ku gabon" is a short paragraph in
+  "Merrni me vete".
+- **A key figure per unit.** Each unit's notes below name its key figure idea (what it
+  connects and its form) before the unit is written.
 - **Teachers' own vocabulary:** rezultati i të nxënit, situata e të nxënit, programi i lëndës,
   orë mësimi, fjalët kyçe. Never "objektivi", "output" or "gjenerim".
-- **One strong "kujdes" callout per unit**, plus the one-line data warning in the exercise.
+- **One strong "kujdes" callout per unit**, plus the data warning as a margin note in "Provojeni".
 - **Plan timing isn't a check.** Teachers adjust timing themselves.
 
 Unit 01 is the reference unit for this program
@@ -90,13 +93,17 @@ Other notes:
 ## Unit notes
 
 *One block per unit. These guide the "New unit" issue and the unit prompt; they are not shown on
-the site as they are.*
+the site as they are. Each block names the unit's **Key figure** (what it connects and its form),
+as unit 01 does; where a block still has only "Ideas for visuals", choose the key figure from them
+and add it here before writing the unit.*
 
 ### 01 Plani i një ore mësimi (written, the reference unit)
 - **Big idea** *(one sentence)*: AI drafts a lesson skeleton in a minute; the learning outcome gives it direction, the subject program sets its limits and the class makes it workable.
 - **Misconception it corrects**: "AI knows the subject program and what each class learns."
 - **Running-example moment** *(what the teacher does, and what goes wrong or right)*: the teacher asks for a plan on the cell for class 10B. It looks complete, but half of the development covers cell division, which the program places in the next topic, and the organelles the program asks for get one line. In the evening he compares it with the program and his class (28 students, 2 microscopes). Timing is not part of the unit: teachers adjust it themselves.
-- **Visuals (as built)**: `Chat` with the plan; two `CompareColumns` (what you bring and what AI brings; a learning outcome you can't see and one you can); `PromptLayers` adding the learning outcome, the program, the class and the format; `ErrorHunt` on the plan next to the program lines and the class.
+- **Key figure**: the same request, two paths (`FlowDiagram`): one line without the teacher's three things gives a plan for any class; with the learning outcome, the program and the class, AI builds a skeleton for his class, and he completes and checks it.
+- **Other figures (as built)**: the first plan (`PlanTable`); what you bring and what AI brings, and a learning outcome you can't see next to one you can (`CompareColumns`); the complete prompt with notes (`AnnotatedPrompt`) and the skeleton it gives (`PlanTable`); `ErrorHunt` on the first plan next to the program lines and the class.
+- **Minutes**: 45 (25 reading, 20 practice).
 - **Makes**: a lesson skeleton for your next lesson.
 - **Reuse**: the prompts "Skelet për një orë mësimi", "Hyrje që zgjon kuriozitetin", "Pyetje që kontrollojnë rezultatin" and "Situatë e të nxënit nga jeta e nxënësve".
 

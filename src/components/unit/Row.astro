@@ -1,0 +1,24 @@
+---
+/**
+ * Tutorial units: a block of text with an optional margin note beside it.
+ *   <Row>
+ *
+ *   A paragraph in Markdown.
+ *
+ *   <Note slot="note">The note.</Note>
+ *   </Row>
+ * On wide screens the note sits in the margin column, level with the text; on smaller screens
+ * it falls under the text. Use it only where a note belongs to a paragraph; plain paragraphs
+ * can go straight in the Section.
+ */
+---
+<div class="row t-wide">
+  <div class="row-text t-prose"><slot /></div>
+  {Astro.slots.has('note') && <div class="row-note"><slot name="note" /></div>}
+</div>
+
+<style>
+  .row { grid-column: 1 / -1; display: grid; grid-template-columns: var(--t-cols); column-gap: var(--t-gap); row-gap: 14px; align-items: start; }
+  .row-text { min-width: 0; display: flex; flex-direction: column; gap: 24px; }
+  .row-note { min-width: 0; padding-top: 4px; }
+</style>

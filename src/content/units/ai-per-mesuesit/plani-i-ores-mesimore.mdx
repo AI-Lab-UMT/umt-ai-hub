@@ -1,24 +1,47 @@
 ---
 program: ai-per-mesuesit
 slug: plani-i-ores-mesimore
+model: tutorial
 makes: Skeletin për orën tuaj të radhës
 headline: AI e harton planin në një minutë. Programin tuaj nuk e ka parë.
 description: "Njësia 01 e AI për Mësuesit: si të merrni nga AI një skelet të mirë plani, që përputhet me programin e lëndës dhe me klasën tuaj."
-stepMinutes: [5, 10, 12, 10, 8, 5]
+readMinutes: 25
+practiceMinutes: 20
+needs: programi i lëndës suaj
+openerNote: "Kjo njësi mbështetet te Bazat e AI, njësia 03: prompt-i me kontekst, detyrë dhe format."
+sections:
+  - { id: situata, label: Situata, minutes: 3 }
+  - { id: pse, label: Pse ndodh, minutes: 9 }
+  - { id: shembull, label: Shembull i plotë, minutes: 8 }
+  - { id: provojeni, label: Provojeni, minutes: 12 }
+  - { id: kontrolloni, label: Kontrolloni, minutes: 8 }
+  - { id: merrni, label: Merrni me vete, minutes: 5 }
+outcomes:
+  - të shkruani një rezultat të nxëni që shihet në klasë;
+  - të merrni nga AI një skelet plani brenda programit dhe për klasën tuaj;
+  - ta kontrolloni skeletin me katër pyetje, para se të hyni në klasë.
+summary:
+  - AI ju jep planin më të zakonshëm. Rezultati, programi dhe klasa e bëjnë tuajin.
+  - Shkruajeni rezultatin me një folje që shihet në klasë.
+  - Kërkoni një skelet, jo një plan të përfunduar, dhe kontrollojeni me katër pyetje para orës.
 ---
-import Step from '../../../components/unit/Step.astro';
-import Chat from '../../../components/unit/Chat.astro';
-import Callout from '../../../components/unit/Callout.astro';
+import Section from '../../../components/unit/Section.astro';
+import Row from '../../../components/unit/Row.astro';
+import Note from '../../../components/unit/Note.astro';
+import Figure from '../../../components/unit/Figure.astro';
+import PlanTable from '../../../components/unit/PlanTable.astro';
+import FlowDiagram from '../../../components/unit/FlowDiagram.astro';
 import CompareColumns from '../../../components/unit/CompareColumns.astro';
-import PromptLayers from '../../../components/unit/PromptLayers.astro';
-import Exercise from '../../../components/unit/Exercise.astro';
+import AnnotatedPrompt from '../../../components/unit/AnnotatedPrompt.astro';
+import CopyPrompt from '../../../components/unit/CopyPrompt.astro';
+import Callout from '../../../components/unit/Callout.astro';
 import ErrorHunt from '../../../components/unit/ErrorHunt.astro';
-import RuleCard from '../../../components/unit/RuleCard.astro';
 import ChecklistCard from '../../../components/unit/ChecklistCard.astro';
-import PromptLibrary from '../../../components/unit/PromptLibrary.astro';
-import Risks from '../../../components/unit/Risks.astro';
+import RuleCard from '../../../components/unit/RuleCard.astro';
+import Summary from '../../../components/unit/Summary.astro';
+import PromptList from '../../../components/unit/PromptList.astro';
 
-{/* The first plan the teacher got: shown in the Chat (step 1) and checked in the ErrorHunt (step 5). */}
+{/* The first plan the teacher got: checked in the ErrorHunt (figure 6). */}
 export const PLAN = [
   { id: 'p1', text: 'Rezultati i të nxënit: nxënësit do të njihen me qelizën.', error: 'Rezultat që nuk shihet', note: ['n2', 'n3'], why: '«Do të njihen» nuk tregon çfarë bën nxënësi. Programi thotë «përshkruan» dhe «dallon», dhe këto i shihni në klasë.' },
   { id: 'p2', text: 'Hyrja: pyetje për klasën: «Nga se përbëhet trupi ynë?»', why: 'E saktë. Një hyrje e thjeshtë që e hap temën.', whyMarked: 'Një hyrje e thjeshtë që e hap temën.' },
@@ -29,7 +52,7 @@ export const PLAN = [
   { id: 'p7', text: 'Detyrë shtëpie: vizatoni qelizën bimore dhe atë shtazore dhe shënoni tri dallime.', note: 'n3', why: 'E saktë. Duket si shtesë, por është i vetmi rresht që lidhet me rezultatin e dytë.', whyMarked: 'Duket si shtesë, por është i vetmi rresht që lidhet me rezultatin e dytë.' },
 ];
 
-{/* The program lines and the class, next to the plan in step 5. */}
+{/* The program lines and the class, next to the plan in figure 6. */}
 export const NOTES = [
   { id: 'n1', text: 'Tema: Struktura e qelizës' },
   { id: 'n2', text: 'Rezultati 1: përshkruan funksionin e organeleve kryesore' },
@@ -38,180 +61,221 @@ export const NOTES = [
   { id: 'n5', text: 'Klasa 10B: 28 nxënës, 2 mikroskopë' },
 ];
 
-{/* The skeleton in the teacher's own format, the last state of the PromptLayers in step 3. */}
-export const SKELETON = [
-  'Tema: Struktura e qelizës',
-  'Rezultatet e të nxënit: përshkruan funksionin e organeleve kryesore; dallon qelizën bimore nga ajo shtazore.',
-  'Situata e të nxënit: «Pse gjethja është e gjelbër, por lëkura jonë jo?»',
-  'Fjalët kyçe: qelizë, membranë qelizore, bërthamë, mitokondri, kloroplast, mur qelizor.',
-  'Burimet: teksti, 2 mikroskopë, fotografi qelizash, preparat qepe.',
-  'Ecuria: hyrje me situatën · organelet me skemë në tabelë · stacione me mikroskop dhe fotografi.',
-  'Vlerësimi: nxënësit plotësojnë një tabelë me dallimet mes qelizës bimore dhe asaj shtazore.',
-  'Detyrë shtëpie: vizatoni qelizën bimore dhe atë shtazore dhe shënoni tri dallime.',
-];
+<Section id="situata" title="Një plan i plotë, për një klasë të çfarëdoshme.">
 
-<Step n={1} title="Një plan i plotë, për një klasë të çfarëdoshme.">
+Është mbrëmja e së mërkurës. Mësuesi ka nesër orën e parë me klasën 10B për qelizën. I shkruan AI-t një rresht: «Bëj një plan mësimi për qelizën, klasa 10.» Pas njëzet sekondash ka një plan të plotë, me rezultat, hyrje, zhvillim, punë praktike, pyetje në fund dhe detyrë shtëpie.
 
-Mësuesi duhet të përgatisë orën e nesërme për qelizën, në klasën 10B. I shkruan AI-t një rresht dhe pas njëzet sekondash ka një plan të plotë, me hyrje, zhvillim, punë praktike dhe pyetje në fund.
+<Figure n={1} caption="Plani që mori mësuesi. Duket i plotë dhe i rregullt.">
+  <PlanTable
+    label="Plani i AI"
+    rows={[
+      { label: 'Rezultati', text: 'Nxënësit do të njihen me qelizën.' },
+      { label: 'Hyrja', text: 'Pyetje për klasën: «Nga se përbëhet trupi ynë?»' },
+      { label: 'Zhvillimi', text: 'Organelet kryesore, me një skemë në tabelë.' },
+      { label: 'Zhvillimi', text: 'Mitoza dhe mejoza, fazat dhe krahasimi i tyre.', highlight: true },
+      { label: 'Punë praktike', text: 'Çdo çift nxënësish vëzhgon qeliza qepe në mikroskop.' },
+      { label: 'Përmbyllja', text: 'Tri pyetje: Si quhet organeli që prodhon energji? Ku ndodhet ADN-ja? Çfarë e mbështjell qelizën?' },
+      { label: 'Detyrë shtëpie', text: 'Vizatoni qelizën bimore dhe atë shtazore dhe shënoni tri dallime.' },
+    ]}
+  />
+</Figure>
 
-<Chat
-  question="Bëj një plan mësimi për qelizën, klasa 10."
-  answer={PLAN.map((p) => p.text).join('\n')}
-  highlight="mitoza dhe mejoza, fazat dhe krahasimi i tyre"
-  checkLead="Në mbrëmje, me programin para, mësuesi e kontrollon:"
-  check="gjysma e zhvillimit flet për ndarjen e qelizës. Sipas programit, kjo është tema e radhës. Organelet, që programi i kërkon, kanë vetëm një rresht."
-/>
+Duket gati për t’u printuar. Por kur e lexon me programin e lëndës para, mësuesi ndalet te rreshti i katërt. Gjysma e zhvillimit flet për mitozën dhe mejozën. Sipas programit, ndarja e qelizës është tema e radhës. Ndërkohë organelet, për të cilat është kjo orë, kanë një rresht të vetëm.
 
-Plani nuk ishte i keq. Ishte një plan për një klasë 10 të çfarëdoshme, kudo në botë. AI nuk e kishte parë programin e lëndës, as klasën e tij.
+Plani nuk është i keq. Ka vetëm një problem: nuk është për klasën e tij. Për ta kuptuar pse, duhet parë si e shkruan AI një plan.
 
-</Step>
+</Section>
 
-<Step n={2} title="Çfarë sillni ju, çfarë sjell AI.">
+<Section id="pse" title="AI shkruan planin më të zakonshëm, jo planin tuaj.">
 
-Një plan i mirë ka nevojë për dy lloje njohurish. Disa i keni vetëm ju. Të tjerat AI i sjell shpejt dhe mirë.
+<Row>
 
-<CompareColumns
-  columns={[
-    {
-      tone: 'navy',
-      title: 'Ju sillni',
-      items: [
-        { title: 'Rezultatin e të nxënit', text: 'Çfarë duhet të dijë ose të bëjë nxënësi në fund të orës.' },
-        { title: 'Programin e lëndës', text: 'Tema, rezultatet e saj, dhe çfarë vjen para e pas.' },
-        { title: 'Klasën tuaj', text: 'Sa nxënës keni, çfarë mjetesh keni, çfarë dinë tashmë.' },
-      ],
-    },
-    {
-      tone: 'sky',
-      title: 'AI sjell',
-      items: [
-        { title: 'Skeletin e orës', text: 'Hyrjen, zhvillimin, përmbylljen.' },
-        { title: 'Ide për veprimtari', text: 'Pyetje hyrëse, punë në grup, shembuj.' },
-        { title: 'Pyetje kontrolli', text: 'Për të parë nëse nxënësit e kuptuan.' },
-      ],
-    },
-  ]}
-/>
+Në Bazat e AI pamë se AI parashikon tekstin më të mundshëm, fjalë pas fjale. Kur i kërkoni «një plan për qelizën, klasa 10», ai shkruan atë që zakonisht vjen pas kësaj kërkese: një përzierje e mijëra planeve që ka parë, nga shkolla dhe vende të ndryshme. Në shumë prej tyre, qeliza dhe ndarja e saj jepen bashkë. Prandaj mitoza hyri në plan.
 
-Nga të tria gjërat tuaja, rezultati i të nxënit është më i rëndësishmi. Gjithçka tjetër në plan duhet t’i shërbejë atij. Që AI ta përdorë, rezultati duhet të jetë i qartë: diçka që nxënësi e bën dhe ju e shihni.
+<Note slot="note">Kujtoni njësinë 01 të Bazave: AI parashikon fjalën tjetër. Programin tuaj nuk e kërkon dhe nuk e di.</Note>
+</Row>
 
-<CompareColumns
-  columns={[
-    {
-      tone: 'muted',
-      title: 'Nuk shihet',
-      items: [{ text: 'njihet me qelizën' }, { text: 'mëson organelet' }, { text: 'kupton qelizën' }],
-    },
-    {
-      tone: 'navy',
-      title: 'Shihet',
-      items: [
-        { text: 'përshkruan funksionin e tri organeleve' },
-        { text: 'dallon qelizën bimore nga ajo shtazore' },
-        { text: 'vizaton atë që vëzhgon në mikroskop' },
-      ],
-    },
-  ]}
-/>
+Me fjalë të tjera, AI ju jep planin mesatar. Një plan mesatar është pikënisje e mirë, por klasa juaj nuk është mesatare. Ka programin e saj, nxënësit e saj dhe mjetet e saj. Këto AI nuk i sheh, nëse nuk ia jepni ju.
+
+<Figure n={2} caption="E njëjta kërkesë, dy rrugë. Ndryshon vetëm ajo që i jepni AI-t.">
+  <FlowDiagram
+    lanes={[
+      {
+        label: 'Pa tri gjërat tuaja',
+        tone: 'muted',
+        nodes: [
+          { text: 'Një rresht: «Bëj një plan për qelizën, klasa 10»' },
+          { text: 'AI plotëson boshllëqet me planin më të zakonshëm' },
+          { text: 'Plan për një klasë të çfarëdoshme' },
+        ],
+      },
+      {
+        label: 'Me tri gjërat tuaja',
+        tone: 'sky',
+        nodes: [
+          { text: 'Rezultati · Programi · Klasa', tone: 'navy' },
+          { text: 'AI ndërton skeletin rreth tyre' },
+          { text: 'Skelet për klasën tuaj' },
+          { text: 'Ju e plotësoni dhe e kontrolloni', tone: 'navy' },
+        ],
+      },
+    ]}
+  />
+</Figure>
+
+### Tri gjëra që i keni vetëm ju
+
+<Figure n={3} caption="Ndarja e punës. AI është i shpejtë me formën; përmbajtjen që e bën planin tuajin e sillni ju.">
+  <CompareColumns
+    columns={[
+      {
+        tone: 'navy',
+        title: 'Ju sillni',
+        items: [
+          { title: 'Rezultatin e të nxënit', text: 'Çfarë duhet të dijë ose të bëjë nxënësi në fund të orës.' },
+          { title: 'Programin e lëndës', text: 'Tema, rezultatet e saj, dhe çfarë vjen para e pas.' },
+          { title: 'Klasën tuaj', text: 'Sa nxënës keni, çfarë mjetesh keni, çfarë dinë tashmë.' },
+        ],
+      },
+      {
+        tone: 'sky',
+        title: 'AI sjell',
+        items: [
+          { title: 'Skeletin e orës', text: 'Hyrjen, zhvillimin, përmbylljen.' },
+          { title: 'Ide për veprimtari', text: 'Pyetje hyrëse, punë në grup, shembuj.' },
+          { title: 'Pyetje kontrolli', text: 'Për të parë nëse nxënësit e kuptuan.' },
+        ],
+      },
+    ]}
+  />
+</Figure>
+
+Nga të tria, rezultati i të nxënit është më i rëndësishmi, sepse çdo pjesë tjetër e planit duhet t’i shërbejë atij: hyrja, veprimtaritë, pyetjet në fund. Por që AI ta përdorë, rezultati duhet të tregojë diçka që nxënësi e bën.
+
+### Një rezultat që shihet
+
+<Row>
+
+«Nxënësit do të njihen me qelizën» nuk i thotë asgjë as AI-t, as juve në fund të orës: si e kuptoni nëse u njohën? «Nxënësi dallon qelizën bimore nga ajo shtazore» është tjetër gjë. E shihni në klasë, dhe AI kupton menjëherë çfarë veprimtarie dhe çfarë pyetjesh duhen.
+
+<Note slot="note">Foljet që shihen janë të njëjtat që gjeni te rezultatet e të nxënit në programin e lëndës: përshkruan, dallon, krahason, shpjegon.</Note>
+</Row>
+
+<Figure n={4} caption="E njëjta temë, dy mënyra për ta shkruar rezultatin. Vetëm e dyta i jep drejtim planit.">
+  <CompareColumns
+    columns={[
+      {
+        tone: 'muted',
+        title: 'Nuk shihet',
+        struck: true,
+        items: [{ text: 'njihet me qelizën' }, { text: 'mëson organelet' }, { text: 'kupton qelizën' }],
+      },
+      {
+        tone: 'sky',
+        title: 'Shihet',
+        items: [
+          { strong: 'përshkruan', text: 'funksionin e tri organeleve' },
+          { strong: 'dallon', text: 'qelizën bimore nga ajo shtazore' },
+          { strong: 'vizaton', text: 'atë që vëzhgon në mikroskop' },
+        ],
+      },
+    ]}
+  />
+</Figure>
 
 <Callout type="kujdes">AI nuk e njeh gjithmonë programin e lëndës dhe çfarë mësohet në çdo klasë. Krahasojeni planin me programin, çdo herë.</Callout>
 
-</Step>
+</Section>
 
-<Step n={3} title="I njëjti plan, me tri gjërat tuaja.">
+<Section id="shembull" title="I njëjti plan, me tri gjërat e mësuesit.">
 
-Mësuesi e kërkon planin sërish, si në Bazat e AI, njësia 03: me kontekst, detyrë dhe format. Shtoni pjesët një nga një dhe shikoni si ndryshon plani.
+Le ta bëjmë sërish, këtë herë me rezultatin, programin dhe klasën. Ky është prompt-i i plotë. Shënimet në krah tregojnë çfarë bën secila pjesë.
 
-<PromptLayers
-  answerTitle="Plani i AI"
-  fitHeight
-  start={{
-    prompt: 'Bëj një plan mësimi për qelizën, klasa 10.',
-    answer: 'Hyrje · Organelet (një rresht) · Mitoza dhe mejoza · Mikroskop për çdo çift · Tri pyetje për emrat',
-    caption: 'Një rresht. Plani është i plotë, por për një klasë të çfarëdoshme.',
-  }}
-  pieces={[
-    {
-      label: 'Rezultati i të nxënit',
-      action: 'Shtoni rezultatin e të nxënit',
-      text: 'Në fund të orës, nxënësi përshkruan funksionin e organeleve kryesore dhe dallon qelizën bimore nga ajo shtazore.',
-      answer: 'Hyrje · Organelet dhe funksioni i tyre · Qeliza bimore dhe shtazore · Mikroskop për çdo çift · Pyetje për funksionin dhe dallimet',
-      caption: 'Me rezultatin, plani merr drejtimin e duhur. Ndarja e qelizës del jashtë.',
-    },
-    {
-      label: 'Programi',
-      action: 'Shtoni programin',
-      text: 'Ja rreshtat e programit për këtë temë. Tema që vijon është ndarja e qelizës, mos e përfshi.',
-      answer: 'Hyrje · Organelet dhe funksioni i tyre · Qeliza bimore dhe shtazore · Fjalët kyçe sipas programit · Mikroskop për çdo çift · Tema e radhës vetëm si pyetje kurioziteti në fund',
-      caption: 'Me programin, plani qëndron brenda temës dhe përdor fjalët e programit.',
-    },
-    {
-      label: 'Klasa',
-      action: 'Shtoni klasën',
-      text: 'Klasa 10B ka 28 nxënës. Në laborator kemi 2 mikroskopë.',
-      answer: 'Hyrje · Organelet dhe funksioni i tyre · Qeliza bimore dhe shtazore · Fjalët kyçe sipas programit · Punë me stacione: 2 grupe në mikroskop, 2 grupe me fotografi qelizash, pastaj ndërrohen · Pyetje kurioziteti për temën e radhës',
-      caption: 'Me klasën, puna praktike bëhet e mundur me dy mikroskopë.',
-    },
-    {
-      label: 'Formati',
-      action: 'Shtoni formatin',
-      text: 'Ndiqe këtë strukturë: tema, rezultatet e të nxënit, situata e të nxënit, fjalët kyçe, burimet, ecuria e orës, vlerësimi, detyrë shtëpie. Shkruaj shkurt, si skelet që unë ta plotësoj.',
-      answer: SKELETON.join('\n'),
-      caption: 'Me formatin, merrni një skelet në strukturën që përdorni, të shkurtër, për ta plotësuar vetë.',
-    },
+<AnnotatedPrompt
+  label="Prompt-i"
+  lines={[
+    { marker: 1, text: 'Jap biologji në klasën 10B. Kam 28 nxënës dhe në laborator 2 mikroskopë.' },
+    { text: 'Bëj një skelet plani për një orë mësimi për temën «Struktura e qelizës».' },
+    { marker: 2, text: 'Rezultatet e të nxënit: nxënësi përshkruan funksionin e organeleve kryesore dhe dallon qelizën bimore nga ajo shtazore.' },
+    { marker: 3, text: 'Programi për këtë temë: [rreshtat e programit]. Tema që vijon është ndarja e qelizës, mos e përfshi.' },
+    { marker: 4, text: 'Format: tema, rezultatet e të nxënit, situata e të nxënit, fjalët kyçe, burimet, ecuria e orës, vlerësimi, detyrë shtëpie. Shkurt, si skelet që unë ta plotësoj.' },
+    { marker: 5, text: 'Qëndro brenda programit. Nëse të mungon diçka, më pyet.' },
+  ]}
+  notes={[
+    { title: 'Klasa.', text: 'AI zgjedh veprimtari që bëhen me 28 nxënës dhe 2 mikroskopë.' },
+    { title: 'Rezultati.', text: 'I jep planit drejtimin. Gjithçka tjetër i shërben atij.' },
+    { title: 'Programi.', text: 'E mban planin brenda temës. Fjalia e dytë e përjashton temën e radhës.' },
+    { title: 'Formati.', text: 'Struktura që përdorni në shkollë, e shkurtër, për ta plotësuar ju.' },
+    { title: 'Fundi.', text: 'E lejon AI-n të pyesë, në vend që të hamendësojë.' },
   ]}
 />
 
-<Callout type="ide">Kërkoni një skelet, jo një plan të përfunduar. Ju e njihni klasën dhe e plotësoni më mirë se kushdo.</Callout>
+Dhe ky është skeleti që merr:
 
-</Step>
+<Figure n={5} caption="I njëjti AI, i njëjti mësues, një plan tjetër. Mitoza mungon, puna praktike bëhet me dy mikroskopë, vlerësimi kontrollon rezultatin.">
+  <PlanTable
+    label="Skeleti i AI"
+    rows={[
+      { label: 'Tema', text: 'Struktura e qelizës' },
+      { label: 'Rezultatet', text: 'Përshkruan funksionin e organeleve kryesore; dallon qelizën bimore nga ajo shtazore.' },
+      { label: 'Situata e të nxënit', text: '«Pse gjethja është e gjelbër, por lëkura jonë jo?»' },
+      { label: 'Fjalët kyçe', text: 'qelizë, membranë qelizore, bërthamë, mitokondri, kloroplast, mur qelizor' },
+      { label: 'Burimet', text: 'teksti, 2 mikroskopë, fotografi qelizash, preparat qepe' },
+      { label: 'Ecuria', text: 'Hyrje me situatën · organelet me skemë në tabelë · stacione: dy grupe në mikroskop, dy me fotografi, pastaj ndërrohen', highlight: 'stacione: dy grupe në mikroskop, dy me fotografi, pastaj ndërrohen' },
+      { label: 'Vlerësimi', text: 'Nxënësit plotësojnë një tabelë me dallimet mes qelizës bimore dhe asaj shtazore.' },
+      { label: 'Detyrë shtëpie', text: 'Vizatoni qelizën bimore dhe atë shtazore dhe shënoni tri dallime.' },
+    ]}
+  />
+</Figure>
 
-<Step n={4} title="Skeleti për orën tuaj të radhës.">
+<Row>
 
-<Exercise
-  minutes={10}
-  mode="Vetëm, pastaj në çift"
-  steps={[
-    { title: 'Zgjidhni orën e radhës', text: 'Një temë që do ta jepni këtë javë, në lëndën dhe klasën tuaj.' },
-    { title: 'Shkruani rezultatin e të nxënit', text: 'Me një folje që shihet: përshkruan, dallon, krahason, zgjidh, argumenton.' },
-    { title: 'Kopjoni rreshtat e programit', text: 'Temën dhe rezultatet e saj. Shënoni edhe çfarë vjen pas.' },
-    { title: 'Kërkoni skeletin dhe kontrollojeni', text: 'Përdorni modelin dhe katër pyetjet më poshtë, pastaj krahasojeni me partnerin.' },
-  ]}
-  warning="Mos shkruani emra nxënësish ose të dhëna për ta. Për klasën mjaftojnë numri, niveli dhe mjetet."
-/>
+Vini re çfarë nuk ndryshoi: AI nuk u bë më i zgjuar. Ndryshoi vetëm ajo që pa. Vini re edhe diçka tjetër: skeleti nuk thotë sa minuta zgjat çdo pjesë, as si do ta shpjegoni. Këtë e vendosni ju, sepse e njihni klasën.
 
-</Step>
+<Note slot="note">Kërkoni një skelet, jo një plan të përfunduar. Ju e plotësoni më mirë se kushdo.</Note>
+</Row>
 
-<Step n={5} title="Kontrolloni skeletin para se të hyni në klasë.">
+</Section>
 
-Ky është plani i parë që mori mësuesi, me programin dhe klasën në krah. Ndarjen e qelizës e gjeti vetë në mbrëmje. Gjeni çfarë tjetër nuk shkon. Kujdes: jo çdo rresht që duket i tepërt është i gabuar.
+<Section id="provojeni" title="Skeleti për orën tuaj të radhës.">
 
-<ErrorHunt
-  reportTitle="Plani i AI"
-  notesTitle="Programi dhe klasa"
-  notesCaption="Shembull i thjeshtuar, i trilluar për këtë njësi"
-  notes={NOTES}
-  sentences={PLAN}
-/>
+Tani me orën tuaj. Ju duhen dhjetë minuta dhe programi i lëndës.
 
-<Callout type="ide">Asnjë nga problemet nuk dukej në leximin e parë. Të gjitha dolën kur plani u vu pranë programit dhe klasës.</Callout>
+<Row>
 
-</Step>
+1. Zgjidhni një orë që do ta jepni këtë javë.
+2. Shkruani rezultatin e të nxënit me një folje që shihet.
+3. Kopjoni nga programi rreshtat e temës dhe shënoni çfarë vjen pas.
+4. Plotësoni kllapat në modelin më poshtë dhe dërgojeni te mjeti juaj i AI.
 
-<Step n={6} title="Rregulli që merrni me vete.">
+<Note slot="note">Mos shkruani emra nxënësish. Për klasën mjaftojnë numri, niveli dhe mjetet.</Note>
+</Row>
 
-<RuleCard
-  eyebrow="Rregulli juaj i parë"
-  rule={'Nisni nga rezultati i të nxënit.\nKrahasoni me programin.'}
-  text="AI e harton skeletin shpejt. Rezultati i të nxënit i jep drejtimin, programi i vë kufijtë dhe klasa juaj e bën të zbatueshëm."
-  promptLabel="Prompt · Skelet për një orë mësimi"
-  prompt={'Kontekst: Jap [lënda] në klasën [klasa]. Kam [numri] nxënës dhe këto mjete: [mjetet].\nDetyrë: Bëj një skelet plani për një orë mësimi për temën [tema].\nRezultatet e të nxënit: [rezultatet, me folje që shihen].\nProgrami: [ngjitni rreshtat e programit për këtë temë dhe çfarë vjen pas].\nFormat: tema, rezultatet e të nxënit, situata e të nxënit, fjalët kyçe, burimet, ecuria e orës (hyrja, zhvillimi, përmbyllja), vlerësimi, detyrë shtëpie. Shkurt, si skelet që unë ta plotësoj.\n\nQëndro brenda programit. Mos shto tema që nuk janë aty. Nëse të mungon diçka, më pyet.'}
-  highlightBrackets
-/>
+<Row>
+  <CopyPrompt
+    label="Modeli · Skelet për një orë mësimi"
+    prompt={'Jap [lënda] në klasën [klasa]. Kam [numri] nxënës dhe këto mjete: [mjetet].\nBëj një skelet plani për një orë mësimi për temën [tema].\nRezultatet e të nxënit: [rezultatet, me folje që shihen].\nProgrami për këtë temë: [rreshtat e programit]. Tema që vijon është [tema e radhës], mos e përfshi.\nFormat: tema, rezultatet e të nxënit, situata e të nxënit, fjalët kyçe, burimet, ecuria e orës, vlerësimi, detyrë shtëpie. Shkurt, si skelet që unë ta plotësoj.\nQëndro brenda programit. Nëse të mungon diçka, më pyet.'}
+  />
+  <Note slot="note">Në trajnim: shkëmbejeni skeletin me partnerin dhe kontrollojeni me katër pyetjet e hapit tjetër.</Note>
+</Row>
 
-### Katër pyetje para orës
+</Section>
 
-Katër pyetje, një minutë. Printojeni dhe mbajeni pranë planeve tuaja.
+<Section id="kontrolloni" title="Katër pyetje para se të hyni në klasë.">
+
+Çdo skelet duhet kontrolluar, sado i mirë të duket. Mjaftojnë katër pyetje. Provojini fillimisht te plani i parë i mësuesit: mitozën e gjeti vetë, por ka edhe tre probleme të tjera. Klikoni rreshtat që ju duken gabim, pastaj shikoni përgjigjet.
+
+<Figure n={6} caption="Plani i parë, pranë programit dhe klasës.">
+  <ErrorHunt
+    reportTitle="Plani i AI"
+    notesTitle="Programi dhe klasa"
+    notesCaption="Shembull i thjeshtuar, i trilluar për këtë njësi"
+    notes={NOTES}
+    sentences={PLAN}
+  />
+</Figure>
+
+Asnjë nga problemet nuk dukej në leximin e parë. Të gjitha dolën kur plani u vu pranë programit dhe klasës. Këto janë katër pyetjet që i nxjerrin në pah, për çdo plan që merrni:
 
 <ChecklistCard
   title="Para se ta përdorni planin"
@@ -225,41 +289,48 @@ Katër pyetje, një minutë. Printojeni dhe mbajeni pranë planeve tuaja.
   footer="UMT AI Hub · AI për Mësuesit"
 />
 
+</Section>
+
+<Section id="merrni" title="Çfarë mbani nga kjo njësi.">
+
+<RuleCard eyebrow="Rregulli" rule={'Nisni nga rezultati i të nxënit.\nKrahasoni me programin.'} />
+
+### Përmbledhje
+
+<Summary />
+
 ### Tri prompt-e për orën e mësimit
 
-Secili ka kontekstin, detyrën dhe formatin. Kopjojeni, plotësoni kllapat dhe përshtateni.
-
-<PromptLibrary
-  items={[
-    {
-      icon: 'bulb',
-      label: 'Hyrje që zgjon kuriozitetin',
-      prompt: 'Kontekst: Jap [lënda] në klasën [klasa]. Tema e orës është [tema].\nDetyrë: Më jep pesë ide për një hyrje 5-minutëshe që zgjon kuriozitetin e nxënësve.\nFormat: Për secilën: çfarë bën mësuesi, çfarë bëjnë nxënësit, çfarë mjetesh duhen.\n\nIdetë duhet të lidhen me rezultatin e të nxënit: [rezultati].',
-    },
-    {
-      icon: 'check',
-      label: 'Pyetje që kontrollojnë rezultatin',
-      prompt: 'Kontekst: Rezultati i të nxënit i orës është: [rezultati].\nDetyrë: Më jep gjashtë pyetje për fundin e orës, që tregojnë nëse nxënësi e arriti këtë rezultat.\nFormat: Dy pyetje që kërkojnë kujtesë, dy që kërkojnë shpjegim, dy që kërkojnë krahasim ose zbatim. Me përgjigjen e shkurtër për secilën.\n\nPërdor vetëm programin dhe tekstin që të kam dhënë: [ngjitni rreshtat].',
-    },
-    {
-      icon: 'school',
-      label: 'Situatë e të nxënit nga jeta e nxënësve',
-      prompt: 'Kontekst: Jap [lënda] në klasën [klasa], në [qyteti]. Tema është [tema].\nDetyrë: Më jep tri situata të të nxënit që e lidhin temën me jetën e përditshme të nxënësve.\nFormat: Për secilën, dy ose tri fjali dhe një pyetje që e hap orën.\n\nMos përdor emra nxënësish.',
-    },
-  ]}
-/>
-
-<Callout type="puna">Në letërsi, rezultati mund të jetë «argumenton me dy shembuj nga teksti», dhe programi tregon cilat vepra lexohen në klasë. Në matematikë, kërkoni një skelet me ushtrime të shkallëzuara, nga më i thjeshti te më i vështiri.</Callout>
+<Row>
+  <PromptList
+    items={[
+      {
+        title: 'Hyrje që zgjon kuriozitetin',
+        text: 'Pesë ide për pesë minutat e para, të lidhura me rezultatin.',
+        prompt: 'Kontekst: Jap [lënda] në klasën [klasa]. Tema e orës është [tema].\nDetyrë: Më jep pesë ide për një hyrje 5-minutëshe që zgjon kuriozitetin e nxënësve.\nFormat: Për secilën: çfarë bën mësuesi, çfarë bëjnë nxënësit, çfarë mjetesh duhen.\n\nIdetë duhet të lidhen me rezultatin e të nxënit: [rezultati].',
+      },
+      {
+        title: 'Pyetje që kontrollojnë rezultatin',
+        text: 'Gjashtë pyetje për fundin e orës, nga kujtesa te zbatimi.',
+        prompt: 'Kontekst: Rezultati i të nxënit i orës është: [rezultati].\nDetyrë: Më jep gjashtë pyetje për fundin e orës, që tregojnë nëse nxënësi e arriti këtë rezultat.\nFormat: Dy pyetje që kërkojnë kujtesë, dy që kërkojnë shpjegim, dy që kërkojnë krahasim ose zbatim. Me përgjigjen e shkurtër për secilën.\n\nPërdor vetëm programin dhe tekstin që të kam dhënë: [ngjitni rreshtat].',
+      },
+      {
+        title: 'Situatë e të nxënit nga jeta e nxënësve',
+        text: 'Tri mënyra për ta lidhur temën me përditshmërinë.',
+        prompt: 'Kontekst: Jap [lënda] në klasën [klasa], në [qyteti]. Tema është [tema].\nDetyrë: Më jep tri situata të të nxënit që e lidhin temën me jetën e përditshme të nxënësve.\nFormat: Për secilën, dy ose tri fjali dhe një pyetje që e hap orën.\n\nMos përdor emra nxënësish.',
+      },
+    ]}
+  />
+  <Note slot="note">Të gjitha prompt-et e programit do të jenë edhe në një faqe të vetme, për t’i gjetur pas trajnimit.</Note>
+</Row>
 
 ### Ku gabon AI me planet
 
-<Risks
-  items={[
-    { title: 'Programi', text: 'Nuk e njeh gjithmonë çfarë mësohet në çdo klasë dhe çfarë vjen pas.' },
-    { title: 'Rezultati', text: 'Shkruan rezultate që tingëllojnë mirë, por nuk shihen në klasë.' },
-    { title: 'Klasa', text: 'Propozon mjete dhe hapësira që shkolla juaj mund të mos i ketë.' },
-    { title: 'Fjalët e tekstit', text: 'Përdor terma të ndryshëm nga teksti juaj, dhe nxënësit ngatërrohen.' },
-  ]}
-/>
+<Row>
 
-</Step>
+**Programi.** Nuk e njeh gjithmonë çfarë mësohet në çdo klasë dhe çfarë vjen pas. **Rezultati.** Shkruan rezultate që tingëllojnë mirë, por nuk shihen në klasë. **Klasa.** Propozon mjete që shkolla juaj mund të mos i ketë. **Fjalët e tekstit.** Përdor terma të ndryshëm nga teksti juaj, dhe nxënësit ngatërrohen.
+
+<Note slot="note">**Në punën tuaj.** Në letërsi, rezultati mund të jetë «argumenton me dy shembuj nga teksti». Në matematikë, kërkoni ushtrime të shkallëzuara, nga më i thjeshti te më i vështiri.</Note>
+</Row>
+
+</Section>

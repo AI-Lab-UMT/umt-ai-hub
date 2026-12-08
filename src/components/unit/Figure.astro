@@ -1,0 +1,24 @@
+---
+/**
+ * A numbered figure in a tutorial unit, across the reading and the margin columns.
+ *   <Figure n={2} caption="E njëjta kërkesë, dy rrugë. Ndryshon vetëm ajo që i jepni AI-t."> ... </Figure>
+ * The caption reads "Figura 2." in bold, then what to notice. N is set in the MDX, in order.
+ */
+interface Props {
+  n: number;
+  caption: string;
+}
+
+const { n, caption } = Astro.props;
+---
+<figure class="fig t-wide" id={`figura-${n}`}>
+  <div class="fig-body"><slot /></div>
+  <figcaption><b>Figura {n}.</b> {caption}</figcaption>
+</figure>
+
+<style>
+  .fig { grid-column: 1 / -1; margin: 10px 0; display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+  .fig-body { min-width: 0; }
+  figcaption { max-width: 680px; font-size: 15px; line-height: 1.6; color: var(--color-text-secondary); }
+  figcaption b { font-family: var(--font-heading); color: var(--color-navy); }
+</style>

@@ -36,6 +36,19 @@ export interface Resource {
   href?: string;
 }
 
+/**
+ * The overview's idea map: one idea at the centre (the hub) and one spoke per stage, saying
+ * what the idea does in that stage. Each spoke links to its stage band on the same page.
+ */
+export interface IdeaMap {
+  eyebrow: string;
+  heading: string;
+  intro: string;
+  hub: string;
+  /** One per stage, in order; `stage` is a stage id, `units` a range such as "Njësitë 01–04". */
+  spokes: { stage: StageId; text: string; units: string }[];
+}
+
 export interface ProgramMaterials {
   program: string;
   lead: string;
@@ -52,6 +65,8 @@ export interface ProgramMaterials {
   units: PlannedUnit[];
   /** The overview's resources section; not shown when empty. */
   resources?: Resource[];
+  /** The idea map between "Çfarë krijoni" and the unit map; not shown when absent. */
+  ideaMap?: IdeaMap;
 }
 
 export const MATERIALS: Record<string, ProgramMaterials> = {
@@ -107,7 +122,7 @@ export const MATERIALS: Record<string, ProgramMaterials> = {
       text: 'Mësuesi jep biologji në klasat 10 dhe 11 në një gjimnaz në Elbasan dhe është kujdestar i klasës 10B. Në çdo njësi ndjekim një detyrë të tij, nga plani i një ore mësimi te rubrika e projektit të fundvitit.',
     },
     units: [
-      { number: '01', slug: 'plani-i-ores-mesimore', title: 'Plani i një ore mësimi', idea: 'Nga rezultati i të nxënit te një skelet plani, sipas programit.', stage: 'planifikoni', minutes: 50 },
+      { number: '01', slug: 'plani-i-ores-mesimore', title: 'Plani i një ore mësimi', idea: 'Nga rezultati i të nxënit te një skelet plani, sipas programit.', stage: 'planifikoni', minutes: 45 },
       { number: '02', slug: 'nga-njesia-te-viti', title: 'Nga njësia te viti', idea: 'AI harton strukturën, programi vendos orët.', stage: 'planifikoni', minutes: 50 },
       { number: '03', slug: 'dokumentet-e-shkolles', title: 'Dokumentet e shkollës', idea: 'Raporte dhe analiza më shpejt, me faktet tuaja.', stage: 'planifikoni', minutes: 50 },
       { number: '04', slug: 'komunikimi-me-prinderit', title: 'Komunikimi me prindërit dhe nxënësit', idea: 'Mesazhe të qarta dhe të qeta, pa të dhëna të nxënësve.', stage: 'planifikoni', minutes: 50 },
@@ -125,10 +140,22 @@ export const MATERIALS: Record<string, ProgramMaterials> = {
       { icon: 'book', tone: 'ai', title: 'Fjalorth', text: 'Termat e AI të shpjeguar thjesht, me një shembull për secilin.' },
       { icon: 'calendar', tone: 'done', title: 'Pas trajnimit', text: 'Tri detyra të vogla në dy javë, që AI të bëhet pjesë e punës në klasë.' },
     ],
+    ideaMap: {
+      eyebrow: 'Si lidhen njësitë',
+      heading: 'Një fill i lidh të gjitha njësitë: rezultati i të nxënit.',
+      intro: 'Çdo njësi e kthen rezultatin e të nxënit në një pjesë të punës suaj: planin, materialin, kontrollin dhe vlerësimin.',
+      hub: 'Rezultati i të nxënit',
+      spokes: [
+        { stage: 'planifikoni', text: 'i jep drejtim planit', units: 'Njësitë 01–04' },
+        { stage: 'krijoni', text: 'vendos çfarë materiali duhet', units: 'Njësitë 05–08' },
+        { stage: 'kontrolloni', text: 'është masa e kontrollit', units: 'Njësitë 09–10' },
+        { stage: 'vleresoni', text: 'është ajo që vlerësoni', units: 'Njësitë 11–12' },
+      ],
+    },
   },
 };
 
-/** The seven steps every unit follows (same names as the home page method). */
+/** The seven steps of the legacy unit model (Bazat e AI until it migrates to the tutorial model). */
 export const UNIT_STEPS = [
   { label: 'Pse ka rëndësi', icon: 'briefcase' },
   { label: 'Ideja kryesore', icon: 'bulb' },

@@ -1,0 +1,66 @@
+---
+/**
+ * A complete prompt with numbered markers and, in the margin, the note for each marker.
+ *   <AnnotatedPrompt
+ *     label="Prompt-i"
+ *     lines={[{ text: '...', marker: 1 }, { text: '...' }, ...]}
+ *     notes={[{ title: 'Klasa.', text: '...' }, ...]}
+ *   />
+ * Note n explains marker n. The prompt sits in the reading column in a navy frame (your
+ * prompt), in prompt type, with every [ ... ] highlighted; the notes sit in the margin column
+ * (under the prompt on smaller screens), each with the same numbered mark.
+ */
+interface Props {
+  label: string;
+  lines: { text: string; marker?: number }[];
+  notes: { title: string; text: string }[];
+}
+
+const { label, lines, notes } = Astro.props;
+for (const l of lines) {
+  if (l.marker !== undefined && !notes[l.marker - 1]) throw new Error(`AnnotatedPrompt: marker ${l.marker} has no note`);
+}
+// Odd indexes are the [ ... ] parts.
+const brackets = (text: string) => text.split(/(\[[^\]]*\])/);
+---
+<div class="ap t-wide">
+  <div class="ap-prompt">
+    <span class="ap-label">{label}</span>
+    <div class="ap-lines">
+      {lines.map((l) => (
+        <p class="ap-line">
+          <span class="ap-gutter">{l.marker !== undefined && <span class="mk">{l.marker}</span>}</span>
+          <span class="ap-text">{brackets(l.text).map((part, i) => (i % 2 === 1 ? <span class="ph">{part}</span> : part))}</span>
+        </p>
+      ))}
+    </div>
+  </div>
+  <ol class="ap-notes">
+    {notes.map((n, i) => (
+      <li><span class="mk" aria-hidden="true">{i + 1}</span><span><b>{n.title}</b> {n.text}</span></li>
+    ))}
+  </ol>
+</div>
+
+<style>
+  .ap { grid-column: 1 / -1; display: grid; grid-template-columns: var(--t-cols); column-gap: var(--t-gap); row-gap: 18px; align-items: start; }
+  .ap-prompt { min-width: 0; padding: 18px 20px 14px 14px; border-radius: 18px; border: 1.5px solid var(--color-navy); background: var(--color-white); }
+  .ap-label { display: block; margin: 0 0 10px 6px; font-family: var(--font-heading); font-weight: 700; font-size: 11.5px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--color-navy); }
+  .ap-lines { display: flex; flex-direction: column; gap: 10px; }
+  .ap-line { margin: 0; display: grid; grid-template-columns: 30px minmax(0, 1fr); gap: 6px; align-items: start; font-family: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace; font-size: 14px; line-height: 1.7; color: #24304F; }
+  .ap-gutter { display: flex; justify-content: center; padding-top: 2px; }
+  .mk { flex-shrink: 0; width: 20px; height: 20px; border-radius: var(--radius-pill); display: inline-flex; align-items: center; justify-content: center; background: var(--color-navy); color: var(--color-white); font-family: var(--font-heading); font-weight: 700; font-size: 11.5px; line-height: 1; }
+  .ph { padding: 1px 4px; border-radius: 4px; background: #EEF7FC; color: var(--color-sky-text); }
+  .ap-notes { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 14px; }
+  .ap-notes li { display: flex; gap: 10px; align-items: flex-start; font-size: 14.5px; line-height: 1.55; color: var(--color-text-secondary); }
+  .ap-notes .mk { margin-top: 1px; }
+  .ap-notes b { font-family: var(--font-heading); color: var(--color-navy); }
+  @media (max-width: 1199px) {
+    .ap-notes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 20px; }
+  }
+  @media (max-width: 640px) {
+    .ap-prompt { padding: 14px 14px 10px 8px; }
+    .ap-line { grid-template-columns: 26px minmax(0, 1fr); font-size: 13.5px; }
+    .ap-notes { grid-template-columns: minmax(0, 1fr); }
+  }
+</style>

@@ -110,24 +110,59 @@ const programs = defineCollection({
  * Learning units: one MDX file per unit in src/content/units/<program>/<slug>.mdx.
  * The unit's place in its program (title, idea, stage, order) comes from
  * src/data/materials.ts; the frontmatter holds what only the unit page needs.
+ * Two models (docs/curriculum/shablloni-i-njesise.md):
+ * - tutorial (`model: tutorial`, the standard): six sections in a reading column with margin
+ *   notes; needs sections, outcomes, summary, readMinutes, practiceMinutes and needs.
+ * - legacy seven steps (Bazat e AI until it migrates): needs stepMinutes.
  */
+const section = z.object({
+  /** Anchor id, used by <Section id="..."> in the MDX. */
+  id: z.string().regex(/^[a-z0-9-]+$/),
+  /** Short label shown as "1 · SITUATA" and in the sidebar. */
+  label: z.string(),
+  minutes: z.number(),
+});
+
 const units = defineCollection({
   loader: glob({ pattern: '**/*.mdx', base: './src/content/units' }),
-  schema: z.object({
-    program: z.string(),
-    slug: z.string(),
-    /** What the participant makes in this unit (shown in the header). */
-    makes: z.string(),
-    /** The big idea shown in the unit header (fuller than the one-line idea in the plan). */
-    headline: z.string().optional(),
-    /**
-     * Minutes per method step, in order; used for "time left" in the right rail.
-     * Seven numbers for the full method, or six for a program without the separate
-     * "Ku gabon" step (AI për Mësuesit). The unit then shows the first six steps.
-     */
-    stepMinutes: z.array(z.number()).min(6).max(7),
-    description: z.string(),
-  }),
+  schema: z
+    .object({
+      program: z.string(),
+      slug: z.string(),
+      /** What the participant makes in this unit. */
+      makes: z.string(),
+      /** The big idea: the unit header (legacy) or the dek under the title (tutorial). */
+      headline: z.string().optional(),
+      description: z.string(),
+      /** Legacy model: minutes per method step, seven numbers, for "time left" in the right rail. */
+      stepMinutes: z.array(z.number()).length(7).optional(),
+      /**
+       * "tutorial" for the tutorial model; leave out for the legacy seven steps.
+       * (Not called `layout`: Astro reserves that frontmatter key in MDX for a layout file.)
+       */
+      model: z.literal('tutorial').optional(),
+      /** Tutorial: the sections in order (sidebar, labels, anchors). */
+      sections: z.array(section).min(3).optional(),
+      /** Tutorial: "Në fund të njësisë do të dini:", exactly three outcomes. */
+      outcomes: z.array(z.string()).length(3).optional(),
+      /** Tutorial: the three-line summary in "Merrni me vete". */
+      summary: z.array(z.string()).length(3).optional(),
+      readMinutes: z.number().optional(),
+      practiceMinutes: z.number().optional(),
+      /** Tutorial: "Ju duhet: …" in the opener. */
+      needs: z.string().optional(),
+      /** Tutorial: optional margin note next to the opener (for example what the unit builds on). */
+      openerNote: z.string().optional(),
+    })
+    .superRefine((d, ctx) => {
+      const need = (ok: unknown, field: string) =>
+        !ok && ctx.addIssue({ code: 'custom', path: [field], message: `${field} is required for this unit model` });
+      if (d.model === 'tutorial') {
+        for (const f of ['sections', 'outcomes', 'summary', 'readMinutes', 'practiceMinutes', 'needs'] as const) need(d[f] !== undefined, f);
+      } else {
+        need(d.stepMinutes, 'stepMinutes');
+      }
+    }),
 });
 
 export const collections = {

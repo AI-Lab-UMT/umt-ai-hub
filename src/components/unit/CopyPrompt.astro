@@ -1,0 +1,60 @@
+---
+/**
+ * A prompt to copy, in a light card: a small label and a "Kopjoni" button over the prompt in
+ * prompt type. Every [ ... ] is highlighted as a field to fill in. Copy works like the prompt
+ * in RuleCard ("U kopjua", or "Kopjojeni me dorë" when the browser refuses).
+ *   <CopyPrompt label="Modeli · Skelet për një orë mësimi" prompt={'...\n...'} />
+ * Without a label the head shows only the button (as inside PromptList).
+ */
+interface Props {
+  label?: string;
+  prompt: string;
+}
+
+const { label, prompt } = Astro.props;
+---
+<div class="cp" data-cp>
+  <div class="cp-head">
+    {label && <span class="cp-label">{label}</span>}
+    <button type="button" class="cp-copy" data-cp-copy>
+      <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2" /><path d="M5 15V5a2 2 0 0 1 2-2h10" /></svg>
+      <span data-cp-label>Kopjoni</span>
+    </button>
+  </div>
+  <pre data-cp-text>{prompt.split(/(\[[^\]]*\])/).map((part, i) => (i % 2 === 1 ? <span class="ph">{part}</span> : part))}</pre>
+</div>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-cp]').forEach((box) => {
+    const btn = box.querySelector<HTMLButtonElement>('[data-cp-copy]')!;
+    const label = box.querySelector('[data-cp-label]')!;
+    let timer: number | undefined;
+    btn.addEventListener('click', async () => {
+      const text = box.querySelector<HTMLElement>('[data-cp-text]')!.innerText;
+      try {
+        await navigator.clipboard.writeText(text);
+        label.textContent = 'U kopjua';
+      } catch {
+        label.textContent = 'Kopjojeni me dorë';
+      }
+      btn.classList.add('done');
+      window.clearTimeout(timer);
+      timer = window.setTimeout(() => {
+        label.textContent = 'Kopjoni';
+        btn.classList.remove('done');
+      }, 1800);
+    });
+  });
+</script>
+
+<style>
+  .cp { border-radius: 16px; border: 1px solid var(--color-border); background: var(--color-white); overflow: hidden; }
+  .cp-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 8px 10px 8px 16px; background: #FAFBFD; border-bottom: 1px solid #EDF0F5; }
+  .cp-label { font-family: var(--font-heading); font-weight: 700; font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--color-sky-text); }
+  .cp-copy { margin-left: auto; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 6px 12px; border-radius: 10px; border: 1.5px solid var(--color-border); background: var(--color-white); color: var(--color-navy); font-family: var(--font-heading); font-weight: 600; font-size: 13.5px; transition: background .2s, color .2s, border-color .2s; }
+  .cp-copy:global(.done) { background: #E6F3EF; color: #2F7A6C; border-color: #2F7A6C; }
+  .cp-copy:focus-visible { outline: 3px solid var(--color-sky); outline-offset: 2px; }
+  pre { margin: 0; padding: 16px; white-space: pre-wrap; overflow-wrap: anywhere; font-family: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace; font-size: 14px; line-height: 1.75; color: #24304F; }
+  .ph { padding: 1px 4px; border-radius: 4px; background: #EEF7FC; color: var(--color-sky-text); }
+  @media (prefers-reduced-motion: reduce) { .cp-copy { transition: none; } }
+</style>

@@ -1,0 +1,15 @@
+---
+/**
+ * A margin note in a tutorial unit: a short aside next to the paragraph it belongs to
+ * (inside a Row, with slot="note"). Small text with a thin rule on the left, no box.
+ * Markdown inside works (for example **Në punën tuaj.** at the start).
+ */
+---
+<aside class="note"><slot /></aside>
+
+<style>
+  .note { padding-left: 14px; border-left: 2px solid var(--color-border-strong); font-size: 14.5px; line-height: 1.6; color: var(--color-text-secondary); }
+  .note :global(p) { margin: 0; }
+  .note :global(p + p) { margin-top: 8px; }
+  .note :global(strong) { font-family: var(--font-heading); color: var(--color-navy); }
+</style>

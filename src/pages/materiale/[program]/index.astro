@@ -1,7 +1,8 @@
 ---
 /**
  * Materials overview for one program: /materiale/<program>/.
- * Header with progress, what you make, the running example, the unit map (one band per stage,
+ * Header with progress, what you make, the running example, the idea map (programs that have
+ * one), the unit map (one band per stage,
  * unit rows, the final task as a navy band),
  * how to read the visuals, and resources. Progress is per browser (src/scripts/progress.ts).
  * Design: canvas board "Materialet · Bazat e AI (përmbledhja)".
@@ -11,6 +12,7 @@ import BaseLayout from '../../../layouts/BaseLayout.astro';
 import Emblem from '../../../components/Emblem.astro';
 import Icon from '../../../components/Icon.astro';
 import FinalBand from '../../../components/materials/FinalBand.astro';
+import IdeaMap from '../../../components/materials/IdeaMap.astro';
 import { url } from '../../../lib/url';
 import { getStages } from '../../../lib/stages';
 import { MATERIALS } from '../../../data/materials';
@@ -135,6 +137,8 @@ const TONES = { ai: '#9FD4F2', check: '#D3B160', data: '#E8B8A6', decision: '#0B
       </div>
     </section>
 
+    {plan.ideaMap && <IdeaMap map={plan.ideaMap} stages={stages} />}
+
     <section class="map" data-reveal>
       <div class="wrap">
         <header class="map-head rv">
@@ -142,11 +146,11 @@ const TONES = { ai: '#9FD4F2', check: '#D3B160', data: '#E8B8A6', decision: '#0B
             <span class="eyebrow">Njësitë</span>
             {plan.mapHeading && <h2>{plan.mapHeading}</h2>}
           </div>
-          <p>Njësitë ndiqen me radhë. Secila ka të njëjtat hapa.{anyFaded && ' Njësitë e zbehura vijnë së shpejti.'}</p>
+          <p>Njësitë ndiqen me radhë. Secila ndjek të njëjtën rrugë: nga një situatë e vërtetë te kontrolli.{anyFaded && ' Njësitë e zbehura vijnë së shpejti.'}</p>
         </header>
         <div class="bands">
           {bands.map(({ stage, rows, final }, si) => (
-            <div class:list={['band', 'rv', { 'has-final': final }]} style={`transition-delay: ${si * 0.12}s`}>
+            <div class:list={['band', 'rv', { 'has-final': final }]} id={`etapa-${stage.id}`} style={`transition-delay: ${si * 0.12}s`}>
               {si < bands.length - 1 && (
                 <span class="band-line" aria-hidden="true"><span style={`transition-delay: ${0.3 + si * 0.45}s`}></span></span>
               )}
@@ -374,7 +378,7 @@ const TONES = { ai: '#9FD4F2', check: '#D3B160', data: '#E8B8A6', decision: '#0B
   /* One band per stage: the stage on the left, its units as rows on the right. The stage
      circles are joined by a vertical line that fills on reveal, one segment per band. */
   .bands { display: flex; flex-direction: column; }
-  .band { position: relative; display: grid; grid-template-columns: 260px minmax(0, 1fr); gap: 32px; padding: 28px 0; border-top: 1px solid var(--color-border); }
+  .band { position: relative; display: grid; grid-template-columns: 260px minmax(0, 1fr); gap: 32px; padding: 28px 0; border-top: 1px solid var(--color-border); scroll-margin-top: 16px; }
   .band:first-child { border-top: 0; }
   .band-final { display: block; padding-top: 32px; border-top: 0; }
   .band-line { position: absolute; left: 21px; top: 50px; bottom: -50px; width: 2px; background: #E3EDF5; }

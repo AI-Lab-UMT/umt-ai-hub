@@ -46,12 +46,16 @@ Follow `docs/curriculum/udhezues-stili.md`. The short version:
 - The plan of every program (unit order, titles, one-line ideas) is in `src/data/materials.ts`.
   A planned unit without a page shows as "Së shpejti". The stages come from the program page
   (`page.path.stages`); a unit's `stage` is the ASCII slug of a stage verb, e.g. `perdorni`.
-- Each unit is one MDX file: `src/content/units/<program>/<slug>.mdx`. Use units 02 to 06 of
-  Bazat e AI (`src/content/units/bazat-e-ai/`) as the reference, unit 06 (`te-dhenat.mdx`) as
-  the most complete example, as in `docs/curriculum/prompt-per-njesine.md`.
-- Every unit has exactly seven `<Step n={1..7} title="...">` sections, in the order of
-  `docs/curriculum/shablloni-i-njesise.md`. Build units only from the components in
-  `src/components/unit/`; propose a new component before inventing ad-hoc HTML.
+- Each unit is one MDX file: `src/content/units/<program>/<slug>.mdx`. Units are tutorials
+  (`model: tutorial`, decision `docs/decisions/0006-tutorial-units.md`). The reference unit is
+  AI për Mësuesit unit 01 (`src/content/units/ai-per-mesuesit/plani-i-ores-mesimore.mdx`), as in
+  `docs/curriculum/prompt-per-njesine.md`.
+- Every unit follows the tutorial spine of `docs/curriculum/shablloni-i-njesise.md`: six
+  `<Section id="..." title="...">` sections (Situata, Pse ndodh, Shembull i plotë, Provojeni,
+  Kontrolloni, Merrni me vete), numbered figures with captions, margin notes, one key figure,
+  one "Kujdes", no quiz. Bazat e AI keeps the legacy seven `<Step>` sections until it migrates.
+  Build units only from the components in `src/components/unit/`; propose a new component
+  before inventing ad-hoc HTML.
 - Progress is stored per browser in localStorage (`src/scripts/progress.ts`); no accounts.
 - Trainer guides and answer keys do not go in this repository.
 

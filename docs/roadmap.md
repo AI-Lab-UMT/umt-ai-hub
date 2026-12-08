@@ -36,18 +36,19 @@ Update this file at the end of every work session: move finished tasks, add new 
 ## Current status
 - **Date:** 2026-12-08
 - **Phase:** 1 complete; phase 2 in progress. Bazat e AI units 01 to 06 are written; the
-  final task is next. AI për Mësuesit has its plan and unit 01, the reference unit; units 02
-  to 12 and the final task are still to be written.
+  final task is next. Units are now tutorials (decision 0006): AI për Mësuesit has its plan,
+  an idea map and unit 01, the reference tutorial unit; units 02 to 12 and the final task are
+  still to be written. Bazat e AI keeps the seven-step model until it migrates.
 - **Live:** https://ai-lab-umt.github.io/umt-ai-hub/
 
 ## Next tasks (phase 2)
-- [ ] Language pass on unit 01 (numbered line list, options, curriculum lead chooses)
-- [ ] Language pass on unit 02
-- [ ] Language pass on unit 03
-- [ ] Language pass on unit 04
-- [ ] Language pass on unit 05
-- [ ] Language pass on unit 06
-- [ ] Add a Në punën tuaj callout to units 01 to 03 during their language pass
+- [ ] Migrate Bazat e AI units 01 to 06 to the tutorial model, together with their language pass
+      (numbered line list, options, curriculum lead chooses), one unit at a time; then remove
+      the legacy layout (`UnitLayout`, `Step`, `Quiz`)
+- [ ] Add a Në punën tuaj note to Bazat e AI units 01 to 03 during their migration
+- [ ] A "Prompt-et" page per program, with every prompt of its units (the unit 01 margin note
+      promises it)
+- [ ] The idea map for Bazat e AI
 - [ ] Stage reviews: a short quiz at the end of Kuptoni, Përdorni and Kontrolloni, drawing on
       questions from all units of the stage.
 - [ ] Final task page ("Detyra përfundimtare"), next after units 01 to 06
@@ -57,8 +58,8 @@ Update this file at the end of every work session: move finished tasks, add new 
       uses it, the Starlight integration
 - [ ] Add the Microsoft Forms links in `src/lib/site.ts` once the forms exist
 - [ ] Raise touch targets of exercise tick boxes and copy buttons to 44px (shared components, both programs).
-- [ ] AI për Mësuesit units 02 to 12 and the final task, by the teaching assistant, modelled
-      on unit 01
+- [ ] AI për Mësuesit units 02 to 12 and the final task as tutorial units, by the teaching
+      assistant, modelled on unit 01
       (`docs/curriculum/programs/ai-per-mesuesit.md`, `CONTRIBUTING.md`)
 
 ## Done (phases 1 and 2)
@@ -98,6 +99,9 @@ Update this file at the end of every work session: move finished tasks, add new 
 - [x] AI për Mësuesit unit 01 "Plani i një ore mësimi" written (the reference unit), with the
       program rules (six steps, no quiz) and CompareColumns; six-step units, line breaks in
       Chat and PromptLayers, several notes lines and a caption in ErrorHunt (2026-12-08)
+- [x] Tutorial unit model (decision 0006): tutorial layout and components, AI për Mësuesit
+      unit 01 rewritten as a tutorial (45 minutes), the idea map on the AI për Mësuesit
+      overview, the home page method in six sections, and the curriculum docs (2026-12-08)
 
 ## Open questions
 - Subdomain approval and DNS records from UMT IT (`ai.umt.edu.al`)

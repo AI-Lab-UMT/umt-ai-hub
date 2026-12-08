@@ -4,13 +4,15 @@
  * the participant can copy. Line breaks in `rule` are kept.
  * `placeholder` highlights one placeholder; `highlightBrackets` highlights every [ ... ]
  * in the prompt (for templates with several fields to fill in).
+ * `text` and the prompt are optional: tutorial units show only the eyebrow ("Rregulli") and
+ * the rule, since their prompts live in the sections.
  */
 interface Props {
   eyebrow?: string;
   rule: string;
-  text: string;
-  promptLabel: string;
-  prompt: string;
+  text?: string;
+  promptLabel?: string;
+  prompt?: string;
   /** Placeholder inside the prompt to highlight, for example "[ngjitni emailin tuaj]". */
   placeholder?: string;
   /** Highlight every [ ... ] in the prompt like the placeholder. */
@@ -18,15 +20,16 @@ interface Props {
 }
 
 const { eyebrow = 'Rregulli juaj', rule, text, promptLabel, prompt, placeholder, highlightBrackets = false } = Astro.props;
-const promptParts = placeholder && prompt.includes(placeholder) ? prompt.split(placeholder) : [prompt];
+const promptParts = prompt && placeholder && prompt.includes(placeholder) ? prompt.split(placeholder) : [prompt];
 // With highlightBrackets: odd indexes are the [ ... ] parts.
-const bracketParts = highlightBrackets ? prompt.split(/(\[[^\]]*\])/) : [];
+const bracketParts = prompt && highlightBrackets ? prompt.split(/(\[[^\]]*\])/) : [];
 ---
 <div class="rule rv">
   <svg class="motif" aria-hidden="true" viewBox="0 0 400 500"><path d="M60 500V60H340V500" /></svg>
   <span class="eyebrow">{eyebrow}</span>
   <p class="rule-text">{rule.split('\n').map((line, i) => <>{i > 0 && <br />}{line}</>)}</p>
-  <p class="rule-sub">{text}</p>
+  {text && <p class="rule-sub">{text}</p>}
+  {prompt && (
   <div class="prompt" data-copy-box>
     <div class="prompt-head">
       <span class="prompt-label">{promptLabel}</span>
@@ -38,6 +41,7 @@ const bracketParts = highlightBrackets ? prompt.split(/(\[[^\]]*\])/) : [];
       <pre data-copy-text>{promptParts.length === 2 ? <>{promptParts[0]}<span class="ph">{placeholder}</span>{promptParts[1]}</> : prompt}</pre>
     )}
   </div>
+  )}
 </div>
 
 <script>
