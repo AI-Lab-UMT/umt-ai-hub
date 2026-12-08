@@ -1,6 +1,7 @@
 ---
 /**
- * Ready-made prompts as light, copyable cards (two per row, one on phones).
+ * Ready-made prompts as light, copyable cards (two per row, one on phones; three cards sit in
+ * three columns on wider screens, with the label under the icon and the copy button).
  * Every [ ... ] in a prompt is highlighted as a field to fill in. Copy works like the
  * prompt in RuleCard. Light cards, so the unit's navy RuleCard stays the focus.
  *   <PromptLibrary items={[{ icon: 'pen', label: 'Rishkrim më i qartë', prompt: '...' }]} />
@@ -14,7 +15,7 @@ interface Props {
 
 const { items } = Astro.props;
 ---
-<ul class="lib">
+<ul class:list={['lib', { three: items.length === 3 }]}>
   {items.map((item, i) => (
     <li class="card rv" style={`transition-delay: ${(i % 2) * 0.1}s`} data-lib-card>
       <div class="card-head">
@@ -65,8 +66,19 @@ const { items } = Astro.props;
   .copy:focus-visible { outline: 3px solid var(--color-sky); outline-offset: 2px; }
   pre { flex: 1; margin: 0; padding: 16px; white-space: pre-wrap; overflow-wrap: anywhere; font-family: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace; font-size: 13px; line-height: 1.7; color: #24304F; }
   .ph { padding: 1px 4px; border-radius: 4px; background: #EEF7FC; color: var(--color-sky-text); }
+  /* Three cards: three narrower columns; the label moves under the icon and the copy button. */
+  .three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  /* The heads share one row height, so the prompts start on the same line. */
+  .three .card { display: grid; grid-row: span 2; grid-template-rows: subgrid; row-gap: 0; }
+  .three .card-head { flex-wrap: wrap; align-content: flex-start; gap: 10px 12px; }
+  .three .label { order: 3; flex-basis: 100%; }
+  .three .copy { margin-left: auto; }
   @media (max-width: 760px) {
     .lib { grid-template-columns: minmax(0, 1fr); }
+    .three .card { display: flex; grid-row: auto; }
+    .three .card-head { flex-wrap: nowrap; }
+    .three .label { order: 0; flex-basis: auto; }
+    .three .copy { margin-left: 0; }
   }
   @media (prefers-reduced-motion: reduce) {
     .copy { transition: none; }

@@ -10,7 +10,12 @@
  *     start={{ prompt: '...', answer: '...', highlight: '...', caption: '...' }}
  *     pieces={[{ label: 'Kontekst', action: 'Shtoni kontekstin', text: '...', answer: '...', caption: '...' }, ...]}
  *   />
- * Prompt column in navy (your prompt), answer column in sky (AI output).
+ * Prompt column in navy (your prompt), answer column in sky (AI output). Their headings
+ * default to "Prompt-i" and "Përgjigjja e AI" (`promptTitle`, `answerTitle`).
+ * Line breaks (\n) in an answer are kept, one line per row, with the highlight inside its line.
+ * By default the answer panel keeps the height of the longest answer. With `fitHeight` it takes
+ * the height of the current answer, with a short height transition (none with reduced motion);
+ * use it when one answer is much longer than the others.
  * Without JavaScript: the final state, and every caption in a plain list.
  */
 interface Piece {
@@ -27,9 +32,15 @@ interface Piece {
 interface Props {
   start: { prompt: string; answer: string; highlight?: string; caption: string };
   pieces: Piece[];
+  /** Heading of the prompt column. */
+  promptTitle?: string;
+  /** Heading of the answer column, for example "Plani i AI". */
+  answerTitle?: string;
+  /** The answer panel takes the height of the current answer instead of the longest one. */
+  fitHeight?: boolean;
 }
 
-const { start, pieces } = Astro.props;
+const { start, pieces, promptTitle = 'Prompt-i', answerTitle = 'Përgjigjja e AI', fitHeight = false } = Astro.props;
 const states = [start, ...pieces];
 const last = states.length - 1;
 // The step from which the starting line is replaced (if any piece replaces it).
@@ -38,13 +49,13 @@ const split = (text: string, highlight?: string) =>
   highlight && text.includes(highlight) ? text.split(highlight) : [text];
 const actions = pieces.map((p) => p.action);
 ---
-<figure class="pl" data-pl data-actions={JSON.stringify(actions)} data-replaced-at={replacedAt}>
+<figure class="pl" data-pl data-actions={JSON.stringify(actions)} data-replaced-at={replacedAt} data-fit={fitHeight ? '' : undefined}>
   <div class="pl-head">
     <span class="pl-count">Hapi <span data-pl-num>{states.length}</span> nga {states.length}</span>
   </div>
   <div class="pl-cols">
     <div class="pl-col prompt">
-      <span class="pl-title">Prompt-i</span>
+      <span class="pl-title">{promptTitle}</span>
       <div class="pl-prompt">
         <p class="pl-line start" data-pl-start hidden={replacedAt <= last}>{start.prompt}</p>
         {pieces.map((p, i) => (
@@ -56,13 +67,19 @@ const actions = pieces.map((p) => p.action);
       </div>
     </div>
     <div class="pl-col answer">
-      <span class="pl-title">Përgjigjja e AI</span>
-      <div class="pl-answers">
+      <span class="pl-title">{answerTitle}</span>
+      <div class="pl-answers" data-pl-answers>
         {states.map((s, i) => {
           const parts = split(s.answer, s.highlight);
+          const lines = s.answer.includes('\n') ? s.answer.split('\n') : [];
           return (
             <p class="pl-answer" data-pl-answer={i} hidden={i !== last}>
-              {parts.length === 2 ? <>{parts[0]}<mark>{s.highlight}</mark>{parts[1]}</> : s.answer}
+              {lines.length
+                ? lines.map((line) => {
+                    const lp = split(line, s.highlight);
+                    return <span class="pl-row">{lp.length === 2 ? <>{lp[0]}<mark>{s.highlight}</mark>{lp[1]}</> : line}</span>;
+                  })
+                : parts.length === 2 ? <>{parts[0]}<mark>{s.highlight}</mark>{parts[1]}</> : s.answer}
             </p>
           );
         })}
@@ -96,7 +113,18 @@ const actions = pieces.map((p) => p.action);
     const dots = Array.from(root.querySelectorAll<HTMLElement>('[data-pl-dots] i'));
     const prev = root.querySelector<HTMLButtonElement>('[data-pl-prev]')!;
     const next = root.querySelector<HTMLButtonElement>('[data-pl-next]')!;
+    const box = root.querySelector<HTMLElement>('[data-pl-answers]')!;
+    const fit = root.hasAttribute('data-fit');
     let step = 0;
+
+    // fitHeight: the panel takes the height of the current answer (its padding and border added).
+    const fitBox = () => {
+      if (!fit) return;
+      const cs = getComputedStyle(box);
+      const extra = ['paddingTop', 'paddingBottom', 'borderTopWidth', 'borderBottomWidth']
+        .reduce((sum, k) => sum + parseFloat(cs[k as 'paddingTop']), 0);
+      box.style.height = `${answers[step].offsetHeight + extra}px`;
+    };
 
     const render = (added?: number) => {
       startLine.hidden = step >= replacedAt;
@@ -115,6 +143,7 @@ const actions = pieces.map((p) => p.action);
       });
       prev.disabled = step === 0;
       next.textContent = step === last ? 'Nga fillimi' : actions[step];
+      fitBox();
     };
 
     prev.addEventListener('click', () => {
@@ -128,6 +157,11 @@ const actions = pieces.map((p) => p.action);
     answers.forEach((a) => (a.hidden = false));
     root.classList.add('ready');
     render();
+    if (fit) {
+      // Animate only after the first height is set, and follow the text when the width changes.
+      requestAnimationFrame(() => root.classList.add('fit'));
+      new ResizeObserver(fitBox).observe(box.parentElement!);
+    }
   });
 </script>
 
@@ -162,6 +196,11 @@ const actions = pieces.map((p) => p.action);
   .pl-answer { margin: 0; font-size: 15.5px; line-height: 1.65; color: #2E3555; }
   .pl:global(.ready) .pl-answer { grid-area: 1 / 1; visibility: hidden; opacity: 0; transition: opacity .3s var(--ease-out); }
   .pl:global(.ready) .pl-answer:global(.current) { visibility: visible; opacity: 1; }
+  /* fitHeight: the height is set by the script; the longer answers are clipped while hidden. */
+  .pl[data-fit]:global(.ready) .pl-answers { overflow: hidden; align-items: start; }
+  .pl:global(.fit) .pl-answers { transition: height .35s var(--ease-out); }
+  .pl-row { display: block; }
+  .pl-row + .pl-row { margin-top: 6px; }
   mark { padding: 0 4px; border-radius: 4px; background: var(--color-sky-soft); color: inherit; font-weight: 700; }
 
   .pl-caption { margin: 0; padding: 0 22px 20px; min-height: 48px; font-size: 15.5px; line-height: 1.6; color: var(--color-text); }
@@ -190,6 +229,6 @@ const actions = pieces.map((p) => p.action);
   }
   @media (prefers-reduced-motion: reduce) {
     .pl-line:global(.fresh) { animation: none; }
-    .pl:global(.ready) .pl-answer, .pl-dots i { transition: none; }
+    .pl:global(.ready) .pl-answer, .pl-dots i, .pl:global(.fit) .pl-answers { transition: none; }
   }
 </style>

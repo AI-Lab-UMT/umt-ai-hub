@@ -36,8 +36,8 @@ Update this file at the end of every work session: move finished tasks, add new 
 ## Current status
 - **Date:** 2026-12-08
 - **Phase:** 1 complete; phase 2 in progress. Bazat e AI units 01 to 06 are written; the
-  final task is next. AI për Mësuesit has its plan; units 01 to 12 and the final task are
-  still to be written.
+  final task is next. AI për Mësuesit has its plan and unit 01, the reference unit; units 02
+  to 12 and the final task are still to be written.
 - **Live:** https://ai-lab-umt.github.io/umt-ai-hub/
 
 ## Next tasks (phase 2)
@@ -56,7 +56,9 @@ Update this file at the end of every work session: move finished tasks, add new 
 - [ ] Remove the old Starlight placeholder pages (`src/content/docs/`) and, if nothing else
       uses it, the Starlight integration
 - [ ] Add the Microsoft Forms links in `src/lib/site.ts` once the forms exist
-- [ ] AI për Mësuesit units 01 to 12 and the final task, by the teaching assistant
+- [ ] Raise touch targets of exercise tick boxes and copy buttons to 44px (shared components, both programs).
+- [ ] AI për Mësuesit units 02 to 12 and the final task, by the teaching assistant, modelled
+      on unit 01
       (`docs/curriculum/programs/ai-per-mesuesit.md`, `CONTRIBUTING.md`)
 
 ## Done (phases 1 and 2)
@@ -93,6 +95,9 @@ Update this file at the end of every work session: move finished tasks, add new 
 - [x] AI për Mësuesit plan added to `src/data/materials.ts`: overview and program page show the
       12 units and the final task as "Së shpejti"; overview headings and resources moved into
       program data (2026-12-08)
+- [x] AI për Mësuesit unit 01 "Plani i një ore mësimi" written (the reference unit), with the
+      program rules (six steps, no quiz) and CompareColumns; six-step units, line breaks in
+      Chat and PromptLayers, several notes lines and a caption in ErrorHunt (2026-12-08)
 
 ## Open questions
 - Subdomain approval and DNS records from UMT IT (`ai.umt.edu.al`)

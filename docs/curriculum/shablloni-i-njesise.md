@@ -4,6 +4,9 @@ Every unit in every program follows these seven parts, in this order. The step n
 from `UNIT_STEPS` in `src/data/materials.ts` and appear on the site in Albanian.
 Reference units: Bazat e AI units 02 to 06 (`src/content/units/bazat-e-ai/`), with unit 06
 (`te-dhenat.mdx`) as the most complete example.
+A program can change the template in its skeleton's "Program notes". AI për Mësuesit has six
+steps (no quiz in step 5, and "Ku gabon" as a `Risks` list at the end of step 6); its reference
+unit is unit 01 (`src/content/units/ai-per-mesuesit/plani-i-ores-mesimore.mdx`).
 
 | # | Step (on the site) | What it does | Usual components |
 |---|---|---|---|
@@ -44,6 +47,11 @@ Interactive components and what they show:
   (unit 06).
 - `TaskSorter` also has a `data` group tone, and `Chat` can mark personal data in the
   question with `questionMarks` (unit 06).
+- `CompareColumns`: two columns side by side, for example what you bring and what AI brings
+  (AI për Mësuesit unit 01).
+- `Chat` and `PromptLayers` keep line breaks in an answer (for example a lesson plan);
+  `ErrorHunt` takes several notes lines per sentence and a small caption under the notes
+  title (AI për Mësuesit unit 01).
 
 When several components show the same content (for example the check questions in
 `CheckRoutine` and `ChecklistCard`, or the notes in `Chat` and `ErrorHunt`), define it once

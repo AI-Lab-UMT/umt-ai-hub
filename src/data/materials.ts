@@ -107,7 +107,7 @@ export const MATERIALS: Record<string, ProgramMaterials> = {
       text: 'Mësuesi jep biologji në klasat 10 dhe 11 në një gjimnaz në Elbasan dhe është kujdestar i klasës 10B. Në çdo njësi ndjekim një detyrë të tij, nga plani i një ore mësimi te rubrika e projektit të fundvitit.',
     },
     units: [
-      { number: '01', slug: 'plani-i-ores-mesimore', title: 'Plani i një ore mësimi', idea: 'Nga objektivi te plani 45-minutësh, i krahasuar me programin.', stage: 'planifikoni', minutes: 50 },
+      { number: '01', slug: 'plani-i-ores-mesimore', title: 'Plani i një ore mësimi', idea: 'Nga rezultati i të nxënit te një skelet plani, sipas programit.', stage: 'planifikoni', minutes: 50 },
       { number: '02', slug: 'nga-njesia-te-viti', title: 'Nga njësia te viti', idea: 'AI harton strukturën, programi vendos orët.', stage: 'planifikoni', minutes: 50 },
       { number: '03', slug: 'dokumentet-e-shkolles', title: 'Dokumentet e shkollës', idea: 'Raporte dhe analiza më shpejt, me faktet tuaja.', stage: 'planifikoni', minutes: 50 },
       { number: '04', slug: 'komunikimi-me-prinderit', title: 'Komunikimi me prindërit dhe nxënësit', idea: 'Mesazhe të qarta dhe të qeta, pa të dhëna të nxënësve.', stage: 'planifikoni', minutes: 50 },
