@@ -2,7 +2,8 @@
 
 Every unit in every program follows these seven parts, in this order. The step names come
 from `UNIT_STEPS` in `src/data/materials.ts` and appear on the site in Albanian.
-Reference unit: `src/content/units/bazat-e-ai/si-funksionon-ai.mdx`.
+Reference units: Bazat e AI units 02 to 06 (`src/content/units/bazat-e-ai/`), with unit 06
+(`te-dhenat.mdx`) as the most complete example.
 
 | # | Step (on the site) | What it does | Usual components |
 |---|---|---|---|
