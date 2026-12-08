@@ -1,7 +1,8 @@
 ---
 /**
- * Unit page layout: program sidebar (left), unit content (centre), the seven method
- * steps lit while reading (right), and the end of unit (mark as finished, prev/next).
+ * Unit page layout: program sidebar (left), unit content (centre), the method steps lit
+ * while reading (right), and the end of unit (mark as finished, prev/next). A unit has
+ * seven steps, or six when its stepMinutes has six numbers (the first six of UNIT_STEPS).
  * Design: canvas board "Njësia 01 · Si funksionon AI".
  */
 import BaseLayout from './BaseLayout.astro';
@@ -37,6 +38,8 @@ const next = plan.units[index + 1];
 const unitHref = (slug: string) => url(`/materiale/${program}/${slug}/`);
 const overviewHref = url(`/materiale/${program}/`);
 const isWritten = (slug: string) => written.includes(slug);
+// Six-step units (AI për Mësuesit) show the first six steps; step 5 stays the key step.
+const steps = UNIT_STEPS.slice(0, stepMinutes.length);
 const vars = `--p-surface: ${colors.surface}; --p-accent: ${colors.accent}; --p-pale: ${colors.pale}`;
 ---
 <BaseLayout
@@ -139,7 +142,7 @@ const vars = `--p-surface: ${colors.surface}; --p-accent: ${colors.accent}; --p-
     <aside class="rail" aria-label="Hapat e njësisë">
       <span class="rail-label">Në këtë njësi</span>
       <ol class="rail-list">
-        {UNIT_STEPS.map((step, i) => (
+        {steps.map((step, i) => (
           <li><a href={`#hapi-${i + 1}`} data-rail={i}><span class="rail-dot" aria-hidden="true"></span>{step.label}</a></li>
         ))}
       </ol>
@@ -229,7 +232,7 @@ const vars = `--p-surface: ${colors.surface}; --p-accent: ${colors.accent}; --p-
   .side-toggle { display: none; }
   .side-progress { display: flex; flex-direction: column; gap: 10px; padding: 8px 16px 16px; margin-bottom: 22px; border-radius: 0 0 16px 16px; background: var(--color-surface-pale); color: var(--color-meta); font-size: 12.5px; text-decoration: none; }
   .side-progress:hover { color: var(--color-navy); }
-  .bars { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; }
+  .bars { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 4px; }
   .bars span { height: 5px; border-radius: 9px; background: #DDE6EF; }
   .bars span:global(.on) { background: var(--color-sky); }
   .side-nav { display: flex; flex-direction: column; gap: 18px; }

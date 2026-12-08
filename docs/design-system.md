@@ -160,8 +160,9 @@ Emblems are line drawings built from the thick U-bars of the UMT logo
     check in place of its number; the next one has a "Vazhdoni këtu" tag and a 3px sky bar on
     its left. Below 760px the stage header sits above its rows and the line runs along the
     circles; unit page with a stage-grouped
-    sidebar, unit header with the big idea in a white card, seven step sections, and a right
-    rail that lights the step being read. The key unit (`key: true` in `materials.ts`) carries
+    sidebar, unit header with the big idea in a white card, seven step sections (six in a
+    six-step unit, whose `stepMinutes` has six numbers: the first six of `UNIT_STEPS`, so step
+    5 stays the key step; AI për Mësuesit), and a right rail that lights the step being read. The key unit (`key: true` in `materials.ts`) carries
     the "Hapi më i rëndësishëm" pill (white, sky border) next to its eyebrow. Unit components live in `src/components/unit/`.
     Interactive visuals take their content as props, work without JavaScript and follow the
     four signs:
@@ -180,7 +181,8 @@ Emblems are line drawings built from the thick U-bars of the UMT logo
       button, dots, "Hapi n nga 5"). Two columns: "Prompt-i" in a navy frame (prompt type,
       each piece with a navy label pill that glows briefly when added) and "Përgjigjja e AI"
       in a sky frame; a caption under both. Without JavaScript: the final state and all
-      captions as a list.
+      captions as a list. The column headings are props (`promptTitle`, `answerTitle`, for
+      example "Plani i AI"); an answer with line breaks shows one line per row.
     - `ContextBox`: what the AI sees, in a white box with a 2px sky border, next to what it
       does not see, faded (meta text) with a dashed outline. Items appear in turn on reveal.
     - `Conversation`: Chat-style turns shown one at a time ("Vazhdoni", then "Nga fillimi");
@@ -201,7 +203,8 @@ Emblems are line drawings built from the thick U-bars of the UMT logo
       small document snippet with a pointer: the quoted line (navy tint, navy "Citimi" pill)
       and the line after it (brass tint and pill).
     - `Chat` takes `checkTone="neutral"` for a check that confirms part of the answer: an "i"
-      mark in navy instead of ✓ or ✕.
+      mark in navy instead of ✓ or ✕. An answer with line breaks (a lesson plan) shows one
+      line per row, 6px apart; the highlight stays inside its line.
     - `Callout` type `puna` ("Në punën tuaj"): the idea applied in other workplaces; in step 6
       from unit 04 on.
     - `TextLink`: a standalone link on its own line in the text-link style, with a trailing
@@ -221,10 +224,20 @@ Emblems are line drawings built from the thick U-bars of the UMT logo
       "Kjo ishte e saktë."; the other correct ones get a quiet meta line. The notes line
       behind each error is lit (#EEF0F6, navy bar); the sentence in focus lights its line in
       navy. Summary and "Provoni sërish" below. Without JavaScript: revealed, no buttons.
+      A sentence can point to several notes lines (all light together); the brass tag's text
+      names who found it ("E gjeti drejtoresha", "E gjeti mësuesi"); `notesCaption` adds a
+      small `--color-on-navy` line (13px) under the notes title.
     - `DataKinds`: kinds of information in three columns (stacked on phones) with a 4px top
       bar that draws on reveal: sky (#EEF7FC, sky border) for public or your own, brass
       (#FFFDF7, brass border) for internal, the personal-data style (#FBEDE7, dashed
       #D9876F, #9A4A36 action) for personal. Title, examples, and the action under a rule.
+    - `CompareColumns`: two columns side by side (stacked below 760px) that appear in turn on
+      reveal. Each has a small uppercase title and a list of items under hairlines: a bold
+      title with a line under it, or a short line only (heading font, 16.5px). Tones: navy
+      (navy card, brass title, white and `--color-on-navy` text) for what the person brings;
+      sky (white card, sky border, sky-text title) for what AI brings; muted
+      (`--color-surface-pale`, standard border, `--color-meta` text) for the weaker example.
+    - `Risks` also closes step 6 under a `###` sub-heading in six-step units.
     - `RedactDemo`: a three-state stepper (PromptLayers navigation). The request sits in a
       navy prompt frame; personal data is marked in the personal-data style (dashed outline);
       on the next step each part turns into a placeholder chip (the RuleCard `[ ... ]` look),

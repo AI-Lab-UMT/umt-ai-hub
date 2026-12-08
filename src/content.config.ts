@@ -120,8 +120,12 @@ const units = defineCollection({
     makes: z.string(),
     /** The big idea shown in the unit header (fuller than the one-line idea in the plan). */
     headline: z.string().optional(),
-    /** Minutes per method step, in order; used for "time left" in the right rail. */
-    stepMinutes: z.array(z.number()).length(7),
+    /**
+     * Minutes per method step, in order; used for "time left" in the right rail.
+     * Seven numbers for the full method, or six for a program without the separate
+     * "Ku gabon" step (AI për Mësuesit). The unit then shows the first six steps.
+     */
+    stepMinutes: z.array(z.number()).min(6).max(7),
     description: z.string(),
   }),
 });

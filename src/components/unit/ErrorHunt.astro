@@ -3,14 +3,16 @@
  * Exercise visual: find the errors in an AI text by comparing it with the source notes.
  * Two panels: the text (sky, AI output) and the notes (navy, the source); on phones the
  * notes come first. Each sentence is a toggle button (aria-pressed) to mark it as suspect.
- * A sentence can start as already found (`found`, brass tag), not clickable.
+ * A sentence can start as already found (`found`, brass tag), not clickable; `found` is the
+ * tag's text, so each unit names who found it ("E gjeti drejtoresha", "E gjeti mësuesi").
  * "Shikoni gabimet" reveals every sentence:
  *   error marked      "E gjetët."            + type + why
  *   error not marked  "Ju shpëtoi."          + type + why
  *   correct, marked   "Kjo ishte e saktë."   + (whyMarked ?? why)
  *   correct           why, quietly
- * and lights the notes line behind each error; the sentence in focus (or under the pointer)
- * lights its own line more strongly. The summary counts the errors found, without the
+ * and lights the notes lines behind each error; the sentence in focus (or under the pointer)
+ * lights its own lines more strongly. `note` is one notes id or a list of them.
+ * `notesCaption` adds a small line under the notes title (for example "Shembull i thjeshtuar"). The summary counts the errors found, without the
  * ones that started as found. "Provoni sërish" resets.
  *   <ErrorHunt
  *     reportTitle="Raporti" notesTitle="Shënimet e Elirës · Tetor"
@@ -32,8 +34,8 @@ interface Sentence {
   text: string;
   /** Type of error; none when the sentence is correct. */
   error?: string;
-  /** id of the matching notes line, if there is one. */
-  note?: string;
+  /** id of the matching notes line, or several ids, if there is one. */
+  note?: string | string[];
   why: string;
   /** For a correct sentence the person marked, when it should read differently from `why`. */
   whyMarked?: string;
@@ -44,16 +46,19 @@ interface Sentence {
 interface Props {
   reportTitle: string;
   notesTitle: string;
+  /** Small line under the notes title. */
+  notesCaption?: string;
   notes: Note[];
   sentences: Sentence[];
 }
 
-const { reportTitle, notesTitle, notes, sentences } = Astro.props;
+const { reportTitle, notesTitle, notesCaption, notes, sentences } = Astro.props;
 const noteIds = new Set(notes.map((n) => n.id));
+const notesOf = (s: Sentence) => (s.note === undefined ? [] : Array.isArray(s.note) ? s.note : [s.note]);
 for (const s of sentences) {
-  if (s.note && !noteIds.has(s.note)) throw new Error(`ErrorHunt: no notes line "${s.note}"`);
+  for (const id of notesOf(s)) if (!noteIds.has(id)) throw new Error(`ErrorHunt: no notes line "${id}"`);
 }
-const errorNotes = new Set(sentences.filter((s) => s.error && s.note).map((s) => s.note));
+const errorNotes = new Set(sentences.filter((s) => s.error).flatMap(notesOf));
 const toFind = sentences.filter((s) => s.error && !s.found).length;
 ---
 <div class="eh" data-eh data-total={toFind}>
@@ -65,7 +70,7 @@ const toFind = sentences.filter((s) => s.error && !s.found).length;
           <li
             class:list={['row', s.error ? 'is-error' : 'is-correct', { found: s.found }]}
             data-row={s.id}
-            data-note={s.note ?? ''}
+            data-note={notesOf(s).join(' ')}
             data-error={s.error ? 'true' : 'false'}
             data-why={s.why}
             data-why-marked={s.whyMarked ?? s.why}
@@ -89,6 +94,7 @@ const toFind = sentences.filter((s) => s.error && !s.found).length;
 
     <div class="eh-notes">
       <span class="eh-title doc">{notesTitle}</span>
+      {notesCaption && <span class="eh-caption">{notesCaption}</span>}
       <ul class="notes">
         {notes.map((n) => (
           <li class:list={['note', { lit: errorNotes.has(n.id) }]} data-note-line={n.id}>{n.text}</li>
@@ -137,8 +143,10 @@ const toFind = sentences.filter((s) => s.error && !s.found).length;
     });
     rows.forEach((row) => row.addEventListener('pointerenter', () => revealed && light(row)));
 
+    // A sentence's notes ids, from data-note (space-separated).
+    const ids = (row: HTMLElement) => row.dataset.note!.split(' ').filter(Boolean);
     const light = (row: HTMLElement | null) =>
-      lines.forEach((l) => l.classList.toggle('current', !!row && l.dataset.noteLine === row.dataset.note));
+      lines.forEach((l) => l.classList.toggle('current', !!row && ids(row).includes(l.dataset.noteLine!)));
 
     const reset = () => {
       revealed = false;
@@ -187,7 +195,7 @@ const toFind = sentences.filter((s) => s.error && !s.found).length;
         }
       });
       lines.forEach((l) =>
-        l.classList.toggle('lit', rows.some((r) => r.dataset.error === 'true' && r.dataset.note === l.dataset.noteLine)),
+        l.classList.toggle('lit', rows.some((r) => r.dataset.error === 'true' && ids(r).includes(l.dataset.noteLine!))),
       );
       summary.textContent = `Gjetët ${found} nga ${total} gabimet.`;
       revealBtn.hidden = true;
@@ -213,6 +221,7 @@ const toFind = sentences.filter((s) => s.error && !s.found).length;
   .eh-title { display: block; margin-bottom: 12px; font-family: var(--font-heading); font-weight: 700; font-size: 11.5px; letter-spacing: 0.12em; text-transform: uppercase; }
   .eh-title.ai { color: var(--color-sky-text); }
   .eh-title.doc { color: var(--color-white); }
+  .eh-caption { display: block; margin: -6px 0 12px; font-size: 13px; line-height: 1.45; color: var(--color-on-navy); }
 
   /* The report: AI output, white card with a sky frame. */
   .eh-report { padding: 18px; border-radius: 18px; background: var(--color-white); border: 1.5px solid var(--color-sky); }

@@ -8,6 +8,8 @@
  * with it, the answer gets no highlight.
  * `checkTone="neutral"` is for a check that confirms part of the answer and adds what it
  * leaves out: a neutral "i" mark instead of ✓ or ✕.
+ * Line breaks (\n) in `answer` are kept: each line shows on its own line (for example the
+ * lines of a lesson plan), and the highlight works inside whichever line contains it.
  */
 interface Props {
   question: string;
@@ -37,12 +39,23 @@ if (questionMarks?.length) {
 const tone = checkTone ?? (checkOk ? 'ok' : 'wrong');
 const MARK = { ok: '✓', wrong: '✕', neutral: 'i' } as const;
 const parts = highlight && answer.includes(highlight) ? answer.split(highlight) : [answer];
+const lines = answer.includes('\n') ? answer.split('\n') : [];
+const lineParts = (line: string) => (highlight && line.includes(highlight) ? line.split(highlight) : [line]);
 ---
 <figure class="chat">
   <div class="q"><span class="who">Pyetja</span>{questionParts.length ? questionParts.map((p) => (p.mark ? <span class="pd">{p.text}</span> : p.text)) : question}</div>
   <div class="a">
     <span class="who ai">AI</span>
-    <span>{parts.length === 2 ? <>{parts[0]}<mark>{highlight}</mark>{parts[1]}</> : answer}</span>
+    {lines.length ? (
+      <span class="lines">
+        {lines.map((line) => {
+          const lp = lineParts(line);
+          return <span class="line">{lp.length === 2 ? <>{lp[0]}<mark>{highlight}</mark>{lp[1]}</> : line}</span>;
+        })}
+      </span>
+    ) : (
+      <span>{parts.length === 2 ? <>{parts[0]}<mark>{highlight}</mark>{parts[1]}</> : answer}</span>
+    )}
   </div>
   {check && (
     <div class:list={['check', 'rv', { ok: tone === 'ok', neutral: tone === 'neutral' }]} style="transition-delay: .5s">
@@ -60,6 +73,8 @@ const parts = highlight && answer.includes(highlight) ? answer.split(highlight) 
   .a { align-self: flex-start; max-width: 84%; padding: 16px 18px; border-radius: 16px 16px 16px 4px; background: var(--color-white); border: 1.5px solid var(--color-sky); font-size: 16px; line-height: 1.6; }
   /* Personal data in the question (questionMarks). */
   .pd { padding: 0 4px; border-radius: 4px; background: #FBEDE7; outline: 1.5px dashed #D9876F; outline-offset: -1.5px; color: #9A4A36; font-weight: 600; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+  .lines { display: flex; flex-direction: column; gap: 6px; }
+  .line { display: block; }
   mark { padding: 0 4px; border-radius: 4px; background: var(--color-sky-soft); color: inherit; font-weight: 700; }
   .check { align-self: flex-start; margin-left: 28px; max-width: 80%; display: flex; align-items: flex-start; gap: 12px; padding: 14px 16px; border-radius: 14px; background: #FFFDF7; border: 1.5px solid var(--color-brass); font-size: 15px; line-height: 1.55; color: #4A4535; }
   .check b { color: var(--color-navy); }
