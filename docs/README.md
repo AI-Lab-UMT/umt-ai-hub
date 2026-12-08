@@ -8,3 +8,8 @@ Read in this order:
 4. [roadmap.md](roadmap.md): phases, status and next tasks
 5. [decisions/](decisions/): why key choices were made
 6. [curriculum/](curriculum/): unit template, style guide for Albanian text, AI glossary
+7. [curriculum/prompt-per-njesine.md](curriculum/prompt-per-njesine.md): the prompt for building
+   one unit with Claude Code
+8. [curriculum/programs/](curriculum/programs/): program skeletons, filled by the curriculum lead
+
+Contributors start with [CONTRIBUTING.md](../CONTRIBUTING.md).

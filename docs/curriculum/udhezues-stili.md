@@ -43,3 +43,5 @@ These rules come from the language pass of December 2026. They apply to every pa
 ## How text changes are made
 The curriculum lead receives a numbered list of the lines, with two or three options for each
 line that needs work, and chooses. Agents never publish new wording without that choice.
+Units drafted by contributors are the exception: they go live with one version, and their
+wording gets this treatment in the unit's language pass (tracked in `docs/roadmap.md`).

@@ -1,17 +1,28 @@
 ---
 name: New unit
-about: Proposal or task for a training unit
+about: Short outline of a training unit, before building it
 labels: unit
 ---
 
-**Program:** (Bazat e AI / AI për Mësuesit / ...)
-**Unit number and title (Albanian):**
+**Program:** (e.g. AI për Mësuesit)
+**Number:**
+**Slug:**
+**Title (Albanian):**
+
 **Big idea (one sentence):**
 **Misconception it corrects:**
 **Running-example moment:**
-**Visual for step 2:**
-**Exercise and what the participant makes:**
-**Due date:**
 
-Outline approved by the curriculum lead before writing. File:
-`src/content/units/<program>/<slug>.mdx`, following `docs/curriculum/shablloni-i-njesise.md`.
+**Headline:**
+**Rule (step 6):**
+
+**Visuals (existing component, or a new one and what it shows):**
+**Exercise and what the participant makes:**
+**Quiz situations (two, at least one about checking AI output):**
+1.
+2.
+
+**Në punën tuaj (other subjects or school levels):**
+
+The outline is for the record. Start building once the program skeleton lists this unit.
+File: `src/content/units/<program>/<slug>.mdx`, built with `docs/curriculum/prompt-per-njesine.md`.
