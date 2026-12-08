@@ -1,8 +1,8 @@
 ---
 /**
- * Unit page layout: program sidebar (left), unit content (centre), the method steps lit
- * while reading (right), and the end of unit (mark as finished, prev/next). A unit has
- * seven steps, or six when its stepMinutes has six numbers (the first six of UNIT_STEPS).
+ * Legacy unit page layout (the seven-step model, Bazat e AI until it migrates): program
+ * sidebar (left), unit content (centre), the seven method steps lit while reading (right),
+ * and the end of unit (mark as finished, prev/next). Tutorial units use TutorialLayout.
  * Design: canvas board "Njësia 01 · Si funksionon AI".
  */
 import BaseLayout from './BaseLayout.astro';
@@ -38,8 +38,6 @@ const next = plan.units[index + 1];
 const unitHref = (slug: string) => url(`/materiale/${program}/${slug}/`);
 const overviewHref = url(`/materiale/${program}/`);
 const isWritten = (slug: string) => written.includes(slug);
-// Six-step units (AI për Mësuesit) show the first six steps; step 5 stays the key step.
-const steps = UNIT_STEPS.slice(0, stepMinutes.length);
 const vars = `--p-surface: ${colors.surface}; --p-accent: ${colors.accent}; --p-pale: ${colors.pale}`;
 ---
 <BaseLayout
@@ -142,7 +140,7 @@ const vars = `--p-surface: ${colors.surface}; --p-accent: ${colors.accent}; --p-
     <aside class="rail" aria-label="Hapat e njësisë">
       <span class="rail-label">Në këtë njësi</span>
       <ol class="rail-list">
-        {steps.map((step, i) => (
+        {UNIT_STEPS.map((step, i) => (
           <li><a href={`#hapi-${i + 1}`} data-rail={i}><span class="rail-dot" aria-hidden="true"></span>{step.label}</a></li>
         ))}
       </ol>

@@ -134,8 +134,8 @@ const units = defineCollection({
       /** The big idea: the unit header (legacy) or the dek under the title (tutorial). */
       headline: z.string().optional(),
       description: z.string(),
-      /** Legacy model: minutes per method step, for "time left" in the right rail. */
-      stepMinutes: z.array(z.number()).min(6).max(7).optional(),
+      /** Legacy model: minutes per method step, seven numbers, for "time left" in the right rail. */
+      stepMinutes: z.array(z.number()).length(7).optional(),
       /**
        * "tutorial" for the tutorial model; leave out for the legacy seven steps.
        * (Not called `layout`: Astro reserves that frontmatter key in MDX for a layout file.)
