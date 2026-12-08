@@ -1,18 +1,17 @@
 ---
 /**
- * Home page method section: the seven-part unit structure as a horizontal timeline.
- * Spec: docs/design-system.md (Components: Method timeline).
- * Step names follow the unit template in docs/curriculum/.
+ * Home page method section: the sections of a tutorial unit as a horizontal timeline.
+ * Spec: docs/design-system.md (Components: Method timeline). The timeline adapts to the
+ * number of steps. Step names follow the unit spine in docs/curriculum/shablloni-i-njesise.md.
  */
 
 const steps = [
-  { title: 'Pse ka rëndësi', text: 'Një situatë reale nga puna juaj.', icon: 'briefcase' },
-  { title: 'Ideja kryesore', text: 'Koncepti, i shpjeguar në një faqe.', icon: 'bulb' },
-  { title: 'Demonstrim', text: 'Një shembull konkret, me rezultatin që prisni.', icon: 'screen' },
-  { title: 'Ushtrim', text: 'Hap pas hapi, me raste nga profesioni.', icon: 'pencil' },
-  { title: 'Kontrolloni', text: 'Çfarë propozoi AI, çfarë u verifikua, çfarë miratuat ju.', icon: 'shield', key: true },
-  { title: 'Si ta përdorni në punën tuaj', text: 'Një model gati për detyrat tuaja.', icon: 'bookmark' },
-  { title: 'Ku gabon', text: 'Kufijtë e AI dhe çfarë të shmangni.', icon: 'alert' },
+  { title: 'Situata', text: 'Një detyrë e vërtetë pune, ku AI ndihmon ose gabon.', icon: 'briefcase' },
+  { title: 'Pse ndodh', text: 'Shpjegimi i thjeshtë i asaj që ndodh, me një figurë.', icon: 'bulb' },
+  { title: 'Shembull i plotë', text: 'Një prompt dhe një përgjigje e plotë, të shpjeguara rresht pas rreshti.', icon: 'screen' },
+  { title: 'Provojeni', text: 'E njëjta gjë, me punën tuaj.', icon: 'pencil' },
+  { title: 'Kontrolloni', text: 'Gjeni çfarë nuk shkon, para se ta përdorni.', icon: 'shield', key: true },
+  { title: 'Merrni me vete', text: 'Rregulli, prompt-et dhe karta që ju duhen të nesërmen.', icon: 'bookmark' },
 ];
 
 const principles = [
@@ -29,7 +28,7 @@ const principles = [
         <h2>Çdo njësi, e njëjta strukturë.</h2>
       </div>
       <div class="intro">
-        <p>Çdo njësi ndjek të njëjtat hapa, që ta dini gjithmonë ku jeni.</p>
+        <p>Çdo njësi është një tutorial i shkurtër që mund ta lexoni vetëm. Në trajnim, e bëjmë bashkë.</p>
         <ul class="principles">
           {principles.map((item) => (
             <li class:list={['principle', { key: item.key }]}>{item.label}</li>
@@ -38,7 +37,7 @@ const principles = [
       </div>
     </header>
 
-    <ol class="steps">
+    <ol class="steps" style={`--n: ${steps.length}`}>
       {steps.map((step, index) => (
         <li class:list={['step', { key: step.key }]}>
           <span class="icon">
@@ -79,13 +78,6 @@ const principles = [
               )}
               {step.icon === 'bookmark' && (
                 <path d="M7 3h10a1 1 0 0 1 1 1v17l-6-4-6 4V4a1 1 0 0 1 1-1z" />
-              )}
-              {step.icon === 'alert' && (
-                <Fragment>
-                  <path d="M12 4L2.5 20h19z" />
-                  <path d="M12 10v4" />
-                  <path d="M12 17.2v.1" />
-                </Fragment>
               )}
             </svg>
           </span>
@@ -167,7 +159,7 @@ const principles = [
   .steps {
     position: relative;
     display: grid;
-    grid-template-columns: repeat(7, minmax(0, 1fr));
+    grid-template-columns: repeat(var(--n), minmax(0, 1fr));
     gap: 20px;
     margin: 0;
     padding: 0;
@@ -176,8 +168,8 @@ const principles = [
   .steps::before {
     content: '';
     position: absolute;
-    left: calc(100% / 14);
-    right: calc(100% / 14);
+    left: calc(100% / (2 * var(--n)));
+    right: calc(100% / (2 * var(--n)));
     top: 24px;
     height: 1.5px;
     background: var(--color-border-strong);
