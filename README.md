@@ -7,12 +7,42 @@ is in English.
 - **Live:** https://ai-lab-umt.github.io/umt-ai-hub/
 - **Curriculum lead:** Dr. Evis Plaku
 
+## First-time setup (Ubuntu)
+
+Do this once on a new machine. If you use Ubuntu through WSL on Windows, run everything in the
+Ubuntu terminal and install VS Code on Windows with the "WSL" extension.
+
+1. **Git and curl**
+   ```bash
+   sudo apt update && sudo apt install -y git curl
+   git config --global user.name "Your Name"
+   git config --global user.email "the-email-of-your-github-account"
+   ```
+2. **GitHub login** (lets you clone, push branches and open pull requests)
+   ```bash
+   sudo apt install -y gh
+   gh auth login        # GitHub.com → HTTPS → Login with a web browser
+   ```
+3. **Node, through nvm**
+   ```bash
+   curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.40.8/install.sh | bash
+   ```
+   Close the terminal and open a new one. Node itself is installed in the quick start below.
+4. **VS Code:** download the `.deb` from https://code.visualstudio.com and open it, or run
+   `sudo snap install code --classic`.
+5. **Claude Code** (needs a paid Claude plan, Pro or higher)
+   ```bash
+   curl -fsSL https://claude.ai/install.sh | bash
+   ```
+   Open a new terminal and check with `claude --version`. The first time you run `claude`
+   inside the project folder, it asks you to log in through the browser.
+
 ## Quick start
 
 ```bash
 git clone https://github.com/AI-Lab-UMT/umt-ai-hub.git
 cd umt-ai-hub
-nvm use                # Node version from .nvmrc
+nvm install                 # installs and uses the Node version from .nvmrc
 npm install
 npm run dev            # then open http://localhost:4321/umt-ai-hub/
 ```
