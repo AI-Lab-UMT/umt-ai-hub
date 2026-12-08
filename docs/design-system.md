@@ -182,13 +182,17 @@ Emblems are line drawings built from the thick U-bars of the UMT logo
       each piece with a navy label pill that glows briefly when added) and "Përgjigjja e AI"
       in a sky frame; a caption under both. Without JavaScript: the final state and all
       captions as a list. The column headings are props (`promptTitle`, `answerTitle`, for
-      example "Plani i AI"); an answer with line breaks shows one line per row.
+      example "Plani i AI"); an answer with line breaks shows one line per row. With `fitHeight`
+      the answer frame takes the height of the current answer (.35s height transition, none
+      with reduced motion) instead of the longest one; used when one answer is much longer.
     - `ContextBox`: what the AI sees, in a white box with a 2px sky border, next to what it
       does not see, faded (meta text) with a dashed outline. Items appear in turn on reveal.
     - `Conversation`: Chat-style turns shown one at a time ("Vazhdoni", then "Nga fillimi");
       a navy pill above a turn names what the person is doing. Without JavaScript: all turns.
     - `PromptLibrary`: light copyable prompt cards (two per row), every [ ... ] highlighted
-      like the RuleCard placeholder; the navy RuleCard stays the focus of the step.
+      like the RuleCard placeholder; the navy RuleCard stays the focus of the step. Three
+      cards sit in three columns above 760px, with the label on its own line under the icon
+      and the copy button.
     - `PromptBuilder`: four labelled text areas and a live preview in a navy frame, copy and
       clear buttons, stored in localStorage; without JavaScript a paper version.
     - `SourceMatch`: an AI answer (sky frame) next to a document (navy frame around a white
