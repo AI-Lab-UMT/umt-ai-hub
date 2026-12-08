@@ -29,9 +29,9 @@ order, as in Bazat e AI.*
 
 *One invented teacher who appears in every unit. No real school or person.*
 
-- **name**: Arta
-- **role** *(e.g. subject and school level)*: Mësuese biologjie në gjimnaz
-- **situation** *(one paragraph for the overview page: where they teach and what the units follow)*: Arta jep biologji në klasat 10 dhe 11 në një gjimnaz në Elbasan dhe është kujdestare e klasës 10B. Në çdo njësi ndjekim një detyrë të saj, nga plani i një ore mësimi te rubrika e projektit të fundvitit.
+- **name**: Mësuesi
+- **role** *(e.g. subject and school level)*: Mësues biologjie në gjimnaz
+- **situation** *(one paragraph for the overview page: where they teach and what the units follow)*: Mësuesi jep biologji në klasat 10 dhe 11 në një gjimnaz në Elbasan dhe është kujdestar i klasës 10B. Në çdo njësi ndjekim një detyrë të tij, nga plani i një ore mësimi te rubrika e projektit të fundvitit.
 
 ## Stages
 
@@ -69,6 +69,7 @@ final: the final task (one).*
 - Fallback: if Gemini Notebook isn't available (school accounts may need the administrator to enable it), units 06 and 07 still work with any AI chat and an uploaded chapter, without the studio outputs. Unit 05 explains this.
 - "Në punën tuaj" callouts use other subjects (literature, mathematics, history, foreign languages) and, where it helps, lower school levels.
 - Invented data only. No real schools, students or colleagues. Biology topics should fit the high school program; check them against the official program.
+- The running example is 'Mësuesi', with no personal name. In Albanian text, refer to him as 'mësuesi' and use masculine forms.
 - Source material to reuse and rewrite in the Hub style: https://evisp.github.io/ai-training-teachers/ (missions, prompt library, Gemini Notebook guide, ethics page).
 
 ## Unit notes
@@ -79,7 +80,7 @@ the site as they are.*
 ### 01 Plani i një ore mësimi
 - **Big idea** *(one sentence)*: AI drafts a lesson plan in minutes; the objective and the official program decide whether it fits.
 - **Misconception it corrects**: "AI knows the Albanian curriculum and the hours for each topic."
-- **Running-example moment** *(what the teacher does, and what goes wrong or right)*: Arta asks for a 45-minute plan on the cell for class 10. It looks good, but it includes content from a later grade and gives an activity far more time than the program allows. She compares it with the program.
+- **Running-example moment** *(what the teacher does, and what goes wrong or right)*: the teacher asks for a 45-minute plan on the cell for class 10. It looks good, but it includes content from a later grade and gives an activity far more time than the program allows. He compares it with the program.
 - **Ideas for visuals**: the plan as a table next to the program, with the rows that don't match highlighted (similar to SourceMatch).
 - **Makes**: a lesson plan for your class.
 - **Reuse**: the prompts "Plan mësimi për një orë" and "Hyrje që zgjon kuriozitetin".
@@ -87,7 +88,7 @@ the site as they are.*
 ### 02 Nga njësia te viti
 - **Big idea**: AI builds the structure of a unit or longer-term plan quickly; the hours and order come from the official program.
 - **Misconception it corrects**: "A long, detailed plan from AI is a finished plan."
-- **Running-example moment**: Arta drafts a unit plan (several lessons and a final task). AI's hours add up to more than the program gives. She fixes it with the program table.
+- **Running-example moment**: the teacher drafts a unit plan (several lessons and a final task). AI's hours add up to more than the program gives. He fixes it with the program table.
 - **Ideas for visuals**: hours per topic, AI's plan against the program, as bars.
 - **Makes**: a unit plan.
 - **Reuse**: the prompts "Plan për një njësi mësimore" and "Projekt me temë lokale".
@@ -95,7 +96,7 @@ the site as they are.*
 ### 03 Dokumentet e shkollës
 - **Big idea**: for reports and results analyses, you bring the numbers and facts; AI brings the structure and clear wording.
 - **Misconception it corrects**: "AI can write the report, and I just sign it."
-- **Running-example moment**: Arta writes the end-of-period results analysis for class 10B from anonymous grade counts (no names). AI writes a clear analysis but adds a comparison and a cause that aren't in her data.
+- **Running-example moment**: the teacher writes the end-of-period results analysis for class 10B from anonymous grade counts (no names). AI writes a clear analysis but adds a comparison and a cause that aren't in his data.
 - **Scope**: reports and results analyses. Mention meeting minutes only briefly, if at all (curriculum lead's decision).
 - **Ideas for visuals**: reuse the AnswerLayers or ErrorHunt pattern (facts from you versus claims AI added).
 - **Makes**: a reusable prompt model for reports.
@@ -104,7 +105,7 @@ the site as they are.*
 ### 04 Komunikimi me prindërit dhe nxënësit
 - **Big idea**: AI helps find a clear, calm tone for difficult messages; the facts and the decision about what to say stay with the teacher.
 - **Misconception it corrects**: "A polite message from AI is ready to send."
-- **Running-example moment**: as form teacher, Arta writes to parents about repeated absences. The draft is warm, but it promises something the school hasn't decided. She corrects it.
+- **Running-example moment**: as form teacher of 10B, the teacher writes to parents about repeated absences. The draft is warm, but it promises something the school hasn't decided. He corrects it.
 - **Ideas for visuals**: three tones of the same message, or a PromptLayers-style build-up.
 - **Makes**: three message models (a notice, a difficult message, an invitation to a meeting).
 - **Data**: placeholders such as [Nxënësi] and [Data]; no student details in the prompt.
@@ -113,7 +114,7 @@ the site as they are.*
 ### 05 Një notebook për çdo kapitull
 - **Big idea**: a notebook answers only from the sources you give it and shows where each answer comes from. One notebook per chapter.
 - **Misconception it corrects**: "It's just another chatbot", and "a citation means it's right".
-- **Running-example moment**: Arta creates a notebook from the textbook chapter on the cell and her notes. One answer joins two passages in a way the textbook doesn't, and the citation shows it (builds on Bazat e AI unit 04).
+- **Running-example moment**: the teacher creates a notebook from the textbook chapter on the cell and his notes. One answer joins two passages in a way the textbook doesn't, and the citation shows it (builds on Bazat e AI unit 04).
 - **Covers**: account, school accounts and administrator settings, adding sources, Albanian as the response language, sharing view-only, the fallback when the tool isn't available.
 - **Ideas for visuals**: a diagram of sources → chat with citations → studio outputs.
 - **Makes**: a notebook for one chapter.
@@ -122,7 +123,7 @@ the site as they are.*
 ### 06 Kuize dhe kartela nga teksti juaj
 - **Big idea**: AI generates quizzes and flashcards in seconds; you solve them yourself before students see them.
 - **Misconception it corrects**: "A quiz made from my own textbook has correct answers."
-- **Running-example moment**: Arta generates a ten-question quiz. Solving it, she finds one question with two correct answers and one term that differs from the textbook.
+- **Running-example moment**: the teacher generates a ten-question quiz. Solving it, he finds one question with two correct answers and one term that differs from the textbook.
 - **Ideas for visuals**: an interactive "solve it first" quiz where the participant spots the flawed questions (ErrorHunt pattern).
 - **Makes**: a checked quiz and a set of flashcards.
 - **Reuse**: the Notebook guide's cautions about quizzes.
@@ -130,7 +131,7 @@ the site as they are.*
 ### 07 Prezantime, video dhe harta mendore
 - **Big idea**: visual outputs save the most time and hide the most errors. Check labels, arrows and the Albanian.
 - **Misconception it corrects**: "If it looks professional, it's correct."
-- **Running-example moment**: Arta makes a slide deck and a mind map on the cell. A diagram labels one organelle wrongly and an arrow points the wrong way. A video takes several minutes and has daily limits, so she starts a day ahead.
+- **Running-example moment**: the teacher makes a slide deck and a mind map on the cell. A diagram labels one organelle wrongly and an arrow points the wrong way. A video takes several minutes and has daily limits, so he starts a day ahead.
 - **Ideas for visuals**: a diagram with hotspots, where the participant finds the errors.
 - **Makes**: a checked presentation.
 - **Reuse**: the Notebook guide's cautions about visuals and video limits.
@@ -138,7 +139,7 @@ the site as they are.*
 ### 08 Një mësim, tri nivele
 - **Big idea**: one lesson, three versions of the material (basic, standard, challenge), without rewriting the lesson.
 - **Misconception it corrects**: "Differentiation means making it shorter."
-- **Running-example moment**: Arta creates a worksheet at three levels. The basic level simplifies the science until it becomes wrong. She fixes it and adapts one version for students who need support, without names or diagnoses.
+- **Running-example moment**: the teacher creates a worksheet at three levels. The basic level simplifies the science until it becomes wrong. He fixes it and adapts one version for students who need support, without names or diagnoses.
 - **Ideas for visuals**: the same question at three levels side by side, with the oversimplified one marked.
 - **Makes**: a worksheet at three levels with an answer key.
 - **Reuse**: the lower secondary mission "Shkencë dhe fakte", adapted to high school, and the "Diferencimi dhe përshtatja" prompts.
@@ -146,7 +147,7 @@ the site as they are.*
 ### 09 Kontrolli i materialit për klasën (key unit)
 - **Big idea**: before any AI material enters the classroom, four checks: facts against the textbook, the Albanian, stereotypes and bias, age-appropriateness.
 - **Misconception it corrects**: "I checked the facts, so it's ready."
-- **Running-example moment**: the facts in Arta's worksheet are right, but the example only shows men as scientists and doctors, and some Albanian sentences sound translated.
+- **Running-example moment**: the facts in the teacher's worksheet are right, but the example only shows men as scientists and doctors, and some Albanian sentences sound translated.
 - **Builds on**: the Bazat e AI unit 05 routine and extends it to school. Don't repeat it.
 - **Ideas for visuals**: an adapted routine diagram, and an error hunt on a worksheet.
 - **Makes**: a checklist for classroom materials (printable card).
@@ -155,14 +156,14 @@ the site as they are.*
 ### 10 Të dhënat e nxënësve
 - **Big idea**: student data never goes into an AI tool: names, grades with names, individual plans, photos, health. Students are minors, so more care is needed.
 - **Misconception it corrects**: "It's only for my own preparation, so it's fine."
-- **Running-example moment**: Arta wants AI to draft individual comments for 30 students, with names and grades. She replaces the names with codes and keeps the key on her own computer.
+- **Running-example moment**: the teacher wants AI to draft individual comments for 30 students, with names and grades. He replaces the names with codes and keeps the key on his own computer.
 - **Builds on**: Bazat e AI unit 06. Also covers school accounts versus personal ones, and age rules for students' own accounts (check the current terms of the tools when writing).
 - **Makes**: data rules for your class (printable card).
 
 ### 11 Rubrika dhe komente
 - **Big idea**: you grade first, then compare with AI's grading, then decide. AI drafts comments; the grade is yours.
 - **Misconception it corrects**: "AI grades more objectively."
-- **Running-example moment**: Arta writes a rubric for a lab report. She and AI grade two sample reports. AI is more lenient on one criterion, and she decides which comments to keep.
+- **Running-example moment**: the teacher writes a rubric for a lab report. He and AI grade two sample reports. AI is more lenient on one criterion, and he decides which comments to keep.
 - **Ideas for visuals**: the two gradings side by side, with the differences marked.
 - **Makes**: a rubric and feedback models.
 - **Reuse**: the upper secondary mission (sample texts, rubric, grading comparison) and the "Vlerësimi dhe komentet" prompts.
@@ -170,7 +171,7 @@ the site as they are.*
 ### 12 Detyrat dhe nxënësit në kohën e AI
 - **Big idea**: redesign assignments so AI use is visible and limited where it should be, and teach students to check AI too.
 - **Misconception it corrects**: "Banning AI solves it", and "a detector will tell me".
-- **Running-example moment**: Arta asks AI to do her homework assignment as a student would. It's done in a minute. She chooses a level on the 0–4 scale of AI use, rewrites the task to need something local, personal or done in class, and writes the class rules for AI.
+- **Running-example moment**: the teacher asks AI to do his homework assignment as a student would. It's done in a minute. He chooses a level on the 0–4 scale of AI use, rewrites the task to need something local, personal or done in class, and writes the class rules for AI.
 - **Ideas for visuals**: the 0–4 scale as a diagram.
 - **Makes**: the class rules for AI and a redesigned assignment.
 - **Reuse**: step 3 of the upper secondary mission.
@@ -178,5 +179,5 @@ the site as they are.*
 ### ★ Detyra përfundimtare (90 minutes)
 - **What the participant does, start to finish**: builds one complete teaching unit for their own class: a unit plan (01, 02), a notebook with a quiz or presentation (05 to 07), material at three levels (08), checked with the checklist and the data rules (09, 10), a rubric and the class rule for AI (11, 12).
 - **What they hand in or keep**: all parts as their own files, and a two-minute presentation to a colleague.
-- **Running-example moment**: Arta's own finished unit as the model.
+- **Running-example moment**: the teacher's own finished unit as the model.
 - **Ideas for visuals**: a checklist board of the parts, ticked as they're done.
