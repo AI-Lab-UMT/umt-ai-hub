@@ -146,7 +146,18 @@ Emblems are line drawings built from the thick U-bars of the UMT logo
     blocks that grow on tab change); horizontal steps; bordered inclusion grid; two drawn
     certificates on a warm panel; compact navy closing band.
 12. **Learning materials:** materials header (logo, "Materialet" pill, links); overview with a
-    progress card, unit map by stage, visual-language legend; unit page with a stage-grouped
+    progress card, unit map, visual-language legend. The unit map is a syllabus: one band per
+    stage, separated by hairlines. On the left (260px) the numbered stage circle, the stage name
+    and "<n> njësi · ≈ <h> orë <m> min"; the circles are joined by a vertical line that fills
+    on reveal. On the right one row per unit, hairlines between rows and no boxes: mono number,
+    bold title (the key unit adds a small "Hapi më i rëndësishëm" tag), muted idea, "≈ N min".
+    A written unit is a whole-row link with an arrow (pale hover, sky focus ring); an
+    unwritten one is the same row, not a link, with title and idea in `--color-meta`. The final
+    task is a navy band at its natural height: after the last stage, or in place of the rows
+    when its stage has no other unit. Progress (JavaScript only): a finished unit shows a green
+    check in place of its number; the next one has a "Vazhdoni këtu" tag and a 3px sky bar on
+    its left. Below 760px the stage header sits above its rows and the line runs along the
+    circles; unit page with a stage-grouped
     sidebar, unit header with the big idea in a white card, seven step sections, and a right
     rail that lights the step being read. The key unit (`key: true` in `materials.ts`) carries
     the "Hapi më i rëndësishëm" pill (white, sky border) next to its eyebrow. Unit components live in `src/components/unit/`.

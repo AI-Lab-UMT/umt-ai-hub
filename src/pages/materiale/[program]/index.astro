@@ -1,7 +1,8 @@
 ---
 /**
  * Materials overview for one program: /materiale/<program>/.
- * Header with progress, what you make, the running example, the unit map by stage,
+ * Header with progress, what you make, the running example, the unit map (one band per stage,
+ * unit rows, the final task as a navy band),
  * how to read the visuals, and resources. Progress is per browser (src/scripts/progress.ts).
  * Design: canvas board "Materialet · Bazat e AI (përmbledhja)".
  */
@@ -9,6 +10,7 @@ import { getCollection, getEntry } from 'astro:content';
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import Emblem from '../../../components/Emblem.astro';
 import Icon from '../../../components/Icon.astro';
+import FinalBand from '../../../components/materials/FinalBand.astro';
 import { url } from '../../../lib/url';
 import { getStages } from '../../../lib/stages';
 import { MATERIALS } from '../../../data/materials';
@@ -35,6 +37,20 @@ const total = plan.units.length;
 const first = plan.units.find((u) => written.has(u.slug));
 const firstPlanned = plan.units[0];
 const RES_TINTS = { ai: '#EEF7FC', done: '#E6F3EF', source: '#EEF0F6' } as const;
+
+// Unit map: one band per stage. The final task is a navy band of its own: in place of its
+// stage's rows when that stage has no other units, otherwise after the last stage.
+const finalUnit = plan.units.find((u) => u.final);
+const bands = stages.map((stage) => {
+  const rows = plan.units.filter((u) => u.stage === stage.id && !u.final);
+  return { stage, rows, final: finalUnit && finalUnit.stage === stage.id && rows.length === 0 ? finalUnit : undefined };
+});
+const finalAfter = finalUnit && !bands.some((b) => b.final) ? finalUnit : undefined;
+const duration = (min: number) => {
+  const h = Math.floor(min / 60);
+  const m = min % 60;
+  return h === 0 ? `≈ ${m} min` : m === 0 ? `≈ ${h} orë` : `≈ ${h} orë ${m} min`;
+};
 const unitCount = plan.units.filter((u) => !u.final).length;
 const TONES = { ai: '#9FD4F2', check: '#D3B160', data: '#E8B8A6', decision: '#0B113C' } as const;
 ---
@@ -126,40 +142,59 @@ const TONES = { ai: '#9FD4F2', check: '#D3B160', data: '#E8B8A6', decision: '#0B
           </div>
           <p>Njësitë ndiqen me radhë. Secila ka të njëjtat shtatë hapa, nga situata reale te kufijtë e AI.</p>
         </header>
-        <div class="stages">
-          <span class="line" aria-hidden="true"></span>
-          <span class="line fill" aria-hidden="true"></span>
-          {stages.map((stage, si) => (
-            <div class="stage rv" style={`transition-delay: ${si * 0.12}s`}>
-              <div class="stage-head">
+        <div class="bands">
+          {bands.map(({ stage, rows, final }, si) => (
+            <div class:list={['band', 'rv', { 'has-final': final }]} style={`transition-delay: ${si * 0.12}s`}>
+              {si < bands.length - 1 && (
+                <span class="band-line" aria-hidden="true"><span style={`transition-delay: ${0.3 + si * 0.45}s`}></span></span>
+              )}
+              <div class="stage-col">
                 <span class:list={['stage-dot', { key: stage.key }]}>{si + 1}</span>
-                <span class="stage-name">{stage.name}</span>
+                <span class="stage-text">
+                  <span class="stage-name">{stage.name}</span>
+                  {rows.length > 0 && (
+                    <span class="stage-sum">{rows.length} njësi · {duration(rows.reduce((t, u) => t + u.minutes, 0))}</span>
+                  )}
+                </span>
               </div>
-              {plan.units.filter((u) => u.stage === stage.id).map((u) => {
-                const available = written.has(u.slug);
-                const Tag = available ? 'a' : 'div';
-                return (
-                  <Tag
-                    class:list={['unit', { final: u.final, soon: !available }]}
-                    href={available ? unitHref(u.slug) : undefined}
-                    data-unit={u.slug}
-                    aria-disabled={available ? undefined : 'true'}
-                  >
-                    <span class="unit-top">
-                      <span class="unit-num">{u.number}</span>
-                      <span class="badge done-badge"><Icon name="check" size={13} strokeWidth={3} />E përfunduar</span>
-                      <span class="badge here-badge">Vazhdoni këtu</span>
-                      {u.key && <span class="badge key-badge">Hapi më i rëndësishëm</span>}
-                      {!available && <span class="badge soon-badge">Së shpejti</span>}
-                    </span>
-                    <span class="unit-title">{u.title}</span>
-                    <span class="unit-idea">{u.idea}</span>
-                    <span class="unit-time"><Icon name="clock" size={15} strokeWidth={2} />≈ {u.minutes} min</span>
-                  </Tag>
-                );
-              })}
+              {final ? (
+                <FinalBand program={program} unit={final} available={written.has(final.slug)} />
+              ) : (
+                <ul class="rows">
+                  {rows.map((u) => {
+                    const available = written.has(u.slug);
+                    const Tag = available ? 'a' : 'div';
+                    return (
+                      <li>
+                        <Tag class:list={['unit', { soon: !available }]} href={available ? unitHref(u.slug) : undefined} data-unit={u.slug}>
+                          <span class="unit-mark">
+                            <span class="unit-num">{u.number}</span>
+                            <span class="unit-check" aria-hidden="true"><Icon name="check" size={15} strokeWidth={3} /></span>
+                          </span>
+                          <span class="unit-main">
+                            <span class="unit-line">
+                              <span class="unit-title">{u.title}</span>
+                              {u.key && <span class="tag key-tag">Hapi më i rëndësishëm</span>}
+                              <span class="tag here-tag">Vazhdoni këtu</span>
+                              <span class="done-sr">E përfunduar</span>
+                            </span>
+                            <span class="unit-idea">{u.idea}</span>
+                          </span>
+                          <span class="unit-time">≈ {u.minutes} min</span>
+                          {available && <span class="unit-go" aria-hidden="true"><Icon name="arrow" size={18} strokeWidth={2} /></span>}
+                        </Tag>
+                      </li>
+                    );
+                  })}
+                </ul>
+              )}
             </div>
           ))}
+          {finalAfter && (
+            <div class="band band-final rv" style={`transition-delay: ${bands.length * 0.12}s`}>
+              <FinalBand program={program} unit={finalAfter} available={written.has(finalAfter.slug)} />
+            </div>
+          )}
         </div>
       </div>
     </section>
@@ -334,50 +369,66 @@ const TONES = { ai: '#9FD4F2', check: '#D3B160', data: '#E8B8A6', decision: '#0B
   .map-head > div { display: flex; flex-direction: column; gap: 12px; }
   .map-head h2 { font-size: clamp(30px, 3.4vw, 42px); line-height: 1.08; letter-spacing: -0.03em; }
   .map-head p { margin: 0; max-width: 420px; font-size: 16.5px; line-height: 1.6; color: var(--color-text); }
-  .stages { position: relative; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
-  .line { position: absolute; left: 22px; right: 22px; top: 21px; height: 2px; background: #E3EDF5; }
-  .line.fill { background: var(--color-sky); transform-origin: left center; transition: transform 1.6s var(--ease-out) .2s; }
-  :global(.js) .map:not(:global(.in)) .line.fill { transform: scaleX(0); }
-  .stage { display: flex; flex-direction: column; gap: 16px; }
-  .stage-head { display: flex; align-items: center; gap: 12px; }
-  .stage-dot { position: relative; z-index: 1; width: 44px; height: 44px; border-radius: var(--radius-pill); display: flex; align-items: center; justify-content: center; background: var(--color-white); border: 1.5px solid #CFE3F1; font-family: var(--font-heading); font-weight: 800; font-size: 14px; }
+  /* One band per stage: the stage on the left, its units as rows on the right. The stage
+     circles are joined by a vertical line that fills on reveal, one segment per band. */
+  .bands { display: flex; flex-direction: column; }
+  .band { position: relative; display: grid; grid-template-columns: 260px minmax(0, 1fr); gap: 32px; padding: 28px 0; border-top: 1px solid var(--color-border); }
+  .band:first-child { border-top: 0; }
+  .band-final { display: block; padding-top: 32px; border-top: 0; }
+  .band-line { position: absolute; left: 21px; top: 50px; bottom: -50px; width: 2px; background: #E3EDF5; }
+  .band-line span { position: absolute; inset: 0; background: var(--color-sky); transform-origin: center top; transition: transform .7s var(--ease-out); }
+  :global(.js) .map:not(:global(.in)) .band-line span { transform: scaleY(0); }
+  .stage-col { position: relative; z-index: 1; display: flex; align-items: flex-start; gap: 14px; }
+  .stage-dot { flex-shrink: 0; width: 44px; height: 44px; border-radius: var(--radius-pill); display: flex; align-items: center; justify-content: center; background: var(--color-white); border: 1.5px solid #CFE3F1; font-family: var(--font-heading); font-weight: 800; font-size: 14px; }
   .stage-dot.key { background: var(--color-sky-soft); border-color: var(--color-sky); box-shadow: 0 0 0 6px rgba(0, 172, 253, .10); }
-  .stage-name { position: relative; z-index: 1; padding-right: 10px; background: var(--color-white); font-family: var(--font-heading); font-weight: 800; font-size: 19px; }
+  .stage-text { display: flex; flex-direction: column; gap: 4px; padding-top: 9px; }
+  .stage-name { font-family: var(--font-heading); font-weight: 800; font-size: 19px; line-height: 1.3; }
+  .stage-sum { font-size: 13.5px; color: var(--color-meta); }
+  .band.has-final { align-items: start; }
 
+  /* Unit rows: hairlines, no boxes. A written unit is a whole-row link; an unwritten one is
+     the same row, faded (color-meta still passes AA on white). */
+  .rows { list-style: none; margin: 0; padding: 0; }
+  .rows li + li { border-top: 1px solid var(--color-border); }
   .unit {
     position: relative;
-    min-height: 184px;
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-    padding: 20px;
-    border-radius: 18px;
-    background: var(--color-white);
-    border: 1.5px solid var(--color-border);
+    display: grid;
+    grid-template-columns: 40px minmax(0, 1fr) auto 20px;
+    align-items: center;
+    gap: 16px;
+    min-height: 64px;
+    padding: 14px 12px;
+    border-radius: 12px;
     color: var(--color-navy);
     text-decoration: none;
-    transition: transform .3s var(--ease-out), box-shadow .3s var(--ease-out), border-color .3s;
+    transition: background-color .25s var(--ease-out);
   }
-  a.unit:hover { color: var(--color-navy); transform: translateY(-4px); box-shadow: 0 18px 36px rgba(11, 17, 60, .10); border-color: #9FD4F2; }
-  .unit.final { flex: 1; min-height: 388px; background: var(--color-navy); border-color: var(--color-navy); color: var(--color-white); }
-  .unit.soon:not(.final) { background: #FAFBFD; border-style: dashed; }
-  .unit.is-done { background: #F7FBFE; }
-  .unit.is-here { border-color: var(--color-sky); box-shadow: 0 0 0 6px rgba(0, 172, 253, .10), 0 18px 36px rgba(11, 17, 60, .10); }
-  .unit-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; min-height: 24px; }
+  a.unit:hover { background: var(--color-surface-pale); color: var(--color-navy); }
+  a.unit:focus-visible { outline: 3px solid var(--color-sky); outline-offset: 2px; }
+  .unit-mark { display: flex; align-items: center; }
   .unit-num { font-family: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace; font-size: 13px; color: var(--color-meta); }
-  .final .unit-num { color: var(--color-brass); }
-  .badge { display: none; align-items: center; gap: 5px; padding: 4px 9px; border-radius: var(--radius-pill); font-family: var(--font-heading); font-weight: 700; font-size: 11.5px; }
-  .done-badge { color: #2F7A6C; background: #E6F3EF; }
-  .here-badge { color: #0B4F7A; background: var(--color-sky-soft); }
-  .key-badge { display: inline-flex; color: #0B4F7A; background: #EEF7FC; }
-  .soon-badge { display: inline-flex; color: var(--color-meta); background: #EEF1F6; }
-  .final .soon-badge { color: var(--color-on-navy); background: rgba(255, 255, 255, .1); }
-  .is-done .done-badge, .is-here .here-badge { display: inline-flex; }
-  .is-done .key-badge, .is-here .key-badge { display: none; }
-  .unit-title { font-family: var(--font-heading); font-weight: 800; font-size: 19px; line-height: 1.2; letter-spacing: -0.01em; }
-  .unit-idea { font-size: 14.5px; line-height: 1.5; color: var(--color-text-secondary); }
-  .final .unit-idea, .final .unit-time { color: var(--color-on-navy); }
-  .unit-time { margin-top: auto; padding-top: 10px; display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--color-meta); }
+  .unit-check { display: none; width: 24px; height: 24px; border-radius: var(--radius-pill); align-items: center; justify-content: center; color: #2F7A6C; background: #E6F3EF; }
+  .unit-main { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+  .unit-line { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; }
+  .unit-title { font-family: var(--font-heading); font-weight: 800; font-size: 17px; line-height: 1.3; letter-spacing: -0.01em; }
+  .unit-idea { font-size: 14px; line-height: 1.5; color: var(--color-text-secondary); }
+  .unit-time { font-size: 13px; color: var(--color-meta); white-space: nowrap; }
+  .unit-go { display: flex; color: var(--color-sky-text); transition: transform .25s var(--ease-out); }
+  a.unit:hover .unit-go { transform: translateX(3px); }
+  .unit.soon .unit-title, .unit.soon .unit-idea { color: var(--color-meta); }
+  .unit.soon .unit-title { font-weight: 700; }
+  .tag { display: inline-flex; padding: 2px 8px; border-radius: var(--radius-pill); font-family: var(--font-heading); font-weight: 700; font-size: 11.5px; white-space: nowrap; }
+  .key-tag { color: #0B4F7A; background: #EEF7FC; }
+  .here-tag { display: none; color: #0B4F7A; background: var(--color-sky-soft); }
+  .done-sr { display: none; }
+
+  /* Progress (set by the script below; JavaScript only). */
+  .unit.is-done .unit-num { display: none; }
+  .unit.is-done .unit-check { display: flex; }
+  .unit.is-done .done-sr { display: inline; position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .unit.is-here .here-tag { display: inline-flex; }
+  .unit.is-done .key-tag, .unit.is-here .key-tag { display: none; }
+  .unit.is-here::before { content: ''; position: absolute; left: 0; top: 12px; bottom: 12px; width: 3px; border-radius: 2px; background: var(--color-sky); }
 
   /* Visual language */
   .legend { background: var(--color-surface-pale); }
@@ -412,11 +463,20 @@ const TONES = { ai: '#9FD4F2', check: '#D3B160', data: '#E8B8A6', decision: '#0B
   .res-link:hover .res-go { transform: translateX(4px); }
 
   @media (max-width: 1100px) {
-    .stages { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 36px; }
-    .line { display: none; }
-    .unit.final { min-height: 184px; }
     .legend-grid { grid-template-columns: minmax(0, 1fr); gap: 28px; }
     .legend ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 760px) {
+    .band { grid-template-columns: minmax(0, 1fr); gap: 10px; padding: 22px 0; }
+    .rows { margin-left: 46px; }
+    .unit { grid-template-columns: 30px minmax(0, 1fr) auto; align-items: start; gap: 4px 10px; padding: 12px 6px; min-height: 56px; }
+    .unit-mark { grid-row: 1 / span 2; padding-top: 3px; }
+    .unit-main { grid-column: 2; grid-row: 1 / span 2; }
+    .unit-time { grid-column: 3; grid-row: 1; padding-top: 3px; }
+    .unit-go { grid-column: 3; grid-row: 2; justify-self: end; }
+    .unit-title { font-size: 16px; }
+    .band-line { top: 44px; bottom: -44px; }
+    .band.has-final > :global(.final) { margin-left: 46px; }
   }
   @media (max-width: 900px) {
     .intro-grid { grid-template-columns: minmax(0, 1fr); padding-top: 48px; }
@@ -425,11 +485,12 @@ const TONES = { ai: '#9FD4F2', check: '#D3B160', data: '#E8B8A6', decision: '#0B
   }
   @media (max-width: 640px) {
     .wrap { padding-inline: 20px; }
-    .stages, .res-grid, .makes ul { grid-template-columns: minmax(0, 1fr); }
+    .res-grid, .makes ul { grid-template-columns: minmax(0, 1fr); }
     .res-grid { grid-auto-flow: row; }
     .legend ul { grid-template-columns: minmax(0, 1fr); }
   }
   @media (prefers-reduced-motion: reduce) {
-    .seg span, .unit, .line.fill, .res-link, .res-go { transition: none; }
+    .seg span, .unit, .unit-go, .band-line span, .res-link, .res-go { transition: none; }
+    :global(.js) .map:not(:global(.in)) .band-line span { transform: none; }
   }
 </style>
