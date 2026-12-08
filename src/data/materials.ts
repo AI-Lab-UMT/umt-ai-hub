@@ -8,7 +8,7 @@
 import type { IconName } from '../lib/icons';
 
 export interface PlannedUnit {
-  /** "01" to "06"; "★" for the final task. */
+  /** Two digits ("01", "02", …); "★" for the final task. */
   number: string;
   /** URL slug, same as the MDX file name. */
   slug: string;
@@ -86,6 +86,44 @@ export const MATERIALS: Record<string, ProgramMaterials> = {
       { icon: 'book', tone: 'ai', title: 'Fjalorth', text: 'Termat e AI të shpjeguar thjesht, me një shembull për secilin.' },
       { icon: 'calendar', tone: 'done', title: 'Pas trajnimit', text: 'Tri detyra të vogla në dy javë, që AI të bëhet pjesë e punës.' },
       { icon: 'doc', tone: 'source', title: 'Rregullorja shembull', text: 'Dokument i shpikur për ushtrimet me dokumente.', href: '/materiale/bazat-e-ai/rregullorja-shembull/' },
+    ],
+  },
+  'ai-per-mesuesit': {
+    program: 'ai-per-mesuesit',
+    lead: 'Dymbëdhjetë njësi dhe një detyrë përfundimtare, në dy ditë. Çdo njësi niset nga një detyrë e zakonshme e mësuesit dhe përfundon me material të gatshëm për klasën tuaj.',
+    needs: 'Laptop, një mjet AI dhe një kapitull nga teksti juaj',
+    unitNeeds: 'Laptop, një mjet AI dhe teksti juaj',
+    makesHeading: 'Në fund të programit keni katër gjëra për klasën tuaj.',
+    mapHeading: 'Planifikimi i pari, vlerësimi në fund.',
+    makes: [
+      { title: 'Prompt-e për planifikim', text: 'Plane mësimi, dokumente dhe mesazhe për prindërit', icon: 'pen', tone: 'ai' },
+      { title: 'Një notebook për kapitullin tuaj', text: 'Me kuiz, prezantim dhe materiale për tri nivele', icon: 'book', tone: 'check' },
+      { title: 'Rubrika dhe rregullat për AI', text: 'Kritere të qarta vlerësimi dhe rregulla për AI në klasën tuaj', icon: 'shield', tone: 'data' },
+      { title: 'Një njësi mësimore e gatshme', text: 'Nga plani te rubrika, e kontrolluar nga ju', icon: 'school', tone: 'decision' },
+    ],
+    example: {
+      name: 'Mësuesi',
+      role: 'Mësues biologjie në gjimnaz',
+      text: 'Mësuesi jep biologji në klasat 10 dhe 11 në një gjimnaz në Elbasan dhe është kujdestar i klasës 10B. Në çdo njësi ndjekim një detyrë të tij, nga plani i një ore mësimi te rubrika e projektit të fundvitit.',
+    },
+    units: [
+      { number: '01', slug: 'plani-i-ores-mesimore', title: 'Plani i një ore mësimi', idea: 'Nga objektivi te plani 45-minutësh, i krahasuar me programin.', stage: 'planifikoni', minutes: 50 },
+      { number: '02', slug: 'nga-njesia-te-viti', title: 'Nga njësia te viti', idea: 'AI harton strukturën, programi vendos orët.', stage: 'planifikoni', minutes: 50 },
+      { number: '03', slug: 'dokumentet-e-shkolles', title: 'Dokumentet e shkollës', idea: 'Raporte dhe analiza më shpejt, me faktet tuaja.', stage: 'planifikoni', minutes: 50 },
+      { number: '04', slug: 'komunikimi-me-prinderit', title: 'Komunikimi me prindërit dhe nxënësit', idea: 'Mesazhe të qarta dhe të qeta, pa të dhëna të nxënësve.', stage: 'planifikoni', minutes: 50 },
+      { number: '05', slug: 'notebook-per-kapitullin', title: 'Një notebook për çdo kapitull', idea: 'AI që përgjigjet vetëm nga teksti juaj, me burim.', stage: 'krijoni', minutes: 50 },
+      { number: '06', slug: 'kuize-dhe-kartela', title: 'Kuize dhe kartela nga teksti juaj', idea: 'I krijon AI, i zgjidhni ju para nxënësve.', stage: 'krijoni', minutes: 50 },
+      { number: '07', slug: 'prezantime-video-harta', title: 'Prezantime, video dhe harta mendore', idea: 'Materiale pamore të shpejta, që kontrollohen me sy të hapur.', stage: 'krijoni', minutes: 50 },
+      { number: '08', slug: 'nje-mesim-tri-nivele', title: 'Një mësim, tri nivele', idea: 'Material për çdo nxënës, pa e rishkruar mësimin.', stage: 'krijoni', minutes: 50 },
+      { number: '09', slug: 'kontrolli-i-materialit', title: 'Kontrolli i materialit për klasën', idea: 'Fakte, gjuhë, paragjykime dhe moshë, para se të hyjë në klasë.', stage: 'kontrolloni', minutes: 50, key: true },
+      { number: '10', slug: 'te-dhenat-e-nxenesve', title: 'Të dhënat e nxënësve', idea: 'Çfarë nuk hyn kurrë në një mjet AI, dhe pse.', stage: 'kontrolloni', minutes: 50 },
+      { number: '11', slug: 'rubrika-dhe-komente', title: 'Rubrika dhe komente', idea: 'Vlerësoni ju të parët, pastaj krahasoni me AI.', stage: 'vleresoni', minutes: 50 },
+      { number: '12', slug: 'detyrat-ne-kohen-e-ai', title: 'Detyrat dhe nxënësit në kohën e AI', idea: 'Detyra që AI nuk i bën dot vetë, dhe nxënës që dinë ta kontrollojnë.', stage: 'vleresoni', minutes: 50 },
+      { number: '★', slug: 'detyra-perfundimtare', title: 'Detyra përfundimtare', idea: 'Një njësi mësimore e plotë për klasën tuaj, e kontrolluar nga ju.', stage: 'vleresoni', minutes: 90, final: true },
+    ],
+    resources: [
+      { icon: 'book', tone: 'ai', title: 'Fjalorth', text: 'Termat e AI të shpjeguar thjesht, me një shembull për secilin.' },
+      { icon: 'calendar', tone: 'done', title: 'Pas trajnimit', text: 'Tri detyra të vogla në dy javë, që AI të bëhet pjesë e punës në klasë.' },
     ],
   },
 };
