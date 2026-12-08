@@ -35,16 +35,7 @@ order, as in Bazat e AI.*
 
 ## Stages
 
-*Keep these unless you decide otherwise. "Kontrolloni" is the key stage ("Hapi më i rëndësishëm").*
-
-1. Kuptoni
-2. Përdorni
-3. Kontrolloni (key)
-4. Zbatoni
-
-*Note: the program page (`src/content/programs/ai-per-mesuesit.md`) has its own four stages
-(Planifikoni, Diferenconi, Kontrolloni, Vlerësoni). Once the materials exist, the units of the
-first stage above appear as chips under the program page's first stage, and so on in order.*
+Stages come from the program page: planifikoni, diferenconi, kontrolloni (key), vleresoni. Use these ids in the units table.
 
 ## Units
 

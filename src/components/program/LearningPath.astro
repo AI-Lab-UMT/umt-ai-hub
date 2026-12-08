@@ -5,13 +5,14 @@
  * Motion: steps appear in turn while the line fills from left to right.
  *
  * Programs with materials (src/data/materials.ts) also list each stage's units as chips
- * under the stage, matched by order (first stage = first stage in the plan, and so on).
+ * under the stage, matched by stage id (the ASCII slug of the verb, see src/lib/stages.ts).
  * A unit with a page links to it; an unwritten one is muted and shows "Së shpejti".
  * An action row under the stages opens the materials and the first written unit.
  */
 import { getCollection, type CollectionEntry } from 'astro:content';
 import Icon from '../Icon.astro';
 import { url } from '../../lib/url';
+import { stageId } from '../../lib/stages';
 import { MATERIALS, type PlannedUnit } from '../../data/materials';
 
 interface Props {
@@ -25,10 +26,7 @@ const plan = MATERIALS[program.id];
 const written = new Set(
   plan ? (await getCollection('units')).filter((u) => u.data.program === program.id).map((u) => u.data.slug) : [],
 );
-const unitsFor = (i: number): PlannedUnit[] => {
-  const stage = plan?.stages[i];
-  return stage ? plan.units.filter((u) => u.stage === stage.id) : [];
-};
+const unitsFor = (verb: string): PlannedUnit[] => (plan ? plan.units.filter((u) => u.stage === stageId(verb)) : []);
 const unitHref = (slug: string) => url(`/materiale/${program.id}/${slug}/`);
 const firstWritten = plan?.units.find((u) => !u.final && written.has(u.slug));
 ---
@@ -55,9 +53,9 @@ const firstWritten = plan?.units.find((u) => !u.final && written.has(u.slug));
           <span class="verb">{stage.verb}</span>
           <span class="desc">{stage.text}</span>
           {stage.key && <span class="tag">Hapi më i rëndësishëm</span>}
-          {unitsFor(i).length > 0 && (
+          {unitsFor(stage.verb).length > 0 && (
             <ul class="units">
-              {unitsFor(i).map((unit) => {
+              {unitsFor(stage.verb).map((unit) => {
                 const label = unit.final ? `${unit.number} ${unit.title}` : `${unit.number} · ${unit.title}`;
                 return (
                   <li>
