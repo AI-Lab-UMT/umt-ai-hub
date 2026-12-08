@@ -25,13 +25,33 @@ export interface PlannedUnit {
 /** The ASCII slug of a stage verb on the program page, e.g. 'perdorni' (see src/lib/stages.ts). */
 export type StageId = string;
 
+/** A card in the overview's resources section: a link when `href` is set, otherwise "Së shpejti". */
+export interface Resource {
+  icon: IconName;
+  /** Icon tint: ai = sky, done = green, source = navy (a document). */
+  tone: 'ai' | 'done' | 'source';
+  title: string;
+  text: string;
+  /** Site path, passed through url(). */
+  href?: string;
+}
+
 export interface ProgramMaterials {
   program: string;
   lead: string;
+  /** What participants bring, in the overview facts. */
   needs: string;
+  /** "Ju duhen" on unit pages; defaults to `needs`. */
+  unitNeeds?: string;
+  /** Heading of the overview's "Çfarë krijoni" card. */
+  makesHeading?: string;
+  /** Heading of the overview's unit map. */
+  mapHeading?: string;
   makes: { title: string; text: string; icon: IconName; tone: 'ai' | 'check' | 'data' | 'decision' }[];
   example: { name: string; role: string; text: string };
   units: PlannedUnit[];
+  /** The overview's resources section; not shown when empty. */
+  resources?: Resource[];
 }
 
 export const MATERIALS: Record<string, ProgramMaterials> = {
@@ -39,6 +59,9 @@ export const MATERIALS: Record<string, ProgramMaterials> = {
     program: 'bazat-e-ai',
     lead: 'Gjashtë njësi dhe një detyrë përfundimtare. I përdorni në klasë gjatë trajnimit dhe i rihapni sa herë t’ju duhen në punë.',
     needs: 'Laptop dhe një mjet AI',
+    unitNeeds: 'Laptop dhe një mjet AI, cilido qoftë',
+    makesHeading: 'Në fund të ditës keni katër gjëra për punën tuaj.',
+    mapHeading: 'Nga të kuptuarit, te zbatimi.',
     makes: [
       { title: 'Prompt-e të gatshme', text: 'Për detyrat që bëni më shpesh', icon: 'pen', tone: 'ai' },
       { title: 'Listë kontrolli', text: 'Para se t’i besoni një përgjigjeje', icon: 'shield', tone: 'check' },
@@ -58,6 +81,11 @@ export const MATERIALS: Record<string, ProgramMaterials> = {
       { number: '05', slug: 'si-kontrollohet-nje-pergjigje', title: 'Si kontrollohet një përgjigje', idea: 'Një rutinë e shkurtër para se t’i besoni.', stage: 'kontrolloni', minutes: 50, key: true },
       { number: '06', slug: 'te-dhenat', title: 'Të dhënat', idea: 'Çfarë nuk i jepet kurrë AI, dhe pse.', stage: 'kontrolloni', minutes: 50 },
       { number: '★', slug: 'detyra-perfundimtare', title: 'Detyra përfundimtare', idea: 'Një detyrë reale nga puna juaj, nga fillimi deri në fund, me AI dhe me kontrollin tuaj.', stage: 'zbatoni', minutes: 90, final: true },
+    ],
+    resources: [
+      { icon: 'book', tone: 'ai', title: 'Fjalorth', text: 'Termat e AI të shpjeguar thjesht, me një shembull për secilin.' },
+      { icon: 'calendar', tone: 'done', title: 'Pas trajnimit', text: 'Tri detyra të vogla në dy javë, që AI të bëhet pjesë e punës.' },
+      { icon: 'doc', tone: 'source', title: 'Rregullorja shembull', text: 'Dokument i shpikur për ushtrimet me dokumente.', href: '/materiale/bazat-e-ai/rregullorja-shembull/' },
     ],
   },
 };

@@ -30,7 +30,11 @@ const written = new Set(
 );
 const unitHref = (slug: string) => url(`/materiale/${program}/${slug}/`);
 const total = plan.units.length;
-const first = plan.units[0];
+// Where to start: the first unit with a page. Until one exists, the progress card shows the
+// first planned unit as "Së shpejti", without links.
+const first = plan.units.find((u) => written.has(u.slug));
+const firstPlanned = plan.units[0];
+const RES_TINTS = { ai: '#EEF7FC', done: '#E6F3EF', source: '#EEF0F6' } as const;
 const unitCount = plan.units.filter((u) => !u.final).length;
 const TONES = { ai: '#9FD4F2', check: '#D3B160', data: '#E8B8A6', decision: '#0B113C' } as const;
 ---
@@ -65,13 +69,22 @@ const TONES = { ai: '#9FD4F2', check: '#D3B160', data: '#E8B8A6', decision: '#0B
           <div class="segments" aria-hidden="true">
             {plan.units.map((u, i) => <span class="seg"><span data-seg={u.slug} style={`transition-delay: ${i * 0.12}s`}></span></span>)}
           </div>
-          <a class="next" href={unitHref(first.slug)} data-progress-next>
-            <span class="next-num" data-progress-next-num>{first.number}</span>
-            <span class="next-text"><span data-progress-next-label>Filloni këtu</span><b data-progress-next-title>{first.title}</b></span>
-          </a>
-          <a class="btn-primary go" href={unitHref(first.slug)} data-progress-go>
-            <span data-progress-go-label>Filloni me njësinë {first.number}</span> <span class="arrow" aria-hidden="true">→</span>
-          </a>
+          {first ? (
+            <>
+              <a class="next" href={unitHref(first.slug)} data-progress-next>
+                <span class="next-num" data-progress-next-num>{first.number}</span>
+                <span class="next-text"><span data-progress-next-label>Filloni këtu</span><b data-progress-next-title>{first.title}</b></span>
+              </a>
+              <a class="btn-primary go" href={unitHref(first.slug)} data-progress-go>
+                <span data-progress-go-label>Filloni me njësinë {first.number}</span> <span class="arrow" aria-hidden="true">→</span>
+              </a>
+            </>
+          ) : (
+            <div class="next soon">
+              <span class="next-num">{firstPlanned.number}</span>
+              <span class="next-text"><span>Së shpejti</span><b>{firstPlanned.title}</b></span>
+            </div>
+          )}
           <span class="note">Ruhet vetëm në këtë shfletues. Nuk kërkohet llogari.</span>
         </aside>
       </div>
@@ -81,7 +94,7 @@ const TONES = { ai: '#9FD4F2', check: '#D3B160', data: '#E8B8A6', decision: '#0B
       <div class="wrap intro-grid">
         <div class="makes rv">
           <span class="eyebrow">Çfarë krijoni</span>
-          <h2 class="card-title">Në fund të ditës keni katër gjëra për punën tuaj.</h2>
+          {plan.makesHeading && <h2 class="card-title">{plan.makesHeading}</h2>}
           <ul>
             {plan.makes.map((m) => (
               <li>
@@ -109,7 +122,7 @@ const TONES = { ai: '#9FD4F2', check: '#D3B160', data: '#E8B8A6', decision: '#0B
         <header class="map-head rv">
           <div>
             <span class="eyebrow">Njësitë</span>
-            <h2>Nga të kuptuarit, te zbatimi.</h2>
+            {plan.mapHeading && <h2>{plan.mapHeading}</h2>}
           </div>
           <p>Njësitë ndiqen me radhë. Secila ka të njëjtat shtatë hapa, nga situata reale te kufijtë e AI.</p>
         </header>
@@ -179,30 +192,31 @@ const TONES = { ai: '#9FD4F2', check: '#D3B160', data: '#E8B8A6', decision: '#0B
       </div>
     </section>
 
-    <section class="resources" data-reveal>
-      <div class="wrap res-grid">
-        <div class="res soon rv">
-          <span class="res-icon" style="background: #EEF7FC"><Icon name="book" /></span>
-          <b>Fjalorth</b>
-          <span>Termat e AI të shpjeguar thjesht, me një shembull për secilin.</span>
-          <span class="soon-text">Së shpejti</span>
+    {plan.resources && plan.resources.length > 0 && (
+      <section class="resources" data-reveal>
+        <div class="wrap res-grid">
+          {plan.resources.map((r, i) => {
+            const delay = i ? `transition-delay: .${i}s` : undefined;
+            const icon = <span class="res-icon" style={`background: ${RES_TINTS[r.tone]}`}><Icon name={r.icon} /></span>;
+            return r.href ? (
+              <a class="res res-link rv" style={delay} href={url(r.href)}>
+                {icon}
+                <b>{r.title}</b>
+                <span>{r.text}</span>
+                <span class="res-go" aria-hidden="true"><Icon name="arrow" size={18} strokeWidth={2} /></span>
+              </a>
+            ) : (
+              <div class="res soon rv" style={delay}>
+                {icon}
+                <b>{r.title}</b>
+                <span>{r.text}</span>
+                <span class="soon-text">Së shpejti</span>
+              </div>
+            );
+          })}
         </div>
-        <div class="res soon rv" style="transition-delay: .1s">
-          <span class="res-icon" style="background: #E6F3EF"><Icon name="calendar" /></span>
-          <b>Pas trajnimit</b>
-          <span>Tri detyra të vogla në dy javë, që AI të bëhet pjesë e punës.</span>
-          <span class="soon-text">Së shpejti</span>
-        </div>
-        {program === 'bazat-e-ai' && (
-          <a class="res res-link rv" style="transition-delay: .2s" href={url('/materiale/bazat-e-ai/rregullorja-shembull/')}>
-            <span class="res-icon" style="background: #EEF0F6"><Icon name="doc" /></span>
-            <b>Rregullorja shembull</b>
-            <span>Dokument i shpikur për ushtrimet me dokumente.</span>
-            <span class="res-go" aria-hidden="true"><Icon name="arrow" size={18} strokeWidth={2} /></span>
-          </a>
-        )}
-      </div>
-    </section>
+      </section>
+    )}
   </div>
 </BaseLayout>
 
@@ -284,6 +298,7 @@ const TONES = { ai: '#9FD4F2', check: '#D3B160', data: '#E8B8A6', decision: '#0B
   .seg span:global(.on) { transform: none; }
   .next { display: flex; align-items: center; gap: 14px; padding: 14px; border-radius: 14px; background: var(--color-surface-pale); color: var(--color-navy); text-decoration: none; }
   .next:hover { background: #EEF2F7; color: var(--color-navy); }
+  .next.soon:hover { background: var(--color-surface-pale); }
   .next-num { flex-shrink: 0; width: 44px; height: 44px; border-radius: 12px; display: flex; align-items: center; justify-content: center; background: var(--color-navy); color: var(--color-white); font-family: var(--font-heading); font-weight: 800; font-size: 15px; }
   .next-text { display: flex; flex-direction: column; gap: 2px; font-size: 12.5px; color: var(--color-meta); }
   .next-text b { font-family: var(--font-heading); font-size: 16px; color: var(--color-navy); }

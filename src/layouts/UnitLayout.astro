@@ -105,7 +105,7 @@ const vars = `--p-surface: ${colors.surface}; --p-accent: ${colors.accent}; --p-
         </div>
         <div class="uhead-meta">
           <div><span class="m-icon"><Icon name="shield" size={17} strokeWidth={1.8} /></span><span><span class="m-label">Do të krijoni</span><b>{makes}</b></span></div>
-          <div><span class="m-icon"><Icon name="laptop" size={17} strokeWidth={1.8} /></span><span><span class="m-label">Ju duhen</span><b>{plan.needs}, cilido qoftë</b></span></div>
+          <div><span class="m-icon"><Icon name="laptop" size={17} strokeWidth={1.8} /></span><span><span class="m-label">Ju duhen</span><b>{plan.unitNeeds ?? plan.needs}</b></span></div>
         </div>
       </header>
 
