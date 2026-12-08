@@ -138,9 +138,10 @@ Emblems are line drawings built from the thick U-bars of the UMT logo
     narrow); audience tiles with a program-colour line drawn across the top on reveal;
     learning path on a line (same pattern as the method timeline). For programs with
     materials, each stage lists its units as compact rows (radius 14px, 44px tall): a written
-    unit is a white row with an accent arrow, an unwritten one has a dashed outline and the
-    "Së shpejti" badge, as on the materials overview; a centered row below holds the primary
-    button and a text link. Drawn takeaway objects tilted on a dotted desk; logistics panel;
+    unit is a white row with an accent arrow, an unwritten one is faded (dashed outline on the
+    pale tint, no badge, not a link). When any unit is unwritten, one centered muted line under
+    the stages says "Njësitë e zbehura vijnë së shpejti."; a centered row below holds the
+    primary button and a text link. Drawn takeaway objects tilted on a dotted desk; logistics panel;
     FAQ panel (see below).
 11. **Organizations page:** plan card in the header; plan builder (tabs, team lanes, program
     blocks that grow on tab change); horizontal steps; bordered inclusion grid; two drawn
@@ -152,7 +153,8 @@ Emblems are line drawings built from the thick U-bars of the UMT logo
     on reveal. On the right one row per unit, hairlines between rows and no boxes: mono number,
     bold title (the key unit adds a small "Hapi më i rëndësishëm" tag), muted idea, "≈ N min".
     A written unit is a whole-row link with an arrow (pale hover, sky focus ring); an
-    unwritten one is the same row, not a link, with title and idea in `--color-meta`. The final
+    unwritten one is the same row, not a link, with title and idea in `--color-meta`, and the
+    map's intro adds "Njësitë e zbehura vijnë së shpejti." once (no per-row badge). The final
     task is a navy band at its natural height: after the last stage, or in place of the rows
     when its stage has no other unit. Progress (JavaScript only): a finished unit shows a green
     check in place of its number; the next one has a "Vazhdoni këtu" tag and a 3px sky bar on

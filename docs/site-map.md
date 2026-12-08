@@ -42,8 +42,9 @@ The Starlight placeholder pages in `src/content/docs/` are no longer used and wi
 2. Për kë është: heading and text, four audience tiles with one line each, entry note
 3. Çfarë do të mësoni: four stages on a line (the third, Kontrolloni, is the key step).
    For programs with materials: each stage lists its units from `src/data/materials.ts` as
-   chips, matched by stage id (the final task sits under the last stage). A unit with a page links to it; an unwritten unit is
-   muted and shows "Së shpejti". Below the stages: "Hapni materialet e programit" and
+   chips, matched by stage id (the final task sits under the last stage). A unit with a
+   page links to it; an unwritten unit is a faded chip, and one line under the stages says
+   "Njësitë e zbehura vijnë së shpejti.". Below the stages: "Hapni materialet e programit" and
    "Provoni njësinë 01" (the first unit with a page)
 4. Çfarë përfitoni: four drawn takeaway objects on a dotted desk
 5. Si zhvillohet: four logistics tiles on a program-coloured panel

@@ -46,6 +46,8 @@ const bands = stages.map((stage) => {
   return { stage, rows, final: finalUnit && finalUnit.stage === stage.id && rows.length === 0 ? finalUnit : undefined };
 });
 const finalAfter = finalUnit && !bands.some((b) => b.final) ? finalUnit : undefined;
+// Said once, in the intro, when a unit row is faded (the final band has its own label).
+const anyFaded = bands.some((b) => b.rows.some((u) => !written.has(u.slug)));
 const duration = (min: number) => {
   const h = Math.floor(min / 60);
   const m = min % 60;
@@ -140,7 +142,7 @@ const TONES = { ai: '#9FD4F2', check: '#D3B160', data: '#E8B8A6', decision: '#0B
             <span class="eyebrow">Njësitë</span>
             {plan.mapHeading && <h2>{plan.mapHeading}</h2>}
           </div>
-          <p>Njësitë ndiqen me radhë. Secila ka të njëjtat shtatë hapa, nga situata reale te kufijtë e AI.</p>
+          <p>Njësitë ndiqen me radhë. Secila ka të njëjtat shtatë hapa, nga situata reale te kufijtë e AI.{anyFaded && ' Njësitë e zbehura vijnë së shpejti.'}</p>
         </header>
         <div class="bands">
           {bands.map(({ stage, rows, final }, si) => (
