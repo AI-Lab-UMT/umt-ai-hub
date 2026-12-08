@@ -36,6 +36,19 @@ export interface Resource {
   href?: string;
 }
 
+/**
+ * The overview's idea map: one idea at the centre (the hub) and one spoke per stage, saying
+ * what the idea does in that stage. Each spoke links to its stage band on the same page.
+ */
+export interface IdeaMap {
+  eyebrow: string;
+  heading: string;
+  intro: string;
+  hub: string;
+  /** One per stage, in order; `stage` is a stage id, `units` a range such as "Njësitë 01–04". */
+  spokes: { stage: StageId; text: string; units: string }[];
+}
+
 export interface ProgramMaterials {
   program: string;
   lead: string;
@@ -52,6 +65,8 @@ export interface ProgramMaterials {
   units: PlannedUnit[];
   /** The overview's resources section; not shown when empty. */
   resources?: Resource[];
+  /** The idea map between "Çfarë krijoni" and the unit map; not shown when absent. */
+  ideaMap?: IdeaMap;
 }
 
 export const MATERIALS: Record<string, ProgramMaterials> = {
@@ -125,6 +140,18 @@ export const MATERIALS: Record<string, ProgramMaterials> = {
       { icon: 'book', tone: 'ai', title: 'Fjalorth', text: 'Termat e AI të shpjeguar thjesht, me një shembull për secilin.' },
       { icon: 'calendar', tone: 'done', title: 'Pas trajnimit', text: 'Tri detyra të vogla në dy javë, që AI të bëhet pjesë e punës në klasë.' },
     ],
+    ideaMap: {
+      eyebrow: 'Si lidhen njësitë',
+      heading: 'Një fill i lidh të gjitha njësitë: rezultati i të nxënit.',
+      intro: 'Çdo njësi e kthen rezultatin e të nxënit në një pjesë të punës suaj: planin, materialin, kontrollin dhe vlerësimin.',
+      hub: 'Rezultati i të nxënit',
+      spokes: [
+        { stage: 'planifikoni', text: 'i jep drejtim planit', units: 'Njësitë 01–04' },
+        { stage: 'krijoni', text: 'vendos çfarë materiali duhet', units: 'Njësitë 05–08' },
+        { stage: 'kontrolloni', text: 'është masa e kontrollit', units: 'Njësitë 09–10' },
+        { stage: 'vleresoni', text: 'është ajo që vlerësoni', units: 'Njësitë 11–12' },
+      ],
+    },
   },
 };
 
