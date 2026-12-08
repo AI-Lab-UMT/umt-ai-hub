@@ -1,0 +1,80 @@
+---
+/**
+ * A flow in lanes: each lane is a row of nodes joined by arrows, with a small label above it.
+ * Used for a unit's key figure ("the same request, two paths").
+ *   <FlowDiagram lanes={[
+ *     { label: 'Pa tri gjërat tuaja', tone: 'muted', nodes: [{ text: '...' }, ...] },
+ *     { label: 'Me tri gjërat tuaja', tone: 'sky', nodes: [{ text: '...', tone: 'navy' }, ...] },
+ *   ]} />
+ * Tones follow the visual language: navy = what the person brings or decides, sky = what AI
+ * does or proposes (white card, sky border), muted = the weaker path. A node takes its lane's
+ * tone unless it sets its own. HTML and CSS only: each lane is an ordered list, so screen
+ * readers and readers without JavaScript get the sequence in order. Nodes appear in turn and
+ * the arrows draw once on reveal (inside a Section); with reduced motion everything is shown
+ * at once. Below 760px the nodes stack, with the arrows pointing down.
+ */
+type Tone = 'muted' | 'navy' | 'sky';
+
+interface Props {
+  lanes: { label: string; tone: Tone; nodes: { text: string; tone?: Tone }[] }[];
+}
+
+const { lanes } = Astro.props;
+const most = Math.max(...lanes.map((l) => l.nodes.length));
+// Reveal order across lanes: the first lane's nodes, then the next lane's.
+const starts = lanes.map((_, i) => lanes.slice(0, i).reduce((t, l) => t + l.nodes.length, 0));
+---
+<div class="flow" style={`--cols: ${most}`}>
+  {lanes.map((lane, li) => (
+    <div class:list={['lane', lane.tone]}>
+      <span class="lane-label">{lane.label}</span>
+      <ol class="nodes">
+        {lane.nodes.map((node, ni) => (
+          <li class:list={['node-item', node.tone ?? lane.tone]} style={`--d: ${(starts[li] + ni) * 0.14 + li * 0.2}s`}>
+            {ni > 0 && <span class="arrow" aria-hidden="true"></span>}
+            <span class="node">{node.text}</span>
+          </li>
+        ))}
+      </ol>
+    </div>
+  ))}
+</div>
+
+<style>
+  .flow { display: flex; flex-direction: column; gap: 26px; padding: 26px; border-radius: 22px; background: var(--color-surface-pale); }
+  .lane { display: flex; flex-direction: column; gap: 12px; }
+  .lane-label { font-family: var(--font-heading); font-weight: 700; font-size: 11.5px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--color-meta); }
+  .lane.navy .lane-label, .lane.sky .lane-label { color: var(--color-navy); }
+  .nodes { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); column-gap: 34px; align-items: stretch; }
+  .node-item { position: relative; display: flex; }
+  .node { flex: 1; display: flex; align-items: center; padding: 14px 16px; border-radius: 14px; font-family: var(--font-heading); font-weight: 600; font-size: 15px; line-height: 1.4; }
+  .node-item.muted .node { background: var(--color-white); border: 1px solid var(--color-border); color: var(--color-meta); }
+  .node-item.navy .node { background: var(--color-navy); color: var(--color-white); }
+  .node-item.sky .node { background: var(--color-white); border: 1.5px solid var(--color-sky); color: var(--color-navy); }
+
+  /* Arrow into a node, in the gap before it. */
+  .arrow { position: absolute; left: -30px; top: 50%; width: 26px; height: 10px; margin-top: -5px; transform-origin: left center; transition: transform .5s var(--ease-out) var(--d); }
+  .arrow::before { content: ''; position: absolute; left: 0; right: 4px; top: 4px; height: 1.5px; background: var(--color-border-strong); }
+  .arrow::after { content: ''; position: absolute; right: 1px; top: 1px; width: 7px; height: 7px; border-top: 1.5px solid var(--color-border-strong); border-right: 1.5px solid var(--color-border-strong); transform: rotate(45deg); }
+  .lane.navy .arrow::before, .lane.sky .arrow::before { background: var(--color-navy); }
+  .lane.navy .arrow::after, .lane.sky .arrow::after { border-color: var(--color-navy); }
+
+  /* Drawn once on reveal: nodes appear in order, arrows grow. */
+  .node { transition: opacity .5s var(--ease-out) var(--d), transform .5s var(--ease-out) var(--d); }
+  :global(.js [data-reveal]:not(.in)) .node { opacity: 0; transform: translateY(8px); }
+  :global(.js [data-reveal]:not(.in)) .arrow { transform: scaleX(0); }
+
+  @media (max-width: 760px) {
+    .flow { padding: 18px; }
+    .nodes { grid-template-columns: minmax(0, 1fr); row-gap: 30px; }
+    .arrow { left: 50%; top: -26px; width: 10px; height: 22px; margin: 0 0 0 -5px; transform-origin: center top; }
+    .arrow::before { left: 4px; right: auto; top: 0; bottom: 4px; width: 1.5px; height: auto; }
+    .arrow::after { left: 1px; right: auto; top: auto; bottom: 1px; transform: rotate(135deg); }
+    :global(.js [data-reveal]:not(.in)) .arrow { transform: scaleY(0); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .node, .arrow { transition: none; }
+    :global(.js [data-reveal]:not(.in)) .node { opacity: 1; transform: none; }
+    :global(.js [data-reveal]:not(.in)) .arrow { transform: none; }
+  }
+</style>

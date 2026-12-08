@@ -1,0 +1,44 @@
+---
+/**
+ * One section of a tutorial unit. Usage in MDX:
+ *   <Section id="situata" title="Një plan i plotë, për një klasë të çfarëdoshme."> ... </Section>
+ * The number and the label ("1 · SITUATA") come from the unit's `sections` in the frontmatter,
+ * matched by id; an id that isn't there fails the build. The "kontrolloni" section carries the
+ * "Hapi më i rëndësishëm" tag. The sidebar lights the section being read (data-section).
+ * The body is a grid: text in the reading column, margin notes beside it (Row + Note), and
+ * wide figures (Figure) across both columns.
+ */
+interface Props {
+  id: string;
+  title: string;
+}
+
+const { id, title } = Astro.props;
+const sections = Astro.locals.unitSections ?? [];
+const index = sections.findIndex((s) => s.id === id);
+if (index === -1) {
+  throw new Error(`<Section id="${id}">: no section with this id in the unit's frontmatter (sections: ${sections.map((s) => s.id).join(', ') || 'none'}).`);
+}
+const key = id === 'kontrolloni';
+---
+<section class="sec" id={id} data-section={index} data-reveal>
+  <div class="sec-head">
+    <span class="sec-label">{index + 1} · {sections[index].label}</span>
+    {key && <span class="sec-key">Hapi më i rëndësishëm</span>}
+  </div>
+  <h2>{title}</h2>
+  <div class="sec-body t-prose">
+    <slot />
+  </div>
+</section>
+
+<style>
+  .sec { display: flex; flex-direction: column; gap: 14px; scroll-margin-top: 24px; }
+  .sec-head { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+  .sec-label { font-family: var(--font-heading); font-weight: 700; font-size: 13px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--color-sky-text); }
+  .sec-key { padding: 3px 10px; border-radius: var(--radius-pill); background: var(--color-sky-soft); color: #0B4F7A; font-family: var(--font-heading); font-weight: 700; font-size: 12px; }
+  h2 { max-width: 760px; font-size: clamp(27px, 2.8vw, 34px); line-height: 1.15; letter-spacing: -0.025em; }
+  .sec-body { display: grid; grid-template-columns: var(--t-cols); column-gap: var(--t-gap); row-gap: 24px; align-items: start; margin-top: 10px; }
+  /* Everything sits in the reading column, except rows and wide figures (class t-wide). */
+  .sec-body > :global(:not(.t-wide)) { grid-column: 1; min-width: 0; }
+</style>

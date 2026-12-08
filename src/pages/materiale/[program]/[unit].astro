@@ -1,9 +1,12 @@
 ---
 /**
  * Unit page: /materiale/<program>/<unit>/, one per MDX file in src/content/units/.
+ * Tutorial units (`model: tutorial`) use TutorialLayout; the others the legacy seven-step
+ * UnitLayout.
  */
 import { getCollection, getEntry, render, type CollectionEntry } from 'astro:content';
 import UnitLayout from '../../../layouts/UnitLayout.astro';
+import TutorialLayout from '../../../layouts/TutorialLayout.astro';
 import { MATERIALS } from '../../../data/materials';
 
 export async function getStaticPaths() {
@@ -20,13 +23,35 @@ interface Props {
 }
 
 const { entry, written } = Astro.props;
-const { program, slug, makes, headline, description, stepMinutes } = entry.data;
+const data = entry.data;
+const { program, slug, makes, headline, description, stepMinutes } = data;
 const plan = MATERIALS[program];
 const planned = plan?.units.find((u) => u.slug === slug);
 if (!plan || !planned) throw new Error(`Unit ${program}/${slug} is not in src/data/materials.ts`);
 const programEntry = (await getEntry('programs', program))!;
+// <Section> and <Summary> in a tutorial unit read the unit's sections and summary from here.
+Astro.locals.unitSections = data.sections;
+Astro.locals.unitSummary = data.summary;
 const { Content } = await render(entry);
 ---
+{data.model === 'tutorial' ? (
+  <TutorialLayout
+    program={program}
+    programName={programEntry.data.name}
+    unit={planned}
+    headline={headline}
+    description={description}
+    sections={data.sections!}
+    outcomes={data.outcomes!}
+    readMinutes={data.readMinutes!}
+    practiceMinutes={data.practiceMinutes!}
+    needs={data.needs!}
+    openerNote={data.openerNote}
+    written={written}
+  >
+    <Content />
+  </TutorialLayout>
+) : (
 <UnitLayout
   program={program}
   programName={programEntry.data.name}
@@ -36,8 +61,9 @@ const { Content } = await render(entry);
   makes={makes}
   headline={headline}
   description={description}
-  stepMinutes={stepMinutes}
+  stepMinutes={stepMinutes!}
   written={written}
 >
   <Content />
 </UnitLayout>
+)}
