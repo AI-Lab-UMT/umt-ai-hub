@@ -12,7 +12,7 @@ All slugs are lowercase ASCII with hyphens.
 | `/programet/<slug>/` | Program page (five programs) | `src/pages/programet/[slug].astro` + programs collection | live |
 | `/organizatat/` | For organizations | `src/pages/organizatat.astro` | live |
 | `/materiale/` | Programs with materials | `src/pages/materiale/index.astro` | live |
-| `/materiale/<program>/` | Materials overview of a program | `src/pages/materiale/[program]/index.astro` | live (Bazat e AI) |
+| `/materiale/<program>/` | Materials overview of a program | `src/pages/materiale/[program]/index.astro` | live (Bazat e AI, AI për Mësuesit) |
 | `/materiale/<program>/<unit>/` | Unit page | `src/pages/materiale/[program]/[unit].astro` + units collection | live (Bazat e AI units 01 to 06) |
 | `/materiale/bazat-e-ai/rregullorja-shembull/` | Sample regulation for the unit 04 exercise (invented) | `src/pages/materiale/bazat-e-ai/rregullorja-shembull.astro` + `src/data/sample-documents.ts` | live |
 | `/404` | Not found | `src/pages/404.astro` | live |
@@ -42,8 +42,9 @@ The Starlight placeholder pages in `src/content/docs/` are no longer used and wi
 2. Për kë është: heading and text, four audience tiles with one line each, entry note
 3. Çfarë do të mësoni: four stages on a line (the third, Kontrolloni, is the key step).
    For programs with materials: each stage lists its units from `src/data/materials.ts` as
-   chips, matched by stage id (the final task sits under the last stage). A unit with a page links to it; an unwritten unit is
-   muted and shows "Së shpejti". Below the stages: "Hapni materialet e programit" and
+   chips, matched by stage id (the final task sits under the last stage). A unit with a
+   page links to it; an unwritten unit is a faded chip. When a regular unit (not the final
+   task) is unwritten, one line under the stages says "Njësitë e zbehura vijnë së shpejti.". Below the stages: "Hapni materialet e programit" and
    "Provoni njësinë 01" (the first unit with a page)
 4. Çfarë përfitoni: four drawn takeaway objects on a dotted desk
 5. Si zhvillohet: four logistics tiles on a program-coloured panel
