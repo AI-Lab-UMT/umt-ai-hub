@@ -1,0 +1,297 @@
+---
+program: ai-per-mesuesit
+slug: komunikimi-me-prinderit
+model: tutorial
+makes: Tre modele mesazhesh për prindërit
+headline: AI e gjen tonin e qetë për një mesazh të vështirë. Çfarë thoni dhe çfarë premtoni e vendosni ju.
+description: "Njësia 04 e AI për Mësuesit: si të shkruani me AI mesazhe të qarta dhe të qeta për prindërit dhe nxënësit, pa të dhëna të nxënësve dhe pa premtime që nuk i keni bërë."
+readMinutes: 25
+practiceMinutes: 25
+needs: një mesazh që duhet ta shkruani këtë javë
+openerNote: "Kjo njësi mbështetet te Bazat e AI, njësia 06: emrat dhe të dhënat e nxënësve nuk hyjnë në AI."
+sections:
+  - { id: situata, label: Situata, minutes: 3 }
+  - { id: pse, label: Pse ndodh, minutes: 9 }
+  - { id: shembull, label: Shembull i plotë, minutes: 8 }
+  - { id: provojeni, label: Provojeni, minutes: 15 }
+  - { id: kontrolloni, label: Kontrolloni, minutes: 10 }
+  - { id: merrni, label: Merrni me vete, minutes: 5 }
+outcomes:
+  - t’i jepni AI-t faktet dhe qëllimin e mesazhit, me [Nxënësi] në vend të emrit;
+  - të merrni një mesazh të qetë dhe të qartë për një situatë të vështirë;
+  - të gjeni premtimet, pasojat dhe krahasimet që AI shton vetë.
+summary:
+  - AI ju ndihmon me tonin. Faktet, qëllimi dhe çfarë premtoni janë tuajat.
+  - Shkruani [Nxënësi] dhe [Data] në prompt; emrin e vendosni vetë, jashtë mjetit të AI.
+  - Para se ta dërgoni, kontrolloni çdo premtim, çdo pasojë dhe çdo krahasim.
+---
+import Section from '../../../components/unit/Section.astro';
+import Row from '../../../components/unit/Row.astro';
+import Note from '../../../components/unit/Note.astro';
+import Figure from '../../../components/unit/Figure.astro';
+import PlanTable from '../../../components/unit/PlanTable.astro';
+import FlowDiagram from '../../../components/unit/FlowDiagram.astro';
+import CompareColumns from '../../../components/unit/CompareColumns.astro';
+import AnnotatedPrompt from '../../../components/unit/AnnotatedPrompt.astro';
+import CopyPrompt from '../../../components/unit/CopyPrompt.astro';
+import Callout from '../../../components/unit/Callout.astro';
+import ErrorHunt from '../../../components/unit/ErrorHunt.astro';
+import ChecklistCard from '../../../components/unit/ChecklistCard.astro';
+import RuleCard from '../../../components/unit/RuleCard.astro';
+import Summary from '../../../components/unit/Summary.astro';
+import PromptList from '../../../components/unit/PromptList.astro';
+
+{/* The first message the teacher got: shown in figure 1 and checked in the ErrorHunt (figure 5). */}
+export const MESSAGE = [
+  { id: 'm1', label: 'Përshëndetja', text: 'I nderuar prind i [Nxënësi],', why: 'E saktë. Emri mbetet si fushë, që mësuesi ta plotësojë vetë.', whyMarked: 'Emri mbetet si fushë, që mësuesi ta plotësojë vetë.' },
+  { id: 'm2', label: 'Fakti', text: 'Ju shkruaj sepse [Nxënësi] ka 9 orë mungesa pa arsye gjatë nëntorit.', note: 'n1', why: 'E saktë. Është fakti që dha mësuesi.', whyMarked: 'Është fakti që dha mësuesi.' },
+  { id: 'm3', label: 'Krahasimi', text: 'Kjo është shumë më tepër se shumica e shokëve të klasës.', error: 'Krahasim me nxënës të tjerë', note: 'n1', why: 'Mësuesi nuk dha asnjë të dhënë për të tjerët. Edhe sikur të ishte e vërtetë, mesazhi për një nxënës nuk flet për të tjerët.' },
+  { id: 'm4', label: 'Pasoja', text: 'Nëse mungesat vazhdojnë, [Nxënësi] mund të mbetet në klasë.', error: 'Pasojë që nuk e thotë rregullorja', note: 'n2', why: 'Rregullorja thotë që pas 10 orësh pa arsye njofton drejtoria. Kërcënimi me mbetjen në klasë e tremb prindin pa arsye.' },
+  { id: 'm5', label: 'Premtimi', text: 'Shkolla do t’i organizojë orë shtesë falas për të rikuperuar mësimin.', error: 'Premtim që shkolla nuk e ka bërë', note: 'n5', found: 'E gjeti mësuesi', why: 'Askush nuk e ka vendosur këtë. Prindi do ta kërkojë, dhe mësuesi do të duhet ta shpjegojë.' },
+  { id: 'm6', label: 'Ftesa', text: 'Do të doja t’ju takoja këtë javë, të martën ose të enjten, nga ora 13:00 deri në 14:00.', note: ['n3', 'n4'], why: 'E saktë. Duket shumë e saktë për ta ditur AI-n, por oraret i dha mësuesi.', whyMarked: 'Duket shumë e saktë për ta ditur AI-n, por oraret i dha mësuesi.' },
+  { id: 'm7', label: 'Mbyllja', text: 'Me respekt, kujdestari i klasës 10B', why: 'E saktë.', whyMarked: 'Një mbyllje e thjeshtë, si duhet.' },
+];
+
+{/* What the teacher knows and has decided, next to the message in figure 5. */}
+export const NOTES = [
+  { id: 'n1', text: 'Mungesat e nxënësit: 9 orë pa arsye në nëntor' },
+  { id: 'n2', text: 'Rregullorja: pas 10 orësh pa arsye, njofton drejtoria' },
+  { id: 'n3', text: 'Qëllimi: një takim me prindin këtë javë' },
+  { id: 'n4', text: 'Pritja e kujdestarit: e martë dhe e enjte, 13:00–14:00' },
+  { id: 'n5', text: 'Shkolla nuk ka vendosur orë shtesë' },
+];
+
+<Section id="situata" title="Një mesazh i ngrohtë, me një premtim që askush nuk e ka bërë.">
+
+Mësuesi është kujdestar i klasës 10B. Një nxënës ka 9 orë mungesa pa arsye në nëntor, dhe mësuesi do të takojë prindin para se mungesat të kalojnë kufirin e rregullores. Mesazhi është i vështirë: duhet të jetë i qartë, por jo kërcënues. Mësuesi i shkruan AI-t: «Shkruaj një mesazh për prindin e [Nxënësi], që ka 9 orë mungesa pa arsye në nëntor. Dua ta takoj të martën ose të enjten, 13:00–14:00.»
+
+<Figure n={1} caption="Mesazhi që mori mësuesi. Toni është i mirë; problemi është te disa fjali që tingëllojnë si ndihmë.">
+  <PlanTable
+    label="Mesazhi i AI"
+    rows={MESSAGE.map((m) => ({ label: m.label, text: m.text, highlight: m.id === 'm5' }))}
+  />
+</Figure>
+
+Mesazhi është i sjellshëm dhe i qartë. Por mësuesi ndalet te rreshti i pestë: orë shtesë falas? Shkolla nuk ka vendosur diçka të tillë. Nëse mesazhi dërgohet kështu, prindi do të vijë në takim duke pritur një gjë që nuk ekziston.
+
+AI nuk e kishte keq qëllimin. E shtoi premtimin sepse i jepte mesazhit tonin e duhur. Kjo është pikërisht arsyeja pse është e rrezikshme.
+
+</Section>
+
+<Section id="pse" title="AI shkruan mesazhin më të zakonshëm, me premtimet e tij.">
+
+<Row>
+
+Mesazhet për mungesat ngjajnë shumë me njëra-tjetrën: një fakt, një pasojë, një ofertë ndihme, një ftesë. AI ka parë mijëra të tilla dhe shkruan atë që zakonisht vjen pas kërkesës suaj. Kur nuk i thoni çfarë ka vendosur shkolla, plotëson boshllëkun me ofertën më të zakonshme, si orët shtesë, dhe me pasojën më të zakonshme, si mbetja në klasë. Te teksti, këto janë thjesht fjali që e bëjnë mesazhin të plotë.
+
+<Note slot="note">Si në njësinë 03: aty ku nuk ka fakte nga ju, AI vendos më të zakonshmet.</Note>
+</Row>
+
+Te një raport, një fjali e shtuar është gabim. Te një mesazh për prindin, është premtim. Prindi nuk e di që fjalia e shkroi AI. E lexon si fjalë të mësuesit dhe të shkollës.
+
+<Figure n={2} caption="E njëjta kërkesë, dy rrugë. Kur AI-t i jepni faktet, qëllimin dhe kufijtë, ai punon vetëm me tonin.">
+  <FlowDiagram
+    lanes={[
+      {
+        label: 'Vetëm me faktin',
+        tone: 'muted',
+        nodes: [
+          { text: '«Shkruaj një mesazh për mungesat»' },
+          { text: 'AI shton pasojat dhe ofertat më të zakonshme' },
+          { text: 'Mesazh i ngrohtë, me premtime që nuk i keni bërë' },
+        ],
+      },
+      {
+        label: 'Me faktet, qëllimin dhe kufijtë',
+        tone: 'sky',
+        nodes: [
+          { text: 'Faktet · Qëllimi · Çfarë nuk thuhet', tone: 'navy' },
+          { text: 'AI gjen tonin e qetë dhe të qartë' },
+          { text: 'Mesazh vetëm me atë që dini' },
+          { text: 'Ju vendosni emrin dhe e dërgoni', tone: 'navy' },
+        ],
+      },
+    ]}
+  />
+</Figure>
+
+### Toni është puna e AI-t
+
+<Row>
+
+Aty ku AI ndihmon vërtet është toni. Një mesazh për mungesat mund të dalë i ftohtë dhe zyrtar, ose aq i butë sa prindi nuk kupton që diçka nuk shkon. Të gjeni mesin kërkon kohë, sidomos në fund të një dite të gjatë. AI e gjen shpejt, nëse i thoni çfarë toni doni.
+
+<Note slot="note">Kërkoni dy ose tre versione me tone të ndryshme dhe zgjidhni ju. Shpesh fjalia më e mirë është te versioni që nuk e zgjodhët.</Note>
+</Row>
+
+<Figure n={3} caption="I njëjti fakt, dy tone. I dyti thotë të njëjtën gjë, pa e vënë prindin në mbrojtje.">
+  <CompareColumns
+    columns={[
+      {
+        tone: 'muted',
+        title: 'I ftohtë',
+        struck: true,
+        items: [
+          { text: 'Ju njoftojmë se fëmija juaj ka tejkaluar mungesat.' },
+          { text: 'Paraqituni në shkollë brenda kësaj jave.' },
+        ],
+      },
+      {
+        tone: 'sky',
+        title: 'I qetë dhe i qartë',
+        items: [
+          { text: 'Ju shkruaj sepse [Nxënësi] ka 9 orë mungesa pa arsye në nëntor.' },
+          { text: 'Do të doja ta flisnim bashkë, para se të bëhen më shumë.' },
+        ],
+      },
+    ]}
+  />
+</Figure>
+
+<Callout type="kujdes">Prindi e lexon çdo fjali si fjalën tuaj. Mos dërgoni asnjë mesazh nga AI pa kontrolluar çdo premtim, çdo pasojë dhe çdo krahasim.</Callout>
+
+</Section>
+
+<Section id="shembull" title="I njëjti mesazh, me kufijtë e mësuesit.">
+
+Mësuesi e shkruan kërkesën sërish. Këtë herë i jep AI-t edhe atë që ka vendosur shkolla, edhe atë që mesazhi nuk duhet ta thotë.
+
+<AnnotatedPrompt
+  label="Prompt-i"
+  lines={[
+    { marker: 1, text: 'Jam kujdestar i klasës 10B. Shkruaj një mesazh për prindin e [Nxënësi].' },
+    { marker: 2, text: 'Faktet: [Nxënësi] ka 9 orë mungesa pa arsye në nëntor. Sipas rregullores, pas 10 orësh njofton drejtoria.' },
+    { marker: 3, text: 'Qëllimi: një takim këtë javë, të martën ose të enjten, 13:00–14:00.' },
+    { marker: 4, text: 'Mos premto asgjë në emër të shkollës. Mos krahaso me nxënës të tjerë. Mos përmend pasoja të tjera përveç rregullores.' },
+    { marker: 5, text: 'Toni: i qetë, i qartë, pa akuza. Deri në 100 fjalë. Lëre [Nxënësi] si fushë.' },
+  ]}
+  notes={[
+    { title: 'Roli.', text: 'Kujdestari shkruan ndryshe nga mësuesi i lëndës.' },
+    { title: 'Faktet.', text: 'Vetëm ato që dini, me rregulloren si pasojën e vetme.' },
+    { title: 'Qëllimi.', text: 'Një mesazh i mirë kërkon një gjë të vetme: këtu, takimin.' },
+    { title: 'Kufijtë.', text: 'Emërtojnë tri gjërat që AI shton më shpesh.' },
+    { title: 'Toni dhe forma.', text: 'Gjatësia e kufizuar e mban mesazhin të lexueshëm në telefon.' },
+  ]}
+/>
+
+Dhe ky është mesazhi që merr:
+
+<Figure n={4} caption="Fakti, rregullorja dhe ftesa. Asnjë premtim, asnjë krahasim, dhe pasoja është ajo e rregullores.">
+  <PlanTable
+    label="Mesazhi i AI"
+    rows={[
+      { label: 'Përshëndetja', text: 'I nderuar prind i [Nxënësi],' },
+      { label: 'Fakti', text: 'Ju shkruaj sepse [Nxënësi] ka 9 orë mungesa pa arsye gjatë nëntorit.' },
+      { label: 'Rregullorja', text: 'Sipas rregullores së shkollës, pas 10 orësh mungesa pa arsye njofton drejtoria. Do të doja ta flisnim bashkë para kësaj.', highlight: 'Sipas rregullores së shkollës, pas 10 orësh mungesa pa arsye njofton drejtoria.' },
+      { label: 'Ftesa', text: 'A mund të vini në shkollë këtë javë, të martën ose të enjten, nga ora 13:00 deri në 14:00? Më njoftoni cila ditë ju përshtatet.' },
+      { label: 'Mbyllja', text: 'Me respekt, kujdestari i klasës 10B' },
+    ]}
+  />
+</Figure>
+
+<Row>
+
+Mesazhi është më i shkurtër dhe më i sinqertë. Pasoja e vetme është ajo që thotë rregullorja, dhe është shkruar si arsye për takimin, jo si kërcënim. Emri i nxënësit nuk ka hyrë asnjëherë në mjetin e AI: mësuesi e vendos vetë, kur e kopjon mesazhin.
+
+<Note slot="note">Emrin vendoseni te programi i postës ose te platforma e shkollës, jo te mjeti i AI.</Note>
+</Row>
+
+</Section>
+
+<Section id="provojeni" title="Mesazhi që duhet ta shkruani këtë javë.">
+
+Tani me një mesazh tuajin. Ju duhen pesëmbëdhjetë minuta.
+
+<Row>
+
+1. Zgjidhni një mesazh që duhet ta dërgoni: një njoftim, një mesazh i vështirë ose një ftesë për takim.
+2. Shkruani faktet në dy ose tri fjali, me [Nxënësi] dhe [Data] në vend të emrave dhe të datave.
+3. Shkruani qëllimin në një fjali, dhe çfarë mesazhi nuk duhet ta thotë.
+4. Plotësoni kllapat në modelin më poshtë, kërkoni dy tone dhe zgjidhni.
+
+<Note slot="note">Asnjë emër, asnjë diagnozë, asnjë detaj familjar në prompt. Nëse mesazhi varet nga këto, shkruajeni vetë.</Note>
+</Row>
+
+<Row>
+  <CopyPrompt
+    label="Modeli · Mesazh për prindin"
+    prompt={'Jam [mësues i lëndës / kujdestar] i klasës [klasa]. Shkruaj një mesazh për prindin e [Nxënësi].\nFaktet: [çfarë ndodhi, pa emra].\nQëllimi: [çfarë doni që prindi të bëjë].\nMos premto asgjë në emër të shkollës. Mos krahaso me nxënës të tjerë. Mos përmend pasoja që nuk i kam shkruar.\nToni: i qetë, i qartë, pa akuza. Deri në [numri] fjalë. Lëre [Nxënësi] si fushë.\nMë jep dy versione: një më zyrtar dhe një më të ngrohtë.'}
+  />
+  <Note slot="note">Në trajnim: lexojeni mesazhin e partnerit si të ishit prindi. Çfarë do të prisnit pas tij?</Note>
+</Row>
+
+</Section>
+
+<Section id="kontrolloni" title="Lexojeni mesazhin si ta lexonte prindi.">
+
+Te mesazhi i parë, mësuesi e gjeti premtimin për orët shtesë. Ka edhe dy probleme të tjera. Klikoni rreshtat që ju duken gabim, pastaj shikoni përgjigjet.
+
+<Figure n={5} caption="Mesazhi i parë, pranë asaj që mësuesi di dhe ka vendosur.">
+  <ErrorHunt
+    reportTitle="Mesazhi i AI"
+    notesTitle="Çfarë di mësuesi"
+    notesCaption="Shembull i thjeshtuar, i trilluar për këtë njësi"
+    notes={NOTES}
+    sentences={MESSAGE.map(({ label, ...rest }) => rest)}
+  />
+</Figure>
+
+Të tria problemet ishin fjali që e bënin mesazhin të dukej më i plotë. Prandaj kalojnë pa u vënë re. Këto janë katër pyetjet për çdo mesazh para se ta dërgoni:
+
+<ChecklistCard
+  title="Para se ta dërgoni mesazhin"
+  steps={[
+    { q: 'Faktet: a janë vetëm ato që dini?', text: 'Asnjë numër, datë ose ngjarje që nuk e shkruat ju.' },
+    { q: 'Premtimet: a i keni bërë vërtet?', text: 'Asgjë në emër të shkollës që nuk është vendosur.' },
+    { q: 'Pasojat: a i thotë rregullorja?', text: 'Asnjë kërcënim që nuk qëndron.' },
+    { q: 'Të tjerët: a përmendet ndonjë nxënës tjetër?', text: 'Asnjë krahasim, asnjë emër tjetër.' },
+  ]}
+  note="Emrin e vendosni ju, jashtë mjetit të AI."
+  footer="UMT AI Hub · AI për Mësuesit"
+/>
+
+</Section>
+
+<Section id="merrni" title="Çfarë mbani nga kjo njësi.">
+
+<RuleCard eyebrow="Rregulli" rule={'AI gjen tonin.\nÇfarë premtoni e vendosni ju.'} />
+
+### Përmbledhje
+
+<Summary />
+
+### Tri modele mesazhesh
+
+<Row>
+  <PromptList
+    items={[
+      {
+        title: 'Njoftim për të gjithë prindërit',
+        text: 'Një ekskursion, një mbledhje ose një ndryshim orari.',
+        prompt: 'Kontekst: Jam kujdestar i klasës [klasa]. Duhet t’u njoftoj prindërve [çfarë ndodh], më [data], në [vendi].\nDetyrë: Shkruaj një njoftim të shkurtër.\nFormat: Deri në 80 fjalë, me datën, orën dhe çfarë duhet të bëjnë prindërit, secila në rresht të vetin.\n\nMos shto asgjë që nuk e kam shkruar.',
+      },
+      {
+        title: 'Mesazh i vështirë',
+        text: 'Mungesa, sjellje ose rezultate që duhen diskutuar.',
+        prompt: 'Kontekst: Jam [mësues i lëndës / kujdestar] i klasës [klasa]. Duhet t’i shkruaj prindit të [Nxënësi] për [situata, pa emra dhe pa detaje personale].\nDetyrë: Shkruaj një mesazh të qetë, që shpjegon faktin dhe fton për një bisedë.\nFormat: Deri në 100 fjalë. Dy versione: një më zyrtar, një më të ngrohtë.\n\nMos premto asgjë në emër të shkollës, mos krahaso me nxënës të tjerë, mos përmend pasoja që nuk i kam shkruar.',
+      },
+      {
+        title: 'Ftesë për takim',
+        text: 'Takim individual ose mbledhje prindërish, me rendin e ditës.',
+        prompt: 'Kontekst: Jam kujdestar i klasës [klasa]. Ftoj prindërit në [takim individual / mbledhje] më [data], ora [ora], në [vendi].\nDetyrë: Shkruaj ftesën.\nFormat: Deri në 80 fjalë, me tri pikat që do të diskutojmë: [pikat].\n\nToni: i ngrohtë dhe i qartë.',
+      },
+    ]}
+  />
+  <Note slot="note">Të njëjtat modele vlejnë për mesazhet me nxënësit. Ndryshoni vetëm lexuesin dhe tonin.</Note>
+</Row>
+
+### Ku gabon AI me mesazhet
+
+<Row>
+
+**Premtimet.** Ofron ndihmë, orë shtesë ose zgjidhje që shkolla nuk i ka vendosur. **Pasojat.** Përmend pasoja më të rënda se ato të rregullores, që mesazhi të tingëllojë serioz. **Krahasimet.** E vendos nxënësin pranë «shokëve të klasës». **Ngrohtësia e tepërt.** E zbut problemin aq shumë sa prindi nuk kupton që duhet të vijë.
+
+<Note slot="note">**Në punën tuaj.** Në shkollën 9-vjeçare, mesazhet shkojnë më shpesh dhe për gjëra më të vogla: mbajini modelet edhe më të shkurtra. Në gjuhë të huaja, AI ju ndihmon edhe me mesazhet për prindërit që flasin një gjuhë tjetër, por kontrollojini me dikë që e flet atë gjuhë.</Note>
+</Row>
+
+</Section>
