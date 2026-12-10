@@ -69,6 +69,7 @@ Update this file at the end of every work session: move finished tasks, add new 
 - [ ] Language pass on AI për Mësuesit unit 07
 - [ ] Language pass on AI për Mësuesit unit 08
 - [ ] Language pass on AI për Mësuesit unit 09
+- [ ] Language pass on AI për Mësuesit unit 10
 
 ## Done (phases 1 and 2)
 - [x] Tokens, fonts, header, footer
