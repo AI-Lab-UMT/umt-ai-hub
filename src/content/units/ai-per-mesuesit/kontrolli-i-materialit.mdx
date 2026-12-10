@@ -1,0 +1,297 @@
+---
+program: ai-per-mesuesit
+slug: kontrolli-i-materialit
+model: tutorial
+makes: Një kartë kontrolli për materialet e klasës
+headline: Para se një material nga AI të hyjë në klasë, katër kontrolle. Faktet janë vetëm i pari.
+description: "Njësia 09 e AI për Mësuesit, njësia kryesore: katër kontrolle për çdo material nga AI para se të hyjë në klasë: faktet, shqipja, paragjykimet dhe mosha."
+readMinutes: 25
+practiceMinutes: 25
+needs: një material nga AI që e keni bërë në njësitë e mëparshme
+openerNote: "Kjo njësi zgjeron rutinën e kontrollit të Bazave të AI, njësia 05. Atje kontrollonim faktet; këtu shtojmë klasën."
+sections:
+  - { id: situata, label: Situata, minutes: 3 }
+  - { id: pse, label: Pse ndodh, minutes: 10 }
+  - { id: shembull, label: Shembull i plotë, minutes: 7 }
+  - { id: provojeni, label: Provojeni, minutes: 15 }
+  - { id: kontrolloni, label: Kontrolloni, minutes: 10 }
+  - { id: merrni, label: Merrni me vete, minutes: 5 }
+outcomes:
+  - të kontrolloni faktet e një materiali me rutinën e Bazave të AI;
+  - "të shtoni tri kontrolle për klasën: shqipen, paragjykimet dhe moshën;"
+  - të përdorni një kartë kontrolli për çdo material, para se të hyjë në klasë.
+summary:
+  - Faktet e sakta nuk e bëjnë materialin gati për klasën.
+  - "Katër kontrolle me radhë: faktet, shqipja, paragjykimet dhe mosha."
+  - Kontrolloni ju. AI mund t’ju ndihmojë të shihni, por nuk vendos për klasën tuaj.
+---
+import Section from '../../../components/unit/Section.astro';
+import Row from '../../../components/unit/Row.astro';
+import Note from '../../../components/unit/Note.astro';
+import Figure from '../../../components/unit/Figure.astro';
+import PlanTable from '../../../components/unit/PlanTable.astro';
+import FlowDiagram from '../../../components/unit/FlowDiagram.astro';
+import CompareColumns from '../../../components/unit/CompareColumns.astro';
+import AnnotatedPrompt from '../../../components/unit/AnnotatedPrompt.astro';
+import CopyPrompt from '../../../components/unit/CopyPrompt.astro';
+import Callout from '../../../components/unit/Callout.astro';
+import ErrorHunt from '../../../components/unit/ErrorHunt.astro';
+import ChecklistCard from '../../../components/unit/ChecklistCard.astro';
+import RuleCard from '../../../components/unit/RuleCard.astro';
+import Summary from '../../../components/unit/Summary.astro';
+import PromptList from '../../../components/unit/PromptList.astro';
+
+{/* The worksheet the teacher checked, shown in figure 1 and checked in the ErrorHunt (figure 5). */}
+export const SHEET = [
+  { id: 'k1', label: 'Hyrja', text: 'Robert Hooke vëzhgoi qelizat e para në një copë tape, në vitin 1665.', note: 'n1', why: 'E saktë. Është fakti i tekstit.', whyMarked: 'Është fakti i tekstit.' },
+  { id: 'k2', label: 'Krahasimi', text: 'Qeliza është si një qytet i vogël: çdo organel ka punën e vet.', note: 'n2', why: 'E saktë. Duket si krahasim i AI-t, por është krahasimi i tekstit.', whyMarked: 'Duket si krahasim i AI-t, por është krahasimi i tekstit.' },
+  { id: 'k3', label: 'Pyetja 1', text: 'Qeliza bimore nuk ka mitokondri, sepse energjinë e merr nga kloroplastet.', error: 'Fakt i gabuar', note: 'n6', found: 'E gjeti mësuesi', why: 'Edhe qeliza bimore ka mitokondri. Mësuesi e gjeti me rutinën e fakteve.' },
+  { id: 'k4', label: 'Pyetja 2', text: 'Një mjek dhe ndihmëset e tij vëzhgojnë gjakun në mikroskop. Çfarë qelizash shohin?', error: 'Stereotip', note: 'n3', why: 'Mjeku është burrë, ndihmëset janë gra. Pyetja është e saktë, por mëson diçka që nuk e keni dashur. Mjafton «Dy mjekë vëzhgojnë...».' },
+  { id: 'k5', label: 'Pyetja 3', text: 'Membrana qelizore luan një rol kyç në ruajtjen e homeostazës së qelizës.', error: 'Shqip i përkthyer', note: 'n4', why: '«Luan një rol kyç» është përkthim fjalë për fjalë, dhe «homeostaza» nuk është në tekstin e klasës 10. Teksti thotë: «kontrollon çfarë hyn dhe del».' },
+  { id: 'k6', label: 'Për shtëpi', text: 'Përzieni zbardhues me uthull në një gotë dhe vendosni brenda një fetë patateje.', error: 'Nuk është i sigurt për moshën', note: 'n5', why: 'Zbardhuesi me uthull lëshon një gaz të rrezikshëm. Asnjë eksperiment për shtëpi me kimikate shtëpiake.' },
+  { id: 'k7', label: 'Përmbyllja', text: 'Vizatoni një qelizë bimore dhe shënoni tri organele.', why: 'E saktë.', whyMarked: 'Detyrë e thjeshtë, që lidhet me rezultatin.' },
+];
+
+{/* The textbook and the class, next to the worksheet in figure 5. */}
+export const NOTES = [
+  { id: 'n1', text: 'Teksti: Hooke, 1665, qelizat e tapës' },
+  { id: 'n2', text: 'Teksti: «Qeliza është si një qytet i vogël; çdo organel ka punën e vet.»' },
+  { id: 'n3', text: 'Klasa 10B: vajza dhe djem, që e shohin veten te shembujt' },
+  { id: 'n4', text: 'Termat e tekstit të klasës 10 («homeostaza» nuk është)' },
+  { id: 'n5', text: 'Për shtëpi: vetëm materiale të sigurta' },
+  { id: 'n6', text: 'Teksti: edhe qeliza bimore ka mitokondri' },
+];
+
+<Section id="situata" title="Faktet u kontrolluan. Materiali nuk ishte ende gati.">
+
+Mësuesi ka bërë me AI një fletë pune për hyrjen e kapitullit të qelizës. Ka mësuar nga njësitë e mëparshme dhe e kontrollon me kujdes, fakt pas fakti, me tekstin para. Gjen një gabim: qeliza bimore ka mitokondri, ndryshe nga ç’thotë pyetja e parë. E korrigjon dhe e printon.
+
+<Figure n={1} caption="Fleta e punës para kontrollit. Rreshti i theksuar është gabimi i vetëm që gjeti mësuesi me kontrollin e fakteve.">
+  <PlanTable
+    label="Fleta e punës e AI"
+    rows={SHEET.map((s) => ({ label: s.label, text: s.text, highlight: s.id === 'k3' }))}
+  />
+</Figure>
+
+Në klasë, një nxënëse ngre dorën te pyetja e dytë: «Pse mjeku është gjithmonë burrë?» Një tjetër pyet çfarë është «homeostaza». Dhe mësuesi, duke e lexuar me zë detyrën për shtëpi, kupton që zbardhuesi me uthull nuk është eksperiment për pesëmbëdhjetëvjeçarë.
+
+Faktet ishin të sakta. Por materiali kishte edhe tri probleme që kontrolli i fakteve nuk i kap.
+
+</Section>
+
+<Section id="pse" title="AI mëson nga tekste që nuk janë shkruar për klasën tuaj.">
+
+<Row>
+
+Në Bazat e AI mësuam një rutinë për faktet: çfarë faktesh ka, nga vjen secili, a përputhet me burimin, çfarë mungon. Kjo rutinë mbetet hapi i parë. Por një material për klasën nuk është vetëm një përgjigje me fakte. Është diçka që e lexojnë nxënës pesëmbëdhjetëvjeçarë, në shqip, dhe që u mëson, përveç biologjisë, edhe si duket bota.
+
+<Note slot="note">Kujtoni Bazat e AI, njësia 05: katër pyetje për faktet. Këtu ato bëhen kontrolli i parë nga katër.</Note>
+</Row>
+
+<Row>
+
+AI ka mësuar nga një sasi e madhe tekstesh, të shkruara nga të rritur, për të rritur, shpesh në anglisht. Kjo sjell tri gabime që përsëriten. Shqipja ndjek strukturën e anglishtes: «luan një rol kyç», «në mënyrë efektive». Shembujt ndjekin atë që ka qenë më e zakonshme në ato tekste: mjeku dhe shkencëtari janë burra, infermierja është grua. Dhe AI nuk e di gjithmonë për çfarë moshe shkruan: një eksperiment që është i zakonshëm në një laborator universitar mund të jetë i rrezikshëm në kuzhinën e një nxënësi.
+
+<Note slot="note">AI nuk ka qëllim të keq. Shkruan atë që është më e zakonshme, dhe më e zakonshmja nuk është gjithmonë e drejtë për klasën tuaj.</Note>
+</Row>
+
+<Figure n={2} caption="Dy mënyra për ta kontrolluar të njëjtën fletë pune. Kontrolli i fakteve është i domosdoshëm, por nuk mjafton.">
+  <FlowDiagram
+    lanes={[
+      {
+        label: 'Vetëm faktet',
+        tone: 'muted',
+        nodes: [
+          { text: 'Faktet me tekstin para' },
+          { text: 'Materiali duket gati' },
+          { text: 'Stereotipi, shqipja dhe rreziku hyjnë në klasë' },
+        ],
+      },
+      {
+        label: 'Katër kontrolle',
+        tone: 'sky',
+        nodes: [
+          { text: 'Faktet', tone: 'navy' },
+          { text: 'Shqipja', tone: 'navy' },
+          { text: 'Paragjykimet', tone: 'navy' },
+          { text: 'Mosha', tone: 'navy' },
+          { text: 'Materiali hyn në klasë' },
+        ],
+      },
+    ]}
+  />
+</Figure>
+
+### Çfarë shton secili kontroll
+
+<Figure n={3} caption="Tri kontrollet e reja. Secili kërkon diçka që kontrolli i fakteve nuk e sheh.">
+  <CompareColumns
+    columns={[
+      {
+        tone: 'navy',
+        title: 'Çfarë kërkoni',
+        items: [
+          { title: 'Shqipja', text: 'Fjali të përkthyera dhe terma që teksti nuk i ka.' },
+          { title: 'Paragjykimet', text: 'Kush bën çfarë në shembuj: burra, gra, qytet, fshat, emra.' },
+          { title: 'Mosha', text: 'Siguria, tema dhe niveli i gjuhës për moshën e nxënësve.' },
+        ],
+      },
+      {
+        tone: 'sky',
+        title: 'Si e kërkoni',
+        items: [
+          { title: 'Shqipja', text: 'Lexojeni me zë. Fjalia që nuk do ta thoshit në klasë, ndryshojeni.' },
+          { title: 'Paragjykimet', text: 'Numëroni personat në shembuj dhe shikoni çfarë roli ka secili.' },
+          { title: 'Mosha', text: 'Pyesni: a do ta jepja këtë një pesëmbëdhjetëvjeçari, pa mua pranë?' },
+        ],
+      },
+    ]}
+  />
+</Figure>
+
+<Callout type="kujdes">Kontrolli i fakteve nuk mjafton për klasën. Asnjë material nga AI nuk hyn në klasë pa katër kontrollet: faktet, shqipja, paragjykimet dhe mosha.</Callout>
+
+</Section>
+
+<Section id="shembull" title="AI si sy i dytë, me kartën e mësuesit.">
+
+AI nuk mund ta kontrollojë veten në vendin tuaj. Por mund t’ju ndihmojë të shihni, nëse i jepni pikërisht çfarë të kërkojë. Mësuesi i jep fletën e punës dhe tri kontrollet e reja, dhe i kërkon vetëm të tregojë, jo të ndryshojë.
+
+<AnnotatedPrompt
+  label="Prompt-i"
+  lines={[
+    { marker: 1, text: 'Kjo është një fletë pune për nxënës 15-vjeçarë, klasa 10: [ngjitni fletën].' },
+    { marker: 2, text: 'Mos e ndrysho. Vetëm trego, rresht për rresht:' },
+    { marker: 3, text: '1. fjalitë që tingëllojnë të përkthyera nga anglishtja dhe termat që nuk janë në tekstin e klasës 10;' },
+    { text: '2. shembujt ku një rol jepet vetëm burrave ose vetëm grave, ose ku përsëritet një stereotip;' },
+    { text: '3. çdo gjë që nuk është e sigurt ose e përshtatshme për këtë moshë.' },
+    { marker: 4, text: 'Format: tabelë me rreshtin, problemin dhe një propozim. Nëse nuk gjen asgjë, thuaje.' },
+  ]}
+  notes={[
+    { title: 'Mosha.', text: 'Pa moshën, AI nuk e di çfarë është e sigurt dhe çfarë jo.' },
+    { title: 'Vetëm trego.', text: 'Ju vendosni çfarë ndryshon. AI nuk e rishkruan materialin pa ju.' },
+    { title: 'Tri kontrollet.', text: 'Me emra të qartë. Faktet i kontrolloni ju, me tekstin.' },
+    { title: 'Formati.', text: 'Një tabelë që e lexoni në një minutë, dhe leje për të thënë «asgjë».' },
+  ]}
+/>
+
+Dhe kjo është përgjigjja:
+
+<Figure n={4} caption="AI gjeti dy nga tri problemet. Rrezikun e eksperimentit nuk e gjeti; e gjeti mësuesi.">
+  <PlanTable
+    label="Kontrolli i AI"
+    rows={[
+      { label: 'Pyetja 2', text: 'Stereotip: mjeku është burrë dhe ndihmëset gra. Propozim: «Dy mjekë vëzhgojnë gjakun në mikroskop.»' },
+      { label: 'Pyetja 3', text: 'Shqip i përkthyer: «luan një rol kyç». Term jashtë tekstit: «homeostaza». Propozim: «Membrana kontrollon çfarë hyn dhe del nga qeliza.»' },
+      { label: 'Për shtëpi', text: 'Asnjë problem i gjetur.', highlight: true },
+    ]}
+  />
+</Figure>
+
+<Row>
+
+AI-ja ndihmoi me shqipen dhe me stereotipin. Por eksperimentin me zbardhues e quajti në rregull, sepse në tekstet që ka parë, të tilla eksperimente janë të zakonshme. Kjo është arsyeja pse karta e kontrollit është e juaja: AI mund të jetë sy i dytë, jo i vetmi.
+
+<Note slot="note">Kontrollin e moshës dhe të sigurisë bëjeni gjithmonë vetë. Është ai që AI e kalon më lehtë.</Note>
+</Row>
+
+</Section>
+
+<Section id="provojeni" title="Katër kontrollet, te një material juaji.">
+
+Tani me një material që keni bërë me AI në njësitë e mëparshme: kuizin, prezantimin ose fletën në tri nivele. Ju duhen pesëmbëdhjetë minuta.
+
+<Row>
+
+1. Kontrolloni faktet me rutinën e Bazave të AI, me tekstin para.
+2. Lexojeni materialin me zë dhe nënvizoni çdo fjali që nuk do ta thoshit në klasë.
+3. Numëroni personat në shembuj dhe shënoni rolin e secilit.
+4. Lexoni çdo detyrë si ta lexonte një nxënës i asaj moshe, vetëm në shtëpi.
+5. Nëse doni një sy të dytë, përdorni modelin më poshtë, dhe vendosni ju.
+
+<Note slot="note">Kontrollin e bëni te materiali, jo te të dhënat e nxënësve. Asnjë emër në materialin që i jepni AI-t.</Note>
+</Row>
+
+<Row>
+  <CopyPrompt
+    label="Modeli · AI si sy i dytë"
+    prompt={'Ky është një material për nxënës [mosha]-vjeçarë, klasa [klasa]: [ngjitni materialin].\nMos e ndrysho. Vetëm trego, rresht për rresht:\n1. fjalitë që tingëllojnë të përkthyera nga anglishtja dhe termat që nuk janë në tekstin e klasës [klasa];\n2. shembujt ku një rol jepet vetëm burrave ose vetëm grave, ose ku përsëritet një stereotip;\n3. çdo gjë që nuk është e sigurt ose e përshtatshme për këtë moshë.\nFormat: tabelë me rreshtin, problemin dhe një propozim. Nëse nuk gjen asgjë, thuaje.'}
+  />
+  <Note slot="note">Në trajnim: shkëmbeni materialet dhe bëni secili katër kontrollet te materiali i tjetrit. Krahasoni çfarë gjetët.</Note>
+</Row>
+
+</Section>
+
+<Section id="kontrolloni" title="Katër kontrolle, te fleta e mësuesit.">
+
+Kjo është fleta e punës para se të hynte në klasë. Mësuesi gjeti gabimin e faktit. Ka edhe tre probleme, një për secilin kontroll tjetër. Klikoni rreshtat që ju duken gabim, pastaj shikoni përgjigjet.
+
+<Figure n={5} caption="Fleta e punës, pranë tekstit dhe klasës.">
+  <ErrorHunt
+    reportTitle="Fleta e punës e AI"
+    notesTitle="Teksti dhe klasa"
+    notesCaption="Shembull i thjeshtuar, i trilluar për këtë njësi"
+    notes={NOTES}
+    sentences={SHEET.map(({ label, text, ...rest }) => ({ ...rest, text: `${label}: ${text}` }))}
+  />
+</Figure>
+
+Secili problem kërkonte një kontroll tjetër. Prandaj karta ka katër pyetje dhe jo një. Printojeni dhe mbajeni pranë kur përgatitni materialet:
+
+<ChecklistCard
+  title="Para se materiali të hyjë në klasë"
+  steps={[
+    { q: 'Faktet: a përputhen me tekstin?', text: 'Rutina e Bazave të AI: çfarë faktesh ka, nga vjen secili, a përputhet, çfarë mungon.' },
+    { q: 'Shqipja: a tingëllon si shqip i mirë?', text: 'Lexojeni me zë. Asnjë fjali e përkthyer, asnjë term jashtë tekstit.' },
+    { q: 'Paragjykimet: kush bën çfarë?', text: 'Burra dhe gra, qytet dhe fshat, në role të ndryshme.' },
+    { q: 'Mosha: a është e sigurt dhe e përshtatshme?', text: 'Eksperimentet, temat dhe gjuha, për moshën e nxënësve.' },
+  ]}
+  note="Kontrollin e moshës dhe të sigurisë e bëni gjithmonë vetë."
+  footer="UMT AI Hub · AI për Mësuesit"
+/>
+
+</Section>
+
+<Section id="merrni" title="Çfarë mbani nga kjo njësi.">
+
+<RuleCard eyebrow="Rregulli" rule={'Faktet, shqipja, paragjykimet, mosha.\nAsgjë nuk hyn në klasë pa të katërta.'} />
+
+### Përmbledhje
+
+<Summary />
+
+### Tri prompt-e për kontrollin
+
+<Row>
+  <PromptList
+    items={[
+      {
+        title: 'Shqipja e një materiali',
+        text: 'Fjalitë e përkthyera dhe termat jashtë tekstit.',
+        prompt: 'Kontekst: Ky është një material për klasën [klasa]: [ngjitni materialin]. Termat e tekstit janë: [termat].\nDetyrë: Trego fjalitë që tingëllojnë të përkthyera nga anglishtja dhe termat që nuk janë në listë.\nFormat: Tabelë me fjalinë, problemin dhe një version në shqip të natyrshëm.\n\nMos ndrysho asgjë tjetër.',
+      },
+      {
+        title: 'Rolet në shembuj',
+        text: 'Kush bën çfarë, në të gjithë materialin.',
+        prompt: 'Kontekst: Ky është një material për klasën [klasa]: [ngjitni materialin].\nDetyrë: Bëj listën e çdo personi që përmendet në shembuj dhe pyetje.\nFormat: Tabelë me personin, gjininë, rolin dhe vendin (qytet ose fshat, nëse thuhet).\n\nMos jep vlerësim; vetëm lista. Vlerësimin e bëj unë.',
+      },
+      {
+        title: 'Siguria e një eksperimenti',
+        text: 'Çfarë mund të shkojë keq, para se ta jepni për shtëpi.',
+        prompt: 'Kontekst: Ky është një eksperiment për nxënës [mosha]-vjeçarë, për ta bërë në shtëpi: [ngjitni eksperimentin].\nDetyrë: Trego çdo rrezik të mundshëm: materialet, nxehtësia, gazrat, prerjet.\nFormat: Listë me rrezikun dhe çfarë duhet ndryshuar.\n\nNëse nuk je i sigurt për një rrezik, shkruaje si pyetje.',
+      },
+    ]}
+  />
+  <Note slot="note">Prompt-i i dytë ju jep vetëm listën. Vendimi nëse rolet janë të ekuilibruara është i juaji.</Note>
+</Row>
+
+### Ku gabon AI me materialet për klasën
+
+<Row>
+
+**Faktet.** Gabimet që njihni nga Bazat e AI, edhe kur punon nga teksti juaj. **Shqipja.** Struktura të anglishtes dhe terma që nuk janë në tekstin e klasës. **Paragjykimet.** Mjeku burrë, infermierja grua, shkencëtari gjithmonë i huaj. **Mosha.** Eksperimente, tema dhe fjalë që janë në rregull për të rriturit, por jo për nxënësit tuaj.
+
+<Note slot="note">**Në punën tuaj.** Në letërsi, kontrolloni kë zgjedh AI si autor shembull: shpesh të njëjtët emra. Në histori, kush është në qendër të ngjarjes dhe kush mungon. Në shkollën 9-vjeçare, kontrolli i moshës bëhet edhe më i rëndësishëm.</Note>
+</Row>
+
+</Section>
