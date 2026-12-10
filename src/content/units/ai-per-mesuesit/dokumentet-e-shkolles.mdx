@@ -40,7 +40,7 @@ import RuleCard from '../../../components/unit/RuleCard.astro';
 import Summary from '../../../components/unit/Summary.astro';
 import PromptList from '../../../components/unit/PromptList.astro';
 
-{/* The first analysis the teacher got: shown in figure 1 and checked in the ErrorHunt (figure 5). */}
+{/* The first analysis the teacher got: shown in figure 1 and checked in the ErrorHunt (figure 4). */}
 export const ANALYSIS = [
   { id: 'a1', label: 'Të dhënat', text: 'Klasa 10B ka 28 nxënës. 25 prej tyre e kaluan periudhën, me mesatare 6,75.', note: ['n1', 'n2'], why: 'E saktë. Të dy numrat janë te të dhënat e mësuesit.', whyMarked: 'Të dy numrat janë te të dhënat e mësuesit.' },
   { id: 'a2', label: 'Krahasimi', text: 'Rezultati është 0,4 pikë më i lartë se mesatarja e shkollës.', error: 'Krahasim që nuk është në të dhëna', note: 'n2', found: 'E gjeti mësuesi', why: 'Mësuesi nuk i dha AI-t mesataren e shkollës. Numri 0,4 është i shpikur, edhe pse duket i saktë.' },
@@ -51,7 +51,7 @@ export const ANALYSIS = [
   { id: 'a7', label: 'Masat', text: 'Në periudhën e dytë do të zhvillohet një orë përsëritjeje për ndarjen e qelizës dhe do të organizohen takime individuale me prindërit e nxënësve që nuk kaluan.', error: 'Masë që nuk e ka vendosur mësuesi', note: 'n6', why: 'Ora e përsëritjes është vendim i mësuesit. Takimet me prindërit nuk janë: AI i shtoi sepse janë masa e zakonshme në raporte të tilla.' },
 ];
 
-{/* The teacher's anonymous data, next to the analysis in figure 5. */}
+{/* The teacher's anonymous data, next to the analysis in figure 4. */}
 export const NOTES = [
   { id: 'n1', text: '28 nxënës; 25 kaluan, 3 jo' },
   { id: 'n2', text: 'Mesatarja e klasës: 6,75' },
