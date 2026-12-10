@@ -1,0 +1,319 @@
+---
+program: ai-per-mesuesit
+slug: prezantime-video-harta
+model: tutorial
+makes: Një prezantim i kontrolluar për kapitullin tuaj
+headline: Materialet pamore kursejnë më shumë kohë, dhe fshehin më shumë gabime. Kontrolloni etiketat, shigjetat dhe shqipen.
+description: "Njësia 07 e AI për Mësuesit: si të krijoni prezantime, video dhe harta mendore nga teksti juaj, dhe si t’i kontrolloni para se t’i shfaqni në klasë."
+readMinutes: 25
+practiceMinutes: 25
+needs: notebook-un e kapitullit nga njësia 05, ose kapitullin në PDF
+openerNote: "Kjo njësi përdor notebook-un e njësisë 05. Videot kërkojnë kohë: nisini një ditë më parë."
+sections:
+  - { id: situata, label: Situata, minutes: 3 }
+  - { id: pse, label: Pse ndodh, minutes: 9 }
+  - { id: shembull, label: Shembull i plotë, minutes: 7 }
+  - { id: provojeni, label: Provojeni, minutes: 16 }
+  - { id: kontrolloni, label: Kontrolloni, minutes: 10 }
+  - { id: merrni, label: Merrni me vete, minutes: 5 }
+outcomes:
+  - të krijoni nga notebook-u një prezantim, një hartë mendore ose një video për kapitullin;
+  - "t’i kontrolloni me radhë: etiketat, shigjetat, shqipen dhe burimin;"
+  - të planifikoni kohën, sepse videot kërkojnë minuta dhe kanë kufij ditorë.
+summary:
+  - Një material që duket profesional nuk është domosdoshmërisht i saktë.
+  - "Kontrollojeni me radhë, element për element: etiketat, shigjetat, shqipja, burimi."
+  - Nisni videon një ditë më parë dhe shikojeni të gjithën para orës.
+---
+import Section from '../../../components/unit/Section.astro';
+import Row from '../../../components/unit/Row.astro';
+import Note from '../../../components/unit/Note.astro';
+import Figure from '../../../components/unit/Figure.astro';
+import PlanTable from '../../../components/unit/PlanTable.astro';
+import FlowDiagram from '../../../components/unit/FlowDiagram.astro';
+import CompareColumns from '../../../components/unit/CompareColumns.astro';
+import AnnotatedPrompt from '../../../components/unit/AnnotatedPrompt.astro';
+import CopyPrompt from '../../../components/unit/CopyPrompt.astro';
+import Callout from '../../../components/unit/Callout.astro';
+import ErrorHunt from '../../../components/unit/ErrorHunt.astro';
+import ChecklistCard from '../../../components/unit/ChecklistCard.astro';
+import RuleCard from '../../../components/unit/RuleCard.astro';
+import Summary from '../../../components/unit/Summary.astro';
+import PromptList from '../../../components/unit/PromptList.astro';
+
+{/* The elements of the first slide deck and mind map, checked in the ErrorHunt (figure 5). */}
+export const ITEMS = [
+  { id: 'e1', text: 'Slajdi 1 · Titulli: «Qeliza, njësia bazë e jetës».', why: 'E saktë. Titull i qartë, me fjalët e tekstit.', whyMarked: 'Titull i qartë, me fjalët e tekstit.' },
+  { id: 'e2', text: 'Slajdi 3 · Skema e qelizës bimore: etiketa «mitokondri» te struktura e gjelbër, ovale.', error: 'Etiketë e gabuar', note: ['n1', 'n2'], found: 'E gjeti mësuesi', why: 'Struktura e gjelbër, ovale, është kloroplasti. Mitokondria është më e vogël dhe nuk është e gjelbër.' },
+  { id: 'e3', text: 'Slajdi 4 · Osmoza: shigjeta e ujit shkon nga ana me më shumë kripë drejt anës me më pak kripë.', error: 'Shigjetë në drejtimin e kundërt', note: 'n3', why: 'Uji lëviz drejt anës me më shumë kripë. Shigjeta e kthen eksperimentin e orës 5 përmbys.' },
+  { id: 'e4', text: 'Slajdi 5 · Teksti: «Membrana qelizore lejon kalimin selektiv të substancave».', error: 'Shqip i përkthyer', note: 'n4', why: 'Fjalia tingëllon e përkthyer dhe përdor fjalë që teksti nuk i ka. Teksti thotë: «lejon të kalojnë disa lëndë, të tjerat jo».' },
+  { id: 'e5', text: 'Harta mendore · Dega «Qeliza bimore»: mur qelizor, kloroplaste, vakuolë e madhe.', note: 'n5', why: 'E saktë. Të tria degët janë te teksti.', whyMarked: 'Të tria degët janë te teksti.' },
+  { id: 'e6', text: 'Harta mendore · Dega «Transporti»: difuzioni, osmoza, transporti aktiv.', why: 'E saktë.', whyMarked: 'Të tria janë temat e orëve 4 dhe 5.' },
+  { id: 'e7', text: 'Slajdi 6 · Burimi: «Teksti i biologjisë 10, kapitulli Qeliza».', note: 'n6', why: 'E saktë. Duket si burim i shpikur, por është vetë burimi i notebook-ut.', whyMarked: 'Duket si burim i shpikur, por është vetë burimi i notebook-ut.' },
+];
+
+{/* What the textbook says, next to the elements in figure 5. */}
+export const NOTES = [
+  { id: 'n1', text: 'Kloroplasti: strukturë e gjelbër, ovale, vetëm te qeliza bimore' },
+  { id: 'n2', text: 'Mitokondria: më e vogël, me palosje brenda' },
+  { id: 'n3', text: 'Osmoza: uji lëviz drejt anës me më shumë kripë' },
+  { id: 'n4', text: '«Membrana lejon të kalojnë disa lëndë, të tjerat jo.»' },
+  { id: 'n5', text: 'Qeliza bimore: mur qelizor, kloroplaste, vakuolë e madhe' },
+  { id: 'n6', text: 'Burimi i notebook-ut: kapitulli Qeliza i tekstit' },
+];
+
+<Section id="situata" title="Një prezantim i bukur, me një etiketë në vendin e gabuar.">
+
+Mësuesi do të përdorë një prezantim në orën e strukturës së qelizës. Nga notebook-u i kapitullit kërkon gjashtë slajde dhe një hartë mendore. Në pak minuta i ka të dyja: ngjyra të qeta, skema të qarta, tekst i shkurtër. Duken më mirë se çdo prezantim që ka bërë vetë.
+
+<Figure n={1} caption="Prezantimi që mori mësuesi. Në pamje të parë, çdo slajd duket i gatshëm.">
+  <PlanTable
+    label="Prezantimi i AI"
+    rows={[
+      { label: 'Slajdi 1', text: 'Qeliza, njësia bazë e jetës.' },
+      { label: 'Slajdi 2', text: 'Teoria qelizore: tri pika, me një fotografi mikroskopi.' },
+      { label: 'Slajdi 3', text: 'Skema e qelizës bimore, me etiketat e organeleve.', highlight: true },
+      { label: 'Slajdi 4', text: 'Osmoza: skemë me dy anë dhe shigjetën e ujit.' },
+      { label: 'Slajdi 5', text: 'Membrana qelizore: një fjali dhe një skemë.' },
+      { label: 'Slajdi 6', text: 'Burimi.' },
+    ]}
+  />
+</Figure>
+
+Në mbrëmje, mësuesi e shikon prezantimin në ekran të plotë. Te slajdi i tretë ndalet. Struktura e gjelbër, ovale, ka etiketën «mitokondri». Është kloroplasti. Gabimi ishte aty edhe kur e pa herën e parë, por syri e kaloi, sepse skema dukej e rregullt.
+
+</Section>
+
+<Section id="pse" title="Syri e lexon formën para përmbajtjes.">
+
+<Row>
+
+Kur lexoni një tekst nga AI, lexoni çdo fjalë. Kur shihni një skemë, syri kap së pari formën: ngjyrat, vendosjen, faktin që çdo pjesë ka një etiketë. Nëse forma është e rregullt, truri e quan materialin të kontrolluar. Prandaj një etiketë e gabuar në një skemë të bukur kalon më lehtë se një fjali e gabuar në një paragraf.
+
+<Note slot="note">Si te raportet e njësisë 03: një material që duket profesional bind më shumë, jo sepse është më i saktë.</Note>
+</Row>
+
+<Row>
+
+Edhe AI i krijon materialet pamore në dy hapa. Së pari shkruan përmbajtjen: titujt, etiketat, tekstin. Pastaj e vendos në një formë: slajde, degë, skena videoje. Gabimet e hapit të parë janë të njëjtat si te çdo tekst nga AI. Por në hapin e dytë shtohen të tjera: një etiketë që vendoset te pjesa e gabuar e skemës, një shigjetë që vizatohet në drejtimin e kundërt, një fjali e shkurtuar aq shumë sa humbet kuptimin.
+
+<Note slot="note">Shqipja në materialet pamore është shpesh më e dobët se në bisedë, sepse teksti shkurtohet. Lexojeni me zë.</Note>
+</Row>
+
+<Figure n={2} caption="Dy mënyra për ta parë të njëjtin prezantim. Vetëm e dyta i gjen gabimet që fsheh forma.">
+  <FlowDiagram
+    lanes={[
+      {
+        label: 'Një shikim i përgjithshëm',
+        tone: 'muted',
+        nodes: [
+          { text: 'Shihni gjithë slajdin' },
+          { text: 'Forma është e rregullt, duket e gatshme' },
+          { text: 'Gabimi del në klasë, para nxënësve' },
+        ],
+      },
+      {
+        label: 'Kontroll me radhë',
+        tone: 'sky',
+        nodes: [
+          { text: 'Teksti juaj pranë', tone: 'navy' },
+          { text: 'Etiketat · Shigjetat · Shqipja · Burimi' },
+          { text: 'Çdo element krahasohet me tekstin' },
+          { text: 'Ju e paraqisni në klasë', tone: 'navy' },
+        ],
+      },
+    ]}
+  />
+</Figure>
+
+### Ku fshihen gabimet në secilin material
+
+<Figure n={3} caption="Çdo lloj materiali i fsheh gabimet në një vend tjetër. Aty duhet parë më me kujdes.">
+  <CompareColumns
+    columns={[
+      {
+        tone: 'navy',
+        title: 'Çfarë kontrolloni',
+        items: [
+          { title: 'Prezantimi', text: 'Etiketat e skemave dhe fjalitë e shkurtuara.' },
+          { title: 'Harta mendore', text: 'Çfarë del nga cila degë, dhe çfarë mungon.' },
+          { title: 'Video', text: 'Çdo fjali e folur dhe çdo pamje, deri në fund.' },
+        ],
+      },
+      {
+        tone: 'sky',
+        title: 'Çfarë kursen AI',
+        items: [
+          { title: 'Prezantimi', text: 'Strukturën dhe skemat, në pak minuta.' },
+          { title: 'Harta mendore', text: 'Lidhjet mes koncepteve të kapitullit.' },
+          { title: 'Video', text: 'Një përmbledhje që nxënësit e shohin në shtëpi.' },
+        ],
+      },
+    ]}
+  />
+</Figure>
+
+<Callout type="kujdes">Nëse duket profesional, nuk do të thotë që është i saktë. Kontrolloni çdo etiketë, çdo shigjetë dhe çdo fjali para se ta shfaqni në klasë.</Callout>
+
+### Videot kërkojnë kohë
+
+<Row>
+
+Një video nga notebook-u nuk krijohet menjëherë. Zakonisht duhen disa minuta, ndonjëherë më shumë, dhe mjetet kanë një kufi ditor për videot. Nëse e kërkoni në mbrëmje për orën e nesërme, mund të mos keni kohë ta shikoni të gjithën. Kërkojeni një ditë më parë dhe shikojeni deri në fund para se ta ndani.
+
+<Note slot="note">Kufijtë ditorë ndryshojnë sipas llogarisë dhe mjetit. Kontrollojini te mjeti juaj; këtu u kontrolluan në dhjetor 2026.</Note>
+</Row>
+
+</Section>
+
+<Section id="shembull" title="Prezantimi i mësuesit, me kërkesat e tij.">
+
+Mësuesi e kërkon prezantimin sërish, këtë herë me kërkesa të qarta për etiketat, gjuhën dhe numrin e slajdeve.
+
+<AnnotatedPrompt
+  label="Prompt-i në notebook"
+  lines={[
+    { marker: 1, text: 'Bëj një prezantim me 6 slajde për orën «Struktura e qelizës», klasa 10.' },
+    { marker: 2, text: 'Rezultatet e të nxënit: përshkruan funksionin e organeleve kryesore dhe dallon qelizën bimore nga ajo shtazore.' },
+    { marker: 3, text: 'Te skemat, përdor vetëm etiketat e tekstit dhe vendos pranë çdo etikete faqen e tekstit ku përshkruhet.' },
+    { marker: 4, text: 'Shkruaj në shqip të thjeshtë, me fjalët e tekstit. Jo më shumë se 25 fjalë për slajd.' },
+    { marker: 5, text: 'Në slajdin e fundit, burimi: kapitulli i tekstit.' },
+  ]}
+  notes={[
+    { title: 'Ora.', text: 'Një prezantim për një orë, jo për gjithë kapitullin.' },
+    { title: 'Rezultati.', text: 'Si në njësinë 01: i jep drejtim çdo slajdi.' },
+    { title: 'Etiketat.', text: 'Me faqen pranë, çdo etiketë kontrollohet në pak sekonda.' },
+    { title: 'Gjuha.', text: 'Pak fjalë, por fjalët e tekstit, jo të përkthyera.' },
+    { title: 'Burimi.', text: 'Nxënësit shohin nga vjen materiali.' },
+  ]}
+/>
+
+Dhe ky është slajdi i tretë i ri:
+
+<Figure n={4} caption="Çdo etiketë ka faqen pranë. Mësuesi i kontrolloi të katërta në më pak se një minutë.">
+  <PlanTable
+    label="Prezantimi i AI · slajdi 3"
+    rows={[
+      { label: 'Titulli', text: 'Qeliza bimore' },
+      { label: 'Etiketa 1', text: 'mur qelizor (f. 24)' },
+      { label: 'Etiketa 2', text: 'kloroplast (f. 25)', highlight: true },
+      { label: 'Etiketa 3', text: 'vakuolë e madhe (f. 25)' },
+      { label: 'Etiketa 4', text: 'bërthamë (f. 22)' },
+      { label: 'Teksti', text: 'Qeliza bimore ka mur qelizor, kloroplaste dhe një vakuolë të madhe. Qeliza shtazore nuk i ka.' },
+    ]}
+  />
+</Figure>
+
+<Row>
+
+Faqja pranë etiketës nuk e bën AI-n më të saktë. Ju jep një vend ku ta kontrolloni, njësoj si citimi në njësinë 05. Dhe fjalia në fund është ajo e tekstit, jo një përkthim.
+
+<Note slot="note">Te hartat mendore, kërkoni të njëjtën gjë: degët me termat e tekstit, dhe pa degë që teksti nuk i ka.</Note>
+</Row>
+
+</Section>
+
+<Section id="provojeni" title="Një prezantim për orën tuaj të radhës.">
+
+Tani me notebook-un tuaj. Ju duhen rreth njëzet minuta: pesë për ta krijuar prezantimin, pesëmbëdhjetë për ta kontrolluar.
+
+<Row>
+
+1. Zgjidhni një orë nga kapitulli i notebook-ut dhe shkruani rezultatin e të nxënit.
+2. Plotësoni modelin më poshtë dhe kërkoni prezantimin te mjetet e notebook-ut, ose në bisedë.
+3. Shikojeni slajd për slajd me tekstin pranë: etiketat, shigjetat, shqipja, burimi.
+4. Nëse doni edhe një video ose një hartë mendore, kërkojini sot, për t’i kontrolluar nesër.
+
+<Note slot="note">Asnjë fotografi nxënësish ose e klasës në burimet e notebook-ut ose në slajde.</Note>
+</Row>
+
+<Row>
+
+**Pa Gemini Notebook.** Çdo mjet AI që pranon dokumente mund t’ju japë përmbajtjen e slajdeve dhe të hartës mendore si tekst. Pastaj i vendosni vetë në programin tuaj të prezantimeve. Ju merr pak më shumë kohë, por e kontrolloni çdo fjali ndërsa e vendosni.
+
+<Note slot="note">Prezantimet, videot dhe hartat mendore te Gemini Notebook ndryshojnë shpesh. Hapat u kontrolluan në dhjetor 2026.</Note>
+</Row>
+
+<Row>
+  <CopyPrompt
+    label="Modeli · Prezantim për një orë"
+    prompt={'Bëj një prezantim me [numri] slajde për orën [tema], klasa [klasa].\nRezultatet e të nxënit: [rezultatet].\nTe skemat, përdor vetëm etiketat e tekstit dhe vendos pranë çdo etikete faqen e tekstit ku përshkruhet.\nShkruaj në shqip të thjeshtë, me fjalët e tekstit. Jo më shumë se [numri] fjalë për slajd.\nNë slajdin e fundit, burimi: [kapitulli i tekstit].'}
+  />
+  <Note slot="note">Në trajnim: shikoni prezantimin e partnerit për dy minuta dhe shënoni çdo etiketë dhe çdo shigjetë që nuk e keni kontrolluar.</Note>
+</Row>
+
+</Section>
+
+<Section id="kontrolloni" title="Etiketat, shigjetat, shqipja dhe burimi, me radhë.">
+
+Këto janë elementet e prezantimit të parë dhe të hartës mendore. Mësuesi gjeti etiketën e gabuar. Ka edhe dy probleme të tjera. Klikoni elementet që ju duken gabim, pastaj shikoni përgjigjet.
+
+<Figure n={5} caption="Prezantimi dhe harta mendore e parë, pranë asaj që thotë teksti.">
+  <ErrorHunt
+    reportTitle="Prezantimi dhe harta e AI"
+    notesTitle="Teksti · Qeliza"
+    notesCaption="Shembull i thjeshtuar, i trilluar për këtë njësi"
+    notes={NOTES}
+    sentences={ITEMS}
+  />
+</Figure>
+
+Të tria problemet ishin të vogla në ekran dhe të mëdha në klasë: një nxënës që mëson osmozën me shigjetën e kundërt e mban mend gabim. Këto janë katër pyetjet për çdo material pamor:
+
+<ChecklistCard
+  title="Para se ta shfaqni materialin në klasë"
+  steps={[
+    { q: 'Etiketat: a është secila te pjesa e duhur?', text: 'Krahasojini një nga një me skemën e tekstit.' },
+    { q: 'Shigjetat: a tregojnë drejtimin e saktë?', text: 'Lëvizja, rendi, shkaku dhe pasoja.' },
+    { q: 'Shqipja: a tingëllon si e tekstit?', text: 'Lexojeni me zë; ndryshoni çdo fjali që duket e përkthyer.' },
+    { q: 'Burimi: a është i saktë dhe i plotë?', text: 'Te videot: a e keni parë deri në fund?' },
+  ]}
+  note="Sa më i bukur materiali, aq më ngadalë e kontrolloni."
+  footer="UMT AI Hub · AI për Mësuesit"
+/>
+
+</Section>
+
+<Section id="merrni" title="Çfarë mbani nga kjo njësi.">
+
+<RuleCard eyebrow="Rregulli" rule={'Duket profesional, nuk do të thotë i saktë.\nKontrolloni etiketat, shigjetat dhe shqipen.'} />
+
+### Përmbledhje
+
+<Summary />
+
+### Tri prompt-e për materiale pamore
+
+<Row>
+  <PromptList
+    items={[
+      {
+        title: 'Hartë mendore për kapitullin',
+        text: 'Konceptet kryesore dhe lidhjet mes tyre.',
+        prompt: 'Bëj një hartë mendore për kapitullin [kapitulli], klasa [klasa].\nFormat: Një qendër, katër ose pesë degë kryesore, dhe jo më shumë se katër nëndegë për secilën.\n\nPërdor vetëm termat e tekstit. Mos shto degë që teksti nuk i ka.',
+      },
+      {
+        title: 'Përmbledhje me video për shtëpi',
+        text: 'Një video e shkurtër që nxënësit e shohin para orës.',
+        prompt: 'Bëj një përmbledhje me video për temën [tema], për nxënës të klasës [klasa].\nZgjatja: sa më e shkurtër.\nPërqendrohu te: [dy ose tri pika nga rezultatet e të nxënit].\n\nPërdor shqip të thjeshtë dhe termat e tekstit.',
+      },
+      {
+        title: 'Skemë për tabelën',
+        text: 'Një skemë që e vizatoni vetë në tabelë.',
+        prompt: 'Përshkruaj një skemë të thjeshtë për [koncepti], që mund ta vizatoj në tabelë në dy minuta.\nFormat: Çfarë vizatoj, me radhë, dhe çfarë etikete vendos te secila pjesë, me faqen e tekstit.\n\nVetëm etiketat e tekstit.',
+      },
+    ]}
+  />
+  <Note slot="note">Skema që e vizatoni vetë kontrollohet ndërsa e vizatoni. Është shpesh zgjedhja më e shpejtë.</Note>
+</Row>
+
+### Ku gabon AI me materialet pamore
+
+<Row>
+
+**Etiketat.** Emri i saktë, te pjesa e gabuar e skemës. **Shigjetat.** Drejtimi i kundërt, ose një lidhje që nuk ekziston. **Shqipja.** Fjali të shkurtuara dhe të përkthyera, me terma që teksti nuk i ka. **Videot.** Një fjali e gabuar në minutën e katërt, që nuk e dëgjoni nëse ndaleni në të dytën.
+
+<Note slot="note">**Në punën tuaj.** Në histori, kontrolloni datat dhe kufijtë në harta. Në gjeografi, emrat e vendeve në shqip. Në shkollën 9-vjeçare, kontrolloni edhe që figurat të jenë të përshtatshme për moshën.</Note>
+</Row>
+
+</Section>
