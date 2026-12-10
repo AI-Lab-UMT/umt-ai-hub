@@ -61,6 +61,7 @@ Update this file at the end of every work session: move finished tasks, add new 
 - [ ] AI për Mësuesit units 02 to 12 and the final task as tutorial units, by the teaching
       assistant, modelled on unit 01
       (`docs/curriculum/programs/ai-per-mesuesit.md`, `CONTRIBUTING.md`)
+- [ ] Language pass on AI për Mësuesit unit 02
 
 ## Done (phases 1 and 2)
 - [x] Tokens, fonts, header, footer
