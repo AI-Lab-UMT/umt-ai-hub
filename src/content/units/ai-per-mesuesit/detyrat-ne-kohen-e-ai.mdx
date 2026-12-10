@@ -1,0 +1,302 @@
+---
+program: ai-per-mesuesit
+slug: detyrat-ne-kohen-e-ai
+model: tutorial
+makes: Rregullat për AI në klasën tuaj dhe një detyrë e rishkruar
+headline: Ndalimi nuk e zgjidh, dhe detektori nuk e tregon. Rishkruani detyrën, dhe mësojini nxënësit ta kontrollojnë AI-n.
+description: "Njësia 12 e AI për Mësuesit: si të rishkruani detyrat që përdorimi i AI-t të jetë i dukshëm dhe i kufizuar aty ku duhet, dhe si t’i mësoni nxënësit ta kontrollojnë AI-n."
+readMinutes: 25
+practiceMinutes: 25
+needs: një detyrë shtëpie që e jepni zakonisht
+openerNote: "Kjo njësi i mbyll katër hapat e programit. Nxënësit tani bëjnë atë që bëtë ju në njësitë 05 deri në 09: kontrollojnë AI-n."
+sections:
+  - { id: situata, label: Situata, minutes: 3 }
+  - { id: pse, label: Pse ndodh, minutes: 10 }
+  - { id: shembull, label: Shembull i plotë, minutes: 7 }
+  - { id: provojeni, label: Provojeni, minutes: 15 }
+  - { id: kontrolloni, label: Kontrolloni, minutes: 10 }
+  - { id: merrni, label: Merrni me vete, minutes: 5 }
+outcomes:
+  - të zgjidhni për çdo detyrë një nivel në shkallën 0–4 të përdorimit të AI-t;
+  - të rishkruani një detyrë që të kërkojë diçka nga klasa, nga vendi ose nga vetë nxënësi;
+  - të shkruani rregullat për AI në klasën tuaj, pa ndalime që nuk zbatohen dhe pa detektorë.
+summary:
+  - Nëse AI e bën detyrën në një minutë, detyra duhet rishkruar, jo ndaluar.
+  - Zgjidhni një nivel të AI-t për çdo detyrë dhe thuajeni qartë.
+  - Detektorët nuk janë provë. Mësojini nxënësit të tregojnë dhe ta kontrollojnë AI-n.
+---
+import Section from '../../../components/unit/Section.astro';
+import Row from '../../../components/unit/Row.astro';
+import Note from '../../../components/unit/Note.astro';
+import Figure from '../../../components/unit/Figure.astro';
+import PlanTable from '../../../components/unit/PlanTable.astro';
+import FlowDiagram from '../../../components/unit/FlowDiagram.astro';
+import CompareColumns from '../../../components/unit/CompareColumns.astro';
+import AnnotatedPrompt from '../../../components/unit/AnnotatedPrompt.astro';
+import CopyPrompt from '../../../components/unit/CopyPrompt.astro';
+import Callout from '../../../components/unit/Callout.astro';
+import ErrorHunt from '../../../components/unit/ErrorHunt.astro';
+import ChecklistCard from '../../../components/unit/ChecklistCard.astro';
+import RuleCard from '../../../components/unit/RuleCard.astro';
+import Summary from '../../../components/unit/Summary.astro';
+import PromptList from '../../../components/unit/PromptList.astro';
+
+{/* The rewritten assignment and the class rules AI drafted, checked in the ErrorHunt (figure 5). */}
+export const RULES = [
+  { id: 'r1', text: 'Niveli i AI-t për këtë detyrë: 1. AI vetëm për ide, para eksperimentit.', note: 'n1', why: 'E saktë. Niveli është i qartë dhe thuhet në fillim.', whyMarked: 'Niveli është i qartë dhe thuhet në fillim.' },
+  { id: 'r2', text: 'Matni në klasë peshën e tri fetave të patates, para dhe pas 30 minutash në ujë me kripë.', note: 'n4', why: 'E saktë. Të dhënat vijnë nga klasa; AI nuk i ka.', whyMarked: 'Të dhënat vijnë nga klasa; AI nuk i ka.' },
+  { id: 'r3', text: 'Shkruani përfundimin me të dhënat tuaja dhe tregoni një gjë që ju befasoi.', note: 'n4', why: 'E saktë. Duket si fjali e tepërt, por është pjesa që vetëm nxënësi mund ta shkruajë.', whyMarked: 'Duket si fjali e tepërt, por është pjesa që vetëm nxënësi mund ta shkruajë.' },
+  { id: 'r4', text: 'Rregulli 1: Kush përdor AI në këtë detyrë merr notën 4.', error: 'Ndalim që nuk përputhet me nivelin', note: 'n1', why: 'Niveli 1 e lejon AI-n për ide. Rregulli i ndëshkon pikërisht ata që e përdorin siç u tha, dhe i shtyn të tjerët ta fshehin.' },
+  { id: 'r5', text: 'Rregulli 2: Mësuesi e kontrollon çdo detyrë me një detektor AI.', error: 'Detektori nuk është provë', note: 'n2', found: 'E gjeti mësuesi', why: 'Detektorët gabojnë shpesh, sidomos me tekste në shqip, dhe mund të akuzojnë një nxënës që e ka shkruar vetë.' },
+  { id: 'r6', text: 'Rregulli 3: Nëse përdorni AI, shkruani në fund me një fjali për çfarë e përdorët.', why: 'E saktë. E bën përdorimin të dukshëm pa e ndëshkuar.', whyMarked: 'E bën përdorimin të dukshëm pa e ndëshkuar.' },
+  { id: 'r7', text: 'Rregulli 4: Krijoni një llogari në cilindo mjet AI që ju pëlqen.', error: 'Llogari pa kontroll moshe', note: 'n3', why: 'Shumë mjete kanë kufi moshe ose kërkojnë leje prindi. Nxënësit përdorin vetëm mjetet që lejon shkolla.' },
+];
+
+{/* The level, the facts about detectors and the school rules, next to the rules in figure 5. */}
+export const NOTES = [
+  { id: 'n1', text: 'Niveli 1: AI vetëm për ide, jo për tekstin' },
+  { id: 'n2', text: 'Detektorët e AI-t gabojnë shpesh; nuk janë provë' },
+  { id: 'n3', text: 'Llogaritë e nxënësve: sipas rregullave të shkollës dhe moshës' },
+  { id: 'n4', text: 'Detyra: me të dhëna nga klasa, që AI nuk i ka' },
+];
+
+<Section id="situata" title="Detyra e shtëpisë, e bërë nga AI në një minutë.">
+
+Mësuesi jep çdo vit të njëjtën detyrë pas kapitullit të qelizës: «Shkruani një ese prej 300 fjalësh për rëndësinë e qelizës.» Këtë vit, para se ta japë, bën një provë. E ngjit detyrën në një mjet AI dhe i kërkon ta bëjë si nxënës i klasës 10.
+
+<Figure n={1} caption="Përgjigjja e AI-t. Një ese e rregullt, e saktë, me gjatësinë e duhur, gati për t’u dorëzuar.">
+  <PlanTable
+    label="Eseja e AI"
+    rows={[
+      { label: 'Koha', text: 'Më pak se një minutë.' },
+      { label: 'Gjatësia', text: '296 fjalë.' },
+      { label: 'Përmbajtja', text: 'Teoria qelizore, organelet, qeliza bimore dhe shtazore, një përfundim.' },
+      { label: 'Gjuha', text: 'E rregullt, në nivelin e një nxënësi të mirë.', highlight: true },
+    ]}
+  />
+</Figure>
+
+Mësuesi e lexon dhe nuk gjen asgjë për të korrigjuar. Nëse një nxënës e dorëzon këtë ese, nuk ka si ta dallojë nga një ese e shkruar vetë. Mendimi i parë është ta ndalojë AI-n. I dyti, të përdorë një detektor.
+
+Para se të vendosë, duhet parë pse asnjëra nuk funksionon, dhe çfarë funksionon.
+
+</Section>
+
+<Section id="pse" title="Detyra që AI e bën vetë, nuk mat më nxënësin.">
+
+<Row>
+
+Një ese për «rëndësinë e qelizës» kërkon që nxënësi të mbledhë dhe të renditë njohuri që janë në çdo tekst biologjie. Pikërisht këtë AI e bën më mirë: shkruan tekstin më të zakonshëm për një temë të zakonshme. Kur një detyrë mund të bëhet tërësisht nga AI, ajo nuk tregon më çfarë di nxënësi, por vetëm nëse e përdori AI-n.
+
+<Note slot="note">Si te plani i njësisë 01: AI jep më të zakonshmen. Një detyrë e zakonshme merr një përgjigje të zakonshme, nga kushdo.</Note>
+</Row>
+
+<Row>
+
+Ndalimi nuk zbatohet: nxënësit e kanë AI-n në telefon, dhe nuk e dini kush e përdori. Detektorët nuk ndihmojnë më shumë. Ata japin një përqindje, jo një provë, dhe gabojnë shpesh në të dy drejtimet. Me tekste në shqip gabojnë edhe më shumë, dhe mund ta quajnë «të shkruar nga AI» punën e një nxënësi që e ka shkruar vetë. Një akuzë e gabuar i kushton nxënësit shumë më tepër se një detyrë e bërë me AI.
+
+<Note slot="note">Asnjë notë dhe asnjë akuzë mbi bazën e një detektori. Nëse dyshoni, bisedoni me nxënësin për punën e tij.</Note>
+</Row>
+
+Ajo që funksionon është të vendosni, për çdo detyrë, sa AI lejohet, dhe ta rishkruani detyrën që të kërkojë diçka që AI nuk e ka: të dhëna nga klasa, një vend që nxënësi e njeh, një mendim të vetin, ose punë që bëhet para jush.
+
+<Figure n={2} caption="Shkalla e përdorimit të AI-t. Për çdo detyrë zgjidhni një nivel dhe thuajeni qartë; nuk ka nivel «të mirë» për të gjitha detyrat.">
+  <FlowDiagram
+    lanes={[
+      {
+        label: 'Sa AI lejohet në këtë detyrë',
+        tone: 'sky',
+        nodes: [
+          { text: '0 · Pa AI. Puna bëhet në klasë, para jush.', tone: 'navy' },
+          { text: '1 · AI për ide, para se të fillojë puna.' },
+          { text: '2 · AI për ndihmë, dhe nxënësi tregon ku.' },
+          { text: '3 · AI si bashkëpunëtor, dhe nxënësi e kontrollon.' },
+          { text: '4 · AI i lirë, dhe nxënësi shpjegon zgjedhjet.' },
+        ],
+      },
+    ]}
+  />
+</Figure>
+
+### Detyra që AI e bën vetë, dhe detyra që kërkon nxënësin
+
+<Figure n={3} caption="E njëjta temë, dy detyra. E dyta kërkon të dhëna nga klasa dhe një mendim të nxënësit.">
+  <CompareColumns
+    columns={[
+      {
+        tone: 'muted',
+        title: 'AI e bën vetë',
+        struck: true,
+        items: [
+          { text: 'Shkruani një ese për rëndësinë e qelizës.' },
+          { text: 'Përshkruani organelet kryesore.' },
+        ],
+      },
+      {
+        tone: 'sky',
+        title: 'Kërkon nxënësin',
+        items: [
+          { text: 'Shkruani përfundimin me të dhënat që matët në klasë.' },
+          { text: 'Gjeni një gabim në këtë përgjigje të AI-t dhe korrigjojeni me tekstin.' },
+        ],
+      },
+    ]}
+  />
+</Figure>
+
+<Callout type="kujdes">Detektorët e AI-t nuk janë provë dhe gabojnë shpesh me tekste në shqip. Mos jepni notë dhe mos akuzoni asnjë nxënës mbi bazën e tyre.</Callout>
+
+### Nxënës që dinë ta kontrollojnë AI-n
+
+<Row>
+
+Nxënësit do ta përdorin AI-n, me ose pa lejen tuaj. Ajo që mund t’u mësoni është ajo që mësuat ju në këtë program: AI shkruan të zakonshmen, gabon pa u dukur, dhe kontrollohet me burimin. Një nga detyrat më të mira të kësaj periudhe është t’u jepni një përgjigje të AI-t me gabime dhe t’u kërkoni t’i gjejnë me tekstin, si te kontrollet e këtij programi.
+
+<Note slot="note">Kjo detyrë është në nivelin 0 ose 1, dhe AI nuk e bën dot vetë: gabimet i ka pikërisht ai.</Note>
+</Row>
+
+</Section>
+
+<Section id="shembull" title="Detyra e rishkruar dhe rregullat e klasës.">
+
+Mësuesi zgjedh nivelin 1 për detyrën e qelizës dhe i kërkon AI-t ta ndihmojë ta rishkruajë. I jep detyrën e vjetër, nivelin dhe atë që ka klasa e tij.
+
+<AnnotatedPrompt
+  label="Prompt-i"
+  lines={[
+    { marker: 1, text: 'Kjo është detyra ime e shtëpisë, klasa 10: «Shkruani një ese prej 300 fjalësh për rëndësinë e qelizës.» AI e bën në një minutë.' },
+    { marker: 2, text: 'Rishkruaje për nivelin 1 të përdorimit të AI-t: AI lejohet vetëm për ide, para se të fillojë puna.' },
+    { marker: 3, text: 'Detyra duhet të kërkojë të dhëna nga eksperimenti me patatet që bëmë në klasë, dhe një mendim të vetë nxënësit.' },
+    { marker: 4, text: 'Rezultati i të nxënit: nxënësi shpjegon osmozën me të dhëna.' },
+    { marker: 5, text: 'Format: detyra në pesë rreshta, me nivelin e AI-t në fillim, për nxënësit.' },
+  ]}
+  notes={[
+    { title: 'Problemi.', text: 'AI-t i thoni pse detyra duhet ndryshuar.' },
+    { title: 'Niveli.', text: 'E zgjodhi mësuesi, jo AI.' },
+    { title: 'Ajo që AI nuk e ka.', text: 'Të dhënat nga klasa dhe mendimi i nxënësit.' },
+    { title: 'Rezultati.', text: 'Si në njësinë 01: detyra e re mat të njëjtin rezultat.' },
+    { title: 'Formati.', text: 'Niveli në fillim, që nxënësit ta dinë para se të fillojnë.' },
+  ]}
+/>
+
+Dhe kjo është detyra e re:
+
+<Figure n={4} caption="AI mund të japë ide, por nuk i ka të dhënat e klasës dhe nuk di çfarë e befasoi nxënësin.">
+  <PlanTable
+    label="Detyra e rishkruar"
+    rows={[
+      { label: 'Niveli i AI', text: '1. AI vetëm për ide, para eksperimentit.' },
+      { label: 'Në klasë', text: 'Matni peshën e tri fetave të patates, para dhe pas 30 minutash në ujë me kripë.' },
+      { label: 'Në shtëpi', text: 'Shkruani përfundimin me të dhënat tuaja: nga ku lëvizi uji dhe pse.', highlight: 'me të dhënat tuaja' },
+      { label: 'Mendimi juaj', text: 'Tregoni një gjë që ju befasoi gjatë eksperimentit.' },
+      { label: 'Nëse përdorët AI', text: 'Shkruani në fund, me një fjali, për çfarë e përdorët.' },
+    ]}
+  />
+</Figure>
+
+<Row>
+
+Detyra e re ka të njëjtin rezultat të nxëni, por tani tregon diçka: si e shpjegon nxënësi osmozën me të dhënat e veta. AI nuk u ndalua. U vendos në vendin e vet, dhe përdorimi i tij u bë i dukshëm.
+
+<Note slot="note">Rreshti i fundit nuk është kurth. Nxënësi që thotë sinqerisht si e përdori AI-n nuk humbet pikë.</Note>
+</Row>
+
+</Section>
+
+<Section id="provojeni" title="Detyra juaj e radhës, dhe rregullat e klasës suaj.">
+
+Tani me një detyrë tuajën. Ju duhen pesëmbëdhjetë minuta.
+
+<Row>
+
+1. Ngjitni detyrën te mjeti juaj i AI dhe kërkojini ta bëjë si nxënës i klasës suaj. Sa kohë i duhet?
+2. Zgjidhni një nivel nga 0 në 4 për këtë detyrë.
+3. Rishkruajeni me modelin më poshtë: me të dhëna nga klasa, nga vendi juaj ose nga vetë nxënësi.
+4. Shkruani tri ose katër rregulla për AI në klasën tuaj, me prompt-in e parë në fund të njësisë.
+
+<Note slot="note">Asnjë punë nxënësi me emër për ta «testuar» me AI. Provoni vetëm detyrën, jo përgjigjet e nxënësve.</Note>
+</Row>
+
+<Row>
+  <CopyPrompt
+    label="Modeli · Rishkruani një detyrë"
+    prompt={'Kjo është detyra ime, klasa [klasa]: [ngjitni detyrën]. AI e bën në [koha].\nRishkruaje për nivelin [0–4] të përdorimit të AI-t: [çfarë lejohet në këtë nivel].\nDetyra duhet të kërkojë [të dhëna nga klasa / një vend që nxënësit e njohin / një mendim të nxënësit / punë në klasë].\nRezultati i të nxënit: [rezultati].\nFormat: detyra në [numri] rreshta, me nivelin e AI-t në fillim, për nxënësit.'}
+  />
+  <Note slot="note">Në trajnim: jepini partnerit detyrën e re dhe kërkojini ta bëjë me AI. Sa larg arriti AI vetëm?</Note>
+</Row>
+
+</Section>
+
+<Section id="kontrolloni" title="Rregullat e klasës, para se t’ua jepni nxënësve.">
+
+Mësuesi i kërkoi AI-t edhe një draft të rregullave për AI në klasë. Ky është rezultati, bashkë me detyrën e re. Mësuesi gjeti rregullin për detektorin. Ka edhe dy probleme të tjera. Klikoni rreshtat që ju duken gabim, pastaj shikoni përgjigjet.
+
+<Figure n={5} caption="Detyra e re dhe drafti i rregullave, pranë nivelit dhe rregullave të shkollës.">
+  <ErrorHunt
+    reportTitle="Detyra dhe rregullat e AI"
+    notesTitle="Niveli dhe rregullat"
+    notesCaption="Shembull i thjeshtuar, i trilluar për këtë njësi"
+    notes={NOTES}
+    sentences={RULES}
+  />
+</Figure>
+
+Dy nga tri problemet ishin rregulla që tingëllonin të rrepta. Një rregull i rreptë që nuk zbatohet, ose që ndëshkon të sinqertin, e bën AI-n më të fshehtë, jo më të rrallë. Këto janë katër pyetjet për çdo detyrë dhe për rregullat e klasës:
+
+<ChecklistCard
+  title="Para se ta jepni detyrën"
+  steps={[
+    { q: 'A e provuat detyrën me AI?', text: 'Nëse e bën vetë në një minutë, rishkruajeni.' },
+    { q: 'A e thotë detyra nivelin e AI-t?', text: 'Një numër nga 0 në 4, në fillim, me çfarë lejohet.' },
+    { q: 'A kërkon diçka që AI nuk e ka?', text: 'Të dhëna nga klasa, një vend i njohur, një mendim i nxënësit.' },
+    { q: 'A janë rregullat të drejta dhe të zbatueshme?', text: 'Pa detektorë si provë, pa ndëshkim për sinqeritetin, vetëm mjetet që lejon shkolla.' },
+  ]}
+  note="Mësojini nxënësit ta kontrollojnë AI-n, jo ta fshehin."
+  footer="UMT AI Hub · AI për Mësuesit"
+/>
+
+</Section>
+
+<Section id="merrni" title="Çfarë mbani nga kjo njësi.">
+
+<RuleCard eyebrow="Rregulli" rule={'Rishkruani detyrën, mos e ndaloni AI-n.\nNiveli i AI-t thuhet qartë.'} />
+
+### Përmbledhje
+
+<Summary />
+
+### Tri prompt-e për detyrat dhe nxënësit
+
+<Row>
+  <PromptList
+    items={[
+      {
+        title: 'Rregullat për AI në klasën tuaj',
+        text: 'Tri ose katër rregulla, të qarta për nxënësit.',
+        prompt: 'Kontekst: Jap [lënda] në klasën [klasa]. Detyrat e mia kanë një nivel të AI-t nga 0 në 4: [përshkruani nivelet].\nDetyrë: Shkruaj katër rregulla për AI në klasën time, për nxënësit.\nFormat: Katër rreshta të shkurtër, në shqip të thjeshtë.\n\nPa detektorë, pa ndëshkim për ata që tregojnë sinqerisht si e përdorën AI-n. Vetëm mjetet që lejon shkolla.',
+      },
+      {
+        title: 'Një përgjigje e AI-t me gabime, për klasën',
+        text: 'Material për nxënësit, që të mësojnë ta kontrollojnë AI-n.',
+        prompt: 'Kontekst: Tema është [tema], klasa [klasa]. Teksti thotë: [ngjitni fragmentin].\nDetyrë: Shkruaj një përgjigje të shkurtër për pyetjen [pyetja], me tre gabime që një nxënës mund t’i gjejë me tekstin.\nFormat: Përgjigjja, pastaj, veçmas, lista e gabimeve për mësuesin.\n\nGabimet duhet të jenë të llojit që bën AI: një fakt i ndryshuar, një përgjithësim, një term jashtë tekstit.',
+      },
+      {
+        title: 'Detyrë me temë lokale',
+        text: 'E njëjta detyrë, e lidhur me qytetin ose zonën tuaj.',
+        prompt: 'Kontekst: Kjo është detyra ime: [detyra]. Shkolla është në [qyteti ose zona].\nDetyrë: Më jep tri mënyra për ta lidhur detyrën me diçka që nxënësit e shohin në zonën tonë.\nFormat: Për secilën, detyra e re në tri rreshta.\n\nRezultati i të nxënit mbetet: [rezultati].',
+      },
+    ]}
+  />
+  <Note slot="note">Kontrollojeni materialin e prompt-it të dytë si çdo material: gabimet që AI vendos me qëllim duhet të jenë vërtet gabime, dhe pjesa tjetër e saktë.</Note>
+</Row>
+
+### Ku gabon AI me detyrat dhe rregullat
+
+<Row>
+
+**Detyrat.** Propozon detyra që i bën vetë, sepse janë më të zakonshmet. **Ndalimet.** Shkruan rregulla të rrepta që nuk zbatohen dhe që ndëshkojnë sinqeritetin. **Detektorët.** I propozon si zgjidhje, edhe pse nuk janë provë. **Llogaritë.** Harron moshën e nxënësve dhe rregullat e shkollës.
+
+<Note slot="note">**Në punën tuaj.** Në letërsi, kërkoni lidhjen e veprës me një përvojë të nxënësit, ose shkrim në klasë pas një diskutimi. Në gjuhë të huaja, një bisedë me zë në klasë mat atë që asnjë tekst i shkruar nuk e mat. Në matematikë, kërkoni shpjegimin me gojë të një hapi.</Note>
+</Row>
+
+</Section>
