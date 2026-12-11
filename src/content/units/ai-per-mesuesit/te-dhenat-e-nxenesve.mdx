@@ -5,15 +5,15 @@ model: tutorial
 makes: Rregullat e të dhënave për klasën tuaj
 headline: Të dhënat e nxënësve nuk hyjnë kurrë në një mjet AI. Nxënësit janë të mitur, dhe kujdesi është më i madh.
 description: "Njësia 10 e AI për Mësuesit: çfarë nuk hyn kurrë në një mjet AI (emra, nota me emra, plane individuale, fotografi, shëndet) dhe si të punoni me kode në vend të emrave."
-readMinutes: 25
-practiceMinutes: 25
+readMinutes: 22
+practiceMinutes: 28
 needs: një detyrë ku do t’ju duheshin të dhëna nxënësish, si komentet e periudhës
 openerNote: "Kjo njësi mbështetet te Bazat e AI, njësia 06. Atje mësuam rregullat për të dhënat; këtu i zbatojmë për nxënësit."
 sections:
   - { id: situata, label: Situata, minutes: 3 }
-  - { id: pse, label: Pse ndodh, minutes: 10 }
-  - { id: shembull, label: Shembull i plotë, minutes: 7 }
-  - { id: provojeni, label: Provojeni, minutes: 15 }
+  - { id: pse, label: Pse ndodh, minutes: 8 }
+  - { id: shembull, label: Shembull i plotë, minutes: 6 }
+  - { id: provojeni, label: Provojeni, minutes: 18 }
   - { id: kontrolloni, label: Kontrolloni, minutes: 10 }
   - { id: merrni, label: Merrni me vete, minutes: 5 }
 outcomes:
@@ -30,9 +30,7 @@ import Row from '../../../components/unit/Row.astro';
 import Note from '../../../components/unit/Note.astro';
 import Figure from '../../../components/unit/Figure.astro';
 import PlanTable from '../../../components/unit/PlanTable.astro';
-import FlowDiagram from '../../../components/unit/FlowDiagram.astro';
 import CompareColumns from '../../../components/unit/CompareColumns.astro';
-import AnnotatedPrompt from '../../../components/unit/AnnotatedPrompt.astro';
 import CopyPrompt from '../../../components/unit/CopyPrompt.astro';
 import Callout from '../../../components/unit/Callout.astro';
 import ErrorHunt from '../../../components/unit/ErrorHunt.astro';
@@ -41,7 +39,7 @@ import RuleCard from '../../../components/unit/RuleCard.astro';
 import Summary from '../../../components/unit/Summary.astro';
 import PromptList from '../../../components/unit/PromptList.astro';
 
-{/* The prompt the teacher was about to send, checked in the ErrorHunt (figure 5). All names are invented. */}
+{/* The prompt the teacher was about to send, checked in the ErrorHunt (figure 4). All names are invented. */}
 export const PROMPT = [
   { id: 'd1', text: 'Shkruaj komente individuale për 28 nxënësit e klasës 10B, për periudhën e parë.', why: 'E saktë. Kërkesa vetë nuk ka asnjë të dhënë personale.', whyMarked: 'Kërkesa vetë nuk ka asnjë të dhënë personale.' },
   { id: 'd2', text: 'Arta H.: 9, punë laboratorike shumë e mirë, pak e heshtur në klasë.', error: 'Emër me notë', note: 'n1', found: 'E gjeti mësuesi', why: 'Emri, edhe i shkurtuar, me notën dhe me një vëzhgim për sjelljen. Kjo është pikërisht ajo që nuk hyn.' },
@@ -52,7 +50,7 @@ export const PROMPT = [
   { id: 'd7', text: 'Po të ngjit edhe fotografinë e regjistrit, që t’i shohësh të gjitha notat.', error: 'Dokument me të dhëna personale', note: 'n4', why: 'Fotografia e regjistrit ka emrat dhe notat e të gjithë klasës. Gjithçka që hoqët me kode, kthehet me një fotografi.' },
 ];
 
-{/* The class data rules, next to the prompt in figure 5. */}
+{/* The class data rules, next to the prompt in figure 4. */}
 export const NOTES = [
   { id: 'n1', text: 'Asnjë emër pranë notës, as i shkurtuar' },
   { id: 'n2', text: 'Asnjë diagnozë, as plan individual, as me kod' },
@@ -77,9 +75,7 @@ export const NOTES = [
   />
 </Figure>
 
-Te nxënësi i dytë, mësuesi ndalet. Po shkruan në një mjet AI emrin e një nxënësi të mitur, notën e tij dhe faktin që ka një plan individual. Ndalet, fshin gjithçka dhe mendon: si mund ta bëjë këtë punë pa e futur asnjë nxënës në mjet?
-
-Kjo njësi i përgjigjet asaj pyetjeje. Por së pari, pse ndalet?
+Te nxënësi i dytë, mësuesi ndalet. Po shkruan në një mjet AI emrin e një nxënësi të mitur, notën e tij dhe faktin që ka një plan individual. Fshin gjithçka. Si ta bëjë këtë punë pa e futur asnjë nxënës në mjet?
 
 </Section>
 
@@ -87,47 +83,18 @@ Kjo njësi i përgjigjet asaj pyetjeje. Por së pari, pse ndalet?
 
 <Row>
 
-Në Bazat e AI pamë se çdo gjë që ngjitni në një mjet AI shkon te serverat e kompanisë që e ofron. Sipas mjetit dhe llogarisë, mund të ruhet, të lexohet nga njerëz për kontroll cilësie, ose të përdoret për të trajnuar modele të reja. Ju nuk e dini gjithmonë cila nga këto ndodh. Prandaj rregulli është i thjeshtë: atë që nuk do ta shkruanit në një email për një të huaj, nuk e ngjitni në AI.
-
-<Note slot="note">Kujtoni Bazat e AI, njësia 06: gabimi me të dhënat nuk duket në përgjigje. Duket te ajo që ngjitni.</Note>
-</Row>
-
-<Row>
-
-Me nxënësit, kujdesi duhet të jetë më i madh. Janë të mitur. Nuk kanë vendosur vetë që të dhënat e tyre të ndahen, dhe as prindërit nuk e kanë vendosur. Notat me emra, vëzhgimet për sjelljen, planet individuale dhe diagnozat janë ndër të dhënat më të ndjeshme që ka një shkollë. Një gabim këtu nuk korrigjohet me një email.
+Çdo gjë që ngjitni në një mjet AI shkon te serverat e kompanisë që e ofron, dhe mund të ruhet ose të lexohet për kontroll cilësie (Bazat e AI, njësia 06). Me nxënësit, kujdesi duhet të jetë më i madh. Janë të mitur, dhe as ata as prindërit nuk kanë vendosur që të dhënat e tyre të ndahen. Notat me emra, vëzhgimet për sjelljen, planet individuale dhe diagnozat janë ndër të dhënat më të ndjeshme që ka një shkollë.
 
 <Note slot="note">«Është vetëm për përgatitjen time» nuk ndryshon asgjë. Të dhënat shkojnë te mjeti njësoj, cilido qoftë qëllimi.</Note>
 </Row>
 
-<Figure n={2} caption="E njëjta detyrë, dy rrugë. Te e dyta, AI bën të njëjtën punë pa e ditur asnjëherë për kë po shkruan.">
-  <FlowDiagram
-    lanes={[
-      {
-        label: 'Me emrat',
-        tone: 'muted',
-        nodes: [
-          { text: 'Emrat, notat dhe vëzhgimet në prompt' },
-          { text: 'Të dhënat e nxënësve te serverat e mjetit' },
-          { text: 'Nuk i merrni dot më mbrapsht' },
-        ],
-      },
-      {
-        label: 'Me kode',
-        tone: 'sky',
-        nodes: [
-          { text: 'Tabela e kodeve te kompjuteri juaj', tone: 'navy' },
-          { text: 'Në prompt: N01, N02, nota dhe vëzhgimi' },
-          { text: 'AI shkruan komentet për kodet' },
-          { text: 'Ju i ktheni emrat, jashtë mjetit', tone: 'navy' },
-        ],
-      },
-    ]}
-  />
-</Figure>
+<Row>
 
-### Çfarë nuk hyn kurrë, as me kod
+Zgjidhja për shumicën e detyrave është kodi. Tabela me kodet dhe emrat mbetet te kompjuteri juaj. Në prompt shkruani vetëm N01, N02 dhe atë që duhet për detyrën. Emrat i ktheni ju, jashtë mjetit.
 
-<Figure n={3} caption="Kodi e zgjidh emrin. Disa të dhëna janë aq të ndjeshme sa nuk hyjnë as pa emër.">
+</Row>
+
+<Figure n={2} caption="Kodi e zgjidh emrin. Disa të dhëna janë aq të ndjeshme sa nuk hyjnë as pa emër.">
   <CompareColumns
     columns={[
       {
@@ -159,14 +126,14 @@ Me nxënësit, kujdesi duhet të jetë më i madh. Janë të mitur. Nuk kanë ve
 
 <Row>
 
-Nëse shkolla ju ka dhënë një llogari, për shembull në Google Workspace for Education, kushtet për të dhënat janë zakonisht më të rrepta se te një llogari personale, dhe administratori vendos cilat mjete janë të hapura. Përdoreni atë për punën e shkollës. Por llogaria e shkollës nuk e ndryshon rregullin e mësipërm: të dhënat e nxënësve nuk hyjnë as aty.
+Llogaria e shkollës, për shembull në Google Workspace for Education, ka zakonisht kushte më të rrepta për të dhënat. Përdoreni për punën e shkollës. Rregullin e mësipërm nuk e ndryshon.
 
 <Note slot="note">Kushtet e mjeteve ndryshojnë shpesh. Pyesni administratorin e shkollës çfarë lejon llogaria juaj.</Note>
 </Row>
 
 <Row>
 
-Kur nxënësit përdorin vetë AI, kanë rregullat e tyre. Shumë mjete kanë kufi moshe për llogaritë personale, dhe për nxënësit nën moshën madhore shpesh kërkojnë leje prindi ose llogari të shkollës. Para se t’u kërkoni nxënësve të përdorin një mjet, kontrolloni kushtet e tij dhe rregullat e shkollës.
+Kur nxënësit përdorin vetë AI, shumë mjete kanë kufi moshe ose kërkojnë leje prindi. Kontrolloni kushtet e mjetit dhe rregullat e shkollës para se t’ua kërkoni.
 
 <Note slot="note">Kufijtë e moshës te mjetet u kontrolluan në dhjetor 2026. Kontrollojini sërish para çdo viti shkollor.</Note>
 </Row>
@@ -175,29 +142,9 @@ Kur nxënësit përdorin vetë AI, kanë rregullat e tyre. Shumë mjete kanë ku
 
 <Section id="shembull" title="28 komente, pa asnjë emër.">
 
-Mësuesi hap një tabelë në kompjuterin e tij. Në kolonën e parë shkruan kodet, N01 deri në N28, në të dytën emrat. Tabelën e ruan te kompjuteri, jo në mjetin e AI. Pastaj shkruan prompt-in vetëm me kodet.
+Mësuesi hap një tabelë në kompjuterin e tij, me kodet N01 deri në N28 në kolonën e parë dhe emrat në të dytën. Në prompt shkruan vetëm kodet, notën dhe çfarë pa në klasë, si «N12: nota 6. I duhet më shumë kohë në teste». Nevojën e shkruan pa arsyen. Modelin e gjeni te «Provojeni».
 
-<AnnotatedPrompt
-  label="Prompt-i"
-  lines={[
-    { marker: 1, text: 'Jam mësues biologjie. Shkruaj komente të shkurtra për periudhën e parë, për nxënës të klasës 10.' },
-    { marker: 2, text: 'N07: nota 5. Nuk e dorëzoi dy herë punën laboratorike. Në klasë merr pjesë kur pyetet.' },
-    { text: 'N12: nota 6. I duhet më shumë kohë në teste. Përparim i dukshëm te ndarja e qelizës.' },
-    { text: '[të tjerët, me të njëjtën formë]' },
-    { marker: 3, text: 'Format: dy fjali për secilin: një për çfarë shkon mirë, një për hapin e radhës.' },
-    { marker: 4, text: 'Toni: i ngrohtë dhe i drejtpërdrejtë. Mos shpik asgjë që nuk e kam shkruar.' },
-  ]}
-  notes={[
-    { title: 'Kërkesa.', text: 'Asnjë emër shkolle, klase ose nxënësi.' },
-    { title: 'Kodet.', text: 'Vetëm nota dhe çfarë pa mësuesi në klasë. Nevoja për kohë, pa arsyen.' },
-    { title: 'Formati.', text: 'Një model i njëjtë për të gjithë, që komentet të jenë të drejta.' },
-    { title: 'Kufiri.', text: 'Si në njësinë 03: AI shkruan vetëm nga faktet tuaja.' },
-  ]}
-/>
-
-Dhe këto janë dy nga komentet:
-
-<Figure n={4} caption="Komentet për N07 dhe N12. AI nuk e di për kë shkroi; këtë e di vetëm mësuesi.">
+<Figure n={3} caption="Komentet për N07 dhe N12. AI nuk e di për kë shkroi; këtë e di vetëm mësuesi.">
   <PlanTable
     label="Komentet e AI"
     rows={[
@@ -209,7 +156,7 @@ Dhe këto janë dy nga komentet:
 
 <Row>
 
-Mësuesi i kopjon komentet në tabelën e tij, pranë kodeve, dhe emrat i ka tashmë aty. Pastaj i lexon një nga një: një koment që nuk i përshtatet nxënësit e ndryshon vetë. Asnjë emër nuk doli nga kompjuteri i tij.
+Mësuesi i kopjon komentet në tabelën e tij, pranë emrave, dhe i lexon një nga një. Asnjë emër nuk doli nga kompjuteri i tij.
 
 <Note slot="note">Tabelën e kodeve mos e ngjitni kurrë në AI, as për ta «rregulluar». Ajo është çelësi.</Note>
 </Row>
@@ -244,7 +191,7 @@ Tani me një detyrë tuajën ku do t’ju duheshin të dhëna nxënësish. Ju du
 
 Ky është prompt-i që mësuesi po shkruante, para se të ndalej. Ai e pa emrin pranë notës. Ka edhe tri probleme të tjera, edhe pas kodeve. Klikoni rreshtat që ju duken gabim, pastaj shikoni përgjigjet.
 
-<Figure n={5} caption="Prompt-i i parë, pranë rregullave të të dhënave. Emrat janë të trilluar.">
+<Figure n={4} caption="Prompt-i i parë, pranë rregullave të të dhënave. Emrat janë të trilluar.">
   <ErrorHunt
     reportTitle="Prompt-i i mësuesit"
     notesTitle="Rregullat e të dhënave"
@@ -254,7 +201,7 @@ Ky është prompt-i që mësuesi po shkruante, para se të ndalej. Ai e pa emrin
   />
 </Figure>
 
-Ndryshe nga njësitë e tjera, këtu kontrolloni atë që shkruani ju, jo atë që shkruan AI. Gabimi me të dhënat bëhet para se AI të përgjigjet. Këto janë rregullat për klasën tuaj; printojini:
+Këtu kontrolloni atë që shkruani ju, jo atë që shkruan AI, sepse gabimi me të dhënat bëhet para përgjigjes.
 
 <ChecklistCard
   title="Rregullat e të dhënave për klasën"
