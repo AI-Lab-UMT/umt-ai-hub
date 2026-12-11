@@ -63,7 +63,7 @@ export const NOTES = [
 
 <Section id="situata" title="Tri nivele, dhe niveli bazë që thotë diçka të gabuar.">
 
-Në klasën 10B, disa nxënës e kuptojnë osmozën në pesë minuta dhe mërziten, disa të tjerë mbeten pas që në fjalinë e parë. Mësuesi do të japë një fletë pune pas eksperimentit me patatet, por në tri nivele: bazë, standard dhe sfidë. I kërkon AI-t: «Bëj këtë fletë pune në tri nivele.» Në një minutë i ka të trija.
+Në klasën 10B, disa nxënës e kuptojnë osmozën në pesë minuta dhe mërziten, disa të tjerë mbeten pas që në fjalinë e parë. Mësuesi do të japë një fletë pune pas eksperimentit me patatet, por në tri nivele: bazë, standard dhe sfidë. I kërkon AI-t: «Bëj këtë fletë pune në tri nivele.» Në një minutë i ka të tria.
 
 <Figure n={1} caption="Fleta e punës në tri nivele. Niveli bazë është më i shkurtër, dhe aty është problemi.">
   <PlanTable
@@ -86,14 +86,14 @@ Niveli bazë duhej të ishte më i lehtë, jo më i gabuar. Pse e ngatërroi AI 
 
 <Row>
 
-Kur i kërkoni AI-t një version «më të thjeshtë», ai bën atë që ka parë më shpesh: fjali më të shkurtra, më pak fjalë, më pak kushte. Por në shkencë, fjalët e vogla janë shpesh ato që e mbajnë fjalinë të saktë: «drejt anës me më shumë kripë», «zakonisht», «në shumicën e rasteve». Kur hiqen, fjalia mbetet e shkurtër dhe e qartë, por bëhet e gabuar.
+Kur i kërkoni AI-t një version «më të thjeshtë», ai bën atë që ka parë më shpesh, pra shkurton fjalitë dhe heq kushtet. Por në shkencë, fjalët e vogla janë shpesh ato që e mbajnë fjalinë të saktë: «drejt anës me më shumë kripë», «zakonisht», «në shumicën e rasteve». Kur hiqen, fjalia mbetet e shkurtër dhe e qartë, por bëhet e gabuar.
 
 <Note slot="note">Si te kuizet e njësisë 06: gabimi nuk duket, sepse fjalia është e thjeshtë dhe e sigurt.</Note>
 </Row>
 
 <Row>
 
-Prandaj diferencimi nuk do të thotë më shkurt. Rezultati i të nxënit është i njëjti për të gjithë klasën: nxënësi krahason difuzionin me osmozën. Ajo që ndryshon nga një nivel te tjetri është mbështetja: një fjalor me termat, një shembull i zgjidhur, hapat një nga një. Te niveli sfidë, ndryshon situata, jo gjuha.
+Prandaj diferencimi nuk do të thotë më shkurt. Rezultati i të nxënit është i njëjti për të gjithë klasën: nxënësi krahason difuzionin me osmozën. Ajo që ndryshon nga një nivel te tjetri është mbështetja, si një fjalor me termat, një shembull i zgjidhur ose hapat një nga një. Te niveli sfidë, ndryshon situata, jo gjuha.
 
 <Note slot="note">Ky është ndryshimi kryesor nga një kërkesë e zakonshme: AI-t i jepni rezultatin dhe i thoni çfarë të ndryshojë.</Note>
 </Row>
@@ -170,10 +170,10 @@ Mësuesi e kërkon sërish fletën. Këtë herë i jep AI-t rezultatin e të nx�
   label="Prompt-i"
   lines={[
     { marker: 1, text: 'Ja fleta ime e punës për osmozën, klasa 10: [ngjitni fletën].' },
-    { marker: 2, text: 'Rezultati i të nxënit, i njëjti për të tri nivelet: nxënësi krahason difuzionin me osmozën.' },
+    { marker: 2, text: 'Rezultati i të nxënit, i njëjti për të tria nivelet: nxënësi krahason difuzionin me osmozën.' },
     { marker: 3, text: 'Bëje në tri nivele. Bazë: fjalor me termat, një shembull i zgjidhur, pyetje me hapa. Standard: fleta siç është. Sfidë: i njëjti koncept në një situatë të re.' },
     { marker: 4, text: 'Mos e ndrysho shkencën. Mbaj fjalët që e bëjnë fjalinë të saktë, si «drejt anës me më shumë kripë».' },
-    { marker: 5, text: 'Bëj çelësin për të tri nivelet, me fjalët e tekstit.' },
+    { marker: 5, text: 'Bëj çelësin për të tria nivelet, me fjalët e tekstit.' },
   ]}
   notes={[
     { title: 'Fleta juaj.', text: 'AI nuk e shpik mësimin; e përshtat atë që keni.' },
@@ -232,16 +232,16 @@ Tani me një fletë pune ose me ushtrime nga një orë juaj. Ju duhen pesëmbëd
 <Row>
   <CopyPrompt
     label="Modeli · Një mësim, tri nivele"
-    prompt={'Ja fleta ime e punës për [tema], klasa [klasa]: [ngjitni fletën].\nRezultati i të nxënit, i njëjti për të tri nivelet: [rezultati].\nBëje në tri nivele. Bazë: fjalor me termat, një shembull i zgjidhur, pyetje me hapa. Standard: fleta siç është. Sfidë: i njëjti koncept në një situatë të re.\nMos e ndrysho shkencën. Mbaj fjalët që e bëjnë fjalinë të saktë, si [fjalët].\nBëj çelësin për të tri nivelet, me fjalët e tekstit.'}
+    prompt={'Ja fleta ime e punës për [tema], klasa [klasa]: [ngjitni fletën].\nRezultati i të nxënit, i njëjti për të tria nivelet: [rezultati].\nBëje në tri nivele. Bazë: fjalor me termat, një shembull i zgjidhur, pyetje me hapa. Standard: fleta siç është. Sfidë: i njëjti koncept në një situatë të re.\nMos e ndrysho shkencën. Mbaj fjalët që e bëjnë fjalinë të saktë, si [fjalët].\nBëj çelësin për të tria nivelet, me fjalët e tekstit.'}
   />
   <Note slot="note">Në trajnim: jepini partnerit vetëm nivelin bazë. A e gjen fjalinë që e thjeshtoi shumë?</Note>
 </Row>
 
 </Section>
 
-<Section id="kontrolloni" title="Tri nivele, një rezultat, asnjë thjeshtim i gabuar.">
+<Section id="kontrolloni" title="Çdo nivel arrin te i njëjti rezultat, pa thjeshtim të gabuar.">
 
-Këto janë rreshta nga fleta e parë, nga të tri nivelet dhe nga një përshtatje. Mësuesi gjeti fjalinë për ujin. Ka edhe tri probleme të tjera. Klikoni rreshtat që ju duken gabim, pastaj shikoni përgjigjet.
+Këto janë rreshta nga fleta e parë, nga të tria nivelet dhe nga një përshtatje. Mësuesi gjeti fjalinë për ujin. Ka edhe tri probleme të tjera. Klikoni rreshtat që ju duken gabim, pastaj shikoni përgjigjet.
 
 <Figure n={5} caption="Fleta e parë në tri nivele, pranë tekstit, rezultatit dhe rregullave të klasës.">
   <ErrorHunt
@@ -253,17 +253,17 @@ Këto janë rreshta nga fleta e parë, nga të tri nivelet dhe nga një përshta
   />
 </Figure>
 
-Gabimet ishin në tri vende të ndryshme: te shkenca, te çelësi dhe te ajo që shkruhet në material. Këto janë katër pyetjet për çdo material në disa nivele:
+Gabimet ishin te shkenca, te çelësi dhe te ajo që shkruhet në material. Këto janë katër pyetjet për çdo material në disa nivele:
 
 <ChecklistCard
   title="Para se t’i ndani nivelet në klasë"
   steps={[
-    { q: 'Rezultati: a është i njëjti për të tri nivelet?', text: 'Çdo nivel arrin te i njëjti rezultat i të nxënit.' },
+    { q: 'Rezultati: a është i njëjti për të tria nivelet?', text: 'Çdo nivel arrin te i njëjti rezultat i të nxënit.' },
     { q: 'Niveli bazë: a është ende i saktë?', text: 'Lexojeni me tekstin para; kërkoni fjalët që u hoqën.' },
     { q: 'Niveli sfidë: a është më i vështirë për arsyen e duhur?', text: 'Më shumë mendim, jo një gjuhë ose një temë tjetër.' },
     { q: 'Përshtatja: a është pa emra dhe pa diagnoza?', text: 'Materiali përshkruan nevojën, jo nxënësin.' },
   ]}
-  note="Zgjidhini çelësat e të tri niveleve, si te kuizi i njësisë 06."
+  note="Zgjidhini çelësat e të tria niveleve, si te kuizi i njësisë 06."
   footer="UMT AI Hub · AI për Mësuesit"
 />
 
