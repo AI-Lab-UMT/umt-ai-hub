@@ -31,7 +31,6 @@ import Note from '../../../components/unit/Note.astro';
 import Figure from '../../../components/unit/Figure.astro';
 import PlanTable from '../../../components/unit/PlanTable.astro';
 import FlowDiagram from '../../../components/unit/FlowDiagram.astro';
-import CompareColumns from '../../../components/unit/CompareColumns.astro';
 import CopyPrompt from '../../../components/unit/CopyPrompt.astro';
 import Callout from '../../../components/unit/Callout.astro';
 import ChecklistCard from '../../../components/unit/ChecklistCard.astro';
@@ -41,7 +40,7 @@ import PromptList from '../../../components/unit/PromptList.astro';
 
 <Section id="situata" title="Një njësi mësimore, nga plani te rubrika.">
 
-Në dymbëdhjetë njësi ndoqëm mësuesin në një detyrë pas tjetrës: një plan ore, planin e kapitullit, raportin e periudhës, një mesazh për prindin, notebook-un, kuizin, prezantimin, fletën në tri nivele, kontrollin, të dhënat, rubrikën dhe detyrat. Secila ishte një pjesë. Në këtë detyrë i bashkoni.
+Në dymbëdhjetë njësi ndoqëm mësuesin në një detyrë pas tjetrës. Secila ishte një pjesë. Në këtë detyrë i bashkoni.
 
 <Row>
 
@@ -104,33 +103,6 @@ Gjashtë pjesët nuk janë gjashtë detyra të ndara. Rezultati i të nxënit q�
   />
 </Figure>
 
-### Çfarë bën AI dhe çfarë bëni ju
-
-<Figure n={3} caption="E njëjta ndarje e punës si në çdo njësi, tani për gjithë njësinë mësimore.">
-  <CompareColumns
-    columns={[
-      {
-        tone: 'navy',
-        title: 'Ju sillni dhe vendosni',
-        items: [
-          { title: 'Rezultatin dhe programin', text: 'Çfarë mësojnë nxënësit dhe sa orë keni.' },
-          { title: 'Kontrollin', text: 'Faktet, shqipja, paragjykimet, mosha, të dhënat.' },
-          { title: 'Notën dhe rregullat', text: 'Si vlerësoni dhe sa AI lejoni.' },
-        ],
-      },
-      {
-        tone: 'sky',
-        title: 'AI ndihmon',
-        items: [
-          { title: 'Strukturën', text: 'Planin, rubrikën, nivelet.' },
-          { title: 'Materialin', text: 'Kuizin, kartelat, prezantimin.' },
-          { title: 'Fjalët', text: 'Komentet, rregullat, udhëzimet për nxënësit.' },
-        ],
-      },
-    ]}
-  />
-</Figure>
-
 <Callout type="kujdes">Asnjë pjesë e njësisë nuk hyn në klasë pa kontrollin tuaj. Asnjë e dhënë nxënësi nuk hyn në mjetin e AI, as në këtë detyrë.</Callout>
 
 </Section>
@@ -139,7 +111,7 @@ Gjashtë pjesët nuk janë gjashtë detyra të ndara. Rezultati i të nxënit q�
 
 Mësuesi e ndërtoi njësinë e tij për kapitullin e qelizës gjatë njësive të programit. Kështu duket e plotë, me atë që ndryshoi pas AI-t në secilën pjesë.
 
-<Figure n={4} caption="Njësia e mësuesit. Kolona e djathtë është ajo që e bën të tijën: çfarë ndryshoi pasi AI i dha draftin.">
+<Figure n={3} caption="Njësia e mësuesit. Kolona e djathtë është ajo që e bën të tijën: çfarë ndryshoi pasi AI i dha draftin.">
   <PlanTable
     label="Njësia mësimore · Qeliza · 10B"
     rows={[
@@ -156,7 +128,7 @@ Mësuesi e ndërtoi njësinë e tij për kapitullin e qelizës gjatë njësive t
 
 <Row>
 
-Vini re kolonën e ndryshimeve. Në çdo pjesë, AI i dha mësuesit një draft të mirë dhe të shpejtë, dhe në çdo pjesë ishte diçka për të ndryshuar. Asnjë nga ndryshimet nuk kërkoi shumë kohë. Të gjitha kërkuan që mësuesi ta dinte ku të shihte.
+Në çdo pjesë, AI dha një draft të shpejtë, dhe në çdo pjesë kishte diçka për të ndryshuar. Asnjë ndryshim nuk kërkoi shumë kohë, por të gjitha kërkuan që mësuesi ta dinte ku të shihte.
 
 <Note slot="note">Këtë kolonë e tregoni edhe në paraqitje. Është prova që njësia është e juaja.</Note>
 </Row>
@@ -190,7 +162,7 @@ Tani njësia juaj. Keni rreth pesëdhjetë minuta për t’i ndërtuar pjesët. 
 
 <Section id="kontrolloni" title="Gjashtë pjesë, një kontroll i fundit.">
 
-Para se ta paraqisni, kalojeni njësinë edhe një herë, pjesë pas pjese. Kartat e programit i keni: karta e planit, karta e materialeve dhe rregullat e të dhënave. Kjo kartë e fundit kontrollon që pjesët të lidhen mes tyre.
+Kartat e programit i keni për çdo pjesë. Kjo kartë e fundit kontrollon që pjesët të lidhen mes tyre.
 
 <ChecklistCard
   title="Njësia mësimore, para se të hyjë në klasë"
