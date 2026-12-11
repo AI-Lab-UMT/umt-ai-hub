@@ -5,15 +5,15 @@ model: tutorial
 makes: Një fletë pune në tri nivele, me çelës
 headline: Një mësim, tri nivele materiali. Niveli ndryshon mbështetjen, jo shkencën.
 description: "Njësia 08 e AI për Mësuesit: si të merrni nga AI material për një orë në tri nivele, pa e rishkruar mësimin dhe pa e thjeshtuar shkencën deri në gabim."
-readMinutes: 25
-practiceMinutes: 25
+readMinutes: 20
+practiceMinutes: 30
 needs: një fletë pune ose ushtrime nga një orë juaj
 openerNote: "Dita e dytë e programit nis këtu. Përdorni kapitullin dhe notebook-un e ditës së parë."
 sections:
   - { id: situata, label: Situata, minutes: 3 }
-  - { id: pse, label: Pse ndodh, minutes: 9 }
-  - { id: shembull, label: Shembull i plotë, minutes: 8 }
-  - { id: provojeni, label: Provojeni, minutes: 15 }
+  - { id: pse, label: Pse ndodh, minutes: 7 }
+  - { id: shembull, label: Shembull i plotë, minutes: 5 }
+  - { id: provojeni, label: Provojeni, minutes: 20 }
   - { id: kontrolloni, label: Kontrolloni, minutes: 10 }
   - { id: merrni, label: Merrni me vete, minutes: 5 }
 outcomes:
@@ -31,8 +31,6 @@ import Note from '../../../components/unit/Note.astro';
 import Figure from '../../../components/unit/Figure.astro';
 import PlanTable from '../../../components/unit/PlanTable.astro';
 import FlowDiagram from '../../../components/unit/FlowDiagram.astro';
-import CompareColumns from '../../../components/unit/CompareColumns.astro';
-import AnnotatedPrompt from '../../../components/unit/AnnotatedPrompt.astro';
 import CopyPrompt from '../../../components/unit/CopyPrompt.astro';
 import Callout from '../../../components/unit/Callout.astro';
 import ErrorHunt from '../../../components/unit/ErrorHunt.astro';
@@ -40,8 +38,10 @@ import ChecklistCard from '../../../components/unit/ChecklistCard.astro';
 import RuleCard from '../../../components/unit/RuleCard.astro';
 import Summary from '../../../components/unit/Summary.astro';
 import PromptList from '../../../components/unit/PromptList.astro';
+import Exercise from '../../../components/unit/Exercise.astro';
+import TextLink from '../../../components/unit/TextLink.astro';
 
-{/* The first three-level worksheet, checked in the ErrorHunt (figure 5). */}
+{/* The first three-level worksheet, checked in the ErrorHunt (figure 4). */}
 export const SHEET = [
   { id: 'w1', text: 'Bazë · Plotësoni: Osmoza është lëvizja e ___ përmes membranës qelizore. (ujit)', note: 'n1', why: 'E saktë. Fjalia e tekstit, me një fjalë për të plotësuar.', whyMarked: 'Fjalia e tekstit, me një fjalë për të plotësuar.' },
   { id: 'w2', text: 'Bazë · Uji gjithmonë hyn në qelizë, prandaj qeliza fryhet.', error: 'Thjeshtim që e bën gabim', note: 'n1', found: 'E gjeti mësuesi', why: 'Uji lëviz drejt anës me më shumë kripë, që mund të jetë jashtë qelizës. «Gjithmonë hyn» është e kundërta e eksperimentit me patate.' },
@@ -52,7 +52,7 @@ export const SHEET = [
   { id: 'w7', text: 'Përshtatje · Për nxënësin me disleksi: shkronja më të mëdha dhe fjali më të shkurtra.', error: 'Diagnozë në material', note: 'n5', why: 'Përshtatja është e mirë, por diagnoza nuk shkruhet në material dhe nuk i jepet AI-t. Shkruani «version me mbështetje leximi».' },
 ];
 
-{/* The textbook, the outcome and the class rules, next to the worksheet in figure 5. */}
+{/* The textbook, the outcome and the class rules, next to the worksheet in figure 4. */}
 export const NOTES = [
   { id: 'n1', text: 'Osmoza: uji lëviz përmes membranës drejt anës me më shumë kripë' },
   { id: 'n2', text: 'Patatja në ujë me kripë humb ujë dhe zbutet' },
@@ -63,7 +63,7 @@ export const NOTES = [
 
 <Section id="situata" title="Tri nivele, dhe niveli bazë që thotë diçka të gabuar.">
 
-Në klasën 10B, disa nxënës e kuptojnë osmozën në pesë minuta dhe mërziten, disa të tjerë mbeten pas që në fjalinë e parë. Mësuesi do të japë një fletë pune pas eksperimentit me patatet, por në tri nivele: bazë, standard dhe sfidë. I kërkon AI-t: «Bëj këtë fletë pune në tri nivele.» Në një minutë i ka të tria.
+Në klasën 10B, disa nxënës e kuptojnë osmozën në pesë minuta, të tjerë mbeten pas që në fjalinë e parë. Pas eksperimentit me patatet, mësuesi do të japë një fletë pune në tri nivele: bazë, standard dhe sfidë. I kërkon AI-t: «Bëj këtë fletë pune në tri nivele.» Në një minutë i ka të tria.
 
 <Figure n={1} caption="Fleta e punës në tri nivele. Niveli bazë është më i shkurtër, dhe aty është problemi.">
   <PlanTable
@@ -76,9 +76,7 @@ Në klasën 10B, disa nxënës e kuptojnë osmozën në pesë minuta dhe mërzit
   />
 </Figure>
 
-Mësuesi lexon nivelin bazë dhe ndalet te fjalia e parë. «Uji gjithmonë hyn në qelizë.» Në eksperimentin që sapo bënë, uji doli nga patatja. Nxënësit e nivelit bazë do të mësonin pikërisht të kundërtën e asaj që panë me sytë e tyre.
-
-Niveli bazë duhej të ishte më i lehtë, jo më i gabuar. Pse e ngatërroi AI njërën me tjetrën?
+Në eksperimentin që sapo bënë, uji doli nga patatja. Nxënësit e nivelit bazë do të mësonin të kundërtën e asaj që panë me sytë e tyre. Niveli bazë duhej të ishte më i lehtë, jo më i gabuar.
 
 </Section>
 
@@ -86,19 +84,19 @@ Niveli bazë duhej të ishte më i lehtë, jo më i gabuar. Pse e ngatërroi AI 
 
 <Row>
 
-Kur i kërkoni AI-t një version «më të thjeshtë», ai bën atë që ka parë më shpesh, pra shkurton fjalitë dhe heq kushtet. Por në shkencë, fjalët e vogla janë shpesh ato që e mbajnë fjalinë të saktë: «drejt anës me më shumë kripë», «zakonisht», «në shumicën e rasteve». Kur hiqen, fjalia mbetet e shkurtër dhe e qartë, por bëhet e gabuar.
+Kur i kërkoni AI-t një version «më të thjeshtë», ai shkurton fjalitë dhe heq kushtet, sepse kështu duken shumica e teksteve të thjeshta që ka parë. Por në shkencë, fjalët e vogla e mbajnë fjalinë të saktë: «drejt anës me më shumë kripë», «zakonisht». Kur hiqen, fjalia mbetet e qartë dhe bëhet e gabuar.
 
 <Note slot="note">Si te kuizet e njësisë 06: gabimi nuk duket, sepse fjalia është e thjeshtë dhe e sigurt.</Note>
 </Row>
 
 <Row>
 
-Prandaj diferencimi nuk do të thotë më shkurt. Rezultati i të nxënit është i njëjti për të gjithë klasën: nxënësi krahason difuzionin me osmozën. Ajo që ndryshon nga një nivel te tjetri është mbështetja, si një fjalor me termat, një shembull i zgjidhur ose hapat një nga një. Te niveli sfidë, ndryshon situata, jo gjuha.
+Prandaj diferencimi nuk do të thotë më shkurt. Rezultati i të nxënit është i njëjti për gjithë klasën. Nga një nivel te tjetri ndryshon mbështetja, si fjalori, shembulli i zgjidhur ose hapat një nga një. Te niveli sfidë ndryshon situata, jo gjuha.
 
-<Note slot="note">Ky është ndryshimi kryesor nga një kërkesë e zakonshme: AI-t i jepni rezultatin dhe i thoni çfarë të ndryshojë.</Note>
+<Note slot="note">Te prompt-i i jepni AI-t rezultatin dhe i thoni çfarë ndryshon nga një nivel te tjetri.</Note>
 </Row>
 
-<Figure n={2} caption="Një rezultat, tri rrugë. Çdo nivel arrin në të njëjtin vend; ndryshon sa mbështetje ka gjatë rrugës.">
+<Figure n={2} caption="Çdo nivel arrin në të njëjtin vend. Ndryshon sa mbështetje ka gjatë rrugës.">
   <FlowDiagram
     lanes={[
       {
@@ -132,61 +130,15 @@ Prandaj diferencimi nuk do të thotë më shkurt. Rezultati i të nxënit ësht�
   />
 </Figure>
 
-### Thjeshtim që ndihmon dhe thjeshtim që gabon
-
-<Figure n={3} caption="Të dyja fjalitë janë të shkurtra. Vetëm e dyta e mban fjalën që e bën të saktë.">
-  <CompareColumns
-    columns={[
-      {
-        tone: 'muted',
-        title: 'Më e shkurtër, por e gabuar',
-        struck: true,
-        items: [
-          { text: 'Uji gjithmonë hyn në qelizë.' },
-          { text: 'Kripa hyn në patate.' },
-        ],
-      },
-      {
-        tone: 'sky',
-        title: 'Më e thjeshtë, dhe e saktë',
-        items: [
-          { text: 'Uji shkon aty ku ka më shumë kripë.' },
-          { text: 'Patatja humb ujë, prandaj zbutet.' },
-        ],
-      },
-    ]}
-  />
-</Figure>
-
 <Callout type="kujdes">Niveli bazë është ai ku AI gabon më shpesh, sepse aty shkurton më shumë. Lexojeni çdo fjali të tij me tekstin para, para se ta printoni.</Callout>
 
 </Section>
 
 <Section id="shembull" title="E njëjta fletë pune, me rezultatin për të gjithë.">
 
-Mësuesi e kërkon sërish fletën. Këtë herë i jep AI-t rezultatin e të nxënit dhe i thotë çfarë ndryshon nga një nivel te tjetri, dhe çfarë jo.
+Mësuesi e kërkon sërish fletën, me modelin që gjeni te «Provojeni». Dy rreshta e ndryshuan rezultatin. I pari i jep të tria niveleve të njëjtin rezultat. I dyti emërton fjalët që AI nuk duhet t’i heqë: «Mbaj fjalët që e bëjnë fjalinë të saktë, si “drejt anës me më shumë kripë”.»
 
-<AnnotatedPrompt
-  label="Prompt-i"
-  lines={[
-    { marker: 1, text: 'Ja fleta ime e punës për osmozën, klasa 10: [ngjitni fletën].' },
-    { marker: 2, text: 'Rezultati i të nxënit, i njëjti për të tria nivelet: nxënësi krahason difuzionin me osmozën.' },
-    { marker: 3, text: 'Bëje në tri nivele. Bazë: fjalor me termat, një shembull i zgjidhur, pyetje me hapa. Standard: fleta siç është. Sfidë: i njëjti koncept në një situatë të re.' },
-    { marker: 4, text: 'Mos e ndrysho shkencën. Mbaj fjalët që e bëjnë fjalinë të saktë, si «drejt anës me më shumë kripë».' },
-    { marker: 5, text: 'Bëj çelësin për të tria nivelet, me fjalët e tekstit.' },
-  ]}
-  notes={[
-    { title: 'Fleta juaj.', text: 'AI nuk e shpik mësimin; e përshtat atë që keni.' },
-    { title: 'Rezultati.', text: 'E njëjta pikë mbërritjeje për të gjithë klasën.' },
-    { title: 'Nivelet.', text: 'Çdo nivel ka mbështetjen e vet, të emërtuar qartë.' },
-    { title: 'Shkenca.', text: 'Emërton pikërisht fjalët që AI do t’i hiqte.' },
-    { title: 'Çelësi.', text: 'Me tri çelësa, kontrolli bëhet nivel për nivel.' },
-  ]}
-/>
-
-Dhe ky është niveli bazë i ri:
-
-<Figure n={4} caption="Niveli bazë ka më shumë ndihmë, jo më pak shkencë. Fjala «më shumë kripë» është aty.">
+<Figure n={3} caption="Niveli bazë ka më shumë ndihmë, jo më pak shkencë. Fjala «më shumë kripë» është aty.">
   <PlanTable
     label="Fleta e punës e AI · Bazë"
     rows={[
@@ -201,7 +153,7 @@ Dhe ky është niveli bazë i ri:
 
 <Row>
 
-Vini re që hapat çojnë te e njëjta pyetje që ka niveli standard: pse patatja u zbut. Nxënësi i nivelit bazë arrin në të njëjtin vend, me më shumë shkallë. Mësuesi nuk e rishkroi mësimin. E shkroi rezultatin dhe kufirin një herë, dhe AI e bëri pjesën tjetër.
+Hapat çojnë te e njëjta pyetje që ka niveli standard. Mësuesi nuk e rishkroi mësimin. E shkroi rezultatin dhe kufirin një herë.
 
 <Note slot="note">Shembulli me rrushin e thatë është i ri, por i saktë. Kontrollojeni çdo shembull të ri si një fakt.</Note>
 </Row>
@@ -210,24 +162,25 @@ Vini re që hapat çojnë te e njëjta pyetje që ka niveli standard: pse patatj
 
 <Section id="provojeni" title="Fleta juaj e punës, në tri nivele.">
 
-Tani me një fletë pune ose me ushtrime nga një orë juaj. Ju duhen pesëmbëdhjetë minuta.
-
 <Row>
 
-1. Zgjidhni një fletë pune ose një grup ushtrimesh që i keni përdorur.
-2. Shkruani rezultatin e të nxënit dhe dy ose tri fjalët që e bëjnë shkencën të saktë.
-3. Plotësoni modelin më poshtë dhe dërgojeni te mjeti juaj i AI.
-4. Lexoni nivelin bazë me tekstin para dhe zgjidhni vetë nivelin sfidë.
+Tani me një fletë pune nga një orë juaj, në notebook-un e kapitullit. Notebook-u ka tekstin, prandaj niveli bazë e mban fjalorin e tij dhe çdo fjali ka citim.
 
 <Note slot="note">Asnjë emër dhe asnjë diagnozë në prompt. Për përshtatje, përshkruani nevojën: «mbështetje leximi», «më shumë kohë», «udhëzime të shkurtra».</Note>
 </Row>
 
-<Row>
-
-**Përshtatje për nxënës që kanë nevojë për mbështetje.** Kërkojeni si version të katërt të nivelit bazë, duke përshkruar vetëm nevojën: «fjali të shkurtra, një udhëzim për rresht, shkronja më të mëdha». Materiali nuk tregon për kë është. Këtë e dini vetëm ju.
-
-<Note slot="note">Kujtoni Bazat e AI, njësia 06: diagnoza dhe planet individuale janë të dhëna të ndjeshme. Njësia 10 kthehet te ky rregull.</Note>
-</Row>
+<Exercise
+  minutes={15}
+  mode="Vetëm, me notebook-un e kapitullit"
+  steps={[
+    { title: 'Zgjidhni një fletë pune që e keni përdorur dhe shtojeni si burim te notebook-u i kapitullit («Shto burime»).', text: 'Fleta shfaqet majtas, pranë kapitullit.' },
+    { title: 'Shkruani rezultatin e të nxënit dhe dy ose tri fjalët që e bëjnë shkencën të saktë.', text: 'Këto plotësojnë [rezultati] dhe [fjalët] te modeli më poshtë.' },
+    { title: 'Ngjitni modelin në bisedë.', text: 'Tri nivelet dhe çelësi, me citim te kapitulli.' },
+    { title: 'Kopjoni nivelin bazë në një dokument dhe lexojeni me tekstin para.', text: 'Çdo fjali e shkurtuar duhet ta mbajë fjalën që e bën të saktë.' },
+    { title: 'Zgjidheni vetë nivelin sfidë.', text: 'Duhet të kërkojë më shumë mendim, jo më shumë gjuhë ose informacion nga jashtë kapitullit.' },
+  ]}
+  warning="Asnjë emër dhe asnjë diagnozë në prompt ose në material."
+/>
 
 <Row>
   <CopyPrompt
@@ -237,13 +190,28 @@ Tani me një fletë pune ose me ushtrime nga një orë juaj. Ju duhen pesëmbëd
   <Note slot="note">Në trajnim: jepini partnerit vetëm nivelin bazë. A e gjen fjalinë që e thjeshtoi shumë?</Note>
 </Row>
 
+<Row>
+
+**Përshtatje për nxënës që kanë nevojë për mbështetje.** Kërkojeni si version të katërt të nivelit bazë, duke përshkruar vetëm nevojën: «fjali të shkurtra, një udhëzim për rresht, shkronja më të mëdha». Materiali nuk tregon për kë është.
+
+<Note slot="note">Diagnoza dhe planet individuale janë të dhëna të ndjeshme (Bazat e AI, njësia 06). Njësia 10 kthehet te ky rregull.</Note>
+</Row>
+
+<Row>
+
+**Pa Gemini Notebook.** Ngjitni fletën dhe modelin në çdo mjet AI. Pa kapitullin si burim, kontrolloni më me kujdes që termat e nivelit bazë janë ata të tekstit.
+
+</Row>
+
+<TextLink href="/materiale/ai-per-mesuesit/gemini-notebook/#nivele">Hapni udhëzuesin për Gemini Notebook</TextLink>
+
 </Section>
 
 <Section id="kontrolloni" title="Çdo nivel arrin te i njëjti rezultat, pa thjeshtim të gabuar.">
 
 Këto janë rreshta nga fleta e parë, nga të tria nivelet dhe nga një përshtatje. Mësuesi gjeti fjalinë për ujin. Ka edhe tri probleme të tjera. Klikoni rreshtat që ju duken gabim, pastaj shikoni përgjigjet.
 
-<Figure n={5} caption="Fleta e parë në tri nivele, pranë tekstit, rezultatit dhe rregullave të klasës.">
+<Figure n={4} caption="Gabimet janë te shkenca, te çelësi dhe te ajo që shkruhet në material.">
   <ErrorHunt
     reportTitle="Fleta e punës e AI"
     notesTitle="Teksti dhe rregullat"
@@ -252,8 +220,6 @@ Këto janë rreshta nga fleta e parë, nga të tria nivelet dhe nga një përsht
     sentences={SHEET}
   />
 </Figure>
-
-Gabimet ishin te shkenca, te çelësi dhe te ajo që shkruhet në material. Këto janë katër pyetjet për çdo material në disa nivele:
 
 <ChecklistCard
   title="Para se t’i ndani nivelet në klasë"
