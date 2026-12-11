@@ -139,6 +139,7 @@ export const MATERIALS: Record<string, ProgramMaterials> = {
     resources: [
       { icon: 'book', tone: 'ai', title: 'Fjalorth', text: 'Termat e AI të shpjeguar thjesht, me një shembull për secilin.' },
       { icon: 'calendar', tone: 'done', title: 'Pas trajnimit', text: 'Tri detyra të vogla në dy javë, që AI të bëhet pjesë e punës në klasë.' },
+      { icon: 'book', tone: 'source', title: 'Gemini Notebook, hap pas hapi', text: 'Udhëzues për njësitë 05 deri 08, me atë që duhet të shihni pas çdo hapi.', href: '/materiale/ai-per-mesuesit/gemini-notebook/' },
     ],
     ideaMap: {
       eyebrow: 'Si lidhen njësitë',
