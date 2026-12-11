@@ -78,7 +78,7 @@ Mësuesi ka krijuar një notebook për kapitullin e qelizës. I ka dhënë dy bu
 
 Mësuesi e di që përgjigjja nuk është e saktë: ADN-ja e qelizës është në bërthamë. Klikon citimin [2] dhe sheh fragmentin. Fragmenti është i saktë, por thotë diçka tjetër: mitokondritë kanë pak ADN të tyre. Notebook-u mori një fjali të vërtetë dhe e ktheu në një përgjigje të gabuar.
 
-Kjo nuk do të thotë që notebook-u nuk vlen. Do të thotë që duhet kuptuar çfarë bën ai, dhe çfarë tregon citimi.
+Notebook-u vlen, por duhet kuptuar çfarë bën dhe çfarë tregon citimi.
 
 </Section>
 
@@ -95,7 +95,7 @@ Një chatbot i zakonshëm përgjigjet nga gjithçka që ka parë. Një notebook 
 
 Por hapi i dytë është i njëjti si te çdo AI: modeli parashikon tekstin më të mundshëm. Me pyetjen «Ku ndodhet ADN-ja?» dhe fragmentin për ADN-në e mitokondrive para tij, fjalia më e mundshme ishte ajo që mori mësuesi. Kërkimi gjeti fragmentin e duhur për fjalën «ADN», por modeli e lexoi si përgjigje.
 
-<Note slot="note">Gabimet më të shpeshta: dy fragmente të bashkuara gabim, një fjalë që merret pa kuptimin e saj, dhe «të gjitha» aty ku teksti thotë «disa».</Note>
+<Note slot="note">Gabimi më i shpeshtë është bashkimi i dy fragmenteve. Ndodh edhe që merret fjala pa kuptimin, ose që shkruhet «të gjitha» aty ku teksti thotë «disa».</Note>
 </Row>
 
 <Figure n={2} caption="Dy mënyra për t’i bërë AI-t të njëjtën pyetje. Vetëm e dyta ju tregon ku ta kontrolloni përgjigjen.">
@@ -158,7 +158,7 @@ Por hapi i dytë është i njëjti si te çdo AI: modeli parashikon tekstin më 
 
 <Row>
 
-Sa më pak burime të ketë një notebook, aq më të sakta janë fragmentet që gjen. Një notebook me gjithë tekstin e vitit gjen shpesh fragmente nga kapituj të tjerë. Prandaj rregulli është një notebook për çdo kapitull: kapitulli i tekstit, shënimet tuaja dhe, nëse doni, një burim shtesë që e keni kontrolluar.
+Sa më pak burime të ketë një notebook, aq më të sakta janë fragmentet që gjen. Një notebook me gjithë tekstin e vitit gjen shpesh fragmente nga kapituj të tjerë. Prandaj rregulli është një notebook për çdo kapitull. Në të vendosni kapitullin, shënimet tuaja dhe, nëse doni, një burim shtesë të kontrolluar.
 
 <Note slot="note">Në njësitë 06 dhe 07 përdorim të njëjtin notebook për kuize, kartela, prezantime dhe harta mendore.</Note>
 </Row>
@@ -201,7 +201,7 @@ Pas udhëzimeve, mësuesi e bën sërish të njëjtën pyetje:
 
 <Row>
 
-Përgjigjja nuk erdhi nga një AI më i zgjuar. Erdhi nga udhëzimi që secila fjali të ketë fragmentin e vet. Kështu kontrolli bëhet i lehtë: çdo fjali ka një citim, dhe çdo citim lexohet në pesë sekonda.
+Përgjigjja u përmirësua falë udhëzimit që secila fjali të ketë fragmentin e vet. Kështu kontrolli bëhet i lehtë: çdo fjali ka një citim, dhe çdo citim lexohet në pesë sekonda.
 
 <Note slot="note">Udhëzimet vlejnë për këtë notebook. Nëse e ndani me një koleg, kontrolloni që i sheh edhe ai.</Note>
 </Row>
@@ -246,7 +246,7 @@ Tani me kapitullin tuaj. Ju duhen rreth njëzet minuta: dhjetë për ta krijuar 
 
 <Section id="kontrolloni" title="Hapni çdo citim dhe lexoni fragmentin.">
 
-Mësuesi i bëri notebook-ut disa pyetje të tjera për qelizën. Gabimin për ADN-në e gjeti vetë. Në përgjigjet e tjera ka edhe tre probleme. Klikoni fjalitë që ju duken gabim, pastaj shikoni përgjigjet.
+Mësuesi i bëri notebook-ut disa pyetje të tjera për qelizën. Gabimin për ADN-në e gjeti vetë. Në përgjigjet e tjera ka edhe tri probleme. Klikoni fjalitë që ju duken gabim, pastaj shikoni përgjigjet.
 
 <Figure n={5} caption="Përgjigjet e notebook-ut, pranë fragmenteve të tekstit ku çojnë citimet.">
   <ErrorHunt
@@ -264,7 +264,7 @@ Tri nga katër problemet kishin citim. I gjeni vetëm duke lexuar fragmentin, jo
   title="Para se t’u jepni nxënësve një përgjigje nga notebook-u"
   steps={[
     { q: 'Citimi: a ka çdo fjali një?', text: 'Fjalia pa citim mund të vijë nga jashtë tekstit tuaj.' },
-    { q: 'Fragmenti: a thotë të njëjtën gjë?', text: 'Hapeni dhe lexojeni, jo vetëm numrin.' },
+    { q: 'Fragmenti: a thotë të njëjtën gjë?', text: 'Hapeni dhe lexoni fragmentin, mos u ndalni te numri.' },
     { q: 'Bashkimi: a u bashkuan dy fragmente?', text: 'Dy të vërteta të bashkuara mund të japin një gabim.' },
     { q: 'Fjalët e vogla: «të gjitha», «gjithmonë», «kurrë»?', text: 'Krahasojini me fjalët e tekstit.' },
   ]}
