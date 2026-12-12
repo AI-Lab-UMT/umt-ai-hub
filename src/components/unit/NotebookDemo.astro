@@ -16,14 +16,18 @@
  * Signs: sources in navy, AI output (answers, summary, Studio results) in a sky frame.
  * The lit control pulses (a tiny functional loop, as the "next group" dot); static with
  * reduced motion. Below 760px only the panel that holds the current control is shown.
- * Between two parts the demo pauses on a screen of its own: the part is done, do it now in your
- * own account (the matching `end.units` card, same order as `parts`), then continue here.
- * Parts open in order: a part's button (and a link to `#<part id>`) works only after the part
- * before it is finished. A link to an open part other than the first lands on that part's pause
- * screen ("Vazhdoni me njësinë 06"), so a teacher coming back from a unit page picks up there. Reaching the end opens every part for good. Kept per browser in
- * localStorage (`storageKey`), like the unit progress; no accounts.
+ * One button per screen, for teachers who are not at home with computers. When a part is done
+ * the demo stops on a card with a single link, to «Provojeni» of that unit (the matching
+ * `end.units` entry, same order as `parts`); after the last part the end screen is the same card,
+ * or, once that last unit is finished, a card that starts the whole guide again. A part whose
+ * unit is already finished shows no card: the demo runs on, so it can be watched again whole.
+ * Following that link marks the unit finished (src/scripts/progress.ts), like «E përfundova këtë
+ * njësi» on the unit page, where it can be undone. The way on is the unit page itself: its next
+ * unit links back here, to `#<part id>`, and the demo opens at that part's first step, even on a
+ * browser that has not seen the parts before it. The part buttons open in order. Kept per
+ * browser in localStorage (`umt-ai-hub:notebook-demo`), like the unit progress; no accounts.
  * A pointer bubble ("Klikoni këtu") sits next to the lit control, so the eye stays on the
- * drawing. On the end screen a card (`end`) gives the next steps in one's own account.
+ * drawing.
  * Keyboard: the lit control takes focus when the previous one was clicked from the keyboard;
  * → and ← move between steps while focus is inside the demo.
  * New elements rise in and dialogs open with a short scale (none with reduced motion).
@@ -64,8 +68,8 @@ type Target =
   | 'video' | 'slides-opt' | 'slides-make' | 'map' | 'upload-sheet' | 'levels';
 type Pane = 'home' | 'src' | 'chat' | 'studio';
 
-/** The closing card on the end screen: what to do next in one's own account. */
-interface End { title: string; intro: string; units: { label: string; title: string; text: string; href: string }[] }
+/** What to do in one's own account after each part: one entry per part, in order. */
+interface End { units: { label: string; title: string; text: string; href: string }[] }
 interface Props { parts: Part[]; steps: DemoStep[]; content: Content; done: string; end: End }
 const { parts, steps, content: c, done, end } = Astro.props;
 
@@ -128,8 +132,12 @@ const config = JSON.stringify({
 const gen = (label: string) => label.replace(/^Njësia/, 'njësisë');
 const acc = (label: string) => label.replace(/^Njësia/, 'njësinë');
 const page = (href: string) => href.split('#')[0];
-const pauses = parts.slice(0, -1).map((p, i) => ({ part: p, next: parts[i + 1], unit: end.units[i], href: page(end.units[i].href), nextHref: page(end.units[i + 1].href) }));
-const lastUnit = { part: parts[parts.length - 1], href: page(end.units[end.units.length - 1].href) };
+/** "/…/materiale/<program>/<slug>/#x" → the keys of the unit progress (src/scripts/progress.ts). */
+const unitKey = (href: string) => {
+  const [program, slug] = page(href).split('/').filter(Boolean).slice(-2);
+  return { program, slug };
+};
+const cards = parts.map((p, i) => ({ part: p, unit: end.units[i], key: unitKey(end.units[i].href) }));
 const studio = [
   { label: 'Përmbledhja me audio' },
   { label: 'Prezantim me diapozitiva', btn: 'slides', opt: 'slides-opt' },
@@ -282,48 +290,21 @@ const outputs = [
         </div>
       </div>
 
-      <!-- Pause between parts: do this part in your own account, then go on -->
-          {pauses.map(({ part, next, unit, href, nextHref }) => (
-        <div class="nd-end nd-pause" data-nd-pause={next.id} hidden>
+      <!-- After each part (and at the end): one way on, to «Provojeni» of that unit -->
+      {cards.map(({ part, unit, key }) => (
+        <div class="nd-end nd-pause" data-nd-card={part.id} hidden>
           <p class="nd-end-done"><span aria-hidden="true">✓</span> Mbaruat hapat e {gen(part.label)}</p>
-          <p class="nd-end-title">Para se të vazhdoni</p>
-          <ol class="nd-todo">
-            <li>
-              <b>Bëjeni në llogarinë tuaj.</b> {unit.text}
-              <a class="link-underline" href={unit.href}>«Provojeni» i {gen(part.label)} →</a>
-            </li>
-            <li>
-              <b>Mbaroni {acc(part.label)}.</b> I mbeten «Kontrolloni» dhe «Merrni me vete».
-              <a class="link-underline" href={`${href}#kontrolloni`}>Te «Kontrolloni» →</a>
-            </li>
-            <li>
-              <b>Lexoni {acc(next.label)}</b> deri te «Provojeni». Lidhja atje ju sjell sërish këtu.
-              <a class="link-underline" href={nextHref}>Hapni {acc(next.label)} →</a>
-            </li>
-            <li>
-              <b>Vazhdoni me hapat e {gen(next.label)}.</b>
-              <button type="button" class="nd-go" data-nd-go>Vazhdoni me {acc(next.label)} →</button>
-            </li>
-          </ol>
+          <p class="nd-end-title">Tani bëjeni në llogarinë tuaj</p>
+          <p class="nd-end-intro">{unit.text} Pastaj «Kontrolloni» dhe «Merrni me vete».</p>
+          <a class="nd-go" href={unit.href} data-nd-try={key.slug} data-nd-program={key.program}>Hapni «Provojeni» të {gen(part.label)} →</a>
         </div>
       ))}
-
-      <!-- End screen: next steps in one's own account -->
-      <div class="nd-end" data-nd-el data-nd-at={String(steps.length)}>
-        <p class="nd-end-done"><span aria-hidden="true">✓</span> I kaluat të {steps.length} hapat</p>
-        <p class="nd-end-title">{end.title}</p>
-        <p class="nd-end-intro">{end.intro}</p>
-        <a class="link-underline nd-pause-link" href={`${lastUnit.href}#kontrolloni`}>Mbaroni {acc(lastUnit.part.label)}: «Kontrolloni» dhe «Merrni me vete» →</a>
-        <ol class="nd-end-units">
-          {end.units.map((u) => (
-            <li>
-              <span class="nd-end-label">{u.label}</span>
-              <b>{u.title}</b>
-              <span>{u.text}</span>
-              <a class="link-underline" href={u.href}>Hapni «Provojeni» →</a>
-            </li>
-          ))}
-        </ol>
+      <!-- At the end, once the last unit is finished: the whole guide again, from step 1 -->
+      <div class="nd-end nd-pause" data-nd-again={cards[cards.length - 1].key.slug} data-nd-program={cards[cards.length - 1].key.program} hidden>
+        <p class="nd-end-done"><span aria-hidden="true">✓</span> Mbaruat të gjitha njësitë</p>
+        <p class="nd-end-title">Udhëzuesi mbetet këtu</p>
+        <p class="nd-end-intro">Kur doni t’i shihni sërish hapat, filloni nga hapi i parë ose zgjidhni njësinë lart.</p>
+        <button type="button" class="nd-go" data-nd-restart>Shikoni hapat nga fillimi →</button>
       </div>
 
       <span class="nd-hint" data-nd-hint aria-hidden="true">Klikoni këtu</span>
@@ -359,6 +340,8 @@ const outputs = [
 </figure>
 
 <script>
+  import { finishedUnits, setUnitFinished } from '../../scripts/progress.ts';
+
   interface Config { btns: string[]; typed: string[]; do: string[]; see: string[]; parts: string[]; labels: Record<string, string>; panes: string[]; done: string }
 
   document.querySelectorAll<HTMLElement>('[data-nd]').forEach((root) => {
@@ -379,7 +362,13 @@ const outputs = [
     const prev = root.querySelector<HTMLButtonElement>('[data-nd-prev]')!;
     const next = root.querySelector<HTMLButtonElement>('[data-nd-next]')!;
     const hint = root.querySelector<HTMLElement>('[data-nd-hint]')!;
-    const pauseEls = Array.from(root.querySelectorAll<HTMLElement>('[data-nd-pause]'));
+    const cardEls = Array.from(root.querySelectorAll<HTMLElement>('[data-nd-card]'));
+    const again = root.querySelector<HTMLElement>('[data-nd-again]')!;
+    // A part whose unit is already finished needs no card: the demo just goes on.
+    const unitDone = (part: string) => {
+      const a = root.querySelector<HTMLElement>(`[data-nd-card="${part}"] [data-nd-try]`);
+      return Boolean(a && finishedUnits(a.dataset.ndProgram!).has(a.dataset.ndTry!));
+    };
     const lockedLine = root.querySelector<HTMLElement>('[data-nd-locked]')!;
     const partIds = partBtns.map((b) => b.dataset.ndPart!);
     let paused = false;
@@ -444,7 +433,10 @@ const outputs = [
       see.querySelector('span')!.textContent = step ? cfg.see[step - 1] : '';
       doLine.textContent = step === last ? cfg.done : cfg.do[step];
       num.textContent = String(Math.min(step + 1, last));
-      const part = cfg.parts[Math.min(step, last - 1)];
+      // After a part (paused) and at the end: that part's card, with its one link.
+      const cardPart = paused || step === last ? cfg.parts[step - 1] : undefined;
+      // The highlighted part button: the card's part while it shows.
+      const part = cardPart ?? cfg.parts[Math.min(step, last - 1)];
       // Opening a part: by finishing the one before it (its pause screen counts).
       const reachedNow = partIds.indexOf(cfg.parts[Math.min(step, last - 1)]);
       if (reachedNow > reached) { reached = reachedNow; save(); }
@@ -458,27 +450,33 @@ const outputs = [
         // A part is done once every one of its steps lies behind the current step.
         b.classList.toggle('done', cfg.parts.lastIndexOf(id) < step);
       });
-      // Pause screen between parts: the drawing waits, nothing is lit.
-      let pauseScreen: HTMLElement | undefined;
-      pauseEls.forEach((el) => {
-        const on = paused && el.dataset.ndPause === cfg.parts[step];
+      // The drawing waits under the card.
+      // At the end, when the last unit is already finished, the card offers the guide again
+      // instead of sending the teacher back to that unit.
+      const allDone = step === last && finishedUnits(again.dataset.ndProgram!).has(again.dataset.ndAgain!);
+      let card: HTMLElement | undefined = allDone ? again : undefined;
+      again.hidden = !allDone;
+      cardEls.forEach((el) => {
+        const on = !allDone && el.dataset.ndCard === cardPart;
         el.hidden = !on;
-        if (on) pauseScreen = el;
+        if (on) card = el;
       });
-      if (pauseScreen) {
+      if (card) {
         ctls.forEach((b) => { b.disabled = true; b.classList.remove('target'); });
         doLine.textContent = '';
         see.hidden = true;
       }
-      app.classList.toggle('paused', paused);
+      app.classList.toggle('paused', Boolean(card));
       dots.forEach((d, i) => {
         d.classList.toggle('on', i <= step);
         d.classList.toggle('now', i === step);
       });
       prev.disabled = step === 0;
-      next.textContent = step === last ? 'Nga fillimi' : paused ? (pauseScreen?.querySelector('[data-nd-go]')?.textContent ?? 'Vazhdoni') : 'Bëjeni për mua';
+      // On a card the only way on is its link; «Nga fillimi» only at the very end.
+      next.textContent = step === last ? 'Nga fillimi' : 'Bëjeni për mua';
+      next.hidden = paused || allDone;
       placeHint();
-      if (paused && fromKeyboard) pauseScreen?.querySelector<HTMLElement>('[data-nd-go]')?.focus({ preventScroll: true });
+      if (card && fromKeyboard) card.querySelector<HTMLElement>('.nd-go')?.focus({ preventScroll: true });
       // Keyboard users keep their place: focus moves to the new lit control.
       if (fromKeyboard) ctls.find((b) => b.classList.contains('target'))?.focus({ preventScroll: true });
       fromKeyboard = false;
@@ -486,30 +484,28 @@ const outputs = [
     const go = (to: number, moved = false) => {
       const from = step;
       step = Math.max(0, Math.min(last, to));
-      // Moving forward into a new part (not the end) stops on its pause screen first.
-      paused = moved && step === from + 1 && step < last && cfg.parts[step] !== cfg.parts[from];
+      // Moving forward into a new part (not the end) stops on the card of the part just done,
+      // unless its unit is already finished.
+      paused = moved && step === from + 1 && step < last && cfg.parts[step] !== cfg.parts[from] && !unitDone(cfg.parts[from]);
       render(moved);
-    };
-    const resume = () => {
-      paused = false;
-      fromKeyboard = true;
-      render();
     };
     const jump = (part: string, fromLink = false) => {
       const i = cfg.parts.indexOf(part);
       if (i < 0) return;
       if (!isOpen(part)) {
-        // Locked: go to the furthest open part instead and say why.
-        if (cfg.parts[step] !== partIds[reached]) go(cfg.parts.indexOf(partIds[reached]));
-        showLocked(part);
-        return;
+        // From a unit page the teacher has read the units before: open the part (another
+        // browser may have seen the parts before it).
+        if (fromLink) {
+          reached = partIds.indexOf(part);
+          save();
+        } else {
+          // A locked part button: go to the furthest open part instead and say why.
+          if (cfg.parts[step] !== partIds[reached]) go(cfg.parts.indexOf(partIds[reached]));
+          showLocked(part);
+          return;
+        }
       }
       go(i);
-      // From a unit page: wait on the part's pause screen, with "Vazhdoni me njësinë …".
-      if (fromLink && i > 0) {
-        paused = true;
-        render();
-      }
     };
 
     // The lit control in the drawing does the step.
@@ -519,13 +515,20 @@ const outputs = [
       go(step + 1, true);
     }));
     root.addEventListener('keydown', (e) => {
-      if (e.key === 'ArrowRight' && step < last) { e.preventDefault(); if (paused) resume(); else go(step + 1, true); }
+      if (e.key === 'ArrowRight' && step < last && !paused) { e.preventDefault(); go(step + 1, true); }
       if (e.key === 'ArrowLeft' && step > 0) { e.preventDefault(); go(step - 1); }
     });
     new ResizeObserver(placeHint).observe(app);
     prev.addEventListener('click', () => go(step - 1));
-    next.addEventListener('click', () => (step === last ? go(0) : paused ? resume() : go(step + 1, true)));
-    root.querySelectorAll<HTMLButtonElement>('[data-nd-go]').forEach((b) => b.addEventListener('click', resume));
+    // Following a card's link marks its unit finished, like «E përfundova këtë njësi» on the unit
+    // page (where it can be undone). Click covers Enter and Ctrl/Cmd+click; auxclick the middle button.
+    root.querySelectorAll<HTMLAnchorElement>('[data-nd-try]').forEach((a) => {
+      const mark = () => setUnitFinished(a.dataset.ndProgram!, a.dataset.ndTry!, true);
+      a.addEventListener('click', mark);
+      a.addEventListener('auxclick', (e) => { if (e.button === 1) mark(); });
+    });
+    next.addEventListener('click', () => (step === last ? go(0) : go(step + 1, true)));
+    root.querySelector('[data-nd-restart]')!.addEventListener('click', () => { fromKeyboard = true; go(0); });
     partBtns.forEach((b) => b.addEventListener('click', () => jump(b.dataset.ndPart!)));
 
     // A link to #<part id> opens the demo at that part.
@@ -563,12 +566,6 @@ const outputs = [
   .nd-part:global(.locked) .nd-lock { display: inline-block; }
   .nd-locked { margin: 0; align-self: flex-start; padding: 6px 12px; border-radius: 10px; border: 1px dashed var(--color-border-strong); background: var(--color-white); font-family: var(--font-heading); font-weight: 600; font-size: 14px; color: var(--color-navy); }
   .nd-locked[hidden] { display: none; }
-  .nd-todo { margin: 0; padding: 0; list-style: none; counter-reset: todo; display: flex; flex-direction: column; gap: 10px; max-width: 720px; }
-  .nd-todo li { counter-increment: todo; position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 2px; padding-left: 40px; font-size: 15px; line-height: 1.55; }
-  .nd-todo li::before { content: counter(todo); position: absolute; left: 0; top: 0; width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; background: var(--color-navy); color: var(--color-white); font-family: var(--font-heading); font-weight: 700; font-size: 13px; }
-  .nd-todo b { font-family: var(--font-heading); color: var(--color-navy); }
-  .nd-todo a { display: inline-block; padding-block: 6px; font-size: 14.5px; }
-  .nd-todo .nd-go { margin-top: 6px; }
   .nd-part:global(.done) .nd-part-done { display: inline-grid; place-items: center; width: 18px; height: 18px; margin-right: 6px; border-radius: 50%; background: #2F7A6C; color: var(--color-white); font-size: 11px; vertical-align: 1px; }
 
   .nd-stage { padding: 18px 22px 8px; background: var(--color-surface-pale); display: flex; flex-direction: column; gap: 8px; }
@@ -678,12 +675,10 @@ const outputs = [
   .nd:not(:global(.ready)) .nd-hint { display: none; }
 
   /* Pause screen between parts (uses the end card's layout). */
-  /* The pause list is taller than the drawing: the frame grows while it shows. */
-  .nd-app:global(.paused) { min-height: 600px; }
   .nd-pause { align-items: flex-start; animation: rise .45s var(--ease-out); }
   .nd-pause[hidden] { display: none; }
-  .nd-pause-link { display: inline-block; padding-block: 8px; font-size: 15px; }
-  .nd-go { cursor: pointer; min-height: 44px; padding: 10px 18px; border: 0; border-radius: 10px; background: var(--color-navy); color: var(--color-white); font-family: var(--font-heading); font-weight: 600; font-size: 15px; }
+  button.nd-go { cursor: pointer; border: 0; }
+  .nd-go { align-self: flex-start; display: inline-flex; align-items: center; min-height: 44px; padding: 10px 18px; border-radius: 10px; background: var(--color-navy); color: var(--color-white); font-family: var(--font-heading); font-weight: 600; font-size: 15px; text-decoration: none; }
   .nd-go:focus-visible { outline: 3px solid var(--color-sky); outline-offset: 2px; }
 
   /* End card. */
@@ -693,11 +688,6 @@ const outputs = [
   .nd-end-title { margin: 0; font-family: var(--font-heading); font-weight: 800; font-size: 22px; letter-spacing: -0.02em; color: var(--color-navy); }
   .nd-end { overflow-y: auto; justify-content: safe center; }
   .nd-end-intro { margin: 0; font-size: 15.5px; line-height: 1.6; color: var(--color-text); }
-  .nd-end-units { margin: 4px 0 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-  .nd-end-units li { display: flex; flex-direction: column; gap: 4px; padding: 14px 16px; border: 1px solid var(--color-border); border-radius: 14px; background: var(--color-surface-pale); font-size: 14.5px; line-height: 1.55; }
-  .nd-end-units b { font-family: var(--font-heading); font-size: 15.5px; color: var(--color-navy); }
-  .nd-end-label { font-family: var(--font-heading); font-weight: 700; font-size: 11.5px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--color-sky-text); }
-  .nd-end-units a { align-self: flex-start; display: inline-block; padding-block: 8px 2px; font-size: 14.5px; }
 
   /* Caption: what happened, then what to do now. */
   .nd-caption { padding: 14px 22px 18px; min-height: 92px; display: flex; flex-direction: column; gap: 6px; background: var(--color-surface-pale); }
@@ -740,7 +730,6 @@ const outputs = [
     .nd-app .nd-inline { display: flex; }
     .nd-dots { display: none; }
     .nd-end { justify-content: flex-start; padding: 20px 16px; }
-    .nd-end-units { grid-template-columns: minmax(0, 1fr); }
   }
   @media (prefers-reduced-motion: reduce) {
     .nd-ctl:global(.target), [data-nd-el]:global(.fresh), .nd-dlg:global(.fresh) { animation: none; }

@@ -14,7 +14,7 @@ import NotebookDemo from '../../../components/unit/NotebookDemo.astro';
 
 const title = 'Gemini Notebook, hap pas hapi';
 const note =
-  'Udhëzues për njësitë 05 deri 08 të AI për Mësuesit. Hapat ndjekin ndërfaqen shqip dhe u kontrolluan në dhjetor 2026. Emrat e butonave ndryshojnë shpesh. Nëse një buton nuk është aty ku e prisni, kërkoni një emër të ngjashëm.';
+  'Hapat e Gemini Notebook për njësitë 05 deri 08 të AI për Mësuesit.';
 
 const parts = [
   { id: 'notebook', label: 'Njësia 05', title: 'Notebook-u' },
@@ -24,7 +24,7 @@ const parts = [
 ];
 
 const steps = [
-  { part: 'notebook', target: 'create', do: 'Klikoni «Krijo një bllok shënimesh».', see: 'Hapet një notebook bosh, me tri pjesë: burimet majtas, biseda në mes dhe «Studio» djathtas.' },
+  { part: 'notebook', target: 'create', do: 'Klikoni «Krijo një bllok shënimesh».', see: 'Hapet një notebook bosh. Burimet janë majtas, biseda në mes dhe «Studio» djathtas.' },
   { part: 'notebook', target: 'upload', do: 'Klikoni «Shto burime» dhe ngarkoni kapitullin në PDF dhe shënimet tuaja.', see: 'Dy burimet shfaqen majtas. Pas pak sekondash, notebook-u shkruan një përmbledhje të shkurtër.' },
   { part: 'notebook', target: 'rename', do: 'Klikoni titullin lart dhe shkruani lëndën, klasën dhe kapitullin.', see: 'Notebook-u quhet tani «Biologji 10 · Qeliza». Kështu e gjeni shpejt në njësitë 06 deri 08.' },
   { part: 'notebook', target: 'menu', do: 'Klikoni ⋮ lart djathtas dhe zgjidhni «Konfiguro bisedën».', see: 'Hapet dritarja me tri stile bisede.' },
@@ -34,12 +34,12 @@ const steps = [
   { part: 'notebook', target: 'lang', do: 'Zgjidhni shqipen.', see: 'Përgjigjet dhe materialet e «Studio»-s vijnë tani në shqip.' },
   { part: 'notebook', target: 'ask', typed: 'Ku ndodhet ADN-ja e qelizës?', do: 'Bëni një pyetje që e bëjnë nxënësit tuaj dhe dërgojeni me →.', see: 'Çdo fjali e përgjigjes ka një numër. Numri është citimi.' },
   { part: 'notebook', target: 'cite', do: 'Klikoni numrin pas fjalisë së parë.', see: 'Hapet fragmenti i kapitullit, me pjesën e cituar të theksuar. Lexojeni para se t’i besoni fjalisë.' },
-  { part: 'notebook', target: 'offtopic', typed: 'Sa kushton një mikroskop shkollor?', do: 'Bëni një pyetje që e dini që teksti nuk e ka.', see: '«Nuk e gjej te teksti.» Udhëzimet punojnë. Nëse notebook-u përgjigjet gjithsesi, kontrolloni udhëzimet.' },
+  { part: 'notebook', target: 'offtopic', typed: 'Sa kushton një mikroskop shkollor?', do: 'Bëni një pyetje që e dini që teksti nuk e ka.', see: '«Nuk e gjej te teksti.» Udhëzimet e bëjnë punën e tyre. Nëse notebook-u përgjigjet gjithsesi, kontrolloni udhëzimet.' },
   { part: 'kuize', target: 'quiz-chat', typed: 'Bëj një kuiz me 5 pyetje për klasën 10, vetëm nga ky kapitull…', do: 'Ngjitni në bisedë modelin e kuizit nga njësia 06 dhe dërgojeni.', see: 'Pyetjet vijnë në bisedë, me çelësin dhe shpjegimet në fund. Këtu i lexoni dhe i rregulloni para klasës.' },
-  { part: 'kuize', target: 'cards-opt', do: 'Te «Studio», klikoni ✎ pranë «Kartat e memories».', see: 'Hapen opsionet: numri i kartelave, vështirësia dhe një fushë për përshkrimin.' },
+  { part: 'kuize', target: 'cards-opt', do: 'Te «Studio», klikoni ✎ pranë «Kartat e memories».', see: 'Hapen opsionet e kartelave, me një fushë për përshkrimin.' },
   { part: 'kuize', target: 'cards-make', do: 'Shkruani klasën dhe temat te përshkrimi dhe klikoni «Krijo».', see: 'Kartelat shfaqen te «Studio», me termin para dhe përkufizimin pas. Lexojini të gjitha me tekstin pranë.' },
   { part: 'kuize', target: 'quiz', do: 'Klikoni «Pyetësor».', see: 'Një kuiz për përsëritje shfaqet te «Studio». Zgjidheni vetë para se t’ua jepni nxënësve.' },
-  { part: 'prezantime', target: 'video', do: 'Nëse doni video, klikoni «Përmbledhja e videos» të parën.', see: 'Videoja po krijohet. Zgjat disa minuta, ndonjëherë më shumë se gjysmë ore, prandaj vazhdoni me hapat e tjerë.' },
+  { part: 'prezantime', target: 'video', do: 'Nëse doni video, klikoni të parën «Përmbledhja e videos».', see: 'Videoja po krijohet. Zgjat disa minuta, ndonjëherë më shumë se gjysmë ore, prandaj vazhdoni me hapat e tjerë.' },
   { part: 'prezantime', target: 'slides-opt', do: 'Klikoni ✎ pranë «Prezantim me diapozitiva».', see: 'Hapet fusha e përshkrimit. Aty ngjitni modelin e njësisë 07, me orën, klasën dhe rezultatet e të nxënit.' },
   { part: 'prezantime', target: 'slides-make', do: 'Klikoni «Krijo».', see: 'Prezantimi shfaqet te «Studio» pas pak minutash. Shikojeni slajd për slajd me tekstin pranë.' },
   { part: 'prezantime', target: 'map', do: 'Klikoni «Harta mendore».', see: 'Kapitulli shfaqet si pemë me degë. Klikoni një degë dhe notebook-u e shpjegon në bisedë, me citim.' },
@@ -70,11 +70,9 @@ const units = [
   { n: '08', title: 'Tri nivele', href: '/materiale/ai-per-mesuesit/nje-mesim-tri-nivele/' },
 ];
 const end = {
-  title: 'Tani në llogarinë tuaj',
-  intro: 'Bëjeni me kapitullin tuaj, me radhë. Çdo njësi e ka ushtrimin te «Provojeni».',
   units: [
     { label: 'Njësia 05', title: 'Notebook-u i kapitullit', text: 'Krijoni notebook-un, ngjitni udhëzimet dhe bëni pyetjen që teksti nuk e ka.', href: url('/materiale/ai-per-mesuesit/notebook-per-kapitullin/#provojeni') },
-    { label: 'Njësia 06', title: 'Kuiz dhe kartela', text: 'Bëni kuizin në bisedë dhe zgjidheni vetë pa çelës. Pastaj kartelat te «Studio».', href: url('/materiale/ai-per-mesuesit/kuize-dhe-kartela/#provojeni') },
+    { label: 'Njësia 06', title: 'Kuiz dhe kartela', text: 'Bëni kuizin në bisedë dhe zgjidheni vetë pa çelës. Kartelat i bëni te «Studio».', href: url('/materiale/ai-per-mesuesit/kuize-dhe-kartela/#provojeni') },
     { label: 'Njësia 07', title: 'Prezantim dhe hartë', text: 'Nisni videon, krijoni prezantimin për një orë dhe kontrolloni çdo etiketë me faqen pranë.', href: url('/materiale/ai-per-mesuesit/prezantime-video-harta/#provojeni') },
     { label: 'Njësia 08', title: 'Tri nivele', text: 'Shtoni fletën tuaj të punës dhe lexoni nivelin bazë me tekstin pranë.', href: url('/materiale/ai-per-mesuesit/nje-mesim-tri-nivele/#provojeni') },
   ],
@@ -110,7 +108,7 @@ const links = [
 
     <section class="intro">
       <h2>Çfarë është</h2>
-      <p>Gemini Notebook, që deri në korrik 2026 quhej NotebookLM, është mjeti i Google ku AI punon vetëm me dokumentet që i jepni ju. Ngarkoni kapitullin e tekstit dhe shënimet tuaja. Përgjigjet, kuizet dhe prezantimet bëhen nga ato burime, me citim te fragmenti. Në njësitë 05 deri 08 përdorni të njëjtin notebook për një kapitull.</p>
+      <p>Gemini Notebook është mjeti i Google ku AI punon vetëm me dokumentet që ngarkoni ju, për shembull kapitullin e tekstit dhe shënimet tuaja. Përgjigjet, kuizet dhe prezantimet vijnë nga këto dokumente. Çdo përgjigje ka citim, që ju çon te fragmenti nga vjen.</p>
       <h2>Para se të filloni</h2>
       <ul>
         <li>Një llogari Google, personale ose e shkollës.</li>
@@ -121,7 +119,7 @@ const links = [
 
     <section class="part" id="demo">
       <h2>Provojeni këtu, pa llogari</h2>
-      <p class="part-intro">Pamja më poshtë është e thjeshtuar dhe nuk ngarkon asgjë. Klikoni butonin që ndriçon dhe shikoni çfarë ndodh. Me «Bëjeni për mua» kaloni hapin pa klikuar. Filloni me njësinë 05. Kur e mbaroni, vazhdoni me hapat e njësisë 06, pastaj 07 dhe 08. Njësitë hapen me radhë. Pasi t’i keni kaluar të katra, hapen të gjitha dhe mund të ktheheni te çdo hap kur të doni.</p>
+      <p class="part-intro">Pamja më poshtë është e thjeshtuar dhe nuk dërgon asgjë askund. Klikoni butonin që ndriçon dhe shikoni çfarë ndodh. Me «Bëjeni për mua» kaloni hapin pa klikuar. Pas hapave të çdo njësie, butoni ju çon te «Provojeni» i asaj njësie.</p>
       <div class="wide"><NotebookDemo parts={parts} steps={[...steps]} content={content} done={done} end={end} /></div>
     </section>
 
