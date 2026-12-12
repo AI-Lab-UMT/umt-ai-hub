@@ -63,6 +63,12 @@ const content = {
   slidesBrief: '8 slajde për orën «Membrana qelizore», klasa 10…',
   outputs: { cards: 'Kartat e memories · 12 kartela', quiz: 'Pyetësor · 10 pyetje', video: 'Përmbledhja e videos · po krijohet…', slides: 'Prezantim · Membrana qelizore', map: 'Harta mendore · Qeliza' },
 };
+const units = [
+  { n: '05', title: 'Notebook-u', href: '/materiale/ai-per-mesuesit/notebook-per-kapitullin/' },
+  { n: '06', title: 'Kuize dhe kartela', href: '/materiale/ai-per-mesuesit/kuize-dhe-kartela/' },
+  { n: '07', title: 'Prezantime', href: '/materiale/ai-per-mesuesit/prezantime-video-harta/' },
+  { n: '08', title: 'Tri nivele', href: '/materiale/ai-per-mesuesit/nje-mesim-tri-nivele/' },
+];
 const done = 'Kaq ishte. Tani bëjeni me kapitullin tuaj: hapni notebook.google.com dhe ndiqni «Provojeni» te njësia 05.';
 
 const problems = [
@@ -86,7 +92,10 @@ const links = [
       <span class="eyebrow">Udhëzues · AI për Mësuesit</span>
       <h1>{title}</h1>
       <p class="note">{note}</p>
-      <a class="back link-underline" href={url('/materiale/ai-per-mesuesit/notebook-per-kapitullin/')}>← Kthehuni te njësia 05</a>
+      <nav class="units" aria-label="Njësitë që e përdorin">
+        <span>Kthehuni te njësia:</span>
+        {units.map((u) => <a class="link-underline" href={url(u.href)}>{u.n} {u.title}</a>)}
+      </nav>
     </header>
 
     <section class="intro">
@@ -134,7 +143,9 @@ const links = [
   .head { display: flex; flex-direction: column; gap: 14px; }
   h1 { font-size: clamp(34px, 4.2vw, 48px); line-height: 1.08; letter-spacing: -0.035em; }
   .note { margin: 0; max-width: 640px; font-size: 17px; line-height: 1.65; color: var(--color-text); }
-  .back { align-self: flex-start; display: inline-block; padding-block: 12px; margin-block: -6px -12px; }
+  .units { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 22px; margin-block: -6px -12px; font-size: 15.5px; }
+  .units span { color: var(--color-label); }
+  .units a { display: inline-block; padding-block: 12px; }
 
   h2 { font-size: 26px; line-height: 1.2; letter-spacing: -0.02em; }
   .intro { display: flex; flex-direction: column; gap: 14px; }
