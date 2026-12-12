@@ -40,6 +40,7 @@ import Summary from '../../../components/unit/Summary.astro';
 import PromptList from '../../../components/unit/PromptList.astro';
 import Exercise from '../../../components/unit/Exercise.astro';
 import TextLink from '../../../components/unit/TextLink.astro';
+import TaskSorter from '../../../components/unit/TaskSorter.astro';
 
 {/* The elements of the first slide deck and mind map, checked in the ErrorHunt (figure 4). */}
 export const ITEMS = [
@@ -165,6 +166,23 @@ Tani me notebook-un tuaj dhe një orë nga kapitulli. Të tria materialet krijoh
 <Note slot="note">Prezantimet, videot dhe hartat mendore ndryshojnë shpesh në mjet. Hapat u kontrolluan në dhjetor 2026.</Note>
 </Row>
 
+Para se të krijoni, zgjidhni materialin. Për secilën nevojë, cili ju shërben?
+
+<TaskSorter
+  groups={[
+    { id: 'slides', label: 'Prezantim', tone: 'ai' },
+    { id: 'map', label: 'Hartë mendore', tone: 'ai' },
+    { id: 'video', label: 'Video', tone: 'ai' },
+  ]}
+  tasks={[
+    { text: 'Ju e shpjegoni membranën para klasës, me skema.', group: 'slides', why: 'Slajdet ndjekin orën tuaj. Etiketat e skemave i kontrolloni slajd për slajd me faqen pranë.' },
+    { text: 'Në fund të kapitullit, nxënësit shohin si lidhen temat.', group: 'map', why: 'Harta e tregon kapitullin si pemë. Kontrolloni që nuk mungon asnjë degë.' },
+    { text: 'Nxënësit që mungonin e shohin mësimin në shtëpi.', group: 'video', why: 'Videoja kërkon kohë për t’u krijuar. E shikoni të plotë para se ta ndani.' },
+    { text: 'Keni pesë minuta para orës dhe doni të shihni temat e kapitullit.', group: 'map', why: 'Harta krijohet shpejt, dhe çdo degë e hap temën në bisedë, me citim.' },
+  ]}
+  summary="Cilido material të jetë, kontrolli është i njëjti: etiketat, shigjetat, shqipja dhe burimi."
+/>
+
 <Exercise
   minutes={20}
   mode="Vetëm, me notebook-un e kapitullit"
@@ -190,10 +208,10 @@ Tani me notebook-un tuaj dhe një orë nga kapitulli. Të tria materialet krijoh
 
 **Pa Gemini Notebook.** Çdo mjet AI që pranon dokumente ju jep përmbajtjen e slajdeve dhe të hartës mendore si tekst. I vendosni vetë në programin tuaj të prezantimeve dhe e kontrolloni çdo fjali ndërsa e vendosni.
 
-<Note slot="note">Hapat më në detaje, me zgjidhje për problemet e shpeshta, janë te udhëzuesi.</Note>
+<Note slot="note">Te udhëzuesi i provoni hapat në një pamje të thjeshtuar, pa llogari. Aty janë edhe zgjidhjet për problemet e shpeshta.</Note>
 </Row>
 
-<TextLink href="/materiale/ai-per-mesuesit/gemini-notebook/#prezantime">Hapni udhëzuesin për Gemini Notebook</TextLink>
+<TextLink href="/materiale/ai-per-mesuesit/gemini-notebook/#prezantime">Provoni hapat te udhëzuesi për Gemini Notebook</TextLink>
 
 </Section>
 

@@ -31,7 +31,6 @@ import Note from '../../../components/unit/Note.astro';
 import Figure from '../../../components/unit/Figure.astro';
 import PlanTable from '../../../components/unit/PlanTable.astro';
 import FlowDiagram from '../../../components/unit/FlowDiagram.astro';
-import CopyPrompt from '../../../components/unit/CopyPrompt.astro';
 import Callout from '../../../components/unit/Callout.astro';
 import ErrorHunt from '../../../components/unit/ErrorHunt.astro';
 import ChecklistCard from '../../../components/unit/ChecklistCard.astro';
@@ -40,6 +39,7 @@ import Summary from '../../../components/unit/Summary.astro';
 import PromptList from '../../../components/unit/PromptList.astro';
 import Exercise from '../../../components/unit/Exercise.astro';
 import TextLink from '../../../components/unit/TextLink.astro';
+import PromptBuilder from '../../../components/unit/PromptBuilder.astro';
 
 {/* The first three-level worksheet, checked in the ErrorHunt (figure 4). */}
 export const SHEET = [
@@ -174,21 +174,26 @@ Tani me një fletë pune nga një orë juaj, në notebook-un e kapitullit. Noteb
   mode="Vetëm, me notebook-un e kapitullit"
   steps={[
     { title: 'Zgjidhni një fletë pune që e keni përdorur dhe shtojeni si burim te notebook-u i kapitullit («Shto burime»).', text: 'Fleta shfaqet majtas, pranë kapitullit.' },
-    { title: 'Shkruani rezultatin e të nxënit dhe dy ose tri fjalët që e bëjnë shkencën të saktë.', text: 'Këto plotësojnë [rezultati] dhe [fjalët] te modeli më poshtë.' },
-    { title: 'Ngjitni modelin në bisedë.', text: 'Tri nivelet dhe çelësi, me citim te kapitulli.' },
+    { title: 'Plotësoni fushat më poshtë: temën, rezultatin e të nxënit dhe dy ose tri fjalët që e bëjnë shkencën të saktë.', text: 'Prompt-i ndërtohet ndërsa shkruani. Fushat ruhen vetëm në këtë shfletues.' },
+    { title: 'Kopjoni prompt-in dhe ngjiteni në bisedë.', text: 'Tri nivelet dhe çelësi, me citim te kapitulli.' },
     { title: 'Kopjoni nivelin bazë në një dokument dhe lexojeni me tekstin para.', text: 'Çdo fjali e shkurtuar duhet ta mbajë fjalën që e bën të saktë.' },
     { title: 'Zgjidheni vetë nivelin sfidë.', text: 'Duhet të kërkojë më shumë mendim, jo më shumë gjuhë ose informacion nga jashtë kapitullit.' },
   ]}
   warning="Asnjë emër dhe asnjë diagnozë në prompt ose në material."
 />
 
-<Row>
-  <CopyPrompt
-    label="Modeli · Një mësim, tri nivele"
-    prompt={'Ja fleta ime e punës për [tema], klasa [klasa]: [ngjitni fletën].\nRezultati i të nxënit, i njëjti për të tria nivelet: [rezultati].\nBëje në tri nivele. Bazë: fjalor me termat, një shembull i zgjidhur, pyetje me hapa. Standard: fleta siç është. Sfidë: i njëjti koncept në një situatë të re.\nMos e ndrysho shkencën. Mbaj fjalët që e bëjnë fjalinë të saktë, si [fjalët].\nBëj çelësin për të tria nivelet, me fjalët e tekstit.'}
-  />
-  <Note slot="note">Në trajnim: jepini partnerit vetëm nivelin bazë. A e gjen fjalinë që e thjeshtoi shumë?</Note>
-</Row>
+<PromptBuilder
+  fields={[
+    { label: 'Fleta', placeholder: 'Tema dhe klasa, për shembull: osmoza, klasa 10. Fleta është burim te notebook-u.' },
+    { label: 'Rezultati i të nxënit', placeholder: 'I njëjti për të tria nivelet' },
+    { label: 'Fjalët që mbeten', placeholder: 'Dy ose tri fjalë që e bëjnë fjalinë të saktë, si «më shumë kripë»' },
+    { label: 'Nevoja', placeholder: 'Opsionale: «fjali të shkurtra», «më shumë kohë». Pa emra, pa diagnoza' },
+  ]}
+  title="Prompt-i për tri nivelet"
+  closing="Bëje fletën në tri nivele. Bazë: fjalor me termat, një shembull i zgjidhur, pyetje me hapa. Standard: fleta siç është. Sfidë: i njëjti koncept në një situatë të re. Mos e ndrysho shkencën dhe mbaji fjalët e mësipërme. Bëj çelësin për të tria nivelet, me fjalët e tekstit."
+  noJs="Shkruajeni prompt-in në letër me katër pjesët: fleta, rezultati i të nxënit, fjalët që mbeten dhe nevoja, pa emra."
+  storageKey="umt-ai-hub:prompt-builder:ai-per-mesuesit-08"
+/>
 
 <Row>
 
@@ -199,11 +204,13 @@ Tani me një fletë pune nga një orë juaj, në notebook-un e kapitullit. Noteb
 
 <Row>
 
-**Pa Gemini Notebook.** Ngjitni fletën dhe modelin në çdo mjet AI. Pa kapitullin si burim, kontrolloni më me kujdes që termat e nivelit bazë janë ata të tekstit.
+**Pa Gemini Notebook.** Ngjitni fletën dhe prompt-in në çdo mjet AI. Pa kapitullin si burim, kontrolloni më me kujdes që termat e nivelit bazë janë ata të tekstit.
+
+<Note slot="note">Në trajnim: jepini partnerit vetëm nivelin bazë. A e gjen fjalinë që e thjeshtoi shumë?</Note>
 
 </Row>
 
-<TextLink href="/materiale/ai-per-mesuesit/gemini-notebook/#nivele">Hapni udhëzuesin për Gemini Notebook</TextLink>
+<TextLink href="/materiale/ai-per-mesuesit/gemini-notebook/#nivele">Provoni hapat te udhëzuesi për Gemini Notebook</TextLink>
 
 </Section>
 
