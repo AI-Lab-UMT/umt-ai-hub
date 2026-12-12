@@ -41,6 +41,7 @@ import PromptList from '../../../components/unit/PromptList.astro';
 import Exercise from '../../../components/unit/Exercise.astro';
 import TextLink from '../../../components/unit/TextLink.astro';
 import TaskSorter from '../../../components/unit/TaskSorter.astro';
+import Conversation from '../../../components/unit/Conversation.astro';
 
 {/* The first quiz the teacher got, checked in the ErrorHunt (figure 4). */}
 export const QUIZ = [
@@ -129,16 +130,16 @@ Me termat ndodh diçka e ngjashme. AI ka parë tekste me terma të ndryshëm pë
 
 <Section id="shembull" title="Kur AI shpjegon çdo alternativë, e sheh vetë gabimin.">
 
-Mësuesi e kërkon kuizin sërish, me modelin që gjeni te «Provojeni». Rreshti i ri është ky: «Për çdo alternativë, shkruaj në një rresht pse është e saktë ose e gabuar, me citim.» Ja pyetja e dytë, me shpjegimet:
+Mësuesi e kërkon kuizin sërish, me modelin që gjeni te «Provojeni». Rreshti i ri është ky: «Për çdo alternativë, shkruaj në një rresht pse është e saktë ose e gabuar, me citim.» Ndiqni bisedën:
 
 <Figure n={3} caption="AI e ndryshoi vetë pyetjen kur u detyrua të shpjegojë çdo alternativë. Shpjegimin e saj e kontrolloni ju.">
-  <PlanTable
-    label="Kuizi i AI · pyetja 2"
-    rows={[
-      { label: 'Pyetja', text: 'Cila strukturë e mbron qelizën bimore dhe i jep formë?' },
-      { label: 'a)', text: 'membrana qelizore: e gabuar, kontrollon çfarë hyn dhe del. [3]' },
-      { label: 'b)', text: 'muri qelizor: e saktë, e mbron dhe i jep formë. [2]', highlight: 'muri qelizor: e saktë' },
-      { label: 'c)', text: 'vakuola: e gabuar, ruan ujë dhe lëndë. [6]' },
+  <Conversation
+    turns={[
+      { who: 'person', name: 'Mësuesi', tag: 'Kërkon kuizin', text: 'Bëj një kuiz me dhjetë pyetje për qelizën, me alternativa dhe me çelës.' },
+      { who: 'ai', name: 'Notebook-u', text: 'Pyetja 2. Cila strukturë gjendet vetëm te qeliza bimore? a) membrana qelizore, b) muri qelizor, c) kloroplasti. Çelësi: b).' },
+      { who: 'person', name: 'Mësuesi', tag: 'Kërkon shpjegimin', text: 'Për çdo alternativë, shkruaj në një rresht pse është e saktë ose e gabuar, me citim.' },
+      { who: 'ai', name: 'Notebook-u', text: 'a) E gabuar: membranën e kanë të dyja qelizat. [3] b) E saktë: qeliza shtazore nuk ka mur qelizor. [4] c) Edhe kjo është e saktë: kloroplastet janë vetëm te qelizat bimore. [5] Pyetja ka dy përgjigje. E ndryshova: «Cila strukturë e mbron qelizën bimore dhe i jep formë?»' },
+      { who: 'person', name: 'Mësuesi', tag: 'Kontrollon', text: 'Hap citimet [4] dhe [5]. Të dyja e thonë. Pyetja e re ka një përgjigje të vetme: muri qelizor.' },
     ]}
   />
 </Figure>

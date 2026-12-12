@@ -41,6 +41,7 @@ import PromptList from '../../../components/unit/PromptList.astro';
 import Exercise from '../../../components/unit/Exercise.astro';
 import TextLink from '../../../components/unit/TextLink.astro';
 import TaskSorter from '../../../components/unit/TaskSorter.astro';
+import SourceMatch from '../../../components/unit/SourceMatch.astro';
 
 {/* The elements of the first slide deck and mind map, checked in the ErrorHunt (figure 4). */}
 export const ITEMS = [
@@ -134,17 +135,27 @@ Një tekst e lexoni fjalë për fjalë. Te një skemë, syri kap së pari ngjyra
 
 Mësuesi e kërkon prezantimin sërish, me modelin që gjeni te «Provojeni». Rreshti që e ndryshoi më shumë është ky: «Te skemat, përdor vetëm etiketat e tekstit dhe vendos pranë çdo etikete faqen e tekstit ku përshkruhet.»
 
-<Figure n={3} caption="Çdo etiketë ka faqen pranë. Mësuesi i kontrolloi të katra në më pak se një minutë.">
-  <PlanTable
-    label="Prezantimi i AI · slajdi 3"
-    rows={[
-      { label: 'Titulli', text: 'Qeliza bimore' },
-      { label: 'Etiketa 1', text: 'mur qelizor (f. 24)' },
-      { label: 'Etiketa 2', text: 'kloroplast (f. 25)', highlight: true },
-      { label: 'Etiketa 3', text: 'vakuolë e madhe (f. 25)' },
-      { label: 'Etiketa 4', text: 'bërthamë (f. 22)' },
-      { label: 'Teksti', text: 'Qeliza bimore ka mur qelizor, kloroplaste dhe një vakuolë të madhe. Qeliza shtazore nuk i ka.' },
+<Figure n={3} caption="Çdo etiketë ka faqen pranë. Klikoni një etiketë dhe lexoni fjalinë e saj te faqja. Mësuesi i kontrolloi të katra në më pak se një minutë.">
+  <SourceMatch
+    answerTitle="Prezantimi i AI · slajdi 3"
+    documentTitle="Teksti · Qeliza"
+    sentences={[
+      { text: 'Etiketa 1: mur qelizor (f. 24)', passage: 'mur' },
+      { text: 'Etiketa 2: kloroplast (f. 25)', passage: 'klo' },
+      { text: 'Etiketa 3: vakuolë e madhe (f. 25)', passage: 'vak' },
+      { text: 'Etiketa 4: bërthamë (f. 22)', passage: 'ber' },
     ]}
+    document={[
+      { kind: 'heading', text: 'Faqja 22' },
+      { kind: 'passage', id: 'ber', ref: 'f. 22', text: 'ADN-ja e qelizës ndodhet kryesisht në bërthamë.' },
+      { kind: 'heading', text: 'Faqja 24' },
+      { kind: 'passage', id: 'mur', ref: 'f. 24', text: 'Muri qelizor gjendet te qelizat bimore. Qeliza shtazore nuk ka mur qelizor.' },
+      { kind: 'heading', text: 'Faqja 25' },
+      { kind: 'passage', id: 'klo', ref: 'f. 25', text: 'Kloroplastet gjenden në qelizat e pjesëve të gjelbra të bimës.' },
+      { kind: 'passage', id: 'vak', ref: 'f. 25', text: 'Qeliza bimore ka zakonisht një vakuolë të madhe qendrore.' },
+    ]}
+    missing="nuk gjendet në tekst"
+    more
   />
 </Figure>
 

@@ -41,6 +41,7 @@ import PromptList from '../../../components/unit/PromptList.astro';
 import Exercise from '../../../components/unit/Exercise.astro';
 import TextLink from '../../../components/unit/TextLink.astro';
 import TaskSorter from '../../../components/unit/TaskSorter.astro';
+import PromptLayers from '../../../components/unit/PromptLayers.astro';
 
 {/* The notebook's answers, checked in the ErrorHunt (figure 5). */}
 export const ANSWERS = [
@@ -145,14 +146,15 @@ Sa më pak burime të ketë notebook-u, aq më të sakta janë fragmentet që gj
 
 <Section id="shembull" title="Një rresht te udhëzimet e ndreqi përgjigjen.">
 
-Notebook-u pranon udhëzime të përhershme, që vlejnë për çdo pyetje. Mësuesi i shkruan një herë për gjithë kapitullin. I gjeni të plota te «Provojeni». Rreshti që e ndreqi gabimin e ADN-së është ky: «Vendos citim pas çdo fjalie. Mos bashko dy fragmente në një fjali.»
+Notebook-u pranon udhëzime të përhershme, që vlejnë për çdo pyetje. Mësuesi i shkruan një herë për gjithë kapitullin. I gjeni të plota te «Provojeni». Shtoni rreshtin që e ndreqi gabimin e ADN-së dhe shikoni si ndryshon përgjigjja.
 
 <Figure n={4} caption="Dy fjali, dy citime, secila nga fragmenti i vet. ADN-ja e mitokondrive tani është në vendin e saj.">
-  <PlanTable
-    label="Notebook · Qeliza"
-    rows={[
-      { label: 'Pyetja', text: 'Ku ndodhet ADN-ja e qelizës?' },
-      { label: 'Përgjigjja', text: 'ADN-ja e qelizës ndodhet kryesisht në bërthamë. [3] Mitokondritë kanë edhe një sasi të vogël ADN-je të tyre. [2]', highlight: 'ADN-ja e qelizës ndodhet kryesisht në bërthamë. [3]' },
+  <PromptLayers
+    promptTitle="Udhëzimet dhe pyetja"
+    answerTitle="Përgjigjja e notebook-ut"
+    start={{ prompt: 'Ku ndodhet ADN-ja e qelizës?', answer: 'ADN-ja e qelizës ndodhet në mitokondri. [2]', highlight: 'në mitokondri', caption: 'Pa rreshtin e ri. Notebook-u bashkoi dy fragmente në një fjali, dhe citimi [2] duket sikur e vërteton.' }}
+    pieces={[
+      { label: 'Udhëzim', action: 'Shtoni rreshtin', text: 'Vendos citim pas çdo fjalie. Mos bashko dy fragmente në një fjali.', answer: 'ADN-ja e qelizës ndodhet kryesisht në bërthamë. [3] Mitokondritë kanë edhe një sasi të vogël ADN-je të tyre. [2]', highlight: 'kryesisht në bërthamë. [3]', caption: 'Me rreshtin e ri, çdo fjali ka fragmentin e vet. Fjalia e parë tani ka citimin [3], për bërthamën.' },
     ]}
   />
 </Figure>
