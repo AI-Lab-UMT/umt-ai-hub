@@ -71,12 +71,13 @@ const units = [
 ];
 const end = {
   title: 'Tani në llogarinë tuaj',
-  steps: [
-    'Hapni notebook.google.com dhe krijoni notebook-un për kapitullin tuaj të radhës.',
-    'Ngjitni udhëzimet e njësisë 05 te «Konfiguro bisedën» dhe bëni pyetjen që teksti nuk e ka.',
-    'Pastaj ndiqni «Provojeni» te njësia që ju duhet.',
+  intro: 'Bëjeni me kapitullin tuaj, me radhë. Çdo njësi e ka ushtrimin te «Provojeni».',
+  units: [
+    { label: 'Njësia 05', title: 'Notebook-u i kapitullit', text: 'Krijoni notebook-un, ngjitni udhëzimet dhe bëni pyetjen që teksti nuk e ka.', href: url('/materiale/ai-per-mesuesit/notebook-per-kapitullin/#provojeni') },
+    { label: 'Njësia 06', title: 'Kuiz dhe kartela', text: 'Bëni kuizin në bisedë dhe zgjidheni vetë pa çelës. Pastaj kartelat te «Studio».', href: url('/materiale/ai-per-mesuesit/kuize-dhe-kartela/#provojeni') },
+    { label: 'Njësia 07', title: 'Prezantim dhe hartë', text: 'Nisni videon, krijoni prezantimin për një orë dhe kontrolloni çdo etiketë me faqen pranë.', href: url('/materiale/ai-per-mesuesit/prezantime-video-harta/#provojeni') },
+    { label: 'Njësia 08', title: 'Tri nivele', text: 'Shtoni fletën tuaj të punës dhe lexoni nivelin bazë me tekstin pranë.', href: url('/materiale/ai-per-mesuesit/nje-mesim-tri-nivele/#provojeni') },
   ],
-  links: units.map((u) => ({ label: `Njësia ${u.n} · ${u.title}`, href: url(u.href) })),
 };
 const done = 'Kaq ishte. Nga fillimi, ose zgjidhni një njësi lart.';
 

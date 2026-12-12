@@ -43,6 +43,7 @@ import TextLink from '../../../components/unit/TextLink.astro';
 import TaskSorter from '../../../components/unit/TaskSorter.astro';
 import Conversation from '../../../components/unit/Conversation.astro';
 import SourceMatch from '../../../components/unit/SourceMatch.astro';
+import RevealAfter from '../../../components/unit/RevealAfter.astro';
 
 {/* The first quiz the teacher got, checked in the ErrorHunt (figure 4). */}
 export const QUIZ = [
@@ -142,23 +143,25 @@ Mësuesi e kërkon kuizin sërish, me modelin që gjeni te «Provojeni». Rresht
       { who: 'ai', name: 'Notebook-u', text: 'a) E gabuar: membranën e kanë të dyja qelizat. [3] b) E saktë: qeliza shtazore nuk ka mur qelizor. [4] c) Edhe kjo është e saktë: kloroplastet janë vetëm te qelizat bimore. [5] Pyetja ka dy përgjigje. E ndryshova: «Cila strukturë e mbron qelizën bimore dhe i jep formë?»' },
     ]}
   />
-  <SourceMatch
-    answerTitle="Shpjegimet e notebook-ut"
-    documentTitle="Teksti · Qeliza"
-    sentences={[
-      { text: 'a) E gabuar: membranën e kanë të dyja qelizat. [3]', passage: 'p3' },
-      { text: 'b) E saktë: qeliza shtazore nuk ka mur qelizor. [4]', passage: 'p4' },
-      { text: 'c) Edhe kjo është e saktë: kloroplastet janë vetëm te qelizat bimore. [5]', passage: 'p5' },
-    ]}
-    document={[
-      { kind: 'heading', text: 'Struktura e qelizës' },
-      { kind: 'passage', id: 'p3', ref: '[3] f. 23', text: 'Membrana qelizore e rrethon çdo qelizë, bimore ose shtazore, dhe kontrollon çfarë hyn dhe del.' },
-      { kind: 'passage', id: 'p4', ref: '[4] f. 24', text: 'Muri qelizor gjendet te qelizat bimore. Qeliza shtazore nuk ka mur qelizor.' },
-      { kind: 'passage', id: 'p5', ref: '[5] f. 25', text: 'Kloroplastet gjenden në qelizat e pjesëve të gjelbra të bimës. Qelizat shtazore nuk kanë kloroplaste.' },
-    ]}
-    missing="nuk gjendet në tekst"
-    more
-  />
+  <RevealAfter wait="Citimet hapen këtu, pasi të shihni gjithë bisedën.">
+    <SourceMatch
+      answerTitle="Shpjegimet e notebook-ut"
+      documentTitle="Teksti · Qeliza"
+      sentences={[
+        { text: 'a) E gabuar: membranën e kanë të dyja qelizat. [3]', passage: 'p3' },
+        { text: 'b) E saktë: qeliza shtazore nuk ka mur qelizor. [4]', passage: 'p4' },
+        { text: 'c) Edhe kjo është e saktë: kloroplastet janë vetëm te qelizat bimore. [5]', passage: 'p5' },
+      ]}
+      document={[
+        { kind: 'heading', text: 'Struktura e qelizës' },
+        { kind: 'passage', id: 'p3', ref: '[3] f. 23', text: 'Membrana qelizore e rrethon çdo qelizë, bimore ose shtazore, dhe kontrollon çfarë hyn dhe del.' },
+        { kind: 'passage', id: 'p4', ref: '[4] f. 24', text: 'Muri qelizor gjendet te qelizat bimore. Qeliza shtazore nuk ka mur qelizor.' },
+        { kind: 'passage', id: 'p5', ref: '[5] f. 25', text: 'Kloroplastet gjenden në qelizat e pjesëve të gjelbra të bimës. Qelizat shtazore nuk kanë kloroplaste.' },
+      ]}
+      missing="nuk gjendet në tekst"
+      more
+    />
+  </RevealAfter>
 </Figure>
 
 <Row>

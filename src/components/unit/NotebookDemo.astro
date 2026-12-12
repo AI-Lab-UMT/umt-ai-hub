@@ -59,7 +59,7 @@ type Target =
 type Pane = 'home' | 'src' | 'chat' | 'studio';
 
 /** The closing card on the end screen: what to do next in one's own account. */
-interface End { title: string; steps: string[]; links: { label: string; href: string }[] }
+interface End { title: string; intro: string; units: { label: string; title: string; text: string; href: string }[] }
 interface Props { parts: Part[]; steps: DemoStep[]; content: Content; done: string; end: End }
 const { parts, steps, content: c, done, end } = Astro.props;
 
@@ -275,8 +275,17 @@ const outputs = [
       <div class="nd-end" data-nd-el data-nd-at={String(steps.length)}>
         <p class="nd-end-done"><span aria-hidden="true">✓</span> I kaluat të {steps.length} hapat</p>
         <p class="nd-end-title">{end.title}</p>
-        <ol>{end.steps.map((t) => <li>{t}</li>)}</ol>
-        <p class="nd-end-links">{end.links.map((l) => <a class="link-underline" href={l.href}>{l.label}</a>)}</p>
+        <p class="nd-end-intro">{end.intro}</p>
+        <ol class="nd-end-units">
+          {end.units.map((u) => (
+            <li>
+              <span class="nd-end-label">{u.label}</span>
+              <b>{u.title}</b>
+              <span>{u.text}</span>
+              <a class="link-underline" href={u.href}>Hapni «Provojeni» →</a>
+            </li>
+          ))}
+        </ol>
       </div>
 
       <span class="nd-hint" data-nd-hint aria-hidden="true">Klikoni këtu</span>
@@ -567,9 +576,13 @@ const outputs = [
   .nd-end-done { margin: 0; align-self: flex-start; display: inline-flex; align-items: center; gap: 8px; padding: 4px 12px 4px 4px; border-radius: var(--radius-pill); background: #E6F3EF; color: #2F7A6C; font-family: var(--font-heading); font-weight: 700; font-size: 13px; }
   .nd-end-done span { display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: #2F7A6C; color: var(--color-white); font-size: 12px; }
   .nd-end-title { margin: 0; font-family: var(--font-heading); font-weight: 800; font-size: 22px; letter-spacing: -0.02em; color: var(--color-navy); }
-  .nd-end ol { margin: 0; padding-left: 22px; display: flex; flex-direction: column; gap: 8px; font-size: 15.5px; line-height: 1.6; }
-  .nd-end-links { margin: 6px 0 0; display: flex; flex-wrap: wrap; gap: 4px 22px; }
-  .nd-end-links a { display: inline-block; padding-block: 10px; font-size: 15px; }
+  .nd-end { overflow-y: auto; justify-content: safe center; }
+  .nd-end-intro { margin: 0; font-size: 15.5px; line-height: 1.6; color: var(--color-text); }
+  .nd-end-units { margin: 4px 0 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .nd-end-units li { display: flex; flex-direction: column; gap: 4px; padding: 14px 16px; border: 1px solid var(--color-border); border-radius: 14px; background: var(--color-surface-pale); font-size: 14.5px; line-height: 1.55; }
+  .nd-end-units b { font-family: var(--font-heading); font-size: 15.5px; color: var(--color-navy); }
+  .nd-end-label { font-family: var(--font-heading); font-weight: 700; font-size: 11.5px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--color-sky-text); }
+  .nd-end-units a { align-self: flex-start; display: inline-block; padding-block: 8px 2px; font-size: 14.5px; }
 
   /* Caption: what happened, then what to do now. */
   .nd-caption { padding: 14px 22px 18px; min-height: 92px; display: flex; flex-direction: column; gap: 6px; background: var(--color-surface-pale); }
@@ -611,6 +624,8 @@ const outputs = [
     .nd-app:not([data-pane='src']) .p-src, .nd-app:not([data-pane='chat']) .p-chat, .nd-app:not([data-pane='studio']) .p-studio { display: none; }
     .nd-app .nd-inline { display: flex; }
     .nd-dots { display: none; }
+    .nd-end { justify-content: flex-start; padding: 20px 16px; }
+    .nd-end-units { grid-template-columns: minmax(0, 1fr); }
   }
   @media (prefers-reduced-motion: reduce) {
     .nd-ctl:global(.target), [data-nd-el]:global(.fresh), .nd-dlg:global(.fresh) { animation: none; }
