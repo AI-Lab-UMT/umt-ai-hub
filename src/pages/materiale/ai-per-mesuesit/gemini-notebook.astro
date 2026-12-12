@@ -69,7 +69,16 @@ const units = [
   { n: '07', title: 'Prezantime', href: '/materiale/ai-per-mesuesit/prezantime-video-harta/' },
   { n: '08', title: 'Tri nivele', href: '/materiale/ai-per-mesuesit/nje-mesim-tri-nivele/' },
 ];
-const done = 'Kaq ishte. Tani bëjeni me kapitullin tuaj: hapni notebook.google.com dhe ndiqni «Provojeni» te njësia 05.';
+const end = {
+  title: 'Tani në llogarinë tuaj',
+  steps: [
+    'Hapni notebook.google.com dhe krijoni notebook-un për kapitullin tuaj të radhës.',
+    'Ngjitni udhëzimet e njësisë 05 te «Konfiguro bisedën» dhe bëni pyetjen që teksti nuk e ka.',
+    'Pastaj ndiqni «Provojeni» te njësia që ju duhet.',
+  ],
+  links: units.map((u) => ({ label: `Njësia ${u.n} · ${u.title}`, href: url(u.href) })),
+};
+const done = 'Kaq ishte. Nga fillimi, ose zgjidhni një njësi lart.';
 
 const problems = [
   { q: 'Përgjigjet vijnë në anglisht.', a: 'Kontrolloni «Gjuha dalëse» te ⚙ dhe fjalinë e parë të udhëzimeve: «Përgjigju gjithmonë në shqip.»' },
@@ -112,7 +121,7 @@ const links = [
     <section class="part" id="demo">
       <h2>Provojeni këtu, pa llogari</h2>
       <p class="part-intro">Pamja më poshtë është e thjeshtuar dhe nuk ngarkon asgjë. Klikoni butonin që ndriçon dhe shikoni çfarë ndodh. Me «Bëjeni për mua» kaloni hapin pa klikuar. Zgjidhni njësinë lart për të filluar nga pjesa e saj.</p>
-      <NotebookDemo parts={parts} steps={[...steps]} content={content} done={done} />
+      <div class="wide"><NotebookDemo parts={parts} steps={[...steps]} content={content} done={done} end={end} /></div>
     </section>
 
     <section class="part" id="probleme">
@@ -155,6 +164,8 @@ const links = [
   .intro ul { margin: 0; padding-left: 22px; display: flex; flex-direction: column; gap: 6px; }
 
 
+  /* The demo steps out of the reading column, so the drawing has room. */
+  .wide { width: min(1120px, calc(100vw - 48px)); margin-left: 50%; transform: translateX(-50%); }
   .part { display: flex; flex-direction: column; gap: 12px; scroll-margin-top: 96px; }
   .part-intro { margin: 0; max-width: 680px; font-size: 16.5px; line-height: 1.65; color: var(--color-text); }
 
