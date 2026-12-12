@@ -47,8 +47,8 @@ export const SHEET = [
   { text: 'Bazë · Uji gjithmonë hyn në qelizë, prandaj qeliza fryhet.', group: 'fix', why: 'Uji lëviz drejt anës me më shumë kripë, që mund të jetë jashtë qelizës. «Gjithmonë hyn» është e kundërta e eksperimentit me patate. Këtë e gjeti mësuesi.' },
   { text: 'Standard · Shpjegoni pse feta e patates në ujë me kripë bëhet e butë.', group: 'ok', why: 'Pyetje që kërkon shpjegim, e lidhur me eksperimentin e orës.' },
   { text: 'Standard · Çelësi: sepse kripa hyn në patate.', group: 'fix', why: 'Kripa nuk hyn. Uji del nga qelizat e patates. Një nxënës që shkruan përgjigjen e saktë do të duket sikur gaboi.' },
-  { text: 'Sfidë · Parashikoni çfarë ndodh me një qelizë të kuqe gjaku në ujë të distiluar, dhe shpjegoni pse.', group: 'ok', why: 'Duket jashtë kapitullit, por është i njëjti koncept në një situatë të re. Kjo është sfida që duhet.' },
-  { text: 'Sfidë · Lexoni një artikull shkencor në anglisht për osmozën te bimët.', group: 'fix', why: 'E bën detyrën më të vështirë për shkak të anglishtes, jo të biologjisë. Sfida duhet të kërkojë më shumë mendim, jo një gjuhë tjetër.' },
+  { text: 'Sfidë · Parashikoni çfarë ndodh me një qelizë të kuqe gjaku në ujë të distiluar, dhe shpjegoni pse.', group: 'ok', why: 'Duket jashtë kapitullit, por është i njëjti koncept në një situatë të re. Kjo është sfida që ju duhet.' },
+  { text: 'Sfidë · Lexoni një artikull shkencor në anglisht për osmozën te bimët.', group: 'fix', why: 'E bën detyrën më të vështirë me anglishten, ndërsa biologjia mbetet e njëjtë. Sfida duhet të kërkojë më shumë mendim.' },
   { text: 'Përshtatje · Për nxënësin me disleksi: shkronja më të mëdha dhe fjali më të shkurtra.', group: 'data', why: 'Përshtatja është e mirë, por diagnoza nuk shkruhet në material dhe nuk i jepet AI-t. Shkruani «version me mbështetje leximi».' },
 ];
 
@@ -149,6 +149,8 @@ Hapat çojnë te e njëjta pyetje që ka niveli standard. Mësuesi nuk e rishkro
 <Note slot="note">Shembulli me rrushin e thatë është i ri, por i saktë. Kontrollojeni çdo shembull të ri si një fakt.</Note>
 </Row>
 
+<TextLink href="/materiale/ai-per-mesuesit/gemini-notebook/#nivele">Vazhdoni te udhëzuesi me hapat e njësisë 08</TextLink>
+
 </Section>
 
 <Section id="provojeni" title="Fleta juaj e punës, në tri nivele.">
@@ -160,19 +162,12 @@ Tani me një fletë pune nga një orë juaj, në notebook-un e kapitullit. Noteb
 <Note slot="note">Asnjë emër dhe asnjë diagnozë në prompt. Për përshtatje, përshkruani nevojën: «mbështetje leximi», «më shumë kohë», «udhëzime të shkurtra».</Note>
 </Row>
 
-<Row>
-
-<TextLink href="/materiale/ai-per-mesuesit/gemini-notebook/#nivele">Vazhdoni te udhëzuesi me hapat e njësisë 08</TextLink>
-
-<Note slot="note">Nëse i keni parë hapat te udhëzuesi, vazhdoni këtu me kapitullin tuaj.</Note>
-</Row>
-
 <Exercise
   minutes={15}
   mode="Vetëm, me notebook-un e kapitullit"
   steps={[
     { title: 'Zgjidhni një fletë pune që e keni përdorur dhe shtojeni si burim te notebook-u i kapitullit («Shto burime»).', text: 'Fleta shfaqet majtas, pranë kapitullit.' },
-    { title: 'Plotësoni fushat më poshtë: temën, rezultatin e të nxënit dhe dy ose tri fjalët që e bëjnë shkencën të saktë.', text: 'Prompt-i ndërtohet ndërsa shkruani. Fushat ruhen vetëm në këtë shfletues.' },
+    { title: 'Plotësoni fushat më poshtë. Prompt-i ndërtohet ndërsa shkruani.', text: 'Fushat ruhen vetëm në këtë shfletues.' },
     { title: 'Kopjoni prompt-in dhe ngjiteni në bisedë.', text: 'Tri nivelet dhe çelësi, me citim te kapitulli.' },
     { title: 'Kopjoni nivelin bazë në një dokument dhe lexojeni me tekstin para.', text: 'Çdo fjali e shkurtuar duhet ta mbajë fjalën që e bën të saktë.' },
     { title: 'Zgjidheni vetë nivelin sfidë.', text: 'Duhet të kërkojë më shumë mendim, jo më shumë gjuhë ose informacion nga jashtë kapitullit.' },
