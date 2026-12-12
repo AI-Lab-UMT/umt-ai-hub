@@ -127,7 +127,9 @@ const config = JSON.stringify({
 // "Njësia 05" after "hapat e" and after "me" (Albanian cases).
 const gen = (label: string) => label.replace(/^Njësia/, 'njësisë');
 const acc = (label: string) => label.replace(/^Njësia/, 'njësinë');
-const pauses = parts.slice(0, -1).map((p, i) => ({ part: p, next: parts[i + 1], unit: end.units[i], nextHref: end.units[i + 1].href.split('#')[0] }));
+const page = (href: string) => href.split('#')[0];
+const pauses = parts.slice(0, -1).map((p, i) => ({ part: p, next: parts[i + 1], unit: end.units[i], href: page(end.units[i].href), nextHref: page(end.units[i + 1].href) }));
+const lastUnit = { part: parts[parts.length - 1], href: page(end.units[end.units.length - 1].href) };
 const studio = [
   { label: 'Përmbledhja me audio' },
   { label: 'Prezantim me diapozitiva', btn: 'slides', opt: 'slides-opt' },
@@ -281,17 +283,28 @@ const outputs = [
       </div>
 
       <!-- Pause between parts: do this part in your own account, then go on -->
-      {pauses.map(({ part, next, unit, nextHref }) => (
+          {pauses.map(({ part, next, unit, href, nextHref }) => (
         <div class="nd-end nd-pause" data-nd-pause={next.id} hidden>
           <p class="nd-end-done"><span aria-hidden="true">✓</span> Mbaruat hapat e {gen(part.label)}</p>
-          <p class="nd-end-title">Tani bëjeni në llogarinë tuaj</p>
-          <p class="nd-end-intro">{unit.text}</p>
-          <a class="link-underline nd-pause-link" href={unit.href}>Hapni «Provojeni» të {gen(part.label)} →</a>
-          <p class="nd-end-intro">Kur ta keni bërë, lexoni {acc(next.label)} dhe vazhdoni këtu me hapat e saj.</p>
-          <p class="nd-pause-actions">
-            <button type="button" class="nd-go" data-nd-go>Vazhdoni me {acc(next.label)} →</button>
-            <a class="link-underline nd-pause-link" href={nextHref}>Lexoni {acc(next.label)} →</a>
-          </p>
+          <p class="nd-end-title">Para se të vazhdoni</p>
+          <ol class="nd-todo">
+            <li>
+              <b>Bëjeni në llogarinë tuaj.</b> {unit.text}
+              <a class="link-underline" href={unit.href}>«Provojeni» i {gen(part.label)} →</a>
+            </li>
+            <li>
+              <b>Mbaroni {acc(part.label)}.</b> I mbeten «Kontrolloni» dhe «Merrni me vete».
+              <a class="link-underline" href={`${href}#kontrolloni`}>Te «Kontrolloni» →</a>
+            </li>
+            <li>
+              <b>Lexoni {acc(next.label)}</b> deri te «Provojeni». Lidhja atje ju sjell sërish këtu.
+              <a class="link-underline" href={nextHref}>Hapni {acc(next.label)} →</a>
+            </li>
+            <li>
+              <b>Vazhdoni me hapat e {gen(next.label)}.</b>
+              <button type="button" class="nd-go" data-nd-go>Vazhdoni me {acc(next.label)} →</button>
+            </li>
+          </ol>
         </div>
       ))}
 
@@ -300,6 +313,7 @@ const outputs = [
         <p class="nd-end-done"><span aria-hidden="true">✓</span> I kaluat të {steps.length} hapat</p>
         <p class="nd-end-title">{end.title}</p>
         <p class="nd-end-intro">{end.intro}</p>
+        <a class="link-underline nd-pause-link" href={`${lastUnit.href}#kontrolloni`}>Mbaroni {acc(lastUnit.part.label)}: «Kontrolloni» dhe «Merrni me vete» →</a>
         <ol class="nd-end-units">
           {end.units.map((u) => (
             <li>
@@ -549,7 +563,12 @@ const outputs = [
   .nd-part:global(.locked) .nd-lock { display: inline-block; }
   .nd-locked { margin: 0; align-self: flex-start; padding: 6px 12px; border-radius: 10px; border: 1px dashed var(--color-border-strong); background: var(--color-white); font-family: var(--font-heading); font-weight: 600; font-size: 14px; color: var(--color-navy); }
   .nd-locked[hidden] { display: none; }
-  .nd-pause-actions { margin: 4px 0 0; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 24px; }
+  .nd-todo { margin: 0; padding: 0; list-style: none; counter-reset: todo; display: flex; flex-direction: column; gap: 10px; max-width: 720px; }
+  .nd-todo li { counter-increment: todo; position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 2px; padding-left: 40px; font-size: 15px; line-height: 1.55; }
+  .nd-todo li::before { content: counter(todo); position: absolute; left: 0; top: 0; width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; background: var(--color-navy); color: var(--color-white); font-family: var(--font-heading); font-weight: 700; font-size: 13px; }
+  .nd-todo b { font-family: var(--font-heading); color: var(--color-navy); }
+  .nd-todo a { display: inline-block; padding-block: 6px; font-size: 14.5px; }
+  .nd-todo .nd-go { margin-top: 6px; }
   .nd-part:global(.done) .nd-part-done { display: inline-grid; place-items: center; width: 18px; height: 18px; margin-right: 6px; border-radius: 50%; background: #2F7A6C; color: var(--color-white); font-size: 11px; vertical-align: 1px; }
 
   .nd-stage { padding: 18px 22px 8px; background: var(--color-surface-pale); display: flex; flex-direction: column; gap: 8px; }
@@ -659,6 +678,8 @@ const outputs = [
   .nd:not(:global(.ready)) .nd-hint { display: none; }
 
   /* Pause screen between parts (uses the end card's layout). */
+  /* The pause list is taller than the drawing: the frame grows while it shows. */
+  .nd-app:global(.paused) { min-height: 600px; }
   .nd-pause { align-items: flex-start; animation: rise .45s var(--ease-out); }
   .nd-pause[hidden] { display: none; }
   .nd-pause-link { display: inline-block; padding-block: 8px; font-size: 15px; }
