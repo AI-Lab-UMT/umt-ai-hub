@@ -19,7 +19,8 @@
  * Between two parts the demo pauses on a screen of its own: the part is done, do it now in your
  * own account (the matching `end.units` card, same order as `parts`), then continue here.
  * Parts open in order: a part's button (and a link to `#<part id>`) works only after the part
- * before it is finished. Reaching the end opens every part for good. Kept per browser in
+ * before it is finished. A link to an open part other than the first lands on that part's pause
+ * screen ("Vazhdoni me njësinë 06"), so a teacher coming back from a unit page picks up there. Reaching the end opens every part for good. Kept per browser in
  * localStorage (`storageKey`), like the unit progress; no accounts.
  * A pointer bubble ("Klikoni këtu") sits next to the lit control, so the eye stays on the
  * drawing. On the end screen a card (`end`) gives the next steps in one's own account.
@@ -430,11 +431,9 @@ const outputs = [
       doLine.textContent = step === last ? cfg.done : cfg.do[step];
       num.textContent = String(Math.min(step + 1, last));
       const part = cfg.parts[Math.min(step, last - 1)];
-      // Opening a part: by finishing the one before it (not while its pause screen shows).
-      if (!paused) {
-        const i = partIds.indexOf(cfg.parts[Math.min(step, last - 1)]);
-        if (i > reached) { reached = i; save(); }
-      }
+      // Opening a part: by finishing the one before it (its pause screen counts).
+      const reachedNow = partIds.indexOf(cfg.parts[Math.min(step, last - 1)]);
+      if (reachedNow > reached) { reached = reachedNow; save(); }
       if (step === last && !allOpen) { allOpen = true; save(); }
       lockedLine.hidden = true;
       partBtns.forEach((b) => {
@@ -482,7 +481,7 @@ const outputs = [
       fromKeyboard = true;
       render();
     };
-    const jump = (part: string) => {
+    const jump = (part: string, fromLink = false) => {
       const i = cfg.parts.indexOf(part);
       if (i < 0) return;
       if (!isOpen(part)) {
@@ -492,6 +491,11 @@ const outputs = [
         return;
       }
       go(i);
+      // From a unit page: wait on the part's pause screen, with "Vazhdoni me njësinë …".
+      if (fromLink && i > 0) {
+        paused = true;
+        render();
+      }
     };
 
     // The lit control in the drawing does the step.
@@ -514,7 +518,7 @@ const outputs = [
     const fromHash = () => {
       const id = location.hash.slice(1);
       if (cfg.parts.includes(id)) {
-        jump(id);
+        jump(id, true);
         root.scrollIntoView({ block: 'start' });
       }
     };
