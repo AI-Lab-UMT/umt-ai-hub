@@ -30,7 +30,7 @@ import Row from '../../../components/unit/Row.astro';
 import Note from '../../../components/unit/Note.astro';
 import Figure from '../../../components/unit/Figure.astro';
 import PlanTable from '../../../components/unit/PlanTable.astro';
-import CompareColumns from '../../../components/unit/CompareColumns.astro';
+import CheckRoutine from '../../../components/unit/CheckRoutine.astro';
 import CopyPrompt from '../../../components/unit/CopyPrompt.astro';
 import ButtonLink from '../../../components/unit/ButtonLink.astro';
 import Callout from '../../../components/unit/Callout.astro';
@@ -85,27 +85,13 @@ Rutina për faktet e Bazave të AI (njësia 05) mbetet hapi i parë. Por një ma
 <Note slot="note">AI nuk ka qëllim të keq. Shkruan më të zakonshmen, dhe më e zakonshmja nuk është gjithmonë e përshtatshme për klasën tuaj.</Note>
 </Row>
 
-<Figure n={2} caption="Tri kontrollet pas fakteve. Secili kërkon diçka që kontrolli i fakteve nuk e sheh.">
-  <CompareColumns
-    columns={[
-      {
-        tone: 'navy',
-        title: 'Çfarë kërkoni',
-        items: [
-          { title: 'Shqipja', text: 'Fjali të përkthyera dhe terma që teksti nuk i ka.' },
-          { title: 'Paragjykimet', text: 'Kush bën çfarë në shembuj: burra, gra, qytet, fshat, emra.' },
-          { title: 'Mosha', text: 'Siguria, tema dhe niveli i gjuhës për moshën e nxënësve.' },
-        ],
-      },
-      {
-        tone: 'sky',
-        title: 'Si e kërkoni',
-        items: [
-          { title: 'Shqipja', text: 'Lexojeni me zë. Fjalia që nuk do ta thoshit në klasë, ndryshojeni.' },
-          { title: 'Paragjykimet', text: 'Numëroni personat në shembuj dhe shikoni çfarë roli ka secili.' },
-          { title: 'Mosha', text: 'Pyesni: a do ta jepja këtë një pesëmbëdhjetëvjeçari, pa mua pranë?' },
-        ],
-      },
+<Figure n={2} caption="Katër kontrolle, në këtë rend. Tre të fundit kërkojnë diçka që kontrolli i fakteve nuk e sheh.">
+  <CheckRoutine
+    steps={[
+      { q: 'Faktet', text: 'Rutina e Bazave të AI, me tekstin para. Këtu u ndal mësuesi.' },
+      { q: 'Shqipja', text: 'Lexojeni me zë. Fjalia që nuk do ta thoshit në klasë, ndryshojeni.' },
+      { q: 'Paragjykimet', text: 'Numëroni personat në shembuj dhe shikoni çfarë roli ka secili.' },
+      { q: 'Mosha', text: 'Pyesni veten nëse do t’ia jepnit një pesëmbëdhjetëvjeçari, pa ju pranë.' },
     ]}
   />
 </Figure>
