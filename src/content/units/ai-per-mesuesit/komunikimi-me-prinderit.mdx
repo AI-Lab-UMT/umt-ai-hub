@@ -30,7 +30,7 @@ import Row from '../../../components/unit/Row.astro';
 import Note from '../../../components/unit/Note.astro';
 import Figure from '../../../components/unit/Figure.astro';
 import PlanTable from '../../../components/unit/PlanTable.astro';
-import CompareColumns from '../../../components/unit/CompareColumns.astro';
+import AnswerLayers from '../../../components/unit/AnswerLayers.astro';
 import AnnotatedPrompt from '../../../components/unit/AnnotatedPrompt.astro';
 import CopyPrompt from '../../../components/unit/CopyPrompt.astro';
 import ButtonLink from '../../../components/unit/ButtonLink.astro';
@@ -87,36 +87,33 @@ Mesazhet për mungesat ngjajnë shumë me njëra-tjetrën: një fakt, një pasoj
 
 Te një raport, një fjali e shtuar është gabim. Te një mesazh për prindin, është premtim, sepse prindi e lexon si fjalë të mësuesit dhe të shkollës.
 
-### Toni është puna e AI-t
-
 <Row>
 
-Aty ku AI ndihmon vërtet është toni. Një mesazh për mungesat del lehtë ose i ftohtë, ose aq i butë sa prindi nuk kupton që diçka nuk shkon. AI e gjen mesin shpejt, nëse faktet dhe kufijtë i jepni ju.
+Aty ku AI ndihmon vërtet është toni. Një mesazh për mungesat del lehtë ose i ftohtë, ose aq i butë sa prindi nuk kupton që diçka nuk shkon. AI e gjen mesin shpejt. Me faktet ndodh e kundërta: ato që nuk ia jepni, AI i shton vetë. Kjo vlen edhe për mesazhet e thjeshta, si njoftimi i një ekskursioni.
 
 <Note slot="note">Kërkoni dy ose tri versione me tone të ndryshme dhe zgjidhni ju. Shpesh fjalia më e mirë është te versioni që nuk e zgjodhët.</Note>
 </Row>
 
-<Figure n={2} caption="I njëjti fakt, dy tone. I dyti thotë të njëjtën gjë, pa e vënë prindin në mbrojtje.">
-  <CompareColumns
-    columns={[
-      {
-        tone: 'muted',
-        title: 'I ftohtë',
-        struck: true,
-        items: [
-          { text: 'Ju njoftojmë se fëmija juaj ka tejkaluar mungesat.' },
-          { text: 'Paraqituni në shkollë brenda kësaj jave.' },
-        ],
-      },
-      {
-        tone: 'sky',
-        title: 'I qetë dhe i qartë',
-        items: [
-          { text: 'Ju shkruaj sepse [Nxënësi] ka 9 orë mungesa pa arsye në nëntor.' },
-          { text: 'Do të doja ta flisnim bashkë, para se të bëhen më shumë.' },
-        ],
-      },
+<Figure n={2} caption="Një njoftim për ekskursionin, në dy shtresa. Toni është i mirë. Dy fakte nuk i dha mësuesi.">
+  <AnswerLayers
+    segments={[
+      { kind: 'form', text: 'Të nderuar prindër, klasa 10B do të shkojë në ekskursion në ' },
+      { kind: 'fact-ok', text: 'Berat më 14 nëntor' },
+      { kind: 'form', text: '. Nisja është ' },
+      { kind: 'fact-ok', text: 'në orën 8:00, nga oborri i shkollës' },
+      { kind: 'form', text: '. ' },
+      { kind: 'fact-added', text: 'Transporti dhe dreka janë falas' },
+      { kind: 'form', text: ' për të gjithë nxënësit. Kthimi do të jetë ' },
+      { kind: 'fact-added', text: 'rreth orës 17:00' },
+      { kind: 'form', text: '. Ju lutemi të na ktheni deklaratën e firmosur ' },
+      { kind: 'fact-ok', text: 'deri të premten' },
+      { kind: 'form', text: '. Faleminderit për bashkëpunimin.' },
     ]}
+    labels={{ ok: 'nga shënimet tuaja', added: 'e shtoi AI' }}
+    captions={{
+      form: 'Toni është i qetë dhe i qartë. Këtë pjesë AI e bën mirë, dhe e kontrolloni duke e lexuar.',
+      facts: 'Çmimi dhe ora e kthimit nuk vijnë nga mësuesi. I kontrolloni te ajo që ka vendosur shkolla.',
+    }}
   />
 </Figure>
 
