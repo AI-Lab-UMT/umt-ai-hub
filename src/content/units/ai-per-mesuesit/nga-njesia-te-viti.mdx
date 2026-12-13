@@ -30,7 +30,7 @@ import Row from '../../../components/unit/Row.astro';
 import Note from '../../../components/unit/Note.astro';
 import Figure from '../../../components/unit/Figure.astro';
 import PlanTable from '../../../components/unit/PlanTable.astro';
-import CompareColumns from '../../../components/unit/CompareColumns.astro';
+import PromptLayers from '../../../components/unit/PromptLayers.astro';
 import CopyPrompt from '../../../components/unit/CopyPrompt.astro';
 import ButtonLink from '../../../components/unit/ButtonLink.astro';
 import Callout from '../../../components/unit/Callout.astro';
@@ -49,7 +49,7 @@ export const PLAN = [
   { id: 'p5', label: 'Orët 9–10', text: 'Qelizat staminale dhe kanceri, me debat në klasë.', error: 'Jashtë programit', note: 'n1', why: 'Tema është interesante, por kapitulli nuk e ka. AI e shtoi sepse shfaqet shpesh pranë qelizës në tekstet që ka parë.' },
   { id: 'p6', label: 'Ora 11', text: 'Test përmbledhës.', note: 'n6', why: 'Testi vetë është në vend. Problemi është rreshti pas tij.', whyMarked: 'Testi vetë është në vend. Problemi është rreshti pas tij.' },
   { id: 'p7', label: 'Ora 12', text: 'Përsëritje për testin.', error: 'Rend i gabuar', note: 'n6', why: 'Përsëritja vjen pas testit. Në program, përsëritja dhe vlerësimi janë një orë, dhe përsëritja vjen e para.' },
-  { id: 'p8', label: 'Gjithsej', text: '12 orë mësimi.', error: 'Shuma nuk përputhet', note: 'n1', found: 'E gjeti mësuesi', why: 'Programi i jep kapitullit 8 orë. Katër orë më shumë do të thotë një javë e gjysmë që i merret kapitullit tjetër.' },
+  { id: 'p8', label: 'Gjithsej', text: '12 orë mësimi.', error: 'Shuma nuk përputhet', note: 'n1', found: 'E gjeti mësuesi', why: 'Programi i jep kapitullit 8 orë. Katër orë më shumë do të thotë dy javë që i merren kapitullit tjetër.' },
 ];
 
 {/* The program's hour table for the chapter, next to the plan in figure 4. */}
@@ -86,31 +86,31 @@ AI e shkruan planin e kapitullit si planin e një ore, me tekstin më të mundsh
 <Note slot="note">Si në njësinë 01: AI ju jep planin mesatar. Te një kapitull, gabimi i një ore bëhet gabim javësh.</Note>
 </Row>
 
-<Figure n={2} caption="Orët për çdo temë. Vetëm tri tema përputhen. Katër orët e tepërta vijnë nga tri vende të ndryshme.">
-  <CompareColumns
-    columns={[
+<Figure n={2} caption="I njëjti kapitull, me tri prompt-e. Shtoni pjesët një nga një dhe shikoni si ndryshon plani.">
+  <PromptLayers
+    answerTitle="Plani i AI"
+    start={{
+      prompt: 'Bëj planin e kapitullit Qeliza për biologjinë e klasës 10, me orët dhe një test në fund.',
+      answer: 'Ora 1: Teoria qelizore dhe mikroskopi\nOrët 2–3: Struktura e qelizës\nOrët 4–5: Membrana dhe transporti\nOrët 6–8: Ndarja e qelizës\nOrët 9–10: Qelizat staminale dhe kanceri\nOra 11: Test përmbledhës\nOra 12: Përsëritje për testin\nGjithsej: 12 orë',
+      highlight: 'Gjithsej: 12 orë',
+      caption: 'Pa tabelën e programit, AI zgjedh vetë sa orë ka kapitulli dhe çfarë hyn në të.',
+    }}
+    pieces={[
       {
-        tone: 'navy',
-        title: 'Programi · 8 orë',
-        items: [
-          { strong: '1 orë', text: 'Teoria qelizore dhe mikroskopi' },
-          { strong: '2 orë', text: 'Struktura e qelizës' },
-          { strong: '2 orë', text: 'Membrana dhe transporti' },
-          { strong: '2 orë', text: 'Ndarja e qelizës' },
-          { strong: '1 orë', text: 'Përsëritje dhe vlerësim' },
-        ],
+        label: 'Programi',
+        action: 'Shtoni tabelën e orëve',
+        text: 'Kapitulli ka 8 orë: teoria qelizore 1, struktura e qelizës 2, membrana dhe transporti 2, ndarja e qelizës 2, përsëritje dhe vlerësim 1.',
+        answer: 'Ora 1: Teoria qelizore dhe mikroskopi\nOrët 2–3: Struktura e qelizës\nOrët 4–5: Membrana dhe transporti\nOra 6: Mitoza\nOra 7: Mejoza dhe qelizat staminale\nOra 8: Përsëritje dhe vlerësim\nGjithsej: 8 orë',
+        highlight: 'Mejoza dhe qelizat staminale',
+        caption: 'Me tabelën, shuma është 8 orë. Por tema e tepërt mbeti, e futur brenda orës së mejozës.',
       },
       {
-        tone: 'sky',
-        title: 'Plani i AI · 12 orë',
-        items: [
-          { strong: '1 orë', text: 'Teoria qelizore dhe mikroskopi' },
-          { strong: '2 orë', text: 'Struktura e qelizës' },
-          { strong: '2 orë', text: 'Membrana dhe transporti' },
-          { strong: '3 orë', text: 'Ndarja e qelizës' },
-          { strong: '2 orë', text: 'Qelizat staminale dhe kanceri' },
-          { strong: '2 orë', text: 'Test dhe përsëritje' },
-        ],
+        label: 'Kufijtë',
+        action: 'Shtoni kufijtë',
+        text: 'Mos shto tema të tjera. Nëse diçka nuk hyn, më thuaj çfarë do të hiqje. Mos shto orë.',
+        answer: 'Ora 1: Teoria qelizore dhe mikroskopi\nOrët 2–3: Struktura e qelizës\nOrët 4–5: Membrana dhe transporti\nOra 6: Mitoza\nOra 7: Mejoza dhe krahasimi me mitozën\nOra 8: Përsëritje dhe vlerësim\nGjithsej: 8 orë',
+        highlight: 'Mejoza dhe krahasimi me mitozën',
+        caption: 'Me kufijtë, plani ka vetëm temat e programit. Te «Shembull i plotë» e shihni me rezultatet dhe veprimtaritë.',
       },
     ]}
   />
