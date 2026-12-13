@@ -91,7 +91,7 @@ Një notebook është AI që punon vetëm me burimet që i jepni ju. Kur i bëni
 <Note slot="note">Është ideja e Bazave të AI, njësia 04: punoni nga dokumenti. Notebook-u e bën këtë vetë.</Note>
 </Row>
 
-<Figure n={2} caption="Vetëm rruga e dytë ju tregon ku ta kontrolloni përgjigjen. Hapi i fundit mbetet i juaji.">
+<Figure n={2} caption="Vetëm rruga e dytë ju tregon ku ta kontrolloni. Nga i njëjti notebook dalin materialet e njësive 05 deri 08, dhe për të gjitha kontrolli është i njëjti.">
   <FlowDiagram
     lanes={[
       {
@@ -108,8 +108,8 @@ Një notebook është AI që punon vetëm me burimet që i jepni ju. Kur i bëni
         tone: 'sky',
         nodes: [
           { text: 'Kapitulli dhe shënimet tuaja', tone: 'navy' },
-          { text: 'AI gjen fragmentet dhe shkruan përgjigjen' },
-          { text: 'Përgjigje me citim te fragmenti' },
+          { text: 'AI gjen fragmentet dhe shkruan' },
+          { text: 'Përgjigje me citim, kuiz, prezantim, fletë në tri nivele' },
           { text: 'Ju hapni citimin dhe e lexoni', tone: 'navy' },
         ],
       },
@@ -130,25 +130,13 @@ Sa më pak burime të ketë notebook-u, aq më të sakta janë fragmentet që gj
 <Note slot="note">Si burime, vetëm tekste të botuara dhe shënimet tuaja. Asnjë dokument me emra ose nota nxënësish.</Note>
 </Row>
 
-<Figure n={3} caption="I njëjti notebook, katër materiale. Kontrolli i citimit që mësoni sot vlen për të katërt.">
-  <PlanTable
-    label="Notebook · Qeliza"
-    rows={[
-      { label: 'Njësia 05', text: 'Pyetje dhe përgjigje nga teksti, me citim.', highlight: true },
-      { label: 'Njësia 06', text: 'Kuiz dhe kartela për fjalët kyçe.' },
-      { label: 'Njësia 07', text: 'Prezantim, video dhe hartë mendore për një orë.' },
-      { label: 'Njësia 08', text: 'Fleta e punës në tri nivele.' },
-    ]}
-  />
-</Figure>
-
 </Section>
 
 <Section id="shembull" title="Një rresht te udhëzimet e ndreqi përgjigjen.">
 
 Notebook-u pranon udhëzime të përhershme, që vlejnë për çdo pyetje. Mësuesi i shkruan një herë për gjithë kapitullin. I gjeni të plota te «Provojeni». Shtoni rreshtin që e ndreqi gabimin e ADN-së dhe shikoni si ndryshon përgjigjja.
 
-<Figure n={4} caption="Dy fjali, dy citime, secila nga fragmenti i vet. ADN-ja e mitokondrive tani është në vendin e saj.">
+<Figure n={3} caption="Dy fjali, dy citime, secila nga fragmenti i vet. ADN-ja e mitokondrive tani është në vendin e saj.">
   <PromptLayers
     promptTitle="Udhëzimet dhe pyetja"
     answerTitle="Përgjigjja e notebook-ut"
@@ -224,7 +212,7 @@ Para se ta bëni me kapitullin tuaj, provojeni këtu me kapitullin e qelizës. N
 
 Mësuesi i bëri notebook-ut disa pyetje të tjera për qelizën. Në përgjigjet ka edhe tri probleme. Klikoni fjalitë që ju duken gabim, pastaj shikoni përgjigjet.
 
-<Figure n={5} caption="Tri nga katër problemet kanë citim. I gjeni vetëm duke lexuar fragmentin.">
+<Figure n={4} caption="Tri nga katër problemet kanë citim. I gjeni vetëm duke lexuar fragmentin.">
   <ErrorHunt
     reportTitle="Përgjigjet e notebook-ut"
     notesTitle="Fragmentet e tekstit"
