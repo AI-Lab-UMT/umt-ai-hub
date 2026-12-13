@@ -30,7 +30,7 @@ import Row from '../../../components/unit/Row.astro';
 import Note from '../../../components/unit/Note.astro';
 import Figure from '../../../components/unit/Figure.astro';
 import PlanTable from '../../../components/unit/PlanTable.astro';
-import CompareColumns from '../../../components/unit/CompareColumns.astro';
+import RedactDemo from '../../../components/unit/RedactDemo.astro';
 import CopyPrompt from '../../../components/unit/CopyPrompt.astro';
 import ButtonLink from '../../../components/unit/ButtonLink.astro';
 import Callout from '../../../components/unit/Callout.astro';
@@ -95,29 +95,26 @@ Zgjidhja për shumicën e detyrave është kodi. Tabela me kodet dhe emrat mbete
 
 </Row>
 
-<Figure n={2} caption="Kodi e zgjidh emrin. Disa të dhëna janë aq të ndjeshme sa nuk hyjnë as pa emër.">
-  <CompareColumns
-    columns={[
-      {
-        tone: 'navy',
-        title: 'Mund të hyjë, me kod',
-        items: [
-          { title: 'Nota dhe rezultatet', text: 'N07: 5, me çfarë shkoi mirë dhe çfarë jo.' },
-          { title: 'Puna në klasë', text: 'Dorëzoi apo jo, mori pjesë apo jo.' },
-          { title: 'Nevoja për mësimin', text: '«I duhet më shumë kohë», pa arsyen mjekësore.' },
-        ],
-      },
-      {
-        tone: 'muted',
-        title: 'Nuk hyn kurrë',
-        struck: true,
-        items: [
-          { title: 'Emrat dhe fotografitë', text: 'As të shkurtuar, as në regjistër, as në fotografi të klasës.' },
-          { title: 'Shëndeti dhe diagnozat', text: 'Plane individuale, raporte mjekësore, vështirësi të diagnostikuara.' },
-          { title: 'Familja dhe detajet', text: 'Gjithçka që e tregon nxënësin pa emër.' },
-        ],
-      },
+<Figure n={2} caption="Prompt-i i figurës 1, para dhe pas kodeve. Emri bëhet kod; plani individual nuk hyn as me kod.">
+  <RedactDemo
+    segments={[
+      { text: 'Shkruaj komente të shkurtra për nxënësit e klasës 10B.' },
+      { text: ' Mbaji kodet siç janë.', add: true },
+      { text: ' ' },
+      { text: 'Arta H.', personal: true, replace: 'N01' },
+      { text: ': 9, punë laboratorike shumë e mirë, pak e heshtur në klasë. ' },
+      { text: 'Besnik K.', personal: true, replace: 'N02' },
+      { text: ': 6, ' },
+      { text: 'ka plan individual, ', personal: true, remove: true },
+      { text: 'i duhet më shumë kohë.' },
     ]}
+    actions={['Hiqni të dhënat personale', 'Shikoni përgjigjen']}
+    captions={[
+      'Dy emra pranë notave dhe një plan individual. AI-t nuk i duhet asnjëri për të shkruar komentin.',
+      'Emrat bëhen kode, dhe tabela me emrat mbetet te kompjuteri juaj. Plani individual hiqet krejt. Nevoja mbetet, pa arsyen.',
+      'Komentet janë po aq të mira. Mësuesi i vendos vetë pranë emrave, në tabelën e tij.',
+    ]}
+    answer="N01: Punë laboratorike shumë e mirë dhe rezultat i fortë. Hapi i radhës: të flasë më shpesh në diskutimet e klasës. N02: Po përparon me ritmin e vet. Hapi i radhës: ushtrime të shkurtra çdo javë, me kohën që i duhet."
   />
 </Figure>
 
