@@ -30,7 +30,7 @@ import Row from '../../../components/unit/Row.astro';
 import Note from '../../../components/unit/Note.astro';
 import Figure from '../../../components/unit/Figure.astro';
 import PlanTable from '../../../components/unit/PlanTable.astro';
-import CompareColumns from '../../../components/unit/CompareColumns.astro';
+import TaskSorter from '../../../components/unit/TaskSorter.astro';
 import CopyPrompt from '../../../components/unit/CopyPrompt.astro';
 import ButtonLink from '../../../components/unit/ButtonLink.astro';
 import Callout from '../../../components/unit/Callout.astro';
@@ -112,27 +112,21 @@ Ajo që funksionon është të vendosni, për çdo detyrë, sa AI lejohet, dhe t
 
 ### Detyra që AI e bën vetë, dhe detyra që kërkon nxënësin
 
-<Figure n={3} caption="E njëjta temë, dy detyra. E dyta kërkon të dhëna nga klasa dhe një mendim të nxënësit.">
-  <CompareColumns
-    columns={[
-      {
-        tone: 'muted',
-        title: 'AI e bën vetë',
-        struck: true,
-        items: [
-          { text: 'Shkruani një ese për rëndësinë e qelizës.' },
-          { text: 'Përshkruani organelet kryesore.' },
-        ],
-      },
-      {
-        tone: 'sky',
-        title: 'Kërkon nxënësin',
-        items: [
-          { text: 'Shkruani përfundimin me të dhënat që matët në klasë.' },
-          { text: 'Gjeni një gabim në këtë përgjigje të AI-t dhe korrigjojeni me tekstin.' },
-        ],
-      },
+<Figure n={3} caption="Gjashtë detyra për kapitullin e qelizës. Për secilën, zgjidhni nëse AI e bën vetë apo kërkon nxënësin.">
+  <TaskSorter
+    groups={[
+      { id: 'ai', label: 'AI e bën vetë', tone: 'ai' },
+      { id: 'student', label: 'Kërkon nxënësin', tone: 'source' },
     ]}
+    tasks={[
+      { text: 'Shkruani një ese për rëndësinë e qelizës.', group: 'ai', why: 'Njohuritë janë në çdo tekst biologjie. AI e shkruan mirë, pa nxënësin.' },
+      { text: 'Shkruani përfundimin me të dhënat që matët në klasë.', group: 'student', why: 'AI nuk i ka matjet e klasës suaj. Pa to, përfundimi nuk shkruhet.' },
+      { text: 'Krahasoni qelizën bimore me atë shtazore në një tabelë.', group: 'ai', why: 'Është tabela e zakonshme e çdo teksti. AI e bën në pak sekonda.' },
+      { text: 'Gjeni një gabim në këtë përgjigje të AI-t dhe korrigjojeni me tekstin.', group: 'student', why: 'Gabimin e ka vetë AI. Duhet nxënësi, me tekstin para.' },
+      { text: 'Shkruani një ese për qelizën dhe shënoni burimet që përdorët.', group: 'ai', why: 'Burimet i shkruan edhe AI, dhe ndonjëherë i shpik. Kjo nuk e kërkon nxënësin.' },
+      { text: 'Shpjegoni me gojë, në klasë, si e zgjidhët ushtrimin.', group: 'student', why: 'Puna bëhet para jush. Është niveli 0 i shkallës.' },
+    ]}
+    summary="Detyrat që kërkojnë nxënësin kanë diçka që AI nuk e ka, si të dhënat e klasës, tekstin para ose punën që bëhet para jush."
   />
 </Figure>
 
