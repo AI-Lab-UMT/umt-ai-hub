@@ -30,7 +30,7 @@ import Row from '../../../components/unit/Row.astro';
 import Note from '../../../components/unit/Note.astro';
 import Figure from '../../../components/unit/Figure.astro';
 import PlanTable from '../../../components/unit/PlanTable.astro';
-import CompareColumns from '../../../components/unit/CompareColumns.astro';
+import ContextBox from '../../../components/unit/ContextBox.astro';
 import CopyPrompt from '../../../components/unit/CopyPrompt.astro';
 import ButtonLink from '../../../components/unit/ButtonLink.astro';
 import Callout from '../../../components/unit/Callout.astro';
@@ -92,28 +92,26 @@ Edhe llogaritjet janë tekst për AI-n. «Mbi 85%» është një frazë që shko
 <Note slot="note">Përqindjet dhe mesataret llogaritini vetë, ose me një tabelë llogaritëse. AI-t ia jepni të gatshme.</Note>
 </Row>
 
-<Figure n={2} caption="Ndarja e punës te një raport. Gjithçka në kolonën e majtë vjen nga ju; AI e kthen në tekst të qartë.">
-  <CompareColumns
-    columns={[
-      {
-        tone: 'navy',
-        title: 'Ju sillni',
-        items: [
-          { title: 'Numrat', text: 'Të përmbledhur, të llogaritur nga ju, pa emra.' },
-          { title: 'Faktet', text: 'Çfarë vutë re në klasë dhe çfarë ndodhi gjatë periudhës.' },
-          { title: 'Vendimet', text: 'Masat që keni vendosur, dhe vetëm ato.' },
-        ],
-      },
-      {
-        tone: 'sky',
-        title: 'AI sjell',
-        items: [
-          { title: 'Strukturën', text: 'Pjesët e raportit, në rendin që pritet.' },
-          { title: 'Gjuhën', text: 'Fjali të qarta, zyrtare në masën e duhur.' },
-          { title: 'Pyetjet', text: 'Çfarë mungon, nëse ia kërkoni.' },
-        ],
-      },
-    ]}
+<Figure n={2} caption="Çfarë kishte AI para vetes kur shkroi analizën. Pjesët e raportit që nuk kanë fakt brenda kutisë, AI i plotëson me më të zakonshmet.">
+  <ContextBox
+    inside={{
+      title: 'Çfarë i dha mësuesi',
+      items: [
+        { icon: 'users', text: '28 nxënës, 25 kaluan, mesatarja 6,75' },
+        { icon: 'chart', text: 'Sa nxënës morën secilën notë' },
+        { icon: 'test', text: 'Puna laboratorike: 22 nga 28 në kohë' },
+        { icon: 'pen', text: 'Vështirësia: ndarja e qelizës' },
+      ],
+    }}
+    outside={{
+      title: 'Çfarë nuk pa AI',
+      items: [
+        { icon: 'building', text: 'Mesatarja e shkollës' },
+        { icon: 'school', text: 'Çfarë ndodhi në klasë gjatë periudhës' },
+        { icon: 'calendar', text: 'Masat që ka vendosur mësuesi' },
+      ],
+    }}
+    note="Analiza ka pjesë edhe për krahasimin, shkaqet dhe masat. Për to, AI nuk kishte asnjë fakt."
   />
 </Figure>
 
