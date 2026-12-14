@@ -46,23 +46,54 @@ a:hover { color: var(--color-navy); }
   color: var(--color-sky-text);
 }
 
-.btn-primary {
+.btn-primary,
+.btn-secondary {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 8px;
-  min-height: 44px;
-  padding: 12px 18px;
+  min-height: 48px;
+  padding: 12px 20px;
+  border: 1.5px solid transparent;
   border-radius: var(--radius-button);
-  background: var(--color-navy);
-  color: var(--color-white);
   font-family: var(--font-heading);
   font-weight: 600;
   font-size: 15px;
+  line-height: 1.2;
   text-decoration: none;
+  transition: background-color .2s, border-color .2s;
 }
-.btn-primary:hover { color: var(--color-white); }
-.btn-primary .arrow { transition: transform .25s var(--ease-out); }
-.btn-primary:hover .arrow { transform: translateX(4px); }
+/* The main action: navy; a slightly lighter navy on hover, the arrow moves right. */
+.btn-primary {
+  background: var(--color-navy);
+  border-color: var(--color-navy);
+  color: var(--color-white);
+}
+.btn-primary:hover {
+  background: var(--color-navy-raised);
+  border-color: var(--color-navy-raised);
+  color: var(--color-white);
+}
+/* Any other action: white with a light border, same shape. */
+.btn-secondary {
+  background: var(--color-white);
+  border-color: var(--color-border-strong);
+  color: var(--color-navy);
+}
+.btn-secondary:hover {
+  border-color: var(--color-navy);
+  color: var(--color-navy);
+}
+.btn-primary:focus-visible,
+.btn-secondary:focus-visible {
+  outline: 3px solid var(--color-sky);
+  outline-offset: 3px;
+  border-radius: var(--radius-button);
+}
+.btn-primary .arrow,
+.btn-secondary .arrow { transition: transform .25s var(--ease-out); }
+.btn-primary:hover .arrow,
+.btn-secondary:hover .arrow { transform: translateX(4px); }
 
 .link-underline {
   color: var(--color-navy);
