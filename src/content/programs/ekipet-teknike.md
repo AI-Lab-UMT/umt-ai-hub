@@ -6,6 +6,7 @@ short: "Asistentë që punojnë me dokumentet e organizatës, të sigurt dhe të
 outcome: "Ndërtoni asistentë që punojnë me dokumentet e organizatës, tregojnë burimin dhe kërkojnë miratim para çdo veprimi."
 cardMeta: "Program · 5 ditë + projekt"
 audience: "Zhvillues, QA, ekipe IT"
+audienceShort: "Ekipe IT"
 format: "in-person"
 duration: "5 ditë + projekt 2–3 javë"
 groupSize: "Deri në 16"

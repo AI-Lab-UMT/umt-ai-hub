@@ -1,7 +1,16 @@
 ---
 /**
- * Home page programs section: one detailed card per program, MIT style.
- * Spec: docs/design-system.md (Components: Program detail cards).
+ * Home page programs section: a 3×2 grid of outcome cards on a pale background (2 columns on
+ * medium screens, 1 on phones), the five programs in order and the organizations card last.
+ * Spec: docs/design-system.md (Components: Program grid).
+ *
+ * A program card is one link to its page (the name's link covers the card):
+ * - a ~108px band in the program's surface colour, the emblem on a white circle on the left
+ *   and the path badge as a white pill on the right ("Nisni këtu" for Bazat e AI);
+ * - the name, the card description (`outcome`) and the three `page.outcomes` with checks in
+ *   the program's accent;
+ * - a bottom row: duration (`page.ticket.duration`), the short audience (`audienceShort`),
+ *   "Certifikatë", and an arrow that moves on hover.
  * All facts come from src/content/programs/*.md.
  */
 import { getCollection } from 'astro:content';
@@ -16,9 +25,11 @@ const SHARED = ['Në shqip', 'Ballë për ballë', 'Në UMT ose te ju'];
 
 // The badge shows where a program sits on the path.
 function pathBadge(id: string, requiresBasics: boolean): string {
-  if (id === 'bazat-e-ai') return 'Për të gjithë';
+  if (id === 'bazat-e-ai') return 'Nisni këtu';
   return requiresBasics ? 'Pas Bazave' : 'Program më vete';
 }
+
+const ORG_CHECKS = ['Program mbi proceset tuaja', 'Raste nga puna e ekipit', 'Certifikata për ekipin'];
 ---
 <section id="programet" class="programs">
   <div class="container inner">
@@ -37,55 +48,59 @@ function pathBadge(id: string, requiresBasics: boolean): string {
     <div class="grid">
       {programs.map((program) => {
         const d = program.data;
-        const details = [
-          { label: 'Për kë', value: d.audience },
-          { label: 'Kohëzgjatja', value: d.duration },
-          { label: 'Grupi', value: d.groupSize },
-          { label: 'Certifikata', value: d.certificate },
-        ];
         return (
-          <article
-            class:list={['card', { dark: d.color.dark }]}
-            style={`--band-bg: ${d.color.surface}`}
-          >
+          <article class:list={['card', { dark: d.color.dark }]} style={`--band-bg: ${d.color.surface}; --accent: ${d.color.accent}`}>
             <div class="band">
-              <div class="band-title">
-                <Emblem name={d.emblem} width={56} />
-                <h3>{d.name}</h3>
-              </div>
+              <span class="circle"><Emblem name={d.emblem} width={42} /></span>
               <span class="badge">{pathBadge(program.id, d.requiresBasics)}</span>
             </div>
             <div class="body">
-              <p class="outcome">{d.outcome}</p>
-              <dl class="details">
-                {details.map((item) => (
-                  <div class="detail">
-                    <dt>{item.label}</dt>
-                    <dd>{item.value}</dd>
-                  </div>
+              {/* The link covers the whole card (see .card-link::after), so the card is one click target. */}
+              <h3><a class="card-link" href={url(`/programet/${program.id}/`)}>{d.name}</a></h3>
+              <p class="desc">{d.outcome}</p>
+              <ul class="checks">
+                {d.page.outcomes.map((o) => (
+                  <li><Icon name="check" size={16} strokeWidth={2.6} class="check" />{o}</li>
                 ))}
-              </dl>
-              <div class="actions">
-                {/* The link covers the whole card (see .card-link::after), so the card is one click target. */}
-                <a class="btn-primary card-link" href={url(`/programet/${program.id}/`)} aria-label={`Shikoni programin: ${d.name}`}>
-                  Shikoni programin <span class="arrow" aria-hidden="true">→</span>
-                </a>
+              </ul>
+              <div class="foot">
+                <span class="facts">
+                  <span><Icon name="clock" size={16} strokeWidth={1.9} />{d.page.ticket.duration}</span>
+                  {d.audienceShort && <span><Icon name="users" size={16} strokeWidth={1.9} />{d.audienceShort}</span>}
+                  <span><Icon name="award" size={16} strokeWidth={1.9} />Certifikatë</span>
+                </span>
+                <span class="go" aria-hidden="true"><Icon name="arrow" size={20} strokeWidth={2} /></span>
               </div>
             </div>
           </article>
         );
       })}
-    </div>
 
-    <p class="org-line">
-      Doni trajnim për gjithë ekipin?
-      <a class="link-underline" href={url('/organizatat/')}>Shikoni ofertën për organizatat <span aria-hidden="true">→</span></a>
-    </p>
+      <article class="card org" style="--band-bg: #EDF0F5; --accent: var(--color-sky-text)">
+        <div class="band">
+          <span class="circle"><Icon name="users" size={26} strokeWidth={1.8} /></span>
+          <span class="badge">Për organizatat</span>
+        </div>
+        <div class="body">
+          <h3><a class="card-link" href={url('/organizatat/')}>Për gjithë ekipin tuaj</a></h3>
+          <p class="desc">Për shkolla, kompani dhe institucione. Ndërtojmë programin mbi proceset tuaja dhe e zhvillojmë në ambientet tuaja ose në UMT.</p>
+          <ul class="checks">
+            {ORG_CHECKS.map((o) => (
+              <li><Icon name="check" size={16} strokeWidth={2.6} class="check" />{o}</li>
+            ))}
+          </ul>
+          <div class="foot">
+            <span class="org-cta">Shikoni ofertën</span>
+            <span class="go" aria-hidden="true"><Icon name="arrow" size={20} strokeWidth={2} /></span>
+          </div>
+        </div>
+      </article>
+    </div>
   </div>
 </section>
 
 <style>
-  .programs { background: var(--color-white); }
+  .programs { background: var(--color-surface-pale); }
   .inner {
     display: flex;
     flex-direction: column;
@@ -124,7 +139,7 @@ function pathBadge(id: string, requiresBasics: boolean): string {
     gap: 8px;
     padding: 9px 15px 9px 11px;
     border-radius: var(--radius-pill);
-    background: var(--color-surface-pale);
+    background: var(--color-white);
     font-family: var(--font-heading);
     font-weight: 600;
     font-size: 14.5px;
@@ -134,8 +149,8 @@ function pathBadge(id: string, requiresBasics: boolean): string {
 
   .grid {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 24px;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
   }
 
   .card {
@@ -152,7 +167,9 @@ function pathBadge(id: string, requiresBasics: boolean): string {
     transform: translateY(-4px);
     box-shadow: 0 20px 40px rgba(11, 17, 60, .10);
   }
-  /* Whole-card link: the button's ::after stretches over the card. */
+  .card.org { border: 1.5px dashed var(--color-border-strong); }
+  /* Whole-card link: the name's link stretches over the card. */
+  .card-link { color: inherit; text-decoration: none; }
   .card-link::after {
     content: '';
     position: absolute;
@@ -160,42 +177,28 @@ function pathBadge(id: string, requiresBasics: boolean): string {
     z-index: 1;
     border-radius: inherit;
   }
-  .card:hover .card-link .arrow { transform: translateX(4px); }
   .card-link:focus-visible { outline: none; }
   .card:has(.card-link:focus-visible) { outline: 3px solid var(--color-sky); outline-offset: 3px; }
-
-  .org-line {
-    margin: 8px 0 0;
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: center;
-    gap: 6px 12px;
-    font-size: 16px;
-    color: var(--color-text);
-  }
-  .org-line .link-underline { font-size: 16px; }
-  .card.dark { grid-column: 1 / -1; }
 
   .band {
     display: flex;
     justify-content: space-between;
     align-items: center;
     gap: 16px;
-    padding: 22px 26px;
+    height: 108px;
+    padding: 0 22px;
     background: var(--band-bg);
   }
-  .band-title {
+  .circle {
     display: flex;
     align-items: center;
-    gap: 16px;
+    justify-content: center;
+    width: 64px;
+    height: 64px;
+    border-radius: var(--radius-pill);
+    background: var(--color-white);
+    color: var(--color-navy);
   }
-  .band h3 {
-    font-size: 23px;
-    line-height: 1.15;
-    letter-spacing: -0.02em;
-  }
-  .card.dark .band h3 { color: var(--color-white); }
   .badge {
     flex-shrink: 0;
     padding: 6px 12px;
@@ -207,7 +210,7 @@ function pathBadge(id: string, requiresBasics: boolean): string {
     color: var(--color-navy);
   }
   .card.dark .badge {
-    background: #1E2766;
+    background: rgba(255, 255, 255, .14);
     color: var(--color-white);
   }
 
@@ -215,58 +218,81 @@ function pathBadge(id: string, requiresBasics: boolean): string {
     display: flex;
     flex-direction: column;
     flex-grow: 1;
-    gap: 20px;
-    padding: 24px 26px 26px;
+    gap: 14px;
+    padding: 22px 22px 20px;
   }
-  .outcome {
+  h3 {
+    font-size: 24px;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+  }
+  .desc {
     margin: 0;
-    font-size: var(--text-body);
+    font-size: 15.5px;
     line-height: 1.6;
     color: var(--color-text);
   }
-
-  .details {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 14px 24px;
-    margin: 0;
-  }
-  .card.dark .details { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-  .detail {
+  .checks {
+    list-style: none;
+    margin: 2px 0 0;
+    padding: 0;
     display: flex;
     flex-direction: column;
-    gap: 3px;
+    gap: 8px;
   }
-  dt {
+  .checks li {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-size: 15px;
+    line-height: 1.45;
+    color: var(--color-navy);
+  }
+  .checks :global(.check) { flex-shrink: 0; margin-top: 2px; color: var(--accent); }
+
+  .foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: auto;
+    padding-top: 16px;
+    border-top: 1px solid #EDF0F5;
+  }
+  .facts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 12px;
+    font-size: 13px;
+    color: var(--color-text-secondary);
+  }
+  .facts > span { display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; }
+  .facts :global(svg) { flex-shrink: 0; color: var(--color-meta); }
+  .org-cta {
     font-family: var(--font-heading);
     font-weight: 700;
-    font-size: 11.5px;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: var(--color-label);
-  }
-  dd {
-    margin: 0;
     font-size: 15px;
     color: var(--color-navy);
   }
-
-  .actions {
+  .go {
+    flex-shrink: 0;
     display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 20px;
-    margin-top: auto;
-    padding-top: 18px;
-    border-top: 1px solid #EDF0F5;
+    color: var(--accent);
+    transition: transform .25s var(--ease-out);
   }
+  .card:hover .go { transform: translateX(4px); }
 
-  @media (max-width: 900px) {
-    .grid { grid-template-columns: minmax(0, 1fr); }
-    .card.dark .details { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  @media (max-width: 1239px) {
+    .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
-  @media (max-width: 480px) {
-    .band { flex-wrap: wrap; }
-    .band h3 { font-size: 20px; }
+  @media (max-width: 699px) {
+    .grid { grid-template-columns: minmax(0, 1fr); }
+    .band { height: 96px; padding: 0 18px; }
+    .body { padding: 20px 20px 18px; }
+    h3 { font-size: 22px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .card:hover { transform: none; }
+    .card:hover .go { transform: none; }
   }
 </style>

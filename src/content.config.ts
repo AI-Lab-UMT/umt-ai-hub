@@ -49,6 +49,8 @@ const programs = defineCollection({
     outcome: z.string(),
     cardMeta: z.string(),
     audience: z.string(),
+    /** Home page program card: a one- or two-word audience next to the users icon. */
+    audienceShort: z.string().optional(),
     format: z.enum(['in-person']),
     duration: z.string(),
     groupSize: z.string(),
