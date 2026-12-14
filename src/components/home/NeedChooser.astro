@@ -1,0 +1,311 @@
+---
+/**
+ * The hero's need chooser: "Dua të …" + a need, which leads to the program that answers it.
+ * Data: src/data/needs.ts. Spec: docs/design-system.md (Components: Need chooser).
+ *
+ * An accessible combobox (input role="combobox", listbox, options, aria-activedescendant):
+ * - The empty, unfocused field shows example needs that rotate every 2.6s with a thin caret
+ *   (only the first one, without the caret blinking, under reduced motion).
+ * - Focus, click or "Gjeni programin" opens the list; typing filters it (case and diacritics
+ *   ignored: "pergatis" finds "përgatis"). Arrow keys move, Enter opens the highlighted
+ *   option, Escape closes. Each option shows the program as a pill in its colours.
+ * - Without JavaScript: the field stays, and the needs follow as a plain list of links.
+ */
+import { getCollection } from 'astro:content';
+import Icon from '../Icon.astro';
+import { url } from '../../lib/url';
+import { NEEDS, NEED_EXAMPLES, PILL_NAMES } from '../../data/needs';
+
+const programs = new Map((await getCollection('programs')).map((p) => [p.id, p.data]));
+const options = NEEDS.map((need, i) => {
+  const program = programs.get(need.program);
+  if (!program) throw new Error(`needs.ts: no program "${need.program}" in src/content/programs/.`);
+  return {
+    id: `need-opt-${i}`,
+    text: need.text,
+    href: url(`/programet/${need.program}/`),
+    pill: PILL_NAMES[need.program] ?? program.name,
+    style: `background: ${program.color.surface}; color: ${program.color.dark ? 'var(--color-white)' : program.color.secondaryText}`,
+  };
+});
+---
+<div class="chooser" data-chooser data-examples={JSON.stringify(NEED_EXAMPLES)}>
+  <div class="field" data-field>
+    <Icon name="search" size={22} strokeWidth={2} class="field-icon" />
+    <label class="prefix" for="need-input">Dua të</label>
+    <span class="input-wrap">
+      <input
+        id="need-input"
+        type="text"
+        role="combobox"
+        aria-autocomplete="list"
+        aria-expanded="false"
+        aria-controls="need-list"
+        autocomplete="off"
+        spellcheck="false"
+        data-input
+      />
+      <span class="ph" aria-hidden="true"><span data-ph>{NEED_EXAMPLES[0]}</span><span class="caret"></span></span>
+    </span>
+    <button type="button" class="go" data-open>
+      <span class="go-text">Gjeni programin</span>
+      <Icon name="arrow" size={18} strokeWidth={2.2} class="go-icon" />
+    </button>
+  </div>
+
+  <div class="panel" data-panel hidden>
+    <span class="panel-label" id="need-label">Dua të…</span>
+    <ul class="options" id="need-list" role="listbox" aria-labelledby="need-label">
+      {options.map((o) => (
+        <li class="option" id={o.id} role="option" aria-selected="false" data-href={o.href} data-text={o.text}>
+          <span class="option-text">{o.text}</span>
+          <span class="pill" style={o.style}>{o.pill}</span>
+        </li>
+      ))}
+    </ul>
+    <p class="empty" data-empty hidden>
+      Nuk e gjetëm. <a href={url('/#programet')}>Shikoni të gjitha programet më poshtë.</a>
+    </p>
+  </div>
+
+  <ul class="nojs-list">
+    {options.map((o) => (
+      <li><a href={o.href}><span>{o.text}</span><span class="pill" style={o.style}>{o.pill}</span></a></li>
+    ))}
+  </ul>
+</div>
+
+<script>
+  const fold = (s: string) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().trim();
+
+  document.querySelectorAll<HTMLElement>('[data-chooser]').forEach((root) => {
+    const input = root.querySelector<HTMLInputElement>('[data-input]')!;
+    const panel = root.querySelector<HTMLElement>('[data-panel]')!;
+    const openBtn = root.querySelector<HTMLButtonElement>('[data-open]')!;
+    const empty = root.querySelector<HTMLElement>('[data-empty]')!;
+    const ph = root.querySelector<HTMLElement>('[data-ph]')!;
+    const options = Array.from(root.querySelectorAll<HTMLElement>('[role="option"]'));
+    const examples = JSON.parse(root.dataset.examples!) as string[];
+    let visible = options;
+    let active = -1;
+
+    // Rotating placeholder (not under reduced motion).
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      let n = 0;
+      window.setInterval(() => {
+        if (input.value || document.activeElement === input) return;
+        root.classList.add('ph-out');
+        window.setTimeout(() => {
+          n = (n + 1) % examples.length;
+          ph.textContent = examples[n];
+          root.classList.remove('ph-out');
+        }, 220);
+      }, 2600);
+    }
+
+    const setActive = (i: number) => {
+      active = i;
+      options.forEach((o) => o.setAttribute('aria-selected', 'false'));
+      const el = visible[i];
+      if (el) {
+        el.setAttribute('aria-selected', 'true');
+        input.setAttribute('aria-activedescendant', el.id);
+        el.scrollIntoView({ block: 'nearest' });
+      } else {
+        input.removeAttribute('aria-activedescendant');
+      }
+    };
+
+    const filter = () => {
+      const q = fold(input.value);
+      visible = options.filter((o) => {
+        const show = !q || fold(o.dataset.text!).includes(q);
+        o.hidden = !show;
+        return show;
+      });
+      empty.hidden = visible.length > 0;
+      root.classList.toggle('has-value', input.value !== '');
+      // While typing, the first match is highlighted so Enter opens it.
+      setActive(q && visible.length ? 0 : -1);
+    };
+
+    const open = () => {
+      if (!panel.hidden) return;
+      filter();
+      panel.hidden = false;
+      root.classList.add('open');
+      input.setAttribute('aria-expanded', 'true');
+    };
+    const close = () => {
+      panel.hidden = true;
+      root.classList.remove('open');
+      input.setAttribute('aria-expanded', 'false');
+      setActive(-1);
+    };
+    const go = (el?: HTMLElement) => {
+      if (el) window.location.href = el.dataset.href!;
+    };
+
+    input.addEventListener('focus', open);
+    input.addEventListener('click', open);
+    input.addEventListener('input', () => {
+      open();
+      filter();
+    });
+    input.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+        e.preventDefault();
+        open();
+        if (!visible.length) return;
+        const step = e.key === 'ArrowDown' ? 1 : -1;
+        setActive(active === -1 ? (step === 1 ? 0 : visible.length - 1) : (active + step + visible.length) % visible.length);
+      } else if (e.key === 'Enter') {
+        if (!panel.hidden && visible[active]) {
+          e.preventDefault();
+          go(visible[active]);
+        }
+      } else if (e.key === 'Escape') {
+        if (!panel.hidden) {
+          e.preventDefault();
+          close();
+        }
+      } else if (e.key === 'Tab') {
+        close();
+      }
+    });
+    openBtn.addEventListener('click', () => {
+      input.focus();
+      open();
+    });
+    options.forEach((o) => {
+      // Keep the focus in the input while choosing with the pointer.
+      o.addEventListener('mousedown', (e) => e.preventDefault());
+      o.addEventListener('click', () => go(o));
+      o.addEventListener('mousemove', () => {
+        const i = visible.indexOf(o);
+        if (i !== active) setActive(i);
+      });
+    });
+    document.addEventListener('pointerdown', (e) => {
+      if (!root.contains(e.target as Node)) close();
+    });
+    root.addEventListener('focusout', (e) => {
+      if (!root.contains(e.relatedTarget as Node)) close();
+    });
+  });
+</script>
+
+<style>
+  .chooser { position: relative; z-index: 30; width: 100%; max-width: 640px; text-align: left; }
+
+  .field {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    height: 64px;
+    padding: 0 8px 0 20px;
+    border: 1px solid var(--color-border);
+    border-radius: 18px;
+    background: var(--color-white);
+    box-shadow: 0 1px 2px rgba(11, 17, 60, .05), 0 12px 32px rgba(11, 17, 60, .08);
+    transition: border-color .2s, box-shadow .2s;
+  }
+  .field:focus-within { border-color: var(--color-sky); box-shadow: 0 0 0 4px rgba(0, 172, 253, .14), 0 12px 32px rgba(11, 17, 60, .08); }
+  .field :global(.field-icon) { flex-shrink: 0; color: var(--color-meta); }
+  .prefix { flex-shrink: 0; font-family: var(--font-heading); font-weight: 800; font-size: 18px; color: var(--color-navy); cursor: text; }
+  .input-wrap { position: relative; flex: 1; min-width: 0; height: 100%; display: flex; align-items: center; }
+  input {
+    width: 100%;
+    height: 100%;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    font-family: var(--font-body);
+    font-size: 18px;
+    color: var(--color-navy);
+  }
+  input:focus { outline: none; }
+  /* The rotating example, drawn over the empty field. */
+  .ph { position: absolute; inset: 0; display: flex; align-items: center; min-width: 0; pointer-events: none; font-size: 18px; color: var(--color-meta); white-space: nowrap; overflow: hidden; transition: opacity .2s; }
+  .ph > span:first-child { overflow: hidden; text-overflow: ellipsis; transition: opacity .2s, transform .2s; }
+  .chooser:global(.ph-out) .ph > span:first-child { opacity: 0; transform: translateY(4px); }
+  .caret { flex-shrink: 0; width: 1.5px; height: 22px; margin-left: 2px; background: var(--color-sky-text); animation: blink 1.1s steps(2, start) infinite; }
+  @keyframes blink { to { visibility: hidden; } }
+  /* Hidden at once on focus or typing; it fades back in only when the field is empty again. */
+  .field:focus-within .ph, .chooser:global(.has-value) .ph { opacity: 0; transition: none; }
+
+  .go {
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    height: 48px;
+    padding: 0 20px;
+    border: 0;
+    border-radius: 12px;
+    background: var(--color-navy);
+    color: var(--color-white);
+    font-family: var(--font-heading);
+    font-weight: 600;
+    font-size: 15px;
+    cursor: pointer;
+    transition: background .2s;
+  }
+  .go:hover { background: var(--color-navy-raised); }
+  .go :global(.go-icon) { transition: transform .25s var(--ease-out); }
+  .go:hover :global(.go-icon) { transform: translateX(4px); }
+  .go:focus-visible { outline: 3px solid var(--color-sky); outline-offset: 2px; border-radius: 12px; }
+
+  /* The list */
+  .panel {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: calc(100% + 8px);
+    padding: 12px 8px 8px;
+    border: 1px solid var(--color-border);
+    border-radius: 18px;
+    background: var(--color-white);
+    box-shadow: 0 2px 4px rgba(11, 17, 60, .06), 0 24px 48px rgba(11, 17, 60, .14);
+  }
+  .panel[hidden] { display: none; }
+  .panel-label { display: block; padding: 0 12px 6px; font-family: var(--font-heading); font-weight: 700; font-size: 11.5px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--color-meta); }
+  .options { list-style: none; margin: 0; padding: 0; max-height: min(480px, 56vh); overflow-y: auto; }
+  .option {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    min-height: 46px;
+    padding: 8px 12px;
+    border-radius: 12px;
+    cursor: pointer;
+  }
+  .option[hidden] { display: none; }
+  .option[aria-selected='true'] { background: var(--color-surface-pale); box-shadow: inset 3px 0 0 var(--color-sky); }
+  .option-text { font-size: 16px; line-height: 1.4; color: var(--color-navy); }
+  .pill { flex-shrink: 0; padding: 4px 10px; border-radius: var(--radius-pill); font-family: var(--font-heading); font-weight: 600; font-size: 12.5px; white-space: nowrap; }
+  .empty { margin: 0; padding: 8px 12px 10px; font-size: 15.5px; line-height: 1.5; color: var(--color-text); }
+  .empty[hidden] { display: none; }
+  .empty a { font-family: var(--font-heading); font-weight: 600; color: var(--color-navy); text-decoration: underline; text-decoration-color: var(--color-sky); text-decoration-thickness: 2px; text-underline-offset: 4px; }
+
+  /* Without JavaScript: the needs as plain links under the field. */
+  .nojs-list { list-style: none; margin: 18px 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 16px; }
+  .nojs-list a { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 44px; padding: 6px 0; border-bottom: 1px solid var(--color-border); color: var(--color-navy); font-size: 15px; text-decoration: none; }
+  :global(.js) .nojs-list { display: none; }
+  .go { display: none; }
+  :global(.js) .go { display: inline-flex; }
+
+  @media (max-width: 560px) {
+    .field { height: 60px; gap: 10px; padding: 0 6px 0 16px; }
+    .prefix, input, .ph { font-size: 16.5px; }
+    .go { width: 48px; padding: 0; justify-content: center; }
+    .go-text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+    .option { flex-direction: column; align-items: flex-start; gap: 4px; padding: 10px 12px; }
+    .nojs-list { grid-template-columns: minmax(0, 1fr); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .caret { animation: none; }
+    .field, .go, .ph, .ph > span:first-child, .go :global(.go-icon) { transition: none; }
+  }
+</style>
