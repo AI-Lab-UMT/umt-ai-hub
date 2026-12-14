@@ -1,0 +1,740 @@
+---
+/**
+ * Click-through demo of Gemini Notebook: a simplified drawing of the tool (sources, chat,
+ * Studio), not the real interface. Each step lights one control in the drawing; the learner
+ * clicks it and the drawing changes as the real tool would. Navigation as in PromptLayers
+ * ("← Prapa", forward button, dots, counter), plus one button per part to jump to it.
+ *   <NotebookDemo
+ *     parts={[{ id: 'notebook', label: 'Njësia 05' }, ...]}
+ *     steps={[{ part: 'notebook', target: 'create', do: '...', see: '...' }, ...]}
+ *     content={{ ... }}
+ *     done="..."
+ *   />
+ * `target` names an action of the drawing (see ACTIONS below): it says which control lights
+ * up and what appears or closes when it is clicked. `typed` is the text waiting in the chat
+ * box for a step that sends a message. A link to `#<part id>` opens the demo at that part.
+ * Signs: sources in navy, AI output (answers, summary, Studio results) in a sky frame.
+ * The lit control pulses (a tiny functional loop, as the "next group" dot); static with
+ * reduced motion. Below 760px only the panel that holds the current control is shown.
+ * One button per screen, for teachers who are not at home with computers. When a part is done
+ * the demo stops on a card with a single link, to «Provojeni» of that unit (the matching
+ * `end.units` entry, same order as `parts`); after the last part the end screen is the same card,
+ * or, once that last unit is finished, a card that starts the whole guide again. A part whose
+ * unit is already finished shows no card: the demo runs on, so it can be watched again whole.
+ * Following that link marks the unit finished (src/scripts/progress.ts), like «E përfundova këtë
+ * njësi» on the unit page, where it can be undone. The way on is the unit page itself: its next
+ * unit links back here, to `#<part id>`, and the demo opens at that part's first step, even on a
+ * browser that has not seen the parts before it. The part buttons open in order. Kept per
+ * browser in localStorage (`umt-ai-hub:notebook-demo`), like the unit progress; no accounts.
+ * A pointer bubble ("Klikoni këtu") sits next to the lit control, so the eye stays on the
+ * drawing.
+ * Keyboard: the lit control takes focus when the previous one was clicked from the keyboard;
+ * → and ← move between steps while focus is inside the demo.
+ * New elements rise in and dialogs open with a short scale (none with reduced motion).
+ * Without JavaScript the drawing is hidden and every step is listed, part by part.
+ */
+interface Part { id: string; label: string; title: string }
+interface DemoStep {
+  part: string;
+  target: Target;
+  /** What to do, shown before the click. */
+  do: string;
+  /** What happened, shown after the click (on the next step). */
+  see: string;
+  /** Text waiting in the chat box (steps that send a message). */
+  typed?: string;
+}
+interface Exchange { q: string; a: string[] }
+interface Content {
+  homeEmpty: string;
+  oldTitle: string;
+  newTitle: string;
+  sources: { chapter: string; notes: string; sheet: string };
+  summary: string;
+  /** The answer of `ask`: one sentence per item, each followed by its citation number. */
+  ask: { q: string; a: string[]; cites: number[] };
+  passage: { ref: string; text: string };
+  offtopic: Exchange;
+  quizChat: Exchange;
+  levels: Exchange;
+  instructions: string;
+  cardsBrief: string;
+  slidesBrief: string;
+  outputs: { cards: string; quiz: string; video: string; slides: string; map: string };
+}
+type Target =
+  | 'create' | 'upload' | 'rename' | 'menu' | 'custom' | 'save' | 'settings' | 'lang'
+  | 'ask' | 'cite' | 'offtopic' | 'quiz-chat' | 'cards-opt' | 'cards-make' | 'quiz'
+  | 'video' | 'slides-opt' | 'slides-make' | 'map' | 'upload-sheet' | 'levels';
+type Pane = 'home' | 'src' | 'chat' | 'studio';
+
+/** What to do in one's own account after each part: one entry per part, in order. */
+interface End { units: { label: string; title: string; text: string; href: string }[] }
+interface Props { parts: Part[]; steps: DemoStep[]; content: Content; done: string; end: End }
+const { parts, steps, content: c, done, end } = Astro.props;
+
+/** What each action lights (btn), where it sits (pane; undefined = top bar or dialog), what it shows and hides. */
+const ACTIONS: Record<Target, { btn: string; pane?: Pane; show?: string[]; hide?: string[] }> = {
+  create: { btn: 'create', pane: 'home', show: ['nb'], hide: ['home'] },
+  upload: { btn: 'add', pane: 'src', show: ['src-ch', 'src-notes', 'sum'] },
+  rename: { btn: 'title', show: ['t-new'], hide: ['t-old'] },
+  menu: { btn: 'menu', show: ['dlg-chat'] },
+  custom: { btn: 'custom', show: ['custom-on'] },
+  save: { btn: 'save', hide: ['dlg-chat'] },
+  settings: { btn: 'gear', show: ['dlg-lang'] },
+  lang: { btn: 'sq', show: ['lang-on'], hide: ['dlg-lang'] },
+  ask: { btn: 'send', pane: 'chat', show: ['ex-ask'], hide: ['sum'] },
+  cite: { btn: 'cite', pane: 'chat', show: ['lit'] },
+  offtopic: { btn: 'send', pane: 'chat', show: ['ex-off'], hide: ['ex-ask', 'lit'] },
+  'quiz-chat': { btn: 'send', pane: 'chat', show: ['ex-quiz'], hide: ['ex-off'] },
+  'cards-opt': { btn: 'cards-opt', pane: 'studio', show: ['dlg-cards'] },
+  'cards-make': { btn: 'make-cards', show: ['out-cards'], hide: ['dlg-cards'] },
+  quiz: { btn: 'quiz', pane: 'studio', show: ['out-quiz'] },
+  video: { btn: 'video', pane: 'studio', show: ['out-video'] },
+  'slides-opt': { btn: 'slides-opt', pane: 'studio', show: ['dlg-slides'] },
+  'slides-make': { btn: 'make-slides', show: ['out-slides'], hide: ['dlg-slides'] },
+  map: { btn: 'map', pane: 'studio', show: ['out-map'] },
+  'upload-sheet': { btn: 'add', pane: 'src', show: ['src-sheet'] },
+  levels: { btn: 'send', pane: 'chat', show: ['ex-levels'], hide: ['ex-quiz'] },
+};
+
+// Play the steps once: what is visible on each screen (screen i = before step i's click;
+// the last screen is the end), and which panel phones show.
+const visible = new Set(['home', 't-old']);
+const screens: Set<string>[] = [];
+const panes: Pane[] = [];
+let pane: Pane = 'home';
+for (const s of steps) {
+  const a = ACTIONS[s.target];
+  if (!a) throw new Error(`NotebookDemo: unknown target "${s.target}"`);
+  if (a.pane) pane = a.pane;
+  else if (pane === 'home') pane = 'chat';
+  screens.push(new Set(visible));
+  panes.push(pane);
+  a.hide?.forEach((e) => visible.delete(e));
+  a.show?.forEach((e) => visible.add(e));
+}
+screens.push(new Set(visible));
+panes.push('studio');
+/** data-nd-at: the screens on which an element is visible. */
+const at = (el: string) => screens.flatMap((s, i) => (s.has(el) ? [i] : [])).join(' ');
+const config = JSON.stringify({
+  btns: steps.map((s) => ACTIONS[s.target].btn),
+  typed: steps.map((s) => s.typed ?? ''),
+  do: steps.map((s) => s.do),
+  see: steps.map((s) => s.see),
+  parts: steps.map((s) => s.part),
+  labels: Object.fromEntries(parts.map((p) => [p.id, p.label])),
+  panes,
+  done,
+});
+// "Njësia 05" after "hapat e" and after "me" (Albanian cases).
+const gen = (label: string) => label.replace(/^Njësia/, 'njësisë');
+const acc = (label: string) => label.replace(/^Njësia/, 'njësinë');
+const page = (href: string) => href.split('#')[0];
+/** "/…/materiale/<program>/<slug>/#x" → the keys of the unit progress (src/scripts/progress.ts). */
+const unitKey = (href: string) => {
+  const [program, slug] = page(href).split('/').filter(Boolean).slice(-2);
+  return { program, slug };
+};
+const cards = parts.map((p, i) => ({ part: p, unit: end.units[i], key: unitKey(end.units[i].href) }));
+const studio = [
+  { label: 'Përmbledhja me audio' },
+  { label: 'Prezantim me diapozitiva', btn: 'slides', opt: 'slides-opt' },
+  { label: 'Përmbledhja e videos', btn: 'video' },
+  { label: 'Harta mendore', btn: 'map' },
+  { label: 'Raportet' },
+  { label: 'Kartat e memories', btn: 'cards', opt: 'cards-opt' },
+  { label: 'Pyetësor', btn: 'quiz' },
+];
+const outputs = [
+  { el: 'out-video', text: c.outputs.video, pending: true },
+  { el: 'out-slides', text: c.outputs.slides },
+  { el: 'out-map', text: c.outputs.map },
+  { el: 'out-cards', text: c.outputs.cards },
+  { el: 'out-quiz', text: c.outputs.quiz },
+];
+---
+<figure class="nd" data-nd data-config={config}>
+  <div class="nd-head">
+    <div class="nd-parts" role="group" aria-label="Pjesët e udhëzuesit">
+      {parts.map((p) => (
+        <button type="button" class="nd-part" aria-pressed="false" data-nd-part={p.id} id={p.id}>
+          <span class="nd-part-done" aria-hidden="true">✓</span><svg class="nd-lock" viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="7" width="10" height="7" rx="1.5" /><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2" /></svg><span>{p.label}</span> {p.title}
+        </button>
+      ))}
+    </div>
+    <span class="nd-count">Hapi <span data-nd-num>1</span> nga {steps.length}</span>
+  </div>
+
+  <div class="nd-stage">
+    <p class="nd-tag">Pamje e thjeshtuar, jo ndërfaqja e vërtetë</p>
+    <div class="nd-app" role="group" aria-label="Pamje e thjeshtuar e Gemini Notebook" data-nd-app data-pane="home">
+      <!-- Home: the list of notebooks -->
+      <div class="nd-home" data-nd-el data-nd-at={at('home')}>
+        <p class="nd-brand">Gemini Notebook</p>
+        <button type="button" class="nd-ctl nd-create" data-nd-btn="create" disabled><span aria-hidden="true">+</span> Krijo një bllok shënimesh</button>
+        <p class="nd-empty">{c.homeEmpty}</p>
+      </div>
+
+      <!-- The notebook -->
+      <div class="nd-nb" data-nd-el data-nd-at={at('nb')}>
+        <div class="nd-top">
+          <button type="button" class="nd-ctl nd-title" data-nd-btn="title" disabled>
+            <span data-nd-el data-nd-at={at('t-old')}>{c.oldTitle}</span>
+            <span data-nd-el data-nd-at={at('t-new')}>{c.newTitle}</span>
+          </button>
+          <span class="nd-top-right">
+            <span class="nd-lang" data-nd-el data-nd-at={at('lang-on')}>Shqip</span>
+            <button type="button" class="nd-ctl nd-icon" data-nd-btn="gear" aria-label="Cilësimet" disabled>⚙</button>
+            <button type="button" class="nd-ctl nd-icon" data-nd-btn="menu" aria-label="Menyja ⋮" disabled>⋮</button>
+          </span>
+        </div>
+        <div class="nd-tabs" aria-hidden="true">
+          <span data-tab="src">Burimet</span><span data-tab="chat">Biseda</span><span data-tab="studio">Studio</span>
+        </div>
+        <div class="nd-panes">
+          <section class="nd-pane p-src">
+            <h4>Burimet</h4>
+            <button type="button" class="nd-ctl nd-add" data-nd-btn="add" disabled><span aria-hidden="true">+</span> Shto burime</button>
+            <ul class="nd-sources">
+              <li data-nd-el data-nd-at={at('src-ch')}>
+                <span class="nd-file">{c.sources.chapter}</span>
+                <div class="nd-passage" data-nd-el data-nd-at={at('lit')}>
+                  <span class="nd-ref">{c.passage.ref}</span>
+                  <mark>{c.passage.text}</mark>
+                </div>
+              </li>
+              <li data-nd-el data-nd-at={at('src-notes')}><span class="nd-file">{c.sources.notes}</span></li>
+              <li data-nd-el data-nd-at={at('src-sheet')}><span class="nd-file">{c.sources.sheet}</span></li>
+            </ul>
+          </section>
+
+          <section class="nd-pane p-chat">
+            <h4>Biseda</h4>
+            <div class="nd-log">
+              <p class="nd-a" data-nd-el data-nd-at={at('sum')}>{c.summary}</p>
+              <div class="nd-ex" data-nd-el data-nd-at={at('ex-ask')}>
+                <p class="nd-q">{c.ask.q}</p>
+                <p class="nd-a">
+                  {c.ask.a.map((s, i) => (
+                    <>{s} {i === 0
+                      ? <button type="button" class="nd-ctl nd-cite" data-nd-btn="cite" aria-label={`Citimi ${c.ask.cites[i]}`} disabled>{c.ask.cites[i]}</button>
+                      : <span class="nd-cite">{c.ask.cites[i]}</span>}{' '}</>
+                  ))}
+                </p>
+                <p class="nd-passage nd-inline" data-nd-el data-nd-at={at('lit')}><span class="nd-ref">{c.passage.ref}</span> <mark>{c.passage.text}</mark></p>
+              </div>
+              {([['ex-off', c.offtopic], ['ex-quiz', c.quizChat], ['ex-levels', c.levels]] as const).map(([el, x]) => (
+                <div class="nd-ex" data-nd-el data-nd-at={at(el)}>
+                  <p class="nd-q">{x.q}</p>
+                  <p class="nd-a">{x.a.map((line) => <span class="nd-row">{line}</span>)}</p>
+                </div>
+              ))}
+            </div>
+            <div class="nd-compose">
+              <span class="nd-typed" data-nd-typed>Shkruani këtu</span>
+              <button type="button" class="nd-ctl nd-send" data-nd-btn="send" aria-label="Dërgo" disabled>→</button>
+            </div>
+          </section>
+
+          <section class="nd-pane p-studio">
+            <h4>Studio</h4>
+            <ul class="nd-tools">
+              {studio.map((t) => (
+                <li>
+                  {t.btn
+                    ? <button type="button" class="nd-ctl nd-tool" data-nd-btn={t.btn} disabled>{t.label}</button>
+                    : <span class="nd-tool">{t.label}</span>}
+                  {t.opt && <button type="button" class="nd-ctl nd-opt" data-nd-btn={t.opt} aria-label={`Opsionet për ${t.label}`} disabled>✎</button>}
+                </li>
+              ))}
+            </ul>
+            <ul class="nd-outs">
+              {outputs.map((o) => (
+                <li class:list={['nd-out', { pending: o.pending }]} data-nd-el data-nd-at={at(o.el)}>{o.text}</li>
+              ))}
+            </ul>
+          </section>
+        </div>
+
+        <!-- Dialogs -->
+        <div class="nd-dlg" data-nd-el data-nd-at={at('dlg-chat')}>
+          <p class="nd-dlg-title">Konfiguro bisedën</p>
+          <div class="nd-choices">
+            <span class="nd-choice">Parazgjedhja</span>
+            <span class="nd-choice">Udhëzuesi i të mësuarit</span>
+            <button type="button" class="nd-ctl nd-choice" data-nd-btn="custom" disabled>I personalizuar</button>
+          </div>
+          <p class="nd-field" data-nd-el data-nd-at={at('custom-on')}>{c.instructions}</p>
+          <button type="button" class="nd-ctl nd-primary" data-nd-btn="save" disabled>Ruaj</button>
+        </div>
+        <div class="nd-dlg" data-nd-el data-nd-at={at('dlg-lang')}>
+          <p class="nd-dlg-title">Gjuha dalëse</p>
+          <div class="nd-choices col">
+            <span class="nd-choice">English</span>
+            <button type="button" class="nd-ctl nd-choice" data-nd-btn="sq" disabled>Shqip</button>
+            <span class="nd-choice">Italiano</span>
+          </div>
+        </div>
+        <div class="nd-dlg" data-nd-el data-nd-at={at('dlg-cards')}>
+          <p class="nd-dlg-title">Kartat e memories</p>
+          <p class="nd-opts"><span>Numri: Standard</span><span>Vështirësia: Mesatare</span></p>
+          <p class="nd-field">{c.cardsBrief}</p>
+          <button type="button" class="nd-ctl nd-primary" data-nd-btn="make-cards" disabled>Gjenero tani</button>
+        </div>
+        <div class="nd-dlg" data-nd-el data-nd-at={at('dlg-slides')}>
+          <p class="nd-dlg-title">Personalizo prezantimin me diapozitiva</p>
+          <p class="nd-field">{c.slidesBrief}</p>
+          <button type="button" class="nd-ctl nd-primary" data-nd-btn="make-slides" disabled>Gjenero tani</button>
+        </div>
+      </div>
+
+      <!-- After each part (and at the end): one way on, to «Provojeni» of that unit -->
+      {cards.map(({ part, unit, key }) => (
+        <div class="nd-end nd-pause" data-nd-card={part.id} hidden>
+          <p class="nd-end-done"><span aria-hidden="true">✓</span> Mbaruat hapat e {gen(part.label)}</p>
+          <p class="nd-end-title">Tani bëjeni në llogarinë tuaj</p>
+          <p class="nd-end-intro">{unit.text} Pastaj «Kontrolloni» dhe «Merrni me vete».</p>
+          <a class="nd-go" href={unit.href} data-nd-try={key.slug} data-nd-program={key.program}>Hapni «Provojeni» të {gen(part.label)} →</a>
+        </div>
+      ))}
+      <!-- At the end, once the last unit is finished: the whole guide again, from step 1 -->
+      <div class="nd-end nd-pause" data-nd-again={cards[cards.length - 1].key.slug} data-nd-program={cards[cards.length - 1].key.program} hidden>
+        <p class="nd-end-done"><span aria-hidden="true">✓</span> Mbaruat të gjitha njësitë</p>
+        <p class="nd-end-title">Udhëzuesi mbetet këtu</p>
+        <p class="nd-end-intro">Kur doni t’i shihni sërish hapat, filloni nga hapi i parë ose zgjidhni njësinë lart.</p>
+        <button type="button" class="nd-go" data-nd-restart>Shikoni hapat nga fillimi →</button>
+      </div>
+
+      <span class="nd-hint" data-nd-hint aria-hidden="true">Klikoni këtu</span>
+    </div>
+  </div>
+
+  <div class="nd-caption" aria-live="polite">
+    <p class="nd-locked" data-nd-locked hidden></p>
+    <p class="nd-see" data-nd-see hidden><b>Çfarë ndodhi.</b> <span></span></p>
+    <p class="nd-do" data-nd-do></p>
+  </div>
+
+  <ol class="nd-list">
+    {parts.map((p) => (
+      <li>
+        <p class="nd-list-part"><b>{p.label}</b> {p.title}</p>
+        <ol>
+          {steps.filter((s) => s.part === p.id).map((s) => (
+            <li>{s.do} <span>{s.see}</span></li>
+          ))}
+        </ol>
+      </li>
+    ))}
+  </ol>
+
+  <div class="nd-foot">
+    <span class="nd-dots" aria-hidden="true" data-nd-dots>{steps.map((s) => <i data-part={s.part}></i>)}<i></i></span>
+    <span class="nd-buttons">
+      <button type="button" class="nd-prev" data-nd-prev>← Prapa</button>
+      <button type="button" class="nd-next" data-nd-next>Bëjeni për mua</button>
+    </span>
+  </div>
+</figure>
+
+<script>
+  import { finishedUnits, setUnitFinished } from '../../scripts/progress.ts';
+
+  interface Config { btns: string[]; typed: string[]; do: string[]; see: string[]; parts: string[]; labels: Record<string, string>; panes: string[]; done: string }
+
+  document.querySelectorAll<HTMLElement>('[data-nd]').forEach((root) => {
+    const cfg = JSON.parse(root.dataset.config!) as Config;
+    const last = cfg.btns.length; // the end screen
+    const app = root.querySelector<HTMLElement>('[data-nd-app]')!;
+    const els = Array.from(root.querySelectorAll<HTMLElement>('[data-nd-el]')).map((el) => ({
+      el,
+      at: new Set(el.dataset.ndAt!.split(' ').filter(Boolean).map(Number)),
+    }));
+    const ctls = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-nd-btn]'));
+    const typed = root.querySelector<HTMLElement>('[data-nd-typed]')!;
+    const see = root.querySelector<HTMLElement>('[data-nd-see]')!;
+    const doLine = root.querySelector<HTMLElement>('[data-nd-do]')!;
+    const num = root.querySelector<HTMLElement>('[data-nd-num]')!;
+    const dots = Array.from(root.querySelectorAll<HTMLElement>('[data-nd-dots] i'));
+    const partBtns = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-nd-part]'));
+    const prev = root.querySelector<HTMLButtonElement>('[data-nd-prev]')!;
+    const next = root.querySelector<HTMLButtonElement>('[data-nd-next]')!;
+    const hint = root.querySelector<HTMLElement>('[data-nd-hint]')!;
+    const cardEls = Array.from(root.querySelectorAll<HTMLElement>('[data-nd-card]'));
+    const again = root.querySelector<HTMLElement>('[data-nd-again]')!;
+    // A part whose unit is already finished needs no card: the demo just goes on.
+    const unitDone = (part: string) => {
+      const a = root.querySelector<HTMLElement>(`[data-nd-card="${part}"] [data-nd-try]`);
+      return Boolean(a && finishedUnits(a.dataset.ndProgram!).has(a.dataset.ndTry!));
+    };
+    const lockedLine = root.querySelector<HTMLElement>('[data-nd-locked]')!;
+    const partIds = partBtns.map((b) => b.dataset.ndPart!);
+    let paused = false;
+
+    // Parts open in order; the end opens all of them. Saved per browser.
+    const KEY = 'umt-ai-hub:notebook-demo';
+    let reached = 0; // index of the furthest part opened
+    let allOpen = false;
+    try {
+      const saved = JSON.parse(localStorage.getItem(KEY) || '{}');
+      reached = Math.min(Number(saved.reached) || 0, partIds.length - 1);
+      allOpen = saved.allOpen === true;
+    } catch { /* storage blocked: start locked, nothing saved */ }
+    const save = () => {
+      try { localStorage.setItem(KEY, JSON.stringify({ reached, allOpen })); } catch { /* ignore */ }
+    };
+    const isOpen = (id: string) => allOpen || partIds.indexOf(id) <= reached;
+    const gen = (label: string) => label.replace(/^Njësia/, 'njësisë');
+    const showLocked = (id: string) => {
+      const i = partIds.indexOf(id);
+      lockedLine.textContent = `${cfg.labels[id]} hapet pasi të mbaroni hapat e ${gen(cfg.labels[partIds[i - 1]])}.`;
+      lockedLine.hidden = false;
+    };
+    let step = 0;
+    let fromKeyboard = false;
+
+    // Put the bubble above the lit control (below it when there is no room), inside the drawing.
+    const placeHint = () => {
+      const t = paused ? undefined : ctls.find((b) => b.classList.contains('target') && b.offsetParent);
+      hint.hidden = !t;
+      if (!t) return;
+      const a = app.getBoundingClientRect();
+      const r = t.getBoundingClientRect();
+      const w = hint.offsetWidth;
+      const h = hint.offsetHeight;
+      const center = r.left - a.left + r.width / 2;
+      const left = Math.max(8, Math.min(a.width - w - 8, center - w / 2));
+      const above = r.top - a.top - h - 12 > 4;
+      hint.style.left = `${left}px`;
+      hint.style.top = `${above ? r.top - a.top - h - 12 : r.bottom - a.top + 12}px`;
+      hint.style.setProperty('--arrow', `${center - left}px`);
+      hint.classList.toggle('below', !above);
+    };
+
+    const render = (moved = false) => {
+      els.forEach(({ el, at }) => {
+        const show = at.has(step);
+        // An element that has just appeared after a click glows briefly.
+        el.classList.toggle('fresh', moved && show && el.hidden);
+        el.hidden = !show;
+      });
+      const btn = cfg.btns[step];
+      ctls.forEach((b) => {
+        const on = b.dataset.ndBtn === btn;
+        b.disabled = !on;
+        b.classList.toggle('target', on);
+      });
+      typed.textContent = cfg.typed[step] || 'Shkruani këtu';
+      typed.classList.toggle('filled', Boolean(cfg.typed[step]));
+      app.dataset.pane = cfg.panes[step];
+      see.hidden = step === 0;
+      see.querySelector('span')!.textContent = step ? cfg.see[step - 1] : '';
+      doLine.textContent = step === last ? cfg.done : cfg.do[step];
+      num.textContent = String(Math.min(step + 1, last));
+      // After a part (paused) and at the end: that part's card, with its one link.
+      const cardPart = paused || step === last ? cfg.parts[step - 1] : undefined;
+      // The highlighted part button: the card's part while it shows.
+      const part = cardPart ?? cfg.parts[Math.min(step, last - 1)];
+      // Opening a part: by finishing the one before it (its pause screen counts).
+      const reachedNow = partIds.indexOf(cfg.parts[Math.min(step, last - 1)]);
+      if (reachedNow > reached) { reached = reachedNow; save(); }
+      if (step === last && !allOpen) { allOpen = true; save(); }
+      lockedLine.hidden = true;
+      partBtns.forEach((b) => {
+        const id = b.dataset.ndPart!;
+        b.classList.toggle('locked', !isOpen(id));
+        b.setAttribute('aria-disabled', String(!isOpen(id)));
+        b.setAttribute('aria-pressed', String(id === part));
+        // A part is done once every one of its steps lies behind the current step.
+        b.classList.toggle('done', cfg.parts.lastIndexOf(id) < step);
+      });
+      // The drawing waits under the card.
+      // At the end, when the last unit is already finished, the card offers the guide again
+      // instead of sending the teacher back to that unit.
+      const allDone = step === last && finishedUnits(again.dataset.ndProgram!).has(again.dataset.ndAgain!);
+      let card: HTMLElement | undefined = allDone ? again : undefined;
+      again.hidden = !allDone;
+      cardEls.forEach((el) => {
+        const on = !allDone && el.dataset.ndCard === cardPart;
+        el.hidden = !on;
+        if (on) card = el;
+      });
+      if (card) {
+        ctls.forEach((b) => { b.disabled = true; b.classList.remove('target'); });
+        doLine.textContent = '';
+        see.hidden = true;
+      }
+      app.classList.toggle('paused', Boolean(card));
+      dots.forEach((d, i) => {
+        d.classList.toggle('on', i <= step);
+        d.classList.toggle('now', i === step);
+      });
+      prev.disabled = step === 0;
+      // On a card the only way on is its link; «Nga fillimi» only at the very end.
+      next.textContent = step === last ? 'Nga fillimi' : 'Bëjeni për mua';
+      next.hidden = paused || allDone;
+      placeHint();
+      if (card && fromKeyboard) card.querySelector<HTMLElement>('.nd-go')?.focus({ preventScroll: true });
+      // Keyboard users keep their place: focus moves to the new lit control.
+      if (fromKeyboard) ctls.find((b) => b.classList.contains('target'))?.focus({ preventScroll: true });
+      fromKeyboard = false;
+    };
+    const go = (to: number, moved = false) => {
+      const from = step;
+      step = Math.max(0, Math.min(last, to));
+      // Moving forward into a new part (not the end) stops on the card of the part just done,
+      // unless its unit is already finished.
+      paused = moved && step === from + 1 && step < last && cfg.parts[step] !== cfg.parts[from] && !unitDone(cfg.parts[from]);
+      render(moved);
+    };
+    const jump = (part: string, fromLink = false) => {
+      const i = cfg.parts.indexOf(part);
+      if (i < 0) return;
+      if (!isOpen(part)) {
+        // From a unit page the teacher has read the units before: open the part (another
+        // browser may have seen the parts before it).
+        if (fromLink) {
+          reached = partIds.indexOf(part);
+          save();
+        } else {
+          // A locked part button: go to the furthest open part instead and say why.
+          if (cfg.parts[step] !== partIds[reached]) go(cfg.parts.indexOf(partIds[reached]));
+          showLocked(part);
+          return;
+        }
+      }
+      go(i);
+    };
+
+    // The lit control in the drawing does the step.
+    ctls.forEach((b) => b.addEventListener('click', (e) => {
+      if (b.dataset.ndBtn !== cfg.btns[step]) return;
+      fromKeyboard = e.detail === 0; // a click from Enter or Space has no mouse detail
+      go(step + 1, true);
+    }));
+    root.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight' && step < last && !paused) { e.preventDefault(); go(step + 1, true); }
+      if (e.key === 'ArrowLeft' && step > 0) { e.preventDefault(); go(step - 1); }
+    });
+    new ResizeObserver(placeHint).observe(app);
+    prev.addEventListener('click', () => go(step - 1));
+    // Following a card's link marks its unit finished, like «E përfundova këtë njësi» on the unit
+    // page (where it can be undone). Click covers Enter and Ctrl/Cmd+click; auxclick the middle button.
+    root.querySelectorAll<HTMLAnchorElement>('[data-nd-try]').forEach((a) => {
+      const mark = () => setUnitFinished(a.dataset.ndProgram!, a.dataset.ndTry!, true);
+      a.addEventListener('click', mark);
+      a.addEventListener('auxclick', (e) => { if (e.button === 1) mark(); });
+    });
+    next.addEventListener('click', () => (step === last ? go(0) : go(step + 1, true)));
+    root.querySelector('[data-nd-restart]')!.addEventListener('click', () => { fromKeyboard = true; go(0); });
+    partBtns.forEach((b) => b.addEventListener('click', () => jump(b.dataset.ndPart!)));
+
+    // A link to #<part id> opens the demo at that part.
+    const fromHash = () => {
+      const id = location.hash.slice(1);
+      if (cfg.parts.includes(id)) {
+        jump(id, true);
+        root.scrollIntoView({ block: 'start' });
+      }
+    };
+    window.addEventListener('hashchange', fromHash);
+    root.classList.add('ready');
+    render();
+    fromHash();
+  });
+</script>
+
+<style>
+  .nd { margin: 0; border: 1px solid var(--color-border); border-radius: 24px; overflow: hidden; background: var(--color-white); scroll-margin-top: 96px; }
+  .nd-head, .nd-foot { display: flex; justify-content: space-between; align-items: center; gap: 12px 16px; padding: 14px 22px; background: #FAFBFD; flex-wrap: wrap; }
+  .nd-head { border-bottom: 1px solid #EDF0F5; }
+  .nd-foot { border-top: 1px solid #EDF0F5; }
+  .nd-count { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 12.5px; color: var(--color-meta); }
+
+  /* Part switch: a segmented row of pills. */
+  .nd-parts { display: flex; flex-wrap: wrap; gap: 6px; }
+  .nd-part { cursor: pointer; min-height: 44px; padding: 6px 14px; border-radius: var(--radius-pill); border: 1.5px solid var(--color-border); background: var(--color-white); color: var(--color-navy); font-family: var(--font-heading); font-weight: 600; font-size: 13.5px; }
+  .nd-part span { color: var(--color-label); font-weight: 700; }
+  .nd-part[aria-pressed='true'] { border-color: var(--color-navy); background: var(--color-navy); color: var(--color-white); }
+  .nd-part[aria-pressed='true'] span { color: var(--color-on-navy); }
+  .nd-part-done { display: none; }
+  .nd-lock { display: none; width: 14px; height: 14px; margin-right: 6px; vertical-align: -2px; fill: none; stroke: currentColor; stroke-width: 1.6; }
+  .nd-part:global(.locked) { border-style: dashed; background: #FAFBFD; color: var(--color-meta); }
+  .nd-part:global(.locked) span { color: var(--color-meta); }
+  .nd-part:global(.locked) .nd-lock { display: inline-block; }
+  .nd-locked { margin: 0; align-self: flex-start; padding: 6px 12px; border-radius: 10px; border: 1px dashed var(--color-border-strong); background: var(--color-white); font-family: var(--font-heading); font-weight: 600; font-size: 14px; color: var(--color-navy); }
+  .nd-locked[hidden] { display: none; }
+  .nd-part:global(.done) .nd-part-done { display: inline-grid; place-items: center; width: 18px; height: 18px; margin-right: 6px; border-radius: 50%; background: #2F7A6C; color: var(--color-white); font-size: 11px; vertical-align: 1px; }
+
+  .nd-stage { padding: 18px 22px 8px; background: var(--color-surface-pale); display: flex; flex-direction: column; gap: 8px; }
+  .nd-tag { margin: 0; font-family: var(--font-heading); font-weight: 700; font-size: 11.5px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--color-label); }
+
+  /* The drawing of the tool. */
+  .nd-app { position: relative; min-height: 470px; border: 1px solid var(--color-border-strong); border-radius: 16px; background: var(--color-white); overflow: hidden; font-size: 13.5px; line-height: 1.5; color: var(--color-text); }
+  [data-nd-el][hidden] { display: none !important; }
+
+  .nd-home { display: flex; flex-direction: column; align-items: flex-start; gap: 18px; padding: 28px; }
+  .nd-brand { margin: 0; font-family: var(--font-heading); font-weight: 800; font-size: 18px; color: var(--color-navy); }
+  .nd-empty { margin: 0; color: var(--color-meta); }
+  .nd-create { padding: 18px 22px; border-radius: 14px; font-size: 14.5px; }
+
+  .nd-nb { display: flex; flex-direction: column; min-height: 470px; }
+  .nd-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 8px 12px; border-bottom: 1px solid var(--color-border); }
+  .nd-top-right { display: flex; align-items: center; gap: 4px; }
+  .nd-title { border-color: transparent; font-family: var(--font-heading); font-weight: 700; font-size: 14.5px; }
+  .nd-lang { padding: 2px 10px; border-radius: var(--radius-pill); background: var(--color-sky-soft); color: var(--color-navy); font-family: var(--font-heading); font-weight: 700; font-size: 12px; }
+  .nd-icon { width: 38px; height: 38px; padding: 0; justify-content: center; font-size: 17px; border-color: transparent; }
+  .nd-tabs { display: none; }
+
+  .nd-panes { flex: 1; display: grid; grid-template-columns: 30% minmax(0, 1fr) 30%; }
+  .nd-pane { display: flex; flex-direction: column; gap: 10px; padding: 12px; min-width: 0; }
+  .nd-pane + .nd-pane { border-left: 1px solid var(--color-border); }
+  .nd-pane h4 { margin: 0; font-family: var(--font-heading); font-weight: 700; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--color-label); }
+
+  /* Controls of the drawing: plain until lit. */
+  .nd-ctl { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 6px 10px; border-radius: 10px; border: 1px solid var(--color-border); background: var(--color-white); color: var(--color-navy); font: inherit; font-family: var(--font-heading); font-weight: 600; text-align: left; }
+  .nd-ctl:disabled { cursor: default; color: inherit; }
+  .nd-ctl:global(.target) { cursor: pointer; color: var(--color-navy); border-color: var(--color-sky); box-shadow: 0 0 0 3px var(--color-sky-soft); animation: lit 1.6s var(--ease-out) infinite; }
+  .nd-ctl:global(.target):focus-visible { outline: 3px solid var(--color-navy); outline-offset: 2px; }
+  @keyframes lit {
+    0%, 100% { box-shadow: 0 0 0 3px var(--color-sky-soft); }
+    50% { box-shadow: 0 0 0 7px var(--color-sky-soft); }
+  }
+
+  /* Sources: navy, as every source in the units. */
+  .nd-sources, .nd-tools, .nd-outs { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 6px; }
+  .nd-sources li { padding: 8px 10px; border-left: 3px solid var(--color-navy); border-radius: 0 8px 8px 0; background: #F7F8FB; }
+  .nd-file { font-family: var(--font-heading); font-weight: 600; color: var(--color-navy); }
+  .nd-passage { margin-top: 8px; display: flex; flex-direction: column; gap: 4px; }
+  .nd-passage mark { padding: 4px 6px; border-left: 3px solid var(--color-navy); background: #EEF0F6; color: inherit; }
+  .nd-ref { align-self: flex-start; padding: 1px 8px; border-radius: var(--radius-pill); background: var(--color-navy); color: var(--color-white); font-family: var(--font-heading); font-weight: 700; font-size: 11px; }
+  .nd-inline { display: none; }
+
+  /* Chat: the question plain, the answer in a sky frame (AI output). */
+  .p-chat { justify-content: space-between; }
+  .nd-log { display: flex; flex-direction: column; gap: 10px; }
+  .nd-ex { display: flex; flex-direction: column; gap: 8px; }
+  .nd-q { margin: 0; align-self: flex-end; max-width: 88%; padding: 8px 12px; border-radius: 12px; background: var(--color-surface-pale); color: var(--color-navy); font-weight: 500; }
+  .nd-a { margin: 0; padding: 10px 12px; border-radius: 12px; border: 1.5px solid var(--color-sky); background: var(--color-white); }
+  .nd-row { display: block; }
+  .nd-row + .nd-row { margin-top: 4px; }
+  .nd-cite { display: inline-grid; place-items: center; min-width: 22px; min-height: 22px; padding: 0 5px; border-radius: var(--radius-pill); border: 1px solid var(--color-border-strong); background: var(--color-white); font-family: var(--font-heading); font-weight: 700; font-size: 11px; color: var(--color-navy); vertical-align: 1px; }
+  button.nd-cite { min-height: 26px; }
+  .nd-compose { display: flex; align-items: center; gap: 8px; padding: 6px 6px 6px 12px; border: 1px solid var(--color-border-strong); border-radius: 12px; }
+  .nd-typed { flex: 1; min-width: 0; color: var(--color-meta); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .nd-typed:global(.filled) { color: var(--color-navy); }
+  .nd-send { width: 36px; justify-content: center; padding: 0; }
+
+  /* Studio: tools, then the results (AI output). */
+  .nd-tools li { display: flex; gap: 4px; }
+  .nd-tool { flex: 1; min-height: 32px; padding: 5px 9px; font-size: 12.5px; }
+  span.nd-tool { display: flex; align-items: center; border: 1px solid var(--color-border); border-radius: 10px; font-family: var(--font-heading); font-weight: 600; color: var(--color-meta); }
+  .nd-opt { min-height: 32px; width: 32px; padding: 0; justify-content: center; }
+  .nd-outs { margin-top: 4px; }
+  .nd-out { padding: 8px 10px; border-radius: 10px; border: 1.5px solid var(--color-sky); font-family: var(--font-heading); font-weight: 600; font-size: 12.5px; color: var(--color-navy); }
+  .nd-out.pending { border-style: dashed; color: var(--color-text-secondary); }
+
+  /* Dialogs: a card over the drawing. */
+  .nd-dlg { position: absolute; z-index: 2; left: 50%; top: 56px; transform: translateX(-50%); width: min(420px, calc(100% - 24px)); display: flex; flex-direction: column; align-items: flex-start; gap: 12px; padding: 18px; border-radius: 16px; border: 1px solid var(--color-border); background: var(--color-white); box-shadow: 0 1px 2px rgba(11,17,60,.06), 0 14px 32px rgba(11,17,60,.12); }
+  .nd-dlg-title { margin: 0; font-family: var(--font-heading); font-weight: 800; font-size: 15px; color: var(--color-navy); }
+  .nd-choices { display: flex; flex-wrap: wrap; gap: 6px; }
+  .nd-choices.col { flex-direction: column; align-self: stretch; }
+  span.nd-choice { display: inline-flex; align-items: center; min-height: 36px; padding: 6px 10px; border-radius: 10px; border: 1px solid var(--color-border); color: var(--color-meta); font-family: var(--font-heading); font-weight: 600; }
+  .nd-field { align-self: stretch; margin: 0; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--color-border-strong); font-family: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace; font-size: 12px; line-height: 1.6; color: #24304F; white-space: pre-line; }
+  .nd-opts { margin: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+  .nd-opts span { padding: 4px 10px; border-radius: var(--radius-pill); background: var(--color-surface-pale); font-size: 12.5px; }
+  .nd-primary { background: var(--color-navy); border-color: var(--color-navy); color: var(--color-white); padding-inline: 16px; }
+  .nd-primary:disabled { color: var(--color-white); }
+  .nd-primary:global(.target) { color: var(--color-white); }
+  /* The chosen style stays marked once its field is open. */
+  .nd-dlg:has(.nd-field:not([hidden])) [data-nd-btn='custom'] { border-color: var(--color-navy); background: var(--color-navy); color: var(--color-white); }
+
+  /* Something that has just appeared glows briefly. */
+  [data-nd-el]:global(.fresh) { animation: rise .45s var(--ease-out), fresh 1.4s var(--ease-out); }
+  .nd-dlg:global(.fresh) { animation: pop .3s var(--ease-out); }
+  @keyframes rise {
+    from { opacity: 0; translate: 0 8px; }
+    to { opacity: 1; translate: 0 0; }
+  }
+  @keyframes pop {
+    from { opacity: 0; scale: .96; }
+    to { opacity: 1; scale: 1; }
+  }
+  @keyframes fresh {
+    from { box-shadow: 0 0 0 6px var(--color-sky-soft); }
+    to { box-shadow: 0 0 0 0 transparent; }
+  }
+
+  /* Pointer bubble next to the lit control: navy, the person's step. */
+  .nd-hint { position: absolute; z-index: 3; padding: 5px 11px; border-radius: var(--radius-pill); background: var(--color-navy); color: var(--color-white); font-family: var(--font-heading); font-weight: 700; font-size: 12px; white-space: nowrap; pointer-events: none; transition: left .3s var(--ease-out), top .3s var(--ease-out); }
+  .nd-hint::after { content: ''; position: absolute; left: calc(var(--arrow, 50%) - 5px); top: 100%; border: 5px solid transparent; border-top-color: var(--color-navy); }
+  .nd-hint:global(.below)::after { top: auto; bottom: 100%; border-top-color: transparent; border-bottom-color: var(--color-navy); }
+  .nd-hint[hidden] { display: none; }
+  .nd:not(:global(.ready)) .nd-hint { display: none; }
+
+  /* Pause screen between parts (uses the end card's layout). */
+  .nd-pause { align-items: flex-start; animation: rise .45s var(--ease-out); }
+  .nd-pause[hidden] { display: none; }
+  button.nd-go { cursor: pointer; border: 0; }
+  .nd-go { align-self: flex-start; display: inline-flex; align-items: center; min-height: 44px; padding: 10px 18px; border-radius: 10px; background: var(--color-navy); color: var(--color-white); font-family: var(--font-heading); font-weight: 600; font-size: 15px; text-decoration: none; }
+  .nd-go:focus-visible { outline: 3px solid var(--color-sky); outline-offset: 2px; }
+
+  /* End card. */
+  .nd-end { position: absolute; z-index: 2; inset: 0; display: flex; flex-direction: column; justify-content: center; gap: 14px; padding: 32px clamp(20px, 6%, 56px); background: var(--color-white); }
+  .nd-end-done { margin: 0; align-self: flex-start; display: inline-flex; align-items: center; gap: 8px; padding: 4px 12px 4px 4px; border-radius: var(--radius-pill); background: #E6F3EF; color: #2F7A6C; font-family: var(--font-heading); font-weight: 700; font-size: 13px; }
+  .nd-end-done span { display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: #2F7A6C; color: var(--color-white); font-size: 12px; }
+  .nd-end-title { margin: 0; font-family: var(--font-heading); font-weight: 800; font-size: 22px; letter-spacing: -0.02em; color: var(--color-navy); }
+  .nd-end { overflow-y: auto; justify-content: safe center; }
+  .nd-end-intro { margin: 0; font-size: 15.5px; line-height: 1.6; color: var(--color-text); }
+
+  /* Caption: what happened, then what to do now. */
+  .nd-caption { padding: 14px 22px 18px; min-height: 92px; display: flex; flex-direction: column; gap: 6px; background: var(--color-surface-pale); }
+  .nd-see { margin: 0; font-size: 15px; line-height: 1.6; color: var(--color-text-secondary); }
+  .nd-see b { font-family: var(--font-heading); color: var(--color-sky-text); }
+  .nd-do { margin: 0; font-size: 16.5px; line-height: 1.6; font-weight: 500; color: var(--color-navy); }
+
+  /* Without JavaScript: the steps as a list. */
+  .nd-list { margin: 0; padding: 18px 22px 18px 44px; display: flex; flex-direction: column; gap: 14px; }
+  .nd-list-part { margin: 0 0 6px; font-family: var(--font-heading); color: var(--color-navy); }
+  .nd-list ol { padding-left: 22px; display: flex; flex-direction: column; gap: 6px; font-size: 15.5px; line-height: 1.6; }
+  .nd-list ol span { color: var(--color-text-secondary); }
+  .nd:not(:global(.ready)) .nd-stage, .nd:not(:global(.ready)) .nd-caption,
+  .nd:not(:global(.ready)) .nd-foot, .nd:not(:global(.ready)) .nd-head { display: none; }
+  .nd:global(.ready) .nd-list { display: none; }
+
+  .nd-dots { display: flex; flex-wrap: wrap; gap: 5px; max-width: 60%; }
+  .nd-dots i { width: 6px; height: 6px; border-radius: 9px; background: #D5DDE8; transition: width .3s var(--ease-out), background .3s; }
+  .nd-dots i:global(.on) { background: var(--color-navy); }
+  .nd-dots i:global(.now) { width: 18px; }
+  .nd-buttons { display: flex; gap: 10px; margin-left: auto; }
+  .nd-buttons button { cursor: pointer; min-height: 44px; padding: 10px 16px; border-radius: 10px; font-family: var(--font-heading); font-weight: 600; font-size: 14.5px; }
+  .nd-prev { border: 1.5px solid var(--color-border); background: var(--color-white); color: var(--color-navy); }
+  .nd-prev:disabled { opacity: .4; cursor: default; }
+  .nd-next { border: 0; background: var(--color-navy); color: var(--color-white); }
+  .nd-buttons button:focus-visible, .nd-part:focus-visible { outline: 3px solid var(--color-sky); outline-offset: 2px; }
+
+  /* Phones: one panel at a time, the one with the lit control. */
+  @media (max-width: 760px) {
+    .nd-head, .nd-foot { padding-inline: 16px; }
+    .nd-stage { padding: 14px 12px 6px; }
+    .nd-caption { padding: 12px 16px 16px; }
+    .nd-tabs { display: flex; border-bottom: 1px solid var(--color-border); }
+    .nd-tabs span { flex: 1; padding: 8px 4px; text-align: center; font-family: var(--font-heading); font-weight: 700; font-size: 12px; color: var(--color-meta); border-bottom: 2px solid transparent; }
+    .nd-app[data-pane='src'] [data-tab='src'], .nd-app[data-pane='chat'] [data-tab='chat'], .nd-app[data-pane='studio'] [data-tab='studio'] { color: var(--color-navy); border-bottom-color: var(--color-navy); }
+    .nd-panes { grid-template-columns: minmax(0, 1fr); }
+    .nd-pane + .nd-pane { border-left: 0; }
+    .nd-pane h4 { display: none; }
+    .nd-app:not([data-pane='src']) .p-src, .nd-app:not([data-pane='chat']) .p-chat, .nd-app:not([data-pane='studio']) .p-studio { display: none; }
+    .nd-app .nd-inline { display: flex; }
+    .nd-dots { display: none; }
+    .nd-end { justify-content: flex-start; padding: 20px 16px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .nd-ctl:global(.target), [data-nd-el]:global(.fresh), .nd-dlg:global(.fresh) { animation: none; }
+    .nd-hint { transition: none; }
+    .nd-pause { animation: none; }
+    .nd-dots i { transition: none; }
+  }
+</style>

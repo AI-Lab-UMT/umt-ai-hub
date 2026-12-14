@@ -1,0 +1,61 @@
+---
+/**
+ * Shows its content only after the Conversation right before it has reached its last turn,
+ * for example the citations to open after the chat that mentions them. Until then a short
+ * muted line says what will appear. It watches the conversation from outside (the last turn's
+ * `hidden` attribute), so Conversation itself is unchanged; "Nga fillimi" hides it again.
+ *   <Conversation turns={[...]} />
+ *   <RevealAfter wait="Citimet shfaqen kur mbaron biseda."> ... </RevealAfter>
+ * Without JavaScript, or without a Conversation before it, the content is always shown.
+ * The content rises in once (no motion with reduced motion).
+ */
+interface Props {
+  /** Line shown while the conversation is not finished. */
+  wait: string;
+}
+const { wait } = Astro.props;
+---
+<div class="ra" data-ra>
+  <p class="ra-wait" data-ra-wait hidden>{wait}</p>
+  <div class="ra-body" data-ra-body>
+    <slot />
+  </div>
+</div>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-ra]').forEach((root) => {
+    const conv = root.previousElementSibling?.matches('[data-conv]')
+      ? root.previousElementSibling
+      : root.parentElement?.querySelector('[data-conv]');
+    const turns = conv ? Array.from(conv.querySelectorAll<HTMLElement>('[data-turn]')) : [];
+    const lastTurn = turns[turns.length - 1];
+    if (!lastTurn) return;
+    const wait = root.querySelector<HTMLElement>('[data-ra-wait]')!;
+    const body = root.querySelector<HTMLElement>('[data-ra-body]')!;
+    let shown: boolean | undefined;
+    const update = () => {
+      const done = !lastTurn.hidden;
+      if (done === shown) return;
+      body.hidden = !done;
+      wait.hidden = done;
+      body.classList.toggle('in', done && shown !== undefined);
+      shown = done;
+    };
+    new MutationObserver(update).observe(lastTurn, { attributes: true, attributeFilter: ['hidden'] });
+    update();
+  });
+</script>
+
+<style>
+  .ra { display: flex; flex-direction: column; gap: 18px; margin-top: 18px; }
+  .ra-wait { margin: 0; padding: 14px 18px; border: 1px dashed var(--color-border-strong); border-radius: 14px; font-size: 15px; line-height: 1.5; color: var(--color-meta); text-align: center; }
+  .ra-wait[hidden], .ra-body[hidden] { display: none; }
+  .ra-body:global(.in) { animation: ra-in .45s var(--ease-out); }
+  @keyframes ra-in {
+    from { opacity: 0; translate: 0 10px; }
+    to { opacity: 1; translate: 0 0; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .ra-body:global(.in) { animation: none; }
+  }
+</style>

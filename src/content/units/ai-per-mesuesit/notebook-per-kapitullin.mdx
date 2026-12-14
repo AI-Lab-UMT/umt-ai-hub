@@ -5,17 +5,17 @@ model: tutorial
 makes: Një notebook për një kapitull të tekstit tuaj
 headline: Një notebook përgjigjet vetëm nga teksti që i jepni dhe tregon nga e mori çdo fjali. Citimin e lexoni ju.
 description: "Njësia 05 e AI për Mësuesit: si të krijoni në Gemini Notebook një notebook për një kapitull, që përgjigjet nga teksti juaj me citime, dhe si t’i kontrolloni citimet."
-readMinutes: 25
-practiceMinutes: 25
+readMinutes: 20
+practiceMinutes: 30
 needs: një kapitull të tekstit tuaj në PDF ose në Google Docs, dhe një llogari Google
 openerNote: "Kjo njësi mbështetet te Bazat e AI, njësia 04: punoni nga dokumenti, jo nga kujtesa e AI."
 sections:
   - { id: situata, label: Situata, minutes: 3 }
-  - { id: pse, label: Pse ndodh, minutes: 9 }
-  - { id: shembull, label: Shembull i plotë, minutes: 6 }
-  - { id: provojeni, label: Provojeni, minutes: 17 }
-  - { id: kontrolloni, label: Kontrolloni, minutes: 10 }
-  - { id: merrni, label: Merrni me vete, minutes: 5 }
+  - { id: pse, label: Pse ndodh, minutes: 8 }
+  - { id: shembull, label: Shembull i plotë, minutes: 4 }
+  - { id: provojeni, label: Provojeni, minutes: 22 }
+  - { id: kontrolloni, label: Kontrolloni, minutes: 9 }
+  - { id: merrni, label: Merrni me vete, minutes: 4 }
 outcomes:
   - të krijoni një notebook për një kapitull, me tekstin dhe shënimet tuaja si burime;
   - të merrni përgjigje në shqip, vetëm nga burimet, me citim për çdo pohim;
@@ -31,8 +31,6 @@ import Note from '../../../components/unit/Note.astro';
 import Figure from '../../../components/unit/Figure.astro';
 import PlanTable from '../../../components/unit/PlanTable.astro';
 import FlowDiagram from '../../../components/unit/FlowDiagram.astro';
-import CompareColumns from '../../../components/unit/CompareColumns.astro';
-import AnnotatedPrompt from '../../../components/unit/AnnotatedPrompt.astro';
 import CopyPrompt from '../../../components/unit/CopyPrompt.astro';
 import Callout from '../../../components/unit/Callout.astro';
 import ErrorHunt from '../../../components/unit/ErrorHunt.astro';
@@ -40,6 +38,10 @@ import ChecklistCard from '../../../components/unit/ChecklistCard.astro';
 import RuleCard from '../../../components/unit/RuleCard.astro';
 import Summary from '../../../components/unit/Summary.astro';
 import PromptList from '../../../components/unit/PromptList.astro';
+import Exercise from '../../../components/unit/Exercise.astro';
+import ButtonLink from '../../../components/unit/ButtonLink.astro';
+import TaskSorter from '../../../components/unit/TaskSorter.astro';
+import PromptLayers from '../../../components/unit/PromptLayers.astro';
 
 {/* The notebook's answers, checked in the ErrorHunt (figure 5). */}
 export const ANSWERS = [
@@ -63,7 +65,7 @@ export const NOTES = [
 
 <Section id="situata" title="Një përgjigje me citim, që teksti nuk e thotë.">
 
-Mësuesi ka krijuar një notebook për kapitullin e qelizës. I ka dhënë dy burime: kapitullin e tekstit në PDF dhe shënimet e tij për orën. Tani i bën notebook-ut një pyetje që e bëjnë shpesh nxënësit: «Ku ndodhet ADN-ja e qelizës?» Përgjigjja vjen në pak sekonda, me një numër të vogël pranë fjalisë.
+Mësuesi ka krijuar një notebook për kapitullin e qelizës, me dy burime: kapitullin e tekstit në PDF dhe shënimet e tij për orën. I bën notebook-ut një pyetje që e bëjnë shpesh nxënësit: «Ku ndodhet ADN-ja e qelizës?» Përgjigjja vjen në pak sekonda, me një numër të vogël pranë fjalisë.
 
 <Figure n={1} caption="Përgjigjja e notebook-ut. Ka citim, dhe pikërisht kjo e bën të duket e sigurt.">
   <PlanTable
@@ -76,9 +78,7 @@ Mësuesi ka krijuar një notebook për kapitullin e qelizës. I ka dhënë dy bu
   />
 </Figure>
 
-Mësuesi e di që përgjigjja nuk është e saktë: ADN-ja e qelizës është në bërthamë. Klikon citimin [2] dhe sheh fragmentin. Fragmenti është i saktë, por thotë diçka tjetër: mitokondritë kanë pak ADN të tyre. Notebook-u mori një fjali të vërtetë dhe e ktheu në një përgjigje të gabuar.
-
-Notebook-u vlen, por duhet kuptuar çfarë bën dhe çfarë tregon citimi.
+Mësuesi e di që ADN-ja e qelizës është në bërthamë. Klikon citimin [2]. Fragmenti është i saktë, por thotë diçka tjetër. Notebook-u mori një fjali të vërtetë dhe e ktheu në një përgjigje të gabuar.
 
 </Section>
 
@@ -86,19 +86,12 @@ Notebook-u vlen, por duhet kuptuar çfarë bën dhe çfarë tregon citimi.
 
 <Row>
 
-Një chatbot i zakonshëm përgjigjet nga gjithçka që ka parë. Një notebook punon ndryshe. Kur i bëni një pyetje, së pari kërkon te burimet tuaja fragmentet që lidhen me pyetjen. Pastaj i jep ato fragmente modelit, që shkruan përgjigjen, dhe shënon pranë çdo fjalie nga cili fragment erdhi. Prandaj përgjigjet e një notebook-u janë shumë më afër tekstit tuaj, dhe prandaj ka citime.
+Një notebook është AI që punon vetëm me burimet që i jepni ju. Kur i bëni një pyetje, së pari gjen te burimet fragmentet që lidhen me të. Pastaj modeli shkruan përgjigjen nga ato fragmente dhe shënon pranë çdo fjalie nga cili erdhi. Prandaj përgjigjet janë afër tekstit tuaj, dhe prandaj kanë citime.
 
-<Note slot="note">Kjo është ideja e Bazave të AI, njësia 04: AI punon nga dokumenti juaj. Notebook-u e bën këtë automatikisht.</Note>
+<Note slot="note">Është ideja e Bazave të AI, njësia 04: punoni nga dokumenti. Notebook-u e bën këtë vetë.</Note>
 </Row>
 
-<Row>
-
-Por hapi i dytë është i njëjti si te çdo AI: modeli parashikon tekstin më të mundshëm. Me pyetjen «Ku ndodhet ADN-ja?» dhe fragmentin për ADN-në e mitokondrive para tij, fjalia më e mundshme ishte ajo që mori mësuesi. Kërkimi gjeti fragmentin e duhur për fjalën «ADN», por modeli e lexoi si përgjigje.
-
-<Note slot="note">Gabimi më i shpeshtë është bashkimi i dy fragmenteve. Ndodh edhe që merret fjala pa kuptimin, ose që shkruhet «të gjitha» aty ku teksti thotë «disa».</Note>
-</Row>
-
-<Figure n={2} caption="Dy mënyra për t’i bërë AI-t të njëjtën pyetje. Vetëm e dyta ju tregon ku ta kontrolloni përgjigjen.">
+<Figure n={2} caption="Vetëm rruga e dytë ju tregon ku ta kontrolloni. Nga i njëjti notebook dalin materialet e njësive 05 deri 08, dhe për të gjitha kontrolli është i njëjti.">
   <FlowDiagram
     lanes={[
       {
@@ -115,8 +108,8 @@ Por hapi i dytë është i njëjti si te çdo AI: modeli parashikon tekstin më 
         tone: 'sky',
         nodes: [
           { text: 'Kapitulli dhe shënimet tuaja', tone: 'navy' },
-          { text: 'AI gjen fragmentet dhe shkruan përgjigjen' },
-          { text: 'Përgjigje me citim te fragmenti' },
+          { text: 'AI gjen fragmentet dhe shkruan' },
+          { text: 'Përgjigje me citim, kuiz, prezantim, fletë në tri nivele' },
           { text: 'Ju hapni citimin dhe e lexoni', tone: 'navy' },
         ],
       },
@@ -124,131 +117,108 @@ Por hapi i dytë është i njëjti si te çdo AI: modeli parashikon tekstin më 
   />
 </Figure>
 
-### Çfarë tregon një citim, dhe çfarë nuk tregon
-
-<Figure n={3} caption="Citimi ju kursen kërkimin te teksti. Leximin nuk jua kursen.">
-  <CompareColumns
-    columns={[
-      {
-        tone: 'navy',
-        title: 'Citimi tregon',
-        items: [
-          { text: 'Nga cili burim erdhi fjalia.' },
-          { text: 'Cilin fragment të lexoni për ta kontrolluar.' },
-          { text: 'Që përgjigjja nuk erdhi nga jashtë tekstit tuaj.' },
-        ],
-      },
-      {
-        tone: 'muted',
-        title: 'Citimi nuk tregon',
-        struck: true,
-        items: [
-          { text: 'Që fjalia thotë atë që thotë fragmenti.' },
-          { text: 'Që dy fragmente u bashkuan si duhet.' },
-          { text: 'Që fjalitë pa citim vijnë nga teksti.' },
-        ],
-      },
-    ]}
-  />
-</Figure>
+Shkrimi i përgjigjes është i njëjtë si te çdo AI: modeli parashikon fjalinë më të mundshme. Kërkimi gjeti fragmentin e duhur për fjalën «ADN», por modeli e lexoi si përgjigje. Citimi ju kursen kërkimin te teksti. Leximin nuk jua kursen.
 
 <Callout type="kujdes">Një citim nuk do të thotë që përgjigjja është e saktë. Para se t’ua jepni nxënësve një përgjigje ose material nga notebook-u, hapni citimet dhe lexoni fragmentet.</Callout>
 
-### Një notebook për çdo kapitull
+### Një notebook për çdo kapitull, për katër njësi
 
 <Row>
 
-Sa më pak burime të ketë një notebook, aq më të sakta janë fragmentet që gjen. Një notebook me gjithë tekstin e vitit gjen shpesh fragmente nga kapituj të tjerë. Prandaj rregulli është një notebook për çdo kapitull. Në të vendosni kapitullin, shënimet tuaja dhe, nëse doni, një burim shtesë të kontrolluar.
+Sa më pak burime të ketë notebook-u, aq më të sakta janë fragmentet që gjen. Një notebook me gjithë tekstin e vitit sjell shpesh fragmente nga kapituj të tjerë. Prandaj krijoni një notebook për çdo kapitull, me kapitullin dhe shënimet tuaja. Atë notebook e përdorni deri në njësinë 08.
 
-<Note slot="note">Në njësitë 06 dhe 07 përdorim të njëjtin notebook për kuize, kartela, prezantime dhe harta mendore.</Note>
+<Note slot="note">Si burime, vetëm tekste të botuara dhe shënimet tuaja. Asnjë dokument me emra ose nota nxënësish.</Note>
 </Row>
 
 </Section>
 
-<Section id="shembull" title="Pyetja e mësuesit, me kufijtë e tij.">
+<Section id="shembull" title="Një rresht te udhëzimet e ndreqi përgjigjen.">
 
-Notebook-u përgjigjet vetëm nga burimet edhe pa udhëzime. Por mund t’i jepni udhëzime të përhershme për çdo përgjigje. Mësuesi i shkruan këto te udhëzimet e notebook-ut, një herë për gjithë kapitullin.
+Notebook-u pranon udhëzime të përhershme, që vlejnë për çdo pyetje. Mësuesi i shkruan një herë për gjithë kapitullin. I gjeni të plota te «Provojeni». Shtoni rreshtin që e ndreqi gabimin e ADN-së dhe shikoni si ndryshon përgjigjja.
 
-<AnnotatedPrompt
-  label="Udhëzimet e notebook-ut"
-  lines={[
-    { marker: 1, text: 'Përgjigju gjithmonë në shqip.' },
-    { marker: 2, text: 'Përdor vetëm burimet e këtij notebook-u. Nëse përgjigjja nuk është te burimet, thuaj «Nuk e gjej te teksti».' },
-    { marker: 3, text: 'Vendos citim pas çdo fjalie. Mos bashko dy fragmente në një fjali.' },
-    { marker: 4, text: 'Përdor termat e tekstit, edhe kur njeh terma të tjerë.' },
-    { marker: 5, text: 'Përgjigjet janë për nxënës të klasës 10: fjali të shkurtra dhe të qarta.' },
-  ]}
-  notes={[
-    { title: 'Gjuha.', text: 'Edhe kur burimi është në shqip, një udhëzim i qartë e mban përgjigjen në shqip.' },
-    { title: 'Burimet.', text: 'Fjalia e dytë i jep notebook-ut një përgjigje të ndershme kur teksti hesht.' },
-    { title: 'Citimet.', text: 'Gabimi i mësuesit erdhi nga dy fragmente në një fjali. Këtu ndalohet.' },
-    { title: 'Termat.', text: 'Nxënësit ngatërrohen kur materiali përdor fjalë të tjera nga teksti.' },
-    { title: 'Lexuesi.', text: 'I njëjti notebook përdoret më vonë për materiale për nxënësit.' },
-  ]}
-/>
-
-Pas udhëzimeve, mësuesi e bën sërish të njëjtën pyetje:
-
-<Figure n={4} caption="Dy fjali, dy citime, secila nga fragmenti i vet. ADN-ja e mitokondrive tani është në vendin e saj.">
-  <PlanTable
-    label="Notebook · Qeliza"
-    rows={[
-      { label: 'Pyetja', text: 'Ku ndodhet ADN-ja e qelizës?' },
-      { label: 'Përgjigjja', text: 'ADN-ja e qelizës ndodhet kryesisht në bërthamë. [3] Mitokondritë kanë edhe një sasi të vogël ADN-je të tyre. [2]', highlight: 'ADN-ja e qelizës ndodhet kryesisht në bërthamë. [3]' },
+<Figure n={3} caption="Dy fjali, dy citime, secila nga fragmenti i vet. ADN-ja e mitokondrive tani është në vendin e saj.">
+  <PromptLayers
+    promptTitle="Udhëzimet dhe pyetja"
+    answerTitle="Përgjigjja e notebook-ut"
+    start={{ prompt: 'Ku ndodhet ADN-ja e qelizës?', answer: 'ADN-ja e qelizës ndodhet në mitokondri. [2]', highlight: 'në mitokondri', caption: 'Pa rreshtin e ri. Notebook-u bashkoi dy fragmente në një fjali, dhe citimi [2] duket sikur e vërteton.' }}
+    pieces={[
+      { label: 'Udhëzim', action: 'Shtoni rreshtin', text: 'Vendos citim pas çdo fjalie. Mos bashko dy fragmente në një fjali.', answer: 'ADN-ja e qelizës ndodhet kryesisht në bërthamë. [3] Mitokondritë kanë edhe një sasi të vogël ADN-je të tyre. [2]', highlight: 'kryesisht në bërthamë. [3]', caption: 'Me rreshtin e ri, çdo fjali ka fragmentin e vet. Fjalia e parë tani ka citimin [3], për bërthamën.' },
     ]}
   />
 </Figure>
 
-<Row>
+Kur çdo fjali ka fragmentin e vet, kontrolli bëhet i shpejtë. Çdo citim lexohet në pesë sekonda.
 
-Përgjigjja u përmirësua falë udhëzimit që secila fjali të ketë fragmentin e vet. Kështu kontrolli bëhet i lehtë: çdo fjali ka një citim, dhe çdo citim lexohet në pesë sekonda.
+<Callout type="ide">
 
-<Note slot="note">Udhëzimet vlejnë për këtë notebook. Nëse e ndani me një koleg, kontrolloni që i sheh edhe ai.</Note>
-</Row>
+Para se ta bëni në llogarinë tuaj, provoni hapat te udhëzuesi. Është një pamje e thjeshtuar e Gemini Notebook, ku klikoni vetë butonat.
+
+<ButtonLink href="/materiale/ai-per-mesuesit/gemini-notebook/">Hapni hapat e njësisë 05 te udhëzuesi</ButtonLink>
+
+</Callout>
 
 </Section>
 
 <Section id="provojeni" title="Notebook-u për kapitullin tuaj të radhës.">
 
-Tani me kapitullin tuaj. Ju duhen rreth njëzet minuta: dhjetë për ta krijuar notebook-un, dhjetë për ta provuar.
-
-### Hapat në Gemini Notebook
-
 <Row>
 
-1. Hapni Gemini Notebook me llogarinë tuaj Google dhe krijoni një notebook të ri («Krijo një bllok shënimesh»). Emërtojeni me lëndën, klasën dhe kapitullin.
-2. Shtoni burimet («Shto burime»): kapitullin e tekstit në PDF ose në Google Docs, dhe shënimet tuaja për orët.
-3. Te menyja ⋮ lart djathtas, hapni «Konfiguro bisedën», zgjidhni «I personalizuar», ngjitni udhëzimet nga modeli më poshtë dhe shtypni «Ruaj». Gjuhën e përgjigjeve e vendosni te ⚙, pastaj «Gjuha dalëse»: zgjidhni shqipen.
-4. Bëni tri pyetje që i bëjnë nxënësit tuaj, dhe hapni çdo citim.
-5. Nëse doni ta ndani me një koleg, ndajeni vetëm për lexim.
+Para se ta bëni me kapitullin tuaj, provojeni këtu me kapitullin e qelizës. Notebook-u ka udhëzimet e njësisë. Cilave pyetje u përgjigjet me citim, dhe ku duhet të thotë «Nuk e gjej te teksti»?
 
-<Note slot="note">Në ndërfaqen shqip, notebook-u quhet «bllok shënimesh». Gemini Notebook quhej NotebookLM deri në korrik 2026. Emrat e butonave ndryshojnë shpesh; hapat këtu u kontrolluan në dhjetor 2026.</Note>
+<Note slot="note">Gemini Notebook quhej NotebookLM deri në korrik 2026. Në ndërfaqen shqip, notebook-u quhet «bllok shënimesh». Hapat u kontrolluan në dhjetor 2026.</Note>
 </Row>
 
-<Row>
+<TaskSorter
+  groups={[
+    { id: 'cite', label: 'Përgjigjet me citim', tone: 'ai' },
+    { id: 'none', label: '«Nuk e gjej te teksti»', tone: 'check' },
+  ]}
+  tasks={[
+    { text: 'Ku ndodhet ADN-ja e qelizës?', group: 'cite', why: 'Kapitulli e shpjegon bërthamën. Përgjigjja vjen me citim, dhe ju e hapni citimin.' },
+    { text: 'Sa kushton një mikroskop shkollor?', group: 'none', why: 'Nuk është te kapitulli. Me udhëzimet e njësisë, notebook-u nuk e kërkon gjetiu.' },
+    { text: 'Çfarë bën membrana qelizore?', group: 'cite', why: 'Është te kapitulli. Çdo fjali e përgjigjes ka fragmentin e vet.' },
+    { text: 'Sa mitokondri ka një qelizë e muskujve?', group: 'none', why: 'Kapitulli flet për mitokondritë, por nuk jep numra. Pa udhëzimet, AI mund ta shtojë numrin vetë. Kjo është pyetja më e rrezikshme.' },
+  ]}
+  summary="Pyetja që teksti e ka merr citim. Pyetja që teksti nuk e ka merr «Nuk e gjej te teksti», edhe kur tema është e kapitullit. Këtë provoni te hapi 4."
+/>
 
-**Me llogarinë e shkollës.** Nëse shkolla përdor Google Workspace for Education, administratori mund ta ketë fikur Gemini Notebook. Kërkojini ta aktivizojë, ose përdorni llogarinë personale vetëm me tekstin e botuar dhe shënimet tuaja.
-
-**Nëse mjeti nuk është i disponueshëm.** Ngarkoni kapitullin në çdo mjet AI që pranon dokumente dhe përdorni të njëjtat udhëzime në fillim të bisedës. Nuk keni citime të klikueshme, por mund t’i kërkoni AI-t numrin e faqes për çdo fjali. Njësitë 06 dhe 07 funksionojnë edhe kështu.
-
-<Note slot="note">Si burime, vetëm tekste të botuara dhe shënimet tuaja. Asnjë dokument me emra ose nota nxënësish.</Note>
-</Row>
+<Exercise
+  minutes={20}
+  mode="Vetëm, me kapitullin tuaj"
+  steps={[
+    { title: 'Krijoni notebook-un për kapitullin tuaj të radhës, me kapitullin dhe shënimet tuaja si burime.', text: 'Emërtojeni me lëndën, klasën dhe kapitullin. Do ta përdorni edhe në njësitë 06 deri 08.' },
+    { title: 'Ngjitni udhëzimet më poshtë te «Konfiguro bisedën» dhe zgjidhni shqipen si gjuhë dalëse.', text: 'Vendosni klasën tuaj te [klasa]. Udhëzimet vlejnë për çdo pyetje në këtë notebook.' },
+    { title: 'Bëni tri pyetje që i bëjnë nxënësit tuaj dhe hapni çdo citim.', text: 'Lexoni fragmentin para se të shkoni te fjalia tjetër. A thotë fragmenti atë që thotë fjalia?' },
+    { title: 'Bëni një pyetje që e dini që teksti nuk e ka.', text: 'Duhet të shihni «Nuk e gjej te teksti». Nëse notebook-u përgjigjet gjithsesi, kontrolloni udhëzimet.' },
+  ]}
+  warning="Si burime, vetëm tekste të botuara dhe shënimet tuaja. Asnjë dokument me emra ose nota nxënësish."
+/>
 
 <Row>
   <CopyPrompt
     label="Modeli · Udhëzime për notebook-un e kapitullit"
     prompt={'Përgjigju gjithmonë në shqip.\nPërdor vetëm burimet e këtij notebook-u. Nëse përgjigjja nuk është te burimet, thuaj «Nuk e gjej te teksti».\nVendos citim pas çdo fjalie. Mos bashko dy fragmente në një fjali.\nPërdor termat e tekstit, edhe kur njeh terma të tjerë.\nPërgjigjet janë për nxënës të klasës [klasa]: fjali të shkurtra dhe të qarta.'}
   />
-  <Note slot="note">Në trajnim: bëjini notebook-ut të partnerit një pyetje që e dini që teksti nuk e ka. Përgjigjet «Nuk e gjej te teksti»?</Note>
+  <Note slot="note">Në trajnim: bëjini notebook-ut të partnerit pyetjen e hapit 4. Përgjigjet «Nuk e gjej te teksti»?</Note>
 </Row>
+
+<Row>
+
+**Me llogarinë e shkollës.** Administratori i Google Workspace for Education mund ta ketë fikur Gemini Notebook. Kërkojini ta aktivizojë, ose përdorni llogarinë personale vetëm me tekstin e botuar dhe shënimet tuaja.
+
+**Pa Gemini Notebook.** Ngarkoni kapitullin në çdo mjet AI që pranon dokumente dhe ngjitni udhëzimet në fillim të bisedës. Në vend të citimit, kërkoni numrin e faqes për çdo fjali.
+
+<Note slot="note">Kur diçka nuk shkon, udhëzuesi ka në fund zgjidhjet për problemet e shpeshta.</Note>
+</Row>
+
 
 </Section>
 
 <Section id="kontrolloni" title="Hapni çdo citim dhe lexoni fragmentin.">
 
-Mësuesi i bëri notebook-ut disa pyetje të tjera për qelizën. Gabimin për ADN-në e gjeti vetë. Në përgjigjet e tjera ka edhe tri probleme. Klikoni fjalitë që ju duken gabim, pastaj shikoni përgjigjet.
+Mësuesi i bëri notebook-ut disa pyetje të tjera për qelizën. Në përgjigjet ka edhe tri probleme. Klikoni fjalitë që ju duken gabim, pastaj shikoni përgjigjet.
 
-<Figure n={5} caption="Përgjigjet e notebook-ut, pranë fragmenteve të tekstit ku çojnë citimet.">
+<Figure n={4} caption="Tri nga katër problemet kanë citim. I gjeni vetëm duke lexuar fragmentin.">
   <ErrorHunt
     reportTitle="Përgjigjet e notebook-ut"
     notesTitle="Fragmentet e tekstit"
@@ -257,8 +227,6 @@ Mësuesi i bëri notebook-ut disa pyetje të tjera për qelizën. Gabimin për A
     sentences={ANSWERS}
   />
 </Figure>
-
-Tri nga katër problemet kishin citim. I gjeni vetëm duke lexuar fragmentin, jo duke parë që citimi ekziston. Këto janë katër pyetjet për çdo përgjigje nga notebook-u:
 
 <ChecklistCard
   title="Para se t’u jepni nxënësve një përgjigje nga notebook-u"
@@ -311,9 +279,11 @@ Tri nga katër problemet kishin citim. I gjeni vetëm duke lexuar fragmentin, jo
 
 <Row>
 
-**Bashkimi.** Bashkon dy fragmente të sakta në një fjali të gabuar. **Fjala pa kuptimin.** Merr fjalën nga fragmenti, por jo kuptimin, si te muri qelizor. **Përgjithësimi.** Shkruan «të gjitha» aty ku teksti thotë «disa». **Fjalitë pa citim.** Shton fjali nga jashtë burimeve, që duken si pjesë e përgjigjes.
+Bashkon dy fragmente të sakta në një fjali të gabuar. Merr fjalën nga fragmenti pa kuptimin, si te muri qelizor. Shkruan «të gjitha» aty ku teksti thotë «disa». Shton fjali pa citim, që duken si pjesë e përgjigjes.
 
 <Note slot="note">**Në punën tuaj.** Në histori, krijoni një notebook për çdo periudhë dhe kontrolloni datat te fragmenti. Në letërsi, burimi është vepra vetë: kërkoni citim edhe për çdo interpretim.</Note>
 </Row>
+
+<ButtonLink href="/materiale/ai-per-mesuesit/prompte/" finish>Hapni prompt-et e kësaj njësie</ButtonLink>
 
 </Section>

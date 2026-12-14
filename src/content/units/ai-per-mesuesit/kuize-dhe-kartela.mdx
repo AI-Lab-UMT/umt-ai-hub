@@ -5,15 +5,15 @@ model: tutorial
 makes: Një kuiz i kontrolluar dhe një grup kartelash
 headline: AI e krijon kuizin në sekonda. Ju e zgjidhni vetë, para nxënësve.
 description: "Njësia 06 e AI për Mësuesit: si të krijoni kuize dhe kartela nga teksti juaj me Gemini Notebook ose me një mjet tjetër AI, dhe si t’i kontrolloni duke i zgjidhur vetë."
-readMinutes: 25
-practiceMinutes: 25
+readMinutes: 20
+practiceMinutes: 30
 needs: notebook-un e kapitullit nga njësia 05, ose kapitullin në PDF
 openerNote: "Kjo njësi përdor notebook-un që krijuat në njësinë 05."
 sections:
   - { id: situata, label: Situata, minutes: 3 }
-  - { id: pse, label: Pse ndodh, minutes: 8 }
-  - { id: shembull, label: Shembull i plotë, minutes: 8 }
-  - { id: provojeni, label: Provojeni, minutes: 16 }
+  - { id: pse, label: Pse ndodh, minutes: 7 }
+  - { id: shembull, label: Shembull i plotë, minutes: 5 }
+  - { id: provojeni, label: Provojeni, minutes: 20 }
   - { id: kontrolloni, label: Kontrolloni, minutes: 10 }
   - { id: merrni, label: Merrni me vete, minutes: 5 }
 outcomes:
@@ -30,9 +30,7 @@ import Row from '../../../components/unit/Row.astro';
 import Note from '../../../components/unit/Note.astro';
 import Figure from '../../../components/unit/Figure.astro';
 import PlanTable from '../../../components/unit/PlanTable.astro';
-import FlowDiagram from '../../../components/unit/FlowDiagram.astro';
 import CompareColumns from '../../../components/unit/CompareColumns.astro';
-import AnnotatedPrompt from '../../../components/unit/AnnotatedPrompt.astro';
 import CopyPrompt from '../../../components/unit/CopyPrompt.astro';
 import Callout from '../../../components/unit/Callout.astro';
 import ErrorHunt from '../../../components/unit/ErrorHunt.astro';
@@ -40,8 +38,14 @@ import ChecklistCard from '../../../components/unit/ChecklistCard.astro';
 import RuleCard from '../../../components/unit/RuleCard.astro';
 import Summary from '../../../components/unit/Summary.astro';
 import PromptList from '../../../components/unit/PromptList.astro';
+import Exercise from '../../../components/unit/Exercise.astro';
+import ButtonLink from '../../../components/unit/ButtonLink.astro';
+import TaskSorter from '../../../components/unit/TaskSorter.astro';
+import Conversation from '../../../components/unit/Conversation.astro';
+import SourceMatch from '../../../components/unit/SourceMatch.astro';
+import RevealAfter from '../../../components/unit/RevealAfter.astro';
 
-{/* The first quiz the teacher got, checked in the ErrorHunt (figure 5). */}
+{/* The first quiz the teacher got, checked in the ErrorHunt (figure 4). */}
 export const QUIZ = [
   { id: 'q1', text: '1. Cili organel prodhon energjinë e qelizës? a) ribozomi · b) mitokondria · c) bërthama. Çelësi: b', note: 'n1', why: 'E saktë. Një përgjigje e saktë, dy alternativa qartë të gabuara.', whyMarked: 'Një përgjigje e saktë, dy alternativa qartë të gabuara.' },
   { id: 'q2', text: '2. Cila strukturë gjendet vetëm te qeliza bimore? a) membrana qelizore · b) muri qelizor · c) kloroplasti. Çelësi: b', error: 'Dy përgjigje të sakta', note: 'n2', found: 'E gjeti mësuesi', why: 'Edhe kloroplasti gjendet vetëm te qeliza bimore. Nxënësi që zgjedh c) ka të drejtë, por kuizi ia numëron gabim.' },
@@ -52,7 +56,7 @@ export const QUIZ = [
   { id: 'q7', text: '7. Përshkruani me dy fjali funksionin e ribozomeve.', note: 'n6', why: 'E saktë. Pyetje e hapur, që kontrollon rezultatin e të nxënit.', whyMarked: 'Pyetje e hapur, që kontrollon rezultatin e të nxënit.' },
 ];
 
-{/* What the textbook says, next to the quiz in figure 5. */}
+{/* What the textbook says, next to the quiz in figure 4. */}
 export const NOTES = [
   { id: 'n1', text: 'Mitokondritë prodhojnë energjinë e qelizës.' },
   { id: 'n2', text: 'Muri qelizor dhe kloroplastet gjenden te qeliza bimore. Qeliza shtazore nuk i ka.' },
@@ -64,7 +68,7 @@ export const NOTES = [
 
 <Section id="situata" title="Një kuiz nga teksti, me një pyetje që ka dy përgjigje.">
 
-Mësuesi i kërkon notebook-ut të kapitullit një kuiz me dhjetë pyetje për qelizën. Pas pak sekondash e ka gati, me alternativa dhe me çelës. Para se ta printojë, vendos ta zgjidhë vetë, pa e parë çelësin. Te pyetja e dytë ndalet.
+Mësuesi i kërkon notebook-ut të kapitullit një kuiz me dhjetë pyetje për qelizën. Pas pak sekondash e ka gati, me alternativa dhe me çelës. Para se ta printojë, e zgjidh vetë pa parë çelësin. Te pyetja e dytë ndalet.
 
 <Figure n={1} caption="Pyetja e dytë e kuizit. Çelësi thotë b), por edhe c) është e saktë.">
   <PlanTable
@@ -79,9 +83,7 @@ Mësuesi i kërkon notebook-ut të kapitullit një kuiz me dhjetë pyetje për q
   />
 </Figure>
 
-Muri qelizor gjendet vetëm te qeliza bimore, por edhe kloroplasti gjendet vetëm aty. Një nxënës që e ka mësuar mirë kapitullin mund të zgjedhë c), dhe kuizi do t’ia numërojë gabim. Mësuesi e gjeti sepse e zgjidhi vetë. Po të mos e kishte zgjidhur, do ta kishte gjetur një nxënës, në klasë.
-
-Kuizi u krijua nga teksti i tij, me citime. Si mund të ketë një gabim të tillë?
+Një nxënës që e ka mësuar mirë kapitullin mund të zgjedhë c), dhe kuizi do t’ia numërojë gabim. Mësuesi e gjeti sepse e zgjidhi vetë. Përndryshe do ta kishte gjetur një nxënës, në test.
 
 </Section>
 
@@ -89,47 +91,18 @@ Kuizi u krijua nga teksti i tij, me citime. Si mund të ketë një gabim të til
 
 <Row>
 
-Një pyetje me alternativa ka nevojë për një përgjigje të saktë dhe për dy ose tri alternativa të gabuara që duken të besueshme. AI i merr këto alternativa nga i njëjti kapitull, sepse aty janë fjalët që i përkasin temës. Kjo e bën kuizin të mirë: alternativat ngjajnë dhe nxënësi duhet të mendojë. Por ndonjëherë alternativa «e gabuar» që zgjodhi AI është gjithashtu e vërtetë, si kloroplasti.
-
-<Note slot="note">AI nuk e kontrollon çdo alternativë kundër tekstit. Shkruan pyetjen, alternativat dhe çelësin si një tekst të vetëm.</Note>
-</Row>
-
-<Row>
-
-Me termat ndodh diçka e ngjashme. AI ka parë tekste biologjie me terma të ndryshëm për të njëjtën gjë, si «membrana qelizore» dhe «membrana plazmatike». Edhe kur punon nga teksti juaj, ndonjëherë zgjedh termin që ka parë më shpesh. Për ju është i njëjti koncept. Për një nxënës të klasës 10, që e ka mësuar nga teksti, është një fjalë e panjohur në test.
+Një pyetje me alternativa ka nevojë për dy ose tri alternativa të gabuara që duken të besueshme. AI i merr nga i njëjti kapitull, sepse aty janë fjalët e temës. Kjo e bën kuizin të mirë, sepse nxënësi duhet të mendojë. Por AI nuk e kontrollon çdo alternativë kundër tekstit. Shkruan pyetjen, alternativat dhe çelësin si një tekst të vetëm, dhe ndonjëherë alternativa «e gabuar» është gjithashtu e vërtetë.
 
 <Note slot="note">Si në njësinë 05: citimi tregon nga erdhi pyetja, jo që alternativat janë kontrolluar.</Note>
 </Row>
 
-<Figure n={2} caption="Rruga e një kuizi deri te nxënësit. Hapi që e bën të sigurt është ai në mes: ju e zgjidhni.">
-  <FlowDiagram
-    lanes={[
-      {
-        label: 'Nga AI drejt në klasë',
-        tone: 'muted',
-        nodes: [
-          { text: 'AI krijon kuizin me çelës' },
-          { text: 'Mësuesi e lexon shpejt dhe e printon' },
-          { text: 'Gabimin e gjen një nxënës, në test' },
-        ],
-      },
-      {
-        label: 'Me zgjidhjen tuaj në mes',
-        tone: 'sky',
-        nodes: [
-          { text: 'Teksti dhe kërkesat tuaja', tone: 'navy' },
-          { text: 'AI krijon kuizin, me arsyen për çdo alternativë' },
-          { text: 'Ju e zgjidhni pa çelës', tone: 'navy' },
-          { text: 'Nxënësit marrin një kuiz të kontrolluar' },
-        ],
-      },
-    ]}
-  />
-</Figure>
+<Row>
 
-### Alternativa e mirë dhe ajo e rrezikshme
+Me termat ndodh diçka e ngjashme. AI ka parë tekste me terma të ndryshëm për të njëjtën gjë, si «membrana qelizore» dhe «membrana plazmatike», dhe ndonjëherë zgjedh atë që ka parë më shpesh. Për një nxënës që ka mësuar nga teksti, është një fjalë e panjohur në test.
 
-<Figure n={3} caption="Një alternativë e mirë ngjan me përgjigjen, por teksti e përjashton. Një e rrezikshme ngjan, dhe teksti e lejon.">
+</Row>
+
+<Figure n={2} caption="Alternativa e mirë e bën nxënësin të mendojë. E rrezikshmja ndëshkon nxënësin që e di mësimin.">
   <CompareColumns
     columns={[
       {
@@ -157,71 +130,92 @@ Me termat ndodh diçka e ngjashme. AI ka parë tekste biologjie me terma të ndr
 
 </Section>
 
-<Section id="shembull" title="Kuizi i mësuesit, me arsyen për çdo alternativë.">
+<Section id="shembull" title="Kur AI shpjegon çdo alternativë, e sheh vetë gabimin.">
 
-Mësuesi e kërkon kuizin sërish në notebook. Këtë herë kërkon që AI të shpjegojë pse çdo alternativë është e saktë ose e gabuar, me citim. Kështu kontrolli bëhet më i shpejtë.
+Mësuesi e kërkon kuizin sërish, me modelin që gjeni te «Provojeni». Rreshti i ri është ky: «Për çdo alternativë, shkruaj në një rresht pse është e saktë ose e gabuar, me citim.» Ndiqni bisedën:
 
-<AnnotatedPrompt
-  label="Prompt-i në notebook"
-  lines={[
-    { marker: 1, text: 'Bëj një kuiz me 10 pyetje për klasën 10, vetëm nga ky kapitull.' },
-    { marker: 2, text: '6 pyetje me tri alternativa, 2 të vërteta ose të gabuara, 2 të hapura që kërkojnë shpjegim.' },
-    { marker: 3, text: 'Çdo pyetje me alternativa ka vetëm një përgjigje të saktë. Për çdo alternativë, shkruaj në një rresht pse është e saktë ose e gabuar, me citim.' },
-    { marker: 4, text: 'Përdor vetëm termat e tekstit.' },
-    { marker: 5, text: 'Çelësin dhe shpjegimet vendosi në fund, të ndara nga pyetjet.' },
-  ]}
-  notes={[
-    { title: 'Burimi.', text: 'Vetëm kapitulli, që pyetjet të mos dalin jashtë tij.' },
-    { title: 'Përzierja.', text: 'Pyetjet e hapura kontrollojnë rezultatin; ato me alternativa kontrollojnë njohjen.' },
-    { title: 'Arsyeja.', text: 'Kur AI shkruan pse kloroplasti është gabim, e sheh që nuk është.' },
-    { title: 'Termat.', text: 'E njëjta fjalë si në tekst, që testi të mos ketë fjalë të reja.' },
-    { title: 'Ndarja.', text: 'Pyetjet printohen pa çelës; shpjegimet janë për ju.' },
-  ]}
-/>
-
-Dhe kështu del pyetja e dytë, me shpjegimet në fund:
-
-<Figure n={4} caption="AI e ndryshoi vetë pyetjen kur u detyrua të shpjegojë çdo alternativë. Shpjegimi i saj është ajo që ju kontrolloni.">
-  <PlanTable
-    label="Kuizi i AI · pyetja 2"
-    rows={[
-      { label: 'Pyetja', text: 'Cila strukturë e mbron qelizën bimore dhe i jep formë?' },
-      { label: 'a)', text: 'membrana qelizore: e gabuar, kontrollon çfarë hyn dhe del. [3]' },
-      { label: 'b)', text: 'muri qelizor: e saktë, e mbron dhe i jep formë. [2]', highlight: 'muri qelizor: e saktë' },
-      { label: 'c)', text: 'vakuola: e gabuar, ruan ujë dhe lëndë. [6]' },
+<Figure n={3} caption="AI e ndryshoi vetë pyetjen kur u detyrua të shpjegojë çdo alternativë. Klikoni çdo shpjegim dhe lexoni citimin e tij. Të tria qëndrojnë, prandaj pyetja e re ka një përgjigje të vetme: muri qelizor.">
+  <Conversation
+    turns={[
+      { who: 'person', name: 'Mësuesi', tag: 'Kërkon kuizin', text: 'Bëj një kuiz me dhjetë pyetje për qelizën, me alternativa dhe me çelës.' },
+      { who: 'ai', name: 'Notebook-u', text: 'Pyetja 2. Cila strukturë gjendet vetëm te qeliza bimore? a) membrana qelizore, b) muri qelizor, c) kloroplasti. Çelësi: b).' },
+      { who: 'person', name: 'Mësuesi', tag: 'Kërkon shpjegimin', text: 'Për çdo alternativë, shkruaj në një rresht pse është e saktë ose e gabuar, me citim.' },
+      { who: 'ai', name: 'Notebook-u', text: 'a) E gabuar: membranën e kanë të dyja qelizat. [3] b) E saktë: qeliza shtazore nuk ka mur qelizor. [4] c) Edhe kjo është e saktë: kloroplastet janë vetëm te qelizat bimore. [5] Pyetja ka dy përgjigje. E ndryshova: «Cila strukturë e mbron qelizën bimore dhe i jep formë?»' },
     ]}
   />
+  <RevealAfter wait="Citimet hapen këtu, pasi të shihni gjithë bisedën.">
+    <SourceMatch
+      answerTitle="Shpjegimet e notebook-ut"
+      documentTitle="Teksti · Qeliza"
+      sentences={[
+        { text: 'a) E gabuar: membranën e kanë të dyja qelizat. [3]', passage: 'p3' },
+        { text: 'b) E saktë: qeliza shtazore nuk ka mur qelizor. [4]', passage: 'p4' },
+        { text: 'c) Edhe kjo është e saktë: kloroplastet janë vetëm te qelizat bimore. [5]', passage: 'p5' },
+      ]}
+      document={[
+        { kind: 'heading', text: 'Struktura e qelizës' },
+        { kind: 'passage', id: 'p3', ref: '[3] f. 23', text: 'Membrana qelizore e rrethon çdo qelizë, bimore ose shtazore, dhe kontrollon çfarë hyn dhe del.' },
+        { kind: 'passage', id: 'p4', ref: '[4] f. 24', text: 'Muri qelizor gjendet te qelizat bimore. Qeliza shtazore nuk ka mur qelizor.' },
+        { kind: 'passage', id: 'p5', ref: '[5] f. 25', text: 'Kloroplastet gjenden në qelizat e pjesëve të gjelbra të bimës. Qelizat shtazore nuk kanë kloroplaste.' },
+      ]}
+      missing="nuk gjendet në tekst"
+      more
+    />
+  </RevealAfter>
 </Figure>
 
 <Row>
 
-Pyetja tani ka një përgjigje të vetme, sepse tani pyet për funksionin. Shpjegimet nuk janë për nxënësit. Janë për ju: në një minutë lexoni pse çdo alternativë është aty dhe shihni nëse arsyeja qëndron.
+Pyetja tani pyet për funksionin, prandaj ka një përgjigje të vetme. Shpjegimet nuk janë për nxënësit. Në një minutë shihni pse çdo alternativë është aty dhe nëse arsyeja qëndron.
 
-<Note slot="note">Kartelat ndiqen njësoj: kërkojini me termat e tekstit dhe me citim, dhe lexojini para se t’i ndani.</Note>
+<Note slot="note">Kartelat ndiqen njësoj: me termat e tekstit, me citim, dhe të lexuara para se t’i ndani.</Note>
 </Row>
+
+<Callout type="ide">
+
+Para se ta bëni në llogarinë tuaj, provoni hapat te udhëzuesi. Është një pamje e thjeshtuar e Gemini Notebook, ku klikoni vetë butonat.
+
+<ButtonLink href="/materiale/ai-per-mesuesit/gemini-notebook/#kuize">Hapni hapat e njësisë 06 te udhëzuesi</ButtonLink>
+
+</Callout>
 
 </Section>
 
 <Section id="provojeni" title="Kuizi dhe kartelat për kapitullin tuaj.">
 
-Tani me notebook-un e njësisë 05. Ju duhen rreth njëzet minuta: pesë për ta krijuar kuizin, pesëmbëdhjetë për ta zgjidhur dhe për ta rregulluar.
-
 <Row>
 
-1. Hapni notebook-un e kapitullit dhe ngjitni modelin më poshtë në bisedë.
-2. Kopjoni pyetjet pa çelës në një dokument dhe zgjidhini vetë.
-3. Krahasoni zgjidhjen tuaj me çelësin dhe me shpjegimet. Rregulloni çdo pyetje ku nuk përputhen.
-4. Te paneli «Studio», me «Kartat e memories», krijoni edhe kartela për fjalët kyçe, dhe lexojini të gjitha. Butoni «Pyetësor» krijon një kuiz gati; edhe atë zgjidheni vetë.
+Tani me notebook-un e njësisë 05. Kuizin për nxënësit e bëni në bisedë, që ta lexoni dhe ta rregulloni. Paneli «Studio» ju jep shpejt kartela dhe një kuiz për përsëritje. Për secilën nevojë, cilën do të zgjidhnit?
 
-<Note slot="note">Kuizi dhe kartelat bëhen vetëm nga teksti. Asnjë emër nxënësi, as kur i ndani rezultatet më vonë.</Note>
+<Note slot="note">Mjetet e kuizeve dhe kartelave ndryshojnë shpesh. Hapat u kontrolluan në dhjetor 2026.</Note>
 </Row>
 
-<Row>
+<TaskSorter
+  groups={[
+    { id: 'chat', label: 'Kuiz në bisedë', tone: 'check' },
+    { id: 'cards', label: 'Kartat e memories', tone: 'ai' },
+    { id: 'quiz', label: 'Pyetësor', tone: 'ai' },
+  ]}
+  tasks={[
+    { text: 'Test me notë për gjithë klasën, të premten.', group: 'chat', why: 'Pyetjet e testit i lexoni dhe i rregulloni një nga një. Në bisedë i keni si tekst që e ndryshoni.' },
+    { text: 'Nxënësit duhet të mësojnë dymbëdhjetë termat e kapitullit.', group: 'cards', why: 'Termi para, përkufizimi pas. Kartelat janë bërë për këtë.' },
+    { text: 'Një përsëritje e shpejtë pa notë, me rezultatin në fund.', group: 'quiz', why: '«Pyetësor» bëhet me një klik dhe tregon rezultatin. E zgjidhni vetë para se ta përdorni.' },
+    { text: 'Pyetjet e një flete pune që e printoni.', group: 'chat', why: 'Fleta shkon në letër, prandaj ju duhet teksti. E kopjoni nga biseda në dokument.' },
+  ]}
+  summary="Kur materiali ka notë ose shkon në letër, bëjeni në bisedë. «Studio» është për përsëritje të shpejtë. Në të tria rastet, e lexoni para klasës."
+/>
 
-**Pa Gemini Notebook.** Ngarkoni kapitullin në çdo mjet AI që pranon dokumente dhe përdorni të njëjtin model. Në vend të citimit, kërkoni numrin e faqes. Kartelat kërkojini si tabelë me dy kolona: termi dhe përkufizimi.
-
-<Note slot="note">Mjetet e kuizeve dhe kartelave te Gemini Notebook ndryshojnë shpesh. Hapat u kontrolluan në dhjetor 2026.</Note>
-</Row>
+<Exercise
+  minutes={20}
+  mode="Vetëm, me notebook-un e kapitullit"
+  steps={[
+    { title: 'Ngjitni modelin më poshtë në bisedë, me numrat dhe klasën tuaj.', text: 'Pyetjet vijnë me çelësin dhe shpjegimet në fund, me citim.' },
+    { title: 'Kopjoni vetëm pyetjet dhe zgjidhini vetë, pa parë çelësin.', text: 'Zgjidhini si nxënës, në një dokument ose në Google Forms.' },
+    { title: 'Krahasoni zgjidhjen tuaj me çelësin, pyetje për pyetje.', text: 'Aty ku nuk përputhen, lexoni shpjegimin dhe fragmentin. Rregulloni pyetjen ose hiqeni.' },
+    { title: 'Krijoni kartelat dhe një «Pyetësor» te «Studio», me klasën dhe temat tuaja.', text: 'Lexoni çdo kartelë me tekstin pranë. Pyetësorin zgjidheni vetë para se ta përdorni.' },
+  ]}
+  warning="Kuizi dhe kartelat bëhen vetëm nga teksti. Asnjë emër nxënësi, as kur i ndani rezultatet më vonë."
+/>
 
 <Row>
   <CopyPrompt
@@ -231,13 +225,21 @@ Tani me notebook-un e njësisë 05. Ju duhen rreth njëzet minuta: pesë për ta
   <Note slot="note">Në trajnim: shkëmbeni kuizet me partnerin dhe zgjidhni kuizin e tij pa çelës. Pyetja ku mendoni ndryshe nga çelësi është ajo që duhet parë.</Note>
 </Row>
 
+<Row>
+
+**Pa Gemini Notebook.** Ngarkoni kapitullin në çdo mjet AI që pranon dokumente dhe përdorni të njëjtin model. Në vend të citimit, kërkoni numrin e faqes. Kartelat kërkojini si tabelë me dy kolona, termi dhe përkufizimi.
+
+<Note slot="note">Kur diçka nuk shkon, udhëzuesi ka në fund zgjidhjet për problemet e shpeshta.</Note>
+</Row>
+
+
 </Section>
 
 <Section id="kontrolloni" title="Zgjidheni kuizin si ta zgjidhte një nxënës.">
 
 Këto janë shtatë pyetjet e para të kuizit të parë. Mësuesi gjeti pyetjen me dy përgjigje. Ka edhe dy probleme të tjera. Klikoni pyetjet që ju duken gabim, pastaj shikoni përgjigjet.
 
-<Figure n={5} caption="Kuizi i parë, pranë asaj që thotë teksti.">
+<Figure n={4} caption="Asnjë gabim nuk është te pyetja vetë. Janë te alternativat, te çelësi dhe te një fjalë.">
   <ErrorHunt
     reportTitle="Kuizi i AI"
     notesTitle="Teksti · Qeliza"
@@ -246,8 +248,6 @@ Këto janë shtatë pyetjet e para të kuizit të parë. Mësuesi gjeti pyetjen 
     sentences={QUIZ}
   />
 </Figure>
-
-Asnjë nga gabimet nuk ishte te pyetja vetë. Ishin te alternativat, te çelësi dhe te një fjalë. Këto janë katër pyetjet për çdo kuiz ose grup kartelash:
 
 <ChecklistCard
   title="Para se t’ua jepni kuizin nxënësve"
@@ -304,5 +304,7 @@ Asnjë nga gabimet nuk ishte te pyetja vetë. Ishin te alternativat, te çelësi
 
 <Note slot="note">**Në punën tuaj.** Në matematikë, zgjidheni çdo ushtrim deri në fund: AI shpesh jep rezultatin e saktë me hapa të gabuar. Në gjuhë të huaja, kontrolloni që fjalët e kuizit të jenë nga njësia e tekstit, jo nga një nivel më i lartë.</Note>
 </Row>
+
+<ButtonLink href="/materiale/ai-per-mesuesit/prompte/" finish>Hapni prompt-et e kësaj njësie</ButtonLink>
 
 </Section>

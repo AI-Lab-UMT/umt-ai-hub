@@ -1,0 +1,58 @@
+---
+/**
+ * A link inside a unit that must not be missed, drawn as the site's primary button
+ * (`.btn-primary` in global.css: navy, white text, trailing arrow). For the one action a
+ * reader should take next, such as opening the Gemini Notebook guide; ordinary links stay
+ * TextLink. `href` is a site path; it goes through url(), so MDX does not need to import it.
+ *   <ButtonLink href="/materiale/ai-per-mesuesit/gemini-notebook/">Hapni hapat te udhëzuesi</ButtonLink>
+ * With `finish`, opening the link also marks the current unit finished, like the layout's
+ * finish button: for the last link of a unit, so the reader does not have to press both.
+ * The script moves it beside that button.
+ *   <ButtonLink href="/materiale/ai-per-mesuesit/prompte/" finish>…</ButtonLink>
+ * No new colours or styles: only spacing and the focus ring, as on the other unit controls.
+ * The arrow does not move with reduced motion.
+ */
+import { url } from '../../lib/url';
+
+interface Props {
+  href: string;
+  /** Mark the current unit finished when the link is opened. */
+  finish?: boolean;
+}
+
+const { href, finish = false } = Astro.props;
+---
+<p class="button-link"><a class="btn-primary" href={url(href)} data-finish-link={finish ? '' : undefined}><slot /> <span class="arrow" aria-hidden="true">→</span></a></p>
+
+<script>
+  import { setUnitFinished } from '../../scripts/progress.ts';
+
+  // The unit page (layout) carries the program and the slug.
+  const page = document.querySelector<HTMLElement>('[data-unit-page]');
+  document.querySelectorAll<HTMLAnchorElement>('[data-finish-link]').forEach((a) => {
+    if (!page) return;
+    // Next to the layout's finish button, so the two do not stack. Without JavaScript the
+    // link stays where the unit put it.
+    const box = page.querySelector<HTMLElement>('[data-finish]');
+    if (box) {
+      const p = a.parentElement!;
+      box.append(a);
+      box.classList.add('has-finish-link');
+      p.remove();
+    }
+    const mark = () => setUnitFinished(page.dataset.program!, page.dataset.slug!, true);
+    a.addEventListener('click', mark);
+    a.addEventListener('auxclick', (e) => { if (e.button === 1) mark(); });
+  });
+</script>
+
+<style>
+  /* Padding, not margin: a Callout resets the margins of the paragraphs inside it. */
+  .button-link { padding-top: 12px; }
+  /* Beside the layout's finish button (see the script): a row that wraps on small screens. */
+  :global(.has-finish-link) { flex-wrap: wrap; gap: 12px; }
+  a:focus-visible { outline: 3px solid var(--color-sky); outline-offset: 2px; }
+  @media (prefers-reduced-motion: reduce) {
+    a .arrow { transition: none; }
+  }
+</style>

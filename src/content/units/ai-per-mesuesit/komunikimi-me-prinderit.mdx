@@ -5,15 +5,15 @@ model: tutorial
 makes: Tri modele mesazhesh për prindërit
 headline: AI e gjen tonin e qetë për një mesazh të vështirë. Çfarë thoni dhe çfarë premtoni e vendosni ju.
 description: "Njësia 04 e AI për Mësuesit: si të shkruani me AI mesazhe të qarta dhe të qeta për prindërit dhe nxënësit, pa të dhëna të nxënësve dhe pa premtime që nuk i keni bërë."
-readMinutes: 25
-practiceMinutes: 25
+readMinutes: 22
+practiceMinutes: 28
 needs: një mesazh që duhet ta shkruani këtë javë
 openerNote: "Kjo njësi mbështetet te Bazat e AI, njësia 06: emrat dhe të dhënat e nxënësve nuk hyjnë në AI."
 sections:
   - { id: situata, label: Situata, minutes: 3 }
-  - { id: pse, label: Pse ndodh, minutes: 9 }
+  - { id: pse, label: Pse ndodh, minutes: 7 }
   - { id: shembull, label: Shembull i plotë, minutes: 8 }
-  - { id: provojeni, label: Provojeni, minutes: 15 }
+  - { id: provojeni, label: Provojeni, minutes: 17 }
   - { id: kontrolloni, label: Kontrolloni, minutes: 10 }
   - { id: merrni, label: Merrni me vete, minutes: 5 }
 outcomes:
@@ -30,10 +30,10 @@ import Row from '../../../components/unit/Row.astro';
 import Note from '../../../components/unit/Note.astro';
 import Figure from '../../../components/unit/Figure.astro';
 import PlanTable from '../../../components/unit/PlanTable.astro';
-import FlowDiagram from '../../../components/unit/FlowDiagram.astro';
-import CompareColumns from '../../../components/unit/CompareColumns.astro';
+import AnswerLayers from '../../../components/unit/AnswerLayers.astro';
 import AnnotatedPrompt from '../../../components/unit/AnnotatedPrompt.astro';
 import CopyPrompt from '../../../components/unit/CopyPrompt.astro';
+import ButtonLink from '../../../components/unit/ButtonLink.astro';
 import Callout from '../../../components/unit/Callout.astro';
 import ErrorHunt from '../../../components/unit/ErrorHunt.astro';
 import ChecklistCard from '../../../components/unit/ChecklistCard.astro';
@@ -41,7 +41,7 @@ import RuleCard from '../../../components/unit/RuleCard.astro';
 import Summary from '../../../components/unit/Summary.astro';
 import PromptList from '../../../components/unit/PromptList.astro';
 
-{/* The first message the teacher got: shown in figure 1 and checked in the ErrorHunt (figure 5). */}
+{/* The first message the teacher got: shown in figure 1 and checked in the ErrorHunt (figure 4). */}
 export const MESSAGE = [
   { id: 'm1', label: 'Përshëndetja', text: 'I nderuar prind i [Nxënësi],', why: 'E saktë. Emri mbetet si fushë, që mësuesi ta plotësojë vetë.', whyMarked: 'Emri mbetet si fushë, që mësuesi ta plotësojë vetë.' },
   { id: 'm2', label: 'Fakti', text: 'Ju shkruaj sepse [Nxënësi] ka 9 orë mungesa pa arsye gjatë nëntorit.', note: 'n1', why: 'E saktë. Është fakti që dha mësuesi.', whyMarked: 'Është fakti që dha mësuesi.' },
@@ -52,7 +52,7 @@ export const MESSAGE = [
   { id: 'm7', label: 'Mbyllja', text: 'Me respekt, kujdestari i klasës 10B', why: 'E saktë.', whyMarked: 'Një mbyllje e thjeshtë, si duhet.' },
 ];
 
-{/* What the teacher knows and has decided, next to the message in figure 5. */}
+{/* What the teacher knows and has decided, next to the message in figure 4. */}
 export const NOTES = [
   { id: 'n1', text: 'Mungesat e nxënësit: 9 orë pa arsye në nëntor' },
   { id: 'n2', text: 'Rregullorja: pas 10 orësh pa arsye, njofton drejtoria' },
@@ -72,9 +72,7 @@ Mësuesi është kujdestar i klasës 10B. Një nxënës ka 9 orë mungesa pa ars
   />
 </Figure>
 
-Mesazhi është i sjellshëm dhe i qartë. Por mësuesi ndalet te rreshti i pestë: orë shtesë falas? Shkolla nuk ka vendosur diçka të tillë. Nëse mesazhi dërgohet kështu, prindi do të vijë në takim duke pritur një gjë që nuk ekziston.
-
-AI nuk e kishte keq qëllimin. E shtoi premtimin sepse i jepte mesazhit tonin e duhur. Prandaj është e rrezikshme.
+Mësuesi ndalet te rreshti i pestë: orë shtesë falas? Shkolla nuk ka vendosur diçka të tillë. Prindi do të vinte në takim duke pritur një gjë që nuk ekziston.
 
 </Section>
 
@@ -82,69 +80,40 @@ AI nuk e kishte keq qëllimin. E shtoi premtimin sepse i jepte mesazhit tonin e 
 
 <Row>
 
-Mesazhet për mungesat ngjajnë shumë me njëra-tjetrën: një fakt, një pasojë, një ofertë ndihme, një ftesë. AI ka parë mijëra të tilla dhe shkruan atë që zakonisht vjen pas kërkesës suaj. Kur nuk i thoni çfarë ka vendosur shkolla, plotëson boshllëkun me ofertën më të zakonshme, si orët shtesë, dhe me pasojën më të zakonshme, si mbetja në klasë. Te teksti, këto janë thjesht fjali që e bëjnë mesazhin të plotë.
+Mesazhet për mungesat ngjajnë shumë me njëra-tjetrën: një fakt, një pasojë, një ofertë ndihme, një ftesë. AI ka parë mijëra të tilla dhe shkruan atë që zakonisht vjen pas kërkesës suaj. Kur nuk i thoni çfarë ka vendosur shkolla, plotëson boshllëkun me ofertën dhe pasojën më të zakonshme, si orët shtesë ose mbetjen në klasë.
 
 <Note slot="note">Si në njësinë 03: aty ku nuk ka fakte nga ju, AI vendos më të zakonshmet.</Note>
 </Row>
 
-Te një raport, një fjali e shtuar është gabim. Te një mesazh për prindin, është premtim. Prindi nuk e di që fjalia e shkroi AI. E lexon si fjalë të mësuesit dhe të shkollës.
-
-<Figure n={2} caption="E njëjta kërkesë, dy rrugë. Kur AI-t i jepni faktet, qëllimin dhe kufijtë, ai punon vetëm me tonin.">
-  <FlowDiagram
-    lanes={[
-      {
-        label: 'Vetëm me faktin',
-        tone: 'muted',
-        nodes: [
-          { text: '«Shkruaj një mesazh për mungesat»' },
-          { text: 'AI shton pasojat dhe ofertat më të zakonshme' },
-          { text: 'Mesazh i ngrohtë, me premtime që nuk i keni bërë' },
-        ],
-      },
-      {
-        label: 'Me faktet, qëllimin dhe kufijtë',
-        tone: 'sky',
-        nodes: [
-          { text: 'Faktet · Qëllimi · Çfarë nuk thuhet', tone: 'navy' },
-          { text: 'AI gjen tonin e qetë dhe të qartë' },
-          { text: 'Mesazh vetëm me atë që dini' },
-          { text: 'Ju vendosni emrin dhe e dërgoni', tone: 'navy' },
-        ],
-      },
-    ]}
-  />
-</Figure>
-
-### Toni është puna e AI-t
+Te një raport, një fjali e shtuar është gabim. Te një mesazh për prindin, është premtim, sepse prindi e lexon si fjalë të mësuesit dhe të shkollës.
 
 <Row>
 
-Aty ku AI ndihmon vërtet është toni. Një mesazh për mungesat mund të dalë i ftohtë dhe zyrtar, ose aq i butë sa prindi nuk kupton që diçka nuk shkon. Të gjeni mesin kërkon kohë, sidomos në fund të një dite të gjatë. AI e gjen shpejt, nëse i thoni çfarë toni doni.
+Aty ku AI ndihmon vërtet është toni. Një mesazh për mungesat del shpesh i ftohtë, ose aq i butë sa prindi nuk kupton që diçka nuk shkon. AI e gjen mesin shpejt. Me faktet ndodh e kundërta: ato që nuk ia jepni, AI i shton vetë. Kjo vlen edhe për mesazhet e thjeshta, si njoftimi i një ekskursioni.
 
 <Note slot="note">Kërkoni dy ose tri versione me tone të ndryshme dhe zgjidhni ju. Shpesh fjalia më e mirë është te versioni që nuk e zgjodhët.</Note>
 </Row>
 
-<Figure n={3} caption="I njëjti fakt, dy tone. I dyti thotë të njëjtën gjë, pa e vënë prindin në mbrojtje.">
-  <CompareColumns
-    columns={[
-      {
-        tone: 'muted',
-        title: 'I ftohtë',
-        struck: true,
-        items: [
-          { text: 'Ju njoftojmë se fëmija juaj ka tejkaluar mungesat.' },
-          { text: 'Paraqituni në shkollë brenda kësaj jave.' },
-        ],
-      },
-      {
-        tone: 'sky',
-        title: 'I qetë dhe i qartë',
-        items: [
-          { text: 'Ju shkruaj sepse [Nxënësi] ka 9 orë mungesa pa arsye në nëntor.' },
-          { text: 'Do të doja ta flisnim bashkë, para se të bëhen më shumë.' },
-        ],
-      },
+<Figure n={2} caption="Një njoftim për ekskursionin, në dy shtresa. Toni është i mirë. Dy fakte nuk i dha mësuesi.">
+  <AnswerLayers
+    segments={[
+      { kind: 'form', text: 'Të nderuar prindër, klasa 10B do të shkojë në ekskursion në ' },
+      { kind: 'fact-ok', text: 'Berat më 14 nëntor' },
+      { kind: 'form', text: '. Nisja është ' },
+      { kind: 'fact-ok', text: 'në orën 8:00, nga oborri i shkollës' },
+      { kind: 'form', text: '. ' },
+      { kind: 'fact-added', text: 'Transporti dhe dreka janë falas' },
+      { kind: 'form', text: ' për të gjithë nxënësit. Kthimi do të jetë ' },
+      { kind: 'fact-added', text: 'rreth orës 17:00' },
+      { kind: 'form', text: '. Ju lutemi të na ktheni deklaratën e firmosur ' },
+      { kind: 'fact-ok', text: 'deri të premten' },
+      { kind: 'form', text: '. Faleminderit për bashkëpunimin.' },
     ]}
+    labels={{ ok: 'nga shënimet tuaja', added: 'e shtoi AI' }}
+    captions={{
+      form: 'Toni është i qetë dhe i qartë. Këtë pjesë AI e bën mirë, dhe e kontrolloni duke e lexuar.',
+      facts: 'Transporti falas dhe ora e kthimit nuk vijnë nga mësuesi. I kontrolloni te ajo që ka vendosur shkolla.',
+    }}
   />
 </Figure>
 
@@ -174,9 +143,8 @@ Mësuesi e shkruan kërkesën sërish. Këtë herë i jep AI-t edhe atë që ka 
   ]}
 />
 
-Dhe ky është mesazhi që merr:
 
-<Figure n={4} caption="Fakti, rregullorja dhe ftesa. Asnjë premtim, asnjë krahasim, dhe pasoja është ajo e rregullores.">
+<Figure n={3} caption="Fakti, rregullorja dhe ftesa. Asnjë premtim, asnjë krahasim, dhe pasoja është ajo e rregullores.">
   <PlanTable
     label="Mesazhi i AI"
     rows={[
@@ -191,7 +159,7 @@ Dhe ky është mesazhi që merr:
 
 <Row>
 
-Mesazhi është më i shkurtër dhe më i sinqertë. Pasoja e vetme është ajo që thotë rregullorja, dhe është shkruar si arsye për takimin, jo si kërcënim. Emri i nxënësit nuk ka hyrë asnjëherë në mjetin e AI: mësuesi e vendos vetë, kur e kopjon mesazhin.
+Pasoja e vetme është ajo e rregullores, e shkruar si arsye për takimin, jo si kërcënim. Emri i nxënësit nuk hyri asnjëherë në mjetin e AI.
 
 <Note slot="note">Emrin vendoseni te programi i postës ose te platforma e shkollës, jo te mjeti i AI.</Note>
 </Row>
@@ -226,7 +194,7 @@ Tani me një mesazh tuajin. Ju duhen pesëmbëdhjetë minuta.
 
 Te mesazhi i parë, mësuesi e gjeti premtimin për orët shtesë. Ka edhe dy probleme të tjera. Klikoni rreshtat që ju duken gabim, pastaj shikoni përgjigjet.
 
-<Figure n={5} caption="Mesazhi i parë, pranë asaj që mësuesi di dhe ka vendosur.">
+<Figure n={4} caption="Të tria problemet janë fjali që e bëjnë mesazhin të duket më i plotë. Prandaj kalojnë pa u vënë re.">
   <ErrorHunt
     reportTitle="Mesazhi i AI"
     notesTitle="Çfarë di mësuesi"
@@ -235,8 +203,6 @@ Te mesazhi i parë, mësuesi e gjeti premtimin për orët shtesë. Ka edhe dy pr
     sentences={MESSAGE.map(({ label, ...rest }) => rest)}
   />
 </Figure>
-
-Të tria problemet ishin fjali që e bënin mesazhin të dukej më i plotë. Prandaj kalojnë pa u vënë re. Këto janë katër pyetjet për çdo mesazh para se ta dërgoni:
 
 <ChecklistCard
   title="Para se ta dërgoni mesazhin"
@@ -293,5 +259,7 @@ Të tria problemet ishin fjali që e bënin mesazhin të dukej më i plotë. Pra
 
 <Note slot="note">**Në punën tuaj.** Në shkollën 9-vjeçare, mesazhet shkojnë më shpesh dhe për gjëra më të vogla: mbajini modelet edhe më të shkurtra. Në gjuhë të huaja, AI ju ndihmon edhe me mesazhet për prindërit që flasin një gjuhë tjetër, por kontrollojini me dikë që e flet atë gjuhë.</Note>
 </Row>
+
+<ButtonLink href="/materiale/ai-per-mesuesit/prompte/" finish>Hapni prompt-et e kësaj njësie</ButtonLink>
 
 </Section>
