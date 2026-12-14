@@ -25,9 +25,12 @@ const steps = [
           Për shkolla, kompani dhe institucione. Ndërtojmë programin mbi proceset tuaja dhe e
           zhvillojmë në ambientet tuaja ose në UMT.
         </p>
-        <a class="btn-primary" href={url('/organizatat/')}>
-          Caktoni një takim <span class="arrow" aria-hidden="true">→</span>
-        </a>
+        <div class="actions">
+          <a class="btn-primary" href={url('/organizatat/')}>
+            Caktoni një takim <span class="arrow" aria-hidden="true">→</span>
+          </a>
+          <a class="link-underline" href={url('/organizatat/')}>Shikoni ofertën <span aria-hidden="true">→</span></a>
+        </div>
       </div>
 
       <ol class="steps">
@@ -89,8 +92,15 @@ const steps = [
     line-height: 1.6;
     color: #24365A;
   }
-  .text .btn-primary {
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 14px 24px;
     margin-top: 8px;
+  }
+  .actions .link-underline { display: inline-block; padding: 11px 0; font-size: 16px; }
+  .text .btn-primary {
     font-size: 16px;
     padding: 14px 22px;
   }

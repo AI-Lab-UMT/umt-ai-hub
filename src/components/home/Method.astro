@@ -3,7 +3,10 @@
  * Home page method section: the sections of a tutorial unit as a horizontal timeline.
  * Spec: docs/design-system.md (Components: Method timeline). The timeline adapts to the
  * number of steps. Step names follow the unit spine in docs/curriculum/shablloni-i-njesise.md.
+ * The key step (Kontrolloni) has a filled navy circle and its tag right under the title.
+ * Under the steps, a quiet link to a sample unit.
  */
+import { url } from '../../lib/url';
 
 const steps = [
   { title: 'Situata', text: 'Një detyrë e vërtetë pune, ku AI ndihmon ose gabon.', icon: 'briefcase' },
@@ -14,11 +17,6 @@ const steps = [
   { title: 'Merrni me vete', text: 'Rregulli, prompt-et dhe karta që ju duhen të nesërmen.', icon: 'bookmark' },
 ];
 
-const principles = [
-  { label: 'AI propozon', key: false },
-  { label: 'Ju kontrolloni', key: false },
-  { label: 'Ju vendosni', key: true },
-];
 ---
 <section id="metoda" class="method">
   <div class="container inner">
@@ -29,11 +27,7 @@ const principles = [
       </div>
       <div class="intro">
         <p>Çdo njësi është një tutorial i shkurtër që mund ta lexoni vetëm. Në trajnim, e bëjmë bashkë.</p>
-        <ul class="principles">
-          {principles.map((item) => (
-            <li class:list={['principle', { key: item.key }]}>{item.label}</li>
-          ))}
-        </ul>
+        <p class="principles">AI propozon <span aria-hidden="true">·</span> Ju kontrolloni <span aria-hidden="true">·</span> <span class="key">Ju vendosni</span></p>
       </div>
     </header>
 
@@ -84,17 +78,22 @@ const principles = [
           <span class="step-text">
             <span class="number">{String(index + 1).padStart(2, '0')}</span>
             <span class="step-title">{step.title}</span>
-            <span class="step-desc">{step.text}</span>
             {step.key && <span class="tag">Hapi më i rëndësishëm</span>}
+            <span class="step-desc">{step.text}</span>
           </span>
         </li>
       ))}
     </ol>
+
+    <p class="example">
+      <a class="link-underline" href={url('/materiale/ai-per-mesuesit/plani-i-ores-mesimore/')}>Shikoni një njësi shembull <span aria-hidden="true">→</span></a>
+    </p>
   </div>
 </section>
 
 <style>
-  .method { background: var(--color-surface-pale); }
+  /* White, so it stands apart from the pale program grid above it. */
+  .method { background: var(--color-white); }
   .inner {
     display: flex;
     flex-direction: column;
@@ -133,27 +132,14 @@ const principles = [
     color: var(--color-text);
   }
   .principles {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
     margin: 0;
-    padding: 0;
-    list-style: none;
-  }
-  .principle {
-    padding: 9px 14px;
-    border: 1px solid var(--color-border-strong);
-    border-radius: var(--radius-pill);
-    background: var(--color-white);
     font-family: var(--font-heading);
     font-weight: 600;
-    font-size: 14px;
+    font-size: 15px;
     color: var(--color-navy);
   }
-  .principle.key {
-    background: var(--color-sky-soft);
-    border-color: var(--color-sky-soft-border);
-  }
+  .principles span[aria-hidden] { margin: 0 4px; color: var(--color-meta); }
+  .principles .key { color: var(--color-sky-text); }
 
   /* Timeline: horizontal on wide screens */
   .steps {
@@ -194,8 +180,9 @@ const principles = [
     color: var(--color-navy);
   }
   .step.key .icon {
-    background: var(--color-sky-soft);
-    border-color: var(--color-sky-soft-border);
+    background: var(--color-navy);
+    border-color: var(--color-navy);
+    color: var(--color-white);
   }
   .step-text {
     display: flex;
@@ -231,6 +218,12 @@ const principles = [
     white-space: nowrap;
     color: #0B4F7A;
   }
+
+  .example {
+    margin: -24px 0 0;
+    text-align: center;
+  }
+  .example a { display: inline-block; padding: 11px 0; font-size: 15.5px; }
 
   /* Smaller screens: vertical timeline */
   @media (max-width: 900px) {
