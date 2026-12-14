@@ -11,7 +11,7 @@ All slugs are lowercase ASCII with hyphens.
 | `/` | Home | `src/pages/index.astro` | live |
 | `/programet/<slug>/` | Program page (five programs) | `src/pages/programet/[slug].astro` + programs collection | live |
 | `/organizatat/` | For organizations | `src/pages/organizatat.astro` | live |
-| `/materiale/` | Programs with materials | `src/pages/materiale/index.astro` | live |
+| `/materiale/` | Materials index: intro and facts, "Vazhdoni ku e latë" (with progress only), programs with materials and their path, "Së shpejti" programs, ready tools, closing band | `src/pages/materiale/index.astro` + `src/components/materials/{MaterialsProgramCard,ContinueStrip}.astro` + `src/lib/program-materials.ts` | live |
 | `/materiale/<program>/` | Materials overview of a program | `src/pages/materiale/[program]/index.astro` | live (Bazat e AI, AI për Mësuesit) |
 | `/materiale/<program>/<unit>/` | Unit page: tutorial (`TutorialLayout`) or legacy seven steps (`UnitLayout`) | `src/pages/materiale/[program]/[unit].astro` + units collection | live (Bazat e AI units 01 to 06, legacy; AI për Mësuesit unit 01, tutorial) |
 | `/materiale/bazat-e-ai/rregullorja-shembull/` | Sample regulation for the unit 04 exercise (invented) | `src/pages/materiale/bazat-e-ai/rregullorja-shembull.astro` + `src/data/sample-documents.ts` | live |

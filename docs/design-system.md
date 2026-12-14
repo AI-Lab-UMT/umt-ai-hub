@@ -205,6 +205,46 @@ Emblems are line drawings built from the thick U-bars of the UMT logo
     its left. Below 760px the stage header sits above its rows and the line runs along the
     circles.
 
+    **Materials index** (`/materiale/`, `MaterialsProgramCard.astro`, `ContinueStrip.astro`,
+    data from `src/lib/program-materials.ts`; nothing is written per program). Programs with
+    materials are the keys of `MATERIALS`, in that order; the others show as "Së shpejti" in
+    home page order, so adding a `MATERIALS` entry moves a program into the grid. No prompt
+    counts on this page.
+    - Intro (white): eyebrow, H1, lead (max 660px), then three facts in a row, each with a
+      44px #EEF7FC icon tile and thin vertical dividers between items (stacked with
+      horizontal dividers below 760px). The unit fact counts units without the final tasks and
+      their average length rounded to the nearest 5 minutes.
+    - "Vazhdoni ku e latë" (JavaScript and progress only): every program is rendered hidden; a
+      card shows when at least one unit is finished and one is left, and the strip only when
+      it shows a card. Card (white, radius 20): emblem tile in the surface colour, the name and
+      "<done> nga <total>" (final task included) in muted text, the first unfinished unit in
+      plan order in bold, a 5px bar in the accent and a navy "Vazhdoni →" button to that unit.
+      Cards sit in a row (min 460px each) and the button drops under the text below 560px.
+    - Programs (surface-pale): a head with a muted note on the right, then the grid
+      (`auto-fit, minmax(420px, 1fr)`: two columns with two programs, three with three). The
+      card has the home grid card anatomy: 108px band (emblem on a white circle, path badge),
+      26px name, the short text, the "Rruga e programit" panel (#FAFBFD, 1px border, radius 16)
+      and a bottom row (units + detyrë, "rreth N orë" rounded from all minutes, audience) with
+      "Hapni materialet →". The path has one 10px block per unit (final task last in its
+      stage), grouped by stage with 10px gaps; a group grows with its unit count but is never
+      narrower than its label (verb and count, "+ ★" with the final task). The key stage's
+      verb is in the accent with a 6px dot. Blocks are the accent mixed 26% with white;
+      with progress, finished units fill with the accent (by slug), a line under the bar says
+      "<done> nga <total> njësi të përfunduara" and "Në vijim: <nn> · <title>", and the action
+      becomes "Vazhdoni →". In cards under 380px the verb sits above its count.
+    - "Së shpejti": a heading, a hairline filling the row and a muted note, then compact
+      white cards with a 1.5px dashed border (radius 20, 3 columns, 1 below 760px): emblem
+      tile in the surface colour, name, short text, a grey "Së shpejti" pill and "Shikoni
+      programin →"; the whole card links to the program page.
+    - "Mjete të gatshme" (white): every resource in `MATERIALS` with an `href`, in order, as
+      raised whole-card links (icon tile in the resource tone, a pill with the program name in
+      its surface and text colours, title, text, "Hapeni →"); 4 columns, 2 below 1100px, 1
+      below 640px.
+    - Closing band: the organizations band style (sky-soft, radius 28, U motif) with the
+      H2, text, a primary button to `/#programet` and a text link to `/organizatat/`.
+    - Cards lift 4px with a soft shadow and the arrow moves 4px on hover; none of it with
+      reduced motion.
+
     **Tutorial unit page** (`model: tutorial`, `TutorialLayout.astro`, decision 0006): a 3px
     sky reading-progress line that sticks to the top of the window (JavaScript only); a 220px
     sticky sidebar with a back link to the program, "Në këtë njësi" (eyebrow style) and the
