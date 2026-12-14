@@ -94,7 +94,6 @@ Forma është mënyra si shkruhet: radha, toni, fjalitë, gjatësia. Faktet jan�
 
 Pse e shtoi shtatorin? Kujtoni njësinë 01: AI shkruan atë që ka më shumë gjasa të vijë. Në raportet mujore që ka lexuar, pas numrit të dërgesave vjen shpesh një krahasim me muajin e kaluar. Krahasimi tingëllonte i natyrshëm, prandaj hyri në email. Shifrën e shtatorit AI nuk e kishte, ndaj e shkroi sipas gjasave.
 
-<Note slot="note">Njësia 01: AI zgjedh fjalën që ka më shumë gjasa të vijë, jo atë që është e vërtetë.</Note>
 </Row>
 
 Kjo e bën gabimin të vështirë për t’u parë. Forma e mirë e mbulon faktin e shtuar: një fjali e shkruar mirë duket e saktë. Prandaj dy pjesët kontrollohen ndryshe.
@@ -271,16 +270,11 @@ Nëse i sillni ju, AI ju kursen kohë. Nëse i kërkoni nga AI, shkoni te burimi
 
 <Summary />
 
-### Tri prompt-e me faktet tuaja
+### Dy prompt-e me faktet tuaja
 
 <Row>
   <PromptList
     items={[
-      {
-        title: 'Vetëm me faktet tuaja',
-        text: 'Një email nga shënimet, me listën e shifrave në fund.',
-        prompt: 'Shkruaj emailin vetëm me faktet më poshtë.\nMos shto asgjë që nuk është në to.\nNë fund, listo çdo shifër dhe datë që ke përdorur.\n\nFaktet: [ngjitni shënimet tuaja]',
-      },
       {
         title: 'Përmbledhje që mban përjashtimet',
         text: 'Shënimet e një mbledhjeje, pa humbur «përveç» dhe «nëse».',
@@ -293,7 +287,6 @@ Nëse i sillni ju, AI ju kursen kohë. Nëse i kërkoni nga AI, shkoni te burimi
       },
     ]}
   />
-  <Note slot="note">Te shënimet që ngjitni, hiqni emrat dhe të dhënat personale. Njësia 06 tregon si.</Note>
 </Row>
 
 ### Ku fshihen faktet
