@@ -1,0 +1,258 @@
+---
+program: ai-per-mesuesit
+slug: detyra-perfundimtare
+model: tutorial
+makes: Një njësi mësimore e plotë për klasën tuaj
+headline: Një njësi mësimore e plotë për klasën tuaj, nga plani te rubrika. AI ndihmon në çdo hap; kontrolli është i juaji.
+description: "Detyra përfundimtare e AI për Mësuesit: ndërtoni një njësi mësimore të plotë për klasën tuaj me atë që mësuat në dymbëdhjetë njësitë, dhe paraqiteni te një koleg."
+readMinutes: 20
+practiceMinutes: 70
+needs: programin e lëndës, kapitullin e tekstit dhe notebook-un e njësisë 05
+openerNote: "Kjo detyrë përdor të dymbëdhjetë njësitë. Në krah të çdo pjese shkruhet nga cila njësi vjen."
+sections:
+  - { id: situata, label: Detyra, minutes: 5 }
+  - { id: pse, label: Si lidhen pjesët, minutes: 8 }
+  - { id: shembull, label: Njësia e mësuesit, minutes: 7 }
+  - { id: provojeni, label: Ndërtoni tuajën, minutes: 50 }
+  - { id: kontrolloni, label: Kontrolloni, minutes: 12 }
+  - { id: merrni, label: Paraqiteni, minutes: 8 }
+outcomes:
+  - të ndërtoni një njësi mësimore të plotë për klasën tuaj, me AI në çdo hap;
+  - ta kontrolloni çdo pjesë me kartat e programit, para se të hyjë në klasë;
+  - ta paraqisni njësinë te një koleg në dy minuta, me atë që ndryshuat pas AI-t.
+summary:
+  - Një njësi e plotë lidhet nga një fill i vetëm, rezultati i të nxënit.
+  - AI ndihmon në çdo hap, por çdo pjesë kalon nga kontrolli juaj.
+  - Mbajeni njësinë si model. Herën tjetër ndryshoni vetëm kapitullin.
+---
+import Section from '../../../components/unit/Section.astro';
+import Row from '../../../components/unit/Row.astro';
+import Note from '../../../components/unit/Note.astro';
+import Figure from '../../../components/unit/Figure.astro';
+import PlanTable from '../../../components/unit/PlanTable.astro';
+import FlowDiagram from '../../../components/unit/FlowDiagram.astro';
+import CompareColumns from '../../../components/unit/CompareColumns.astro';
+import CopyPrompt from '../../../components/unit/CopyPrompt.astro';
+import Callout from '../../../components/unit/Callout.astro';
+import ChecklistCard from '../../../components/unit/ChecklistCard.astro';
+import RuleCard from '../../../components/unit/RuleCard.astro';
+import Summary from '../../../components/unit/Summary.astro';
+import PromptList from '../../../components/unit/PromptList.astro';
+
+<Section id="situata" title="Një njësi mësimore, nga plani te rubrika.">
+
+Në dymbëdhjetë njësi ndoqëm mësuesin në një detyrë pas tjetrës: një plan ore, planin e kapitullit, raportin e periudhës, një mesazh për prindin, notebook-un, kuizin, prezantimin, fletën në tri nivele, kontrollin, të dhënat, rubrikën dhe detyrat. Secila ishte një pjesë. Në këtë detyrë i bashkoni.
+
+<Row>
+
+Detyra është një njësi mësimore e plotë për klasën tuaj, për një kapitull që do ta jepni së shpejti. Ajo ka gjashtë pjesë, dhe secila vjen nga një ose dy njësi të programit. Në fund e paraqisni te një koleg në dy minuta.
+
+<Note slot="note">Ju duhen rreth 90 minuta: 20 për të lexuar dhe për të zgjedhur kapitullin, 70 për të ndërtuar, kontrolluar dhe paraqitur.</Note>
+</Row>
+
+<Figure n={1} caption="Gjashtë pjesët e njësisë suaj. Pranë secilës, njësitë ku e mësuat.">
+  <PlanTable
+    label="Njësia juaj mësimore"
+    rows={[
+      { label: '1 · Plani', text: 'Plani i kapitullit, orë pas ore, dhe skeleti i një ore. Njësitë 01 dhe 02.' },
+      { label: '2 · Notebook-u', text: 'Një notebook për kapitullin, me një kuiz ose një prezantim. Njësitë 05 deri në 07.' },
+      { label: '3 · Tri nivele', text: 'Një fletë pune ose ushtrime në tri nivele, me çelës. Njësia 08.' },
+      { label: '4 · Kontrolli', text: 'Çdo material, i kontrolluar me kartën e njësisë 09 dhe rregullat e njësisë 10.' },
+      { label: '5 · Vlerësimi', text: 'Një rubrikë për detyrën përfundimtare të kapitullit. Njësia 11.' },
+      { label: '6 · Rregulli', text: 'Niveli i AI-t për detyrën dhe rregullat e klasës. Njësia 12.' },
+    ]}
+  />
+</Figure>
+
+Njësitë 03 dhe 04, raportet dhe mesazhet, nuk janë pjesë e kësaj detyre. Ju shërbejnë çdo javë, jashtë njësisë mësimore.
+
+</Section>
+
+<Section id="pse" title="Një fill i lidh të gjitha pjesët: rezultati i të nxënit.">
+
+<Row>
+
+Gjashtë pjesët nuk janë gjashtë detyra të ndara. Rezultati i të nxënit që shkruani në plan është ai që vendos çfarë materiali duhet në notebook, çfarë mësojnë të tria nivelet, me çfarë e kontrolloni materialin dhe çfarë mat rubrika. Nëse rezultati ndryshon në mes, njësia shpërbëhet: kuizi mat një gjë, rubrika një tjetër.
+
+<Note slot="note">Kjo është harta e programit në faqen e përmbledhjes: rezultati i të nxënit në qendër, katër hapat rreth tij.</Note>
+</Row>
+
+<Figure n={2} caption="Rruga e njësisë suaj. Rezultati i të nxënit hyn në fillim dhe matet në fund; çdo pjesë kalon nga kontrolli juaj.">
+  <FlowDiagram
+    lanes={[
+      {
+        label: 'Planifikoni dhe krijoni',
+        tone: 'sky',
+        nodes: [
+          { text: 'Rezultati i të nxënit dhe programi', tone: 'navy' },
+          { text: 'Plani i kapitullit dhe i një ore' },
+          { text: 'Notebook-u, kuizi ose prezantimi' },
+          { text: 'Materiali në tri nivele' },
+        ],
+      },
+      {
+        label: 'Kontrolloni dhe vlerësoni',
+        tone: 'sky',
+        nodes: [
+          { text: 'Katër kontrollet dhe rregullat e të dhënave', tone: 'navy' },
+          { text: 'Rubrika e detyrës përfundimtare' },
+          { text: 'Niveli i AI-t dhe rregullat e klasës' },
+          { text: 'Njësia hyn në klasë', tone: 'navy' },
+        ],
+      },
+    ]}
+  />
+</Figure>
+
+### Çfarë bën AI dhe çfarë bëni ju
+
+<Figure n={3} caption="E njëjta ndarje e punës si në çdo njësi, tani për gjithë njësinë mësimore.">
+  <CompareColumns
+    columns={[
+      {
+        tone: 'navy',
+        title: 'Ju sillni dhe vendosni',
+        items: [
+          { title: 'Rezultatin dhe programin', text: 'Çfarë mësojnë nxënësit dhe sa orë keni.' },
+          { title: 'Kontrollin', text: 'Faktet, shqipja, paragjykimet, mosha, të dhënat.' },
+          { title: 'Notën dhe rregullat', text: 'Si vlerësoni dhe sa AI lejoni.' },
+        ],
+      },
+      {
+        tone: 'sky',
+        title: 'AI ndihmon',
+        items: [
+          { title: 'Strukturën', text: 'Planin, rubrikën, nivelet.' },
+          { title: 'Materialin', text: 'Kuizin, kartelat, prezantimin.' },
+          { title: 'Fjalët', text: 'Komentet, rregullat, udhëzimet për nxënësit.' },
+        ],
+      },
+    ]}
+  />
+</Figure>
+
+<Callout type="kujdes">Asnjë pjesë e njësisë nuk hyn në klasë pa kontrollin tuaj. Asnjë e dhënë nxënësi nuk hyn në mjetin e AI, as në këtë detyrë.</Callout>
+
+</Section>
+
+<Section id="shembull" title="Njësia që ndërtoi mësuesi.">
+
+Mësuesi e ndërtoi njësinë e tij për kapitullin e qelizës gjatë njësive të programit. Kështu duket e plotë, me atë që ndryshoi pas AI-t në secilën pjesë.
+
+<Figure n={4} caption="Njësia e mësuesit. Kolona e djathtë është ajo që e bën të tijën: çfarë ndryshoi pasi AI i dha draftin.">
+  <PlanTable
+    label="Njësia mësimore · Qeliza · 10B"
+    rows={[
+      { label: 'Rezultati', text: 'Nxënësi përshkruan funksionin e organeleve kryesore, dallon qelizën bimore nga ajo shtazore dhe shpjegon osmozën me të dhëna.' },
+      { label: '1 · Plani', text: '8 orë, si në program. Ndryshoi: hoqi qelizat staminale, ktheu përsëritjen para testit.' },
+      { label: '2 · Notebook-u', text: 'Kapitulli dhe shënimet, me udhëzime në shqip. Kuiz me 10 pyetje. Ndryshoi: një pyetje me dy përgjigje, një term.' },
+      { label: '3 · Tri nivele', text: 'Fleta për osmozën. Ndryshoi: fjalia «uji gjithmonë hyn» te niveli bazë.' },
+      { label: '4 · Kontrolli', text: 'Katër kontrollet te çdo material. Ndryshoi: një stereotip, një fjali e përkthyer, një eksperiment i pasigurt.' },
+      { label: '5 · Vlerësimi', text: 'Rubrika e raportit të laboratorit, me katër kritere. Ndryshoi: pikët e përfundimit dhe një koment lavdërues.' },
+      { label: '6 · Rregulli', text: 'Niveli 1 për raportin. Ndryshoi: hoqi detektorin dhe ndalimin.', highlight: 'hoqi detektorin dhe ndalimin' },
+    ]}
+  />
+</Figure>
+
+<Row>
+
+Vini re kolonën e ndryshimeve. Në çdo pjesë, AI i dha mësuesit një draft të mirë dhe të shpejtë, dhe në çdo pjesë ishte diçka për të ndryshuar. Asnjë nga ndryshimet nuk kërkoi shumë kohë. Të gjitha kërkuan që mësuesi ta dinte ku të shihte.
+
+<Note slot="note">Këtë kolonë e tregoni edhe në paraqitje. Është prova që njësia është e juaja.</Note>
+</Row>
+
+</Section>
+
+<Section id="provojeni" title="Njësia juaj, pjesë pas pjese.">
+
+Tani njësia juaj. Keni rreth pesëdhjetë minuta për t’i ndërtuar pjesët. Nuk keni pse t’i bëni të gjitha nga e para: përdorni atë që bëtë në njësitë e programit.
+
+<Row>
+
+1. **Rezultati dhe plani** (10 minuta). Zgjidhni kapitullin, shkruani rezultatin e të nxënit dhe bëni planin e kapitullit me modelin e njësisë 02.
+2. **Notebook-u** (10 minuta). Përdorni notebook-un e njësisë 05, ose krijoni një për këtë kapitull. Bëni një kuiz ose një prezantim.
+3. **Tri nivele** (10 minuta). Një fletë pune ose ushtrime në tri nivele, me modelin e njësisë 08.
+4. **Rubrika dhe rregulli** (10 minuta). Një rubrikë për detyrën përfundimtare të kapitullit, me nivelin e AI-t dhe rregullat e klasës.
+5. **Lista e ndryshimeve** (10 minuta). Për çdo pjesë, shkruani në një rresht çfarë ndryshuat pas AI-t.
+
+<Note slot="note">Asnjë emër, notë ose e dhënë nxënësi, në asnjë pjesë. Për klasën mjaftojnë numri, niveli dhe mjetet.</Note>
+</Row>
+
+<Row>
+  <CopyPrompt
+    label="Modeli · Lista e ndryshimeve"
+    prompt={'Njësia mësimore: [kapitulli], klasa [klasa].\nRezultati i të nxënit: [rezultati].\n1 · Plani: [çfarë ndryshova pas AI-t].\n2 · Notebook-u: [çfarë ndryshova].\n3 · Tri nivele: [çfarë ndryshova].\n4 · Kontrolli: [çfarë gjeta me katër kontrollet].\n5 · Vlerësimi: [çfarë ndryshova te rubrika].\n6 · Rregulli: [niveli i AI-t dhe rregullat].'}
+  />
+  <Note slot="note">Ky nuk është prompt për AI. Është modeli i listës që e mbani pranë njësisë dhe e tregoni në paraqitje.</Note>
+</Row>
+
+</Section>
+
+<Section id="kontrolloni" title="Gjashtë pjesë, një kontroll i fundit.">
+
+Para se ta paraqisni, kalojeni njësinë edhe një herë, pjesë pas pjese. Kartat e programit i keni: karta e planit, karta e materialeve dhe rregullat e të dhënave. Kjo kartë e fundit kontrollon që pjesët të lidhen mes tyre.
+
+<ChecklistCard
+  title="Njësia mësimore, para se të hyjë në klasë"
+  steps={[
+    { q: 'Rezultati: a është i njëjti në çdo pjesë?', text: 'Në plan, në material, në tri nivele dhe në rubrikë.' },
+    { q: 'Programi: a qëndron njësia brenda tij?', text: 'Orët, temat dhe rendi, si te njësia 02.' },
+    { q: 'Materialet: a kaluan katër kontrollet?', text: 'Faktet, shqipja, paragjykimet dhe mosha, si te njësia 09.' },
+    { q: 'Të dhënat dhe AI: a janë rregullat të qarta?', text: 'Asnjë e dhënë nxënësi në AI; niveli i AI-t i thënë në detyrë.' },
+  ]}
+  note="Shkruani pranë çdo pjese çfarë ndryshuat pas AI-t."
+  footer="UMT AI Hub · AI për Mësuesit"
+/>
+
+</Section>
+
+<Section id="merrni" title="Paraqiteni njësinë te një koleg.">
+
+<Row>
+
+Paraqiteni njësinë te një koleg, në dy minuta. Mos i lexoni të gjitha pjesët. Thoni rezultatin e të nxënit, tregoni një pjesë për të cilën jeni krenar, dhe lexoni nga lista një ndryshim që bëtë pas AI-t, dhe pse. Kolegu ju bën një pyetje. Pastaj ndërroni.
+
+<Note slot="note">Në trajnim paraqitjet bëhen në çifte. Pas trajnimit, ndajeni njësinë me një koleg të lëndës, vetëm për lexim.</Note>
+</Row>
+
+<RuleCard eyebrow="Rregulli" rule={'Një rezultat lidh gjithë njësinë.\nÇdo pjesë kalon nga kontrolli juaj.'} />
+
+### Përmbledhje
+
+<Summary />
+
+### Tri prompt-e për njësinë e radhës
+
+<Row>
+  <PromptList
+    items={[
+      {
+        title: 'Nga njësia te kapitulli tjetër',
+        text: 'E njëjta strukturë, për një kapitull të ri.',
+        prompt: 'Kontekst: Kjo është njësia ime mësimore për kapitullin [kapitulli], e kontrolluar: [ngjitni planin dhe listën e pjesëve].\nDetyrë: Më propozo të njëjtën strukturë për kapitullin [kapitulli i ri], me këto orë nga programi: [orët].\nFormat: Gjashtë pjesët, secila në dy rreshta.\n\nMos shto tema që programi nuk i ka.',
+      },
+      {
+        title: 'Përmbledhje e njësisë për kolegun',
+        text: 'Një faqe që kolegu e lexon para se ta përdorë.',
+        prompt: 'Kontekst: Kjo është njësia ime mësimore: [ngjitni pjesët].\nDetyrë: Shkruaj një përmbledhje për një koleg që do ta përdorë.\nFormat: Rezultati, pjesët me një rresht secila, dhe tri gjërat që duhen kontrolluar para përdorimit.\n\nMos shto asgjë që nuk është në njësi.',
+      },
+      {
+        title: 'Pyetje për kolegun pas paraqitjes',
+        text: 'Tri pyetje që ju ndihmojnë ta përmirësoni njësinë.',
+        prompt: 'Kontekst: Do t’ia paraqes njësinë time mësimore një kolegu: [rezultati dhe pjesët].\nDetyrë: Më jep tri pyetje që t’i bëj kolegut, për të gjetur dobësitë e njësisë.\nFormat: Tri pyetje të shkurtra.\n\nPyetjet duhet të lidhen me rezultatin e të nxënit dhe me klasën.',
+      },
+    ]}
+  />
+  <Note slot="note">Pas trajnimit, tri detyra të vogla në dy javë ju ndihmojnë ta bëni AI-n pjesë të punës në klasë.</Note>
+</Row>
+
+### Ku gabojnë njësitë e ndërtuara me AI
+
+<Row>
+
+**Fija.** Rezultati i të nxënit ndryshon pak nga një pjesë te tjetra, dhe rubrika mat diçka tjetër nga plani. **Kontrolli i fundit.** Pjesët e para kontrollohen me kujdes, të fundit me nxitim. **Kopja.** Një pjesë nga një njësi e vjetër, që nuk i përshtatet klasës së re. **Kolona e ndryshimeve.** Bosh, sepse drafti dukej i mirë.
+
+<Note slot="note">**Në punën tuaj.** Në letërsi, njësia mund të jetë një vepër, me rubrikën për një ese në klasë. Në matematikë, tri nivelet janë ushtrime të shkallëzuara me të njëjtin rezultat. Në shkollën 9-vjeçare, mbajeni njësinë më të shkurtër, me më pak pjesë.</Note>
+</Row>
+
+</Section>

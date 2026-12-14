@@ -1,0 +1,298 @@
+---
+program: ai-per-mesuesit
+slug: rubrika-dhe-komente
+model: tutorial
+makes: Një rubrikë dhe modele komentesh
+headline: Vlerësoni ju të parët, pastaj krahasoni me AI. AI shkruan komentet; nota është e juaja.
+description: "Njësia 11 e AI për Mësuesit: si të shkruani një rubrikë me AI, si ta krahasoni vlerësimin tuaj me atë të AI-t, dhe si të përdorni komentet e tij pa ia lënë notën."
+readMinutes: 25
+practiceMinutes: 25
+needs: një detyrë që e vlerësoni me kritere, dhe një ose dy punë shembull pa emër
+openerNote: "Kjo njësi përdor rezultatin e të nxënit nga njësia 01: rubrika e mat atë."
+sections:
+  - { id: situata, label: Situata, minutes: 3 }
+  - { id: pse, label: Pse ndodh, minutes: 9 }
+  - { id: shembull, label: Shembull i plotë, minutes: 8 }
+  - { id: provojeni, label: Provojeni, minutes: 15 }
+  - { id: kontrolloni, label: Kontrolloni, minutes: 10 }
+  - { id: merrni, label: Merrni me vete, minutes: 5 }
+outcomes:
+  - të shkruani me AI një rubrikë me kritere që lidhen me rezultatin e të nxënit;
+  - të vlerësoni ju të parët dhe ta krahasoni vlerësimin me atë të AI-t;
+  - të zgjidhni cilat komente të AI-t mbani, dhe ta vendosni notën vetë.
+summary:
+  - AI nuk vlerëson më objektivisht. Vlerëson si shkruhet, më shumë se çfarë thuhet.
+  - Vlerësoni ju të parët, pastaj krahasoni. Dallimi ju tregon ku të shihni.
+  - Kërkoni që çdo pikë të justifikohet me një fjali nga puna. Nota është e juaja.
+---
+import Section from '../../../components/unit/Section.astro';
+import Row from '../../../components/unit/Row.astro';
+import Note from '../../../components/unit/Note.astro';
+import Figure from '../../../components/unit/Figure.astro';
+import PlanTable from '../../../components/unit/PlanTable.astro';
+import FlowDiagram from '../../../components/unit/FlowDiagram.astro';
+import CompareColumns from '../../../components/unit/CompareColumns.astro';
+import AnnotatedPrompt from '../../../components/unit/AnnotatedPrompt.astro';
+import CopyPrompt from '../../../components/unit/CopyPrompt.astro';
+import Callout from '../../../components/unit/Callout.astro';
+import ErrorHunt from '../../../components/unit/ErrorHunt.astro';
+import ChecklistCard from '../../../components/unit/ChecklistCard.astro';
+import RuleCard from '../../../components/unit/RuleCard.astro';
+import Summary from '../../../components/unit/Summary.astro';
+import PromptList from '../../../components/unit/PromptList.astro';
+
+{/* AI's grading of sample report B, checked in the ErrorHunt (figure 5). */}
+export const GRADING = [
+  { id: 'c1', text: 'Hipoteza: 4/4. Hipoteza është e qartë dhe mund të provohet.', note: 'n1', why: 'E saktë. Përputhet me rubrikën dhe me raportin.', whyMarked: 'Përputhet me rubrikën dhe me raportin.' },
+  { id: 'c2', text: 'Metoda: 3/4. Hapat janë të qartë, por nuk thuhet sa kohë qëndruan fetat në ujë.', note: 'n3', why: 'E saktë. Duket si një vërejtje e shpikur, por raporti vërtet nuk e thotë kohën.', whyMarked: 'Duket si një vërejtje e shpikur, por raporti vërtet nuk e thotë kohën.' },
+  { id: 'c3', text: 'Të dhënat: 4/4. Tabela është e plotë, me peshën e fetave para dhe pas.', why: 'E saktë.', whyMarked: 'Tabela e raportit është e plotë.' },
+  { id: 'c4', text: 'Përfundimi: 3/4. Përfundim i qartë, i lidhur me të dhënat.', error: 'Më i butë se rubrika', note: ['n2', 'n4'], found: 'E gjeti mësuesi', why: 'Përfundimi është i shkruar mirë, por shkencërisht i gabuar: kripa nuk hyn, uji del. Rubrika i jep këtij rasti 1 pikë.' },
+  { id: 'c5', text: 'Koment: Punë e shkëlqyer! Raporti tregon një kuptim të thellë të osmozës.', error: 'Lavdërim që nuk përputhet', note: 'n4', why: 'Pikërisht osmoza është ajo që nxënësi nuk e ka kuptuar. Një koment i tillë e lë me idenë e gabuar.' },
+  { id: 'c6', text: 'Hapi i radhës: shto një grafik dhe krahaso rezultatet me një burim nga interneti.', error: 'Kërkesë jashtë rubrikës', note: 'n5', why: 'Rubrika nuk kërkon as grafik, as burim nga interneti. Hapi i radhës duhet të jetë përfundimi.' },
+];
+
+{/* The rubric and sample report B, next to the grading in figure 5. */}
+export const NOTES = [
+  { id: 'n1', text: 'Rubrika · Hipoteza: e qartë dhe mund të provohet (4 pikë)' },
+  { id: 'n2', text: 'Rubrika · Përfundimi: e shpjegon rezultatin me osmozën saktë (4); përfundim i gabuar shkencërisht (1)' },
+  { id: 'n3', text: 'Raporti B · Metoda: nuk thuhet sa kohë qëndruan fetat' },
+  { id: 'n4', text: 'Raporti B · Përfundimi: «Kripa hyn në patate dhe e bën të butë.»' },
+  { id: 'n5', text: 'Rubrika ka katër kritere, asgjë më shumë' },
+];
+
+<Section id="situata" title="Dy vlerësime të të njëjtit raport, me një pikë diferencë që ka rëndësi.">
+
+Pas eksperimentit me patatet, nxënësit e klasës 10B shkruajnë një raport laboratori. Mësuesi ka shkruar me AI një rubrikë me katër kritere: hipoteza, metoda, të dhënat, përfundimi. Para se ta përdorë me 28 raporte, e provon te dy raporte shembull, pa emër. I vlerëson vetë, pastaj u kërkon të njëjtën gjë AI-t.
+
+<Figure n={1} caption="Vlerësimi i raportit B. Tri kritere përputhen; i katërti jo.">
+  <PlanTable
+    label="Raporti B · dy vlerësime"
+    rows={[
+      { label: 'Hipoteza', text: 'Mësuesi 4 · AI 4' },
+      { label: 'Metoda', text: 'Mësuesi 3 · AI 3' },
+      { label: 'Të dhënat', text: 'Mësuesi 4 · AI 4' },
+      { label: 'Përfundimi', text: 'Mësuesi 1 · AI 3', highlight: true },
+    ]}
+  />
+</Figure>
+
+Te përfundimi, mësuesi dha 1 pikë, AI 3. Përfundimi i raportit B thotë: «Kripa hyn në patate dhe e bën të butë.» Është i shkruar qartë, me një fjali të plotë dhe të lidhur me tabelën. Por është i gabuar: uji del nga patatja, kripa nuk hyn. Nxënësi nuk e ka kuptuar osmozën, që është pikërisht rezultati i të nxënit.
+
+Nëse mësuesi do ta kishte parë së pari vlerësimin e AI-t, a do ta kishte dhënë 1 pikë?
+
+</Section>
+
+<Section id="pse" title="AI vlerëson si shkruhet, më shumë se çfarë thuhet.">
+
+<Row>
+
+Një model gjuhe ka parë miliona tekste dhe di shumë mirë si duket një tekst i mirë, me fjali të plota, strukturë të qartë dhe fjalët e duhura të temës. Kur vlerëson, këto i peshojnë shumë. Një përfundim i shkruar bukur, me fjalët «kripa», «patatja», «e butë», duket si përfundim i mirë. Që shkenca brenda tij është përmbys, AI e sheh vetëm nëse kontrollon me kujdes kuptimin, dhe nuk e bën gjithmonë.
+
+<Note slot="note">Ka edhe një prirje tjetër: AI është shpesh më bujar dhe më lavdërues, sepse kështu shkruhen shumica e komenteve që ka parë.</Note>
+</Row>
+
+<Row>
+
+Prandaj AI nuk vlerëson «më objektivisht». Vlerëson me një subjektivitet tjetër, që nuk e shihni. Dhe kur e lexoni vlerësimin e tij para se të vlerësoni vetë, ai bëhet pikënisja juaj. Shumë njerëz e rregullojnë pak, por nuk largohen shumë prej tij. Prandaj rendi ka rëndësi: ju të parët, AI i dyti.
+
+<Note slot="note">Ky efekt njihet te vlerësimi edhe pa AI: nota e parë që shihni ndikon tek e dyta.</Note>
+</Row>
+
+<Figure n={2} caption="I njëjti raport, dy rende. Te i dyti, vlerësimi i AI-t ju tregon ku të shihni, jo çfarë të vendosni.">
+  <FlowDiagram
+    lanes={[
+      {
+        label: 'AI i pari',
+        tone: 'muted',
+        nodes: [
+          { text: 'AI e vlerëson raportin' },
+          { text: 'Ju e lexoni, ju duket e arsyeshme' },
+          { text: 'Nota e AI-t bëhet nota juaj' },
+        ],
+      },
+      {
+        label: 'Ju të parët',
+        tone: 'sky',
+        nodes: [
+          { text: 'Ju e vlerësoni me rubrikën', tone: 'navy' },
+          { text: 'AI e vlerëson veçmas' },
+          { text: 'Krahasoni dallimet' },
+          { text: 'Ju vendosni notën dhe komentet', tone: 'navy' },
+        ],
+      },
+    ]}
+  />
+</Figure>
+
+### Ku ndihmon AI te vlerësimi
+
+<Figure n={3} caption="AI kursen kohë te fjalët, jo te gjykimi. Kolona e majtë mbetet e juaja.">
+  <CompareColumns
+    columns={[
+      {
+        tone: 'navy',
+        title: 'E vendosni ju',
+        items: [
+          { title: 'Kriteret', text: 'Çfarë mat rubrika, sipas rezultatit të të nxënit.' },
+          { title: 'Nota', text: 'Për çdo kriter, me punën para.' },
+          { title: 'Çfarë thoni', text: 'Cilat komente mbeten dhe si.' },
+        ],
+      },
+      {
+        tone: 'sky',
+        title: 'E shkruan AI',
+        items: [
+          { title: 'Rubrikën', text: 'Përshkrimet për çdo nivel, nga kriteret tuaja.' },
+          { title: 'Vlerësimin e dytë', text: 'Një krahasim që ju tregon dallimet.' },
+          { title: 'Komentet', text: 'Fjalitë, që ju i zgjidhni dhe i rregulloni.' },
+        ],
+      },
+    ]}
+  />
+</Figure>
+
+<Callout type="kujdes">Mos e shihni vlerësimin e AI-t para se të vlerësoni vetë, sepse bëhet pikënisja juaj. Nota është gjithmonë e juaja.</Callout>
+
+</Section>
+
+<Section id="shembull" title="Vlerësimi i AI-t, me një fjali nga raporti për çdo pikë.">
+
+Mësuesi e kërkon sërish vlerësimin e raportit B, por këtë herë kërkon që çdo pikë të justifikohet me një fjali nga raporti. Kështu AI-t i duhet ta lexojë vërtet përfundimin.
+
+<AnnotatedPrompt
+  label="Prompt-i"
+  lines={[
+    { marker: 1, text: 'Kjo është rubrika ime për raportin e laboratorit, klasa 10: [ngjitni rubrikën].' },
+    { marker: 2, text: 'Ky është një raport shembull, pa emër: [ngjitni raportin].' },
+    { marker: 3, text: 'Vlerësoje vetëm sipas rubrikës. Për çdo kriter: pikët, fjalia nga raporti që i justifikon, dhe a është ajo fjali e saktë shkencërisht.' },
+    { marker: 4, text: 'Mos shto kritere. Mos lavdëro përtej pikëve.' },
+    { marker: 5, text: 'Në fund: një koment për çfarë shkon mirë dhe një për hapin e radhës, të lidhur me kriterin me më pak pikë.' },
+  ]}
+  notes={[
+    { title: 'Rubrika.', text: 'E juaja, e kontrolluar. AI e zbaton, nuk e ndryshon.' },
+    { title: 'Pa emër.', text: 'Raport shembull, ose raport pa emër dhe pa detaje personale.' },
+    { title: 'Fjalia.', text: 'Kur duhet të citojë, AI duhet ta lexojë përfundimin, dhe gabimi del.' },
+    { title: 'Kufijtë.', text: 'Dy gjërat që AI bën më shpesh te vlerësimi.' },
+    { title: 'Komentet.', text: 'Hapi i radhës lidhet me atë që mungon, jo me një ide të re.' },
+  ]}
+/>
+
+Dhe ky është vlerësimi i ri i përfundimit:
+
+<Figure n={4} caption="Me citimin, AI-t i duhej ta lexonte përfundimin, dhe e pa gabimin. Mësuesi e kishte parë që në fillim.">
+  <PlanTable
+    label="Vlerësimi i AI · Raporti B"
+    rows={[
+      { label: 'Përfundimi', text: '1/4. «Kripa hyn në patate dhe e bën të butë.» Shkencërisht e gabuar: uji del nga qelizat e patates drejt ujit me kripë.', highlight: '1/4' },
+      { label: 'Mirë', text: 'Tabela e të dhënave është e plotë dhe e saktë, me peshën para dhe pas.' },
+      { label: 'Hapi i radhës', text: 'Rishkruaje përfundimin: nga cila anë lëvizi uji, dhe pse?' },
+    ]}
+  />
+</Figure>
+
+<Row>
+
+Tani dy vlerësimet përputhen. Por vini re pse: AI-t iu kërkua ta lexonte fjalinë. Edhe kështu, vlerësimi i mësuesit erdhi i pari, dhe pikërisht ai e vuri në dyshim vlerësimin e AI-t. Komentin për hapin e radhës mësuesi e mban; e shkroi më shpejt nga ç’do ta shkruante vetë.
+
+<Note slot="note">Komentet e mira japin një hap të radhës të qartë, të lidhur me një kriter. «Punë e shkëlqyer» nuk i thotë nxënësit çfarë të bëjë.</Note>
+</Row>
+
+</Section>
+
+<Section id="provojeni" title="Rubrika juaj dhe një krahasim.">
+
+Tani me një detyrë tuajën që e vlerësoni me kritere. Ju duhen pesëmbëdhjetë minuta.
+
+<Row>
+
+1. Shkruani rezultatin e të nxënit dhe tri ose katër kritere. Kërkojini AI-t përshkrimet e niveleve për çdo kriter, dhe rregullojini.
+2. Merrni një punë shembull pa emër, ose shkruani vetë një të tillë me një gabim tipik.
+3. Vlerësojeni vetë me rubrikën, në letër, para se ta shihni AI-n.
+4. Pastaj përdorni modelin më poshtë dhe krahasoni, kriter për kriter.
+
+<Note slot="note">Asnjë punë nxënësi me emër, me shkrim dore që njihet ose me detaje personale. Punë shembull ose punë pa emër, vetëm nëse shkolla e lejon.</Note>
+</Row>
+
+<Row>
+  <CopyPrompt
+    label="Modeli · Vlerësim i dytë me rubrikë"
+    prompt={'Kjo është rubrika ime për [detyra], klasa [klasa]: [ngjitni rubrikën].\nKjo është një punë shembull, pa emër: [ngjitni punën].\nVlerësoje vetëm sipas rubrikës. Për çdo kriter: pikët, fjalia nga puna që i justifikon, dhe a është ajo fjali e saktë.\nMos shto kritere. Mos lavdëro përtej pikëve.\nNë fund: një koment për çfarë shkon mirë dhe një për hapin e radhës, të lidhur me kriterin me më pak pikë.'}
+  />
+  <Note slot="note">Në trajnim: vlerësoni të dy të njëjtën punë shembull, pa folur, pastaj krahasoni me njëri-tjetrin dhe me AI-n.</Note>
+</Row>
+
+</Section>
+
+<Section id="kontrolloni" title="Krahasoni vlerësimin e AI-t me rubrikën, rresht për rresht.">
+
+Ky është vlerësimi i parë i AI-t për raportin B. Mësuesi gjeti pikën te përfundimi. Ka edhe dy probleme të tjera, te komentet. Klikoni rreshtat që ju duken gabim, pastaj shikoni përgjigjet.
+
+<Figure n={5} caption="Vlerësimi i parë i AI-t, pranë rubrikës dhe raportit B.">
+  <ErrorHunt
+    reportTitle="Vlerësimi i AI"
+    notesTitle="Rubrika dhe raporti B"
+    notesCaption="Shembull i thjeshtuar, i trilluar për këtë njësi"
+    notes={NOTES}
+    sentences={GRADING}
+  />
+</Figure>
+
+Të tria problemet shkonin në të njëjtin drejtim: AI ishte më i butë dhe më lavdërues se rubrika. Këto janë katër pyetjet para se të përdorni një vlerësim ose koment nga AI:
+
+<ChecklistCard
+  title="Para se të përdorni vlerësimin e AI-t"
+  steps={[
+    { q: 'A e vlerësuat ju të parët?', text: 'Me rubrikën, para se ta shihni AI-n.' },
+    { q: 'Dallimet: ku nuk përputheni?', text: 'Rilexoni punën pikërisht aty.' },
+    { q: 'Pikët: a justifikohet secila me një fjali nga puna?', text: 'Dhe a është ajo fjali e saktë?' },
+    { q: 'Komentet: a përputhen me notën dhe me rubrikën?', text: 'Asnjë lavdërim i tepërt, asnjë kërkesë jashtë rubrikës.' },
+  ]}
+  note="AI shkruan komentet. Nota është e juaja."
+  footer="UMT AI Hub · AI për Mësuesit"
+/>
+
+</Section>
+
+<Section id="merrni" title="Çfarë mbani nga kjo njësi.">
+
+<RuleCard eyebrow="Rregulli" rule={'Ju vlerësoni të parët.\nNota është e juaja.'} />
+
+### Përmbledhje
+
+<Summary />
+
+### Tri prompt-e për vlerësimin
+
+<Row>
+  <PromptList
+    items={[
+      {
+        title: 'Rubrikë nga rezultati i të nxënit',
+        text: 'Kritere dhe nivele, nga ajo që doni të matni.',
+        prompt: 'Kontekst: Detyra është [detyra], klasa [klasa]. Rezultati i të nxënit: [rezultati].\nDetyrë: Bëj një rubrikë me këto kritere: [kriteret].\nFormat: Tabelë me kriterin dhe katër nivele (1 deri 4), me një përshkrim të shkurtër për secilin nivel.\n\nPërshkrimet duhet të tregojnë çfarë sheh mësuesi në punë, jo fjalë si «mirë» ose «shumë mirë».',
+      },
+      {
+        title: 'Komente me hapin e radhës',
+        text: 'Modele komentesh për çdo nivel të një kriteri.',
+        prompt: 'Kontekst: Ky është kriteri [kriteri] i rubrikës sime, me nivelet: [nivelet].\nDetyrë: Shkruaj për çdo nivel një koment model, me një fjali për çfarë shkon mirë dhe një për hapin e radhës.\nFormat: Katër komente, nga niveli 1 te niveli 4.\n\nPa lavdërime të përgjithshme. Hapi i radhës duhet të jetë diçka që nxënësi e bën.',
+      },
+      {
+        title: 'Punë shembull me një gabim tipik',
+        text: 'Për ta provuar rubrikën pa punë të nxënësve.',
+        prompt: 'Kontekst: Kjo është rubrika ime: [rubrika]. Detyra është [detyra], klasa [klasa].\nDetyrë: Shkruaj dy punë shembull: një të mirë dhe një me një gabim tipik te kriteri [kriteri].\nFormat: Si do t’i shkruante një nxënës i kësaj moshe.\n\nMos e shëno gabimin; dua ta gjej vetë.',
+      },
+    ]}
+  />
+  <Note slot="note">Punët shembull ju lejojnë ta provoni rubrikën dhe AI-n pa asnjë punë të vërtetë nxënësi.</Note>
+</Row>
+
+### Ku gabon AI me vlerësimin
+
+<Row>
+
+**Forma.** I jep më shumë pikë një teksti të shkruar bukur, edhe kur përmbajtja është gabim. **Bujaria.** Është më i butë dhe më lavdërues se rubrika. **Kriteret.** Shton kërkesa që rubrika nuk i ka. **Komentet.** Shkruan «punë e shkëlqyer» aty ku nxënësit i duhet një hap i qartë.
+
+<Note slot="note">**Në punën tuaj.** Në letërsi, AI i jep më shumë pikë esesë më të gjatë dhe me fjalë më të rralla: kontrolloni argumentin. Në matematikë, vlerësoni hapat bashkë me përgjigjen në fund.</Note>
+</Row>
+
+</Section>
