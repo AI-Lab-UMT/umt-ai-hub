@@ -56,8 +56,11 @@ const { turns } = Astro.props;
     };
 
     next.addEventListener('click', () => {
+      // Keep the button where it was on screen: the new turn grows the box above it.
+      const before = next.getBoundingClientRect().top;
       shown = shown === turns.length ? 1 : shown + 1;
       render(shown > 1);
+      window.scrollBy({ top: next.getBoundingClientRect().top - before, behavior: 'instant' });
     });
     root.classList.add('ready');
     render(false);
