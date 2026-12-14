@@ -1,0 +1,236 @@
+---
+program: bazat-e-ai
+slug: detyra-perfundimtare
+model: tutorial
+makes: Një detyrë e përfunduar nga puna juaj
+headline: Një detyrë reale nga puna juaj, nga fillimi deri në fund. AI ndihmon me formën; faktet dhe kontrolli janë tuajat.
+description: "Detyra përfundimtare e Bazave të AI: bëni një detyrë reale nga puna juaj me atë që mësuat në gjashtë njësitë, dhe paraqiteni te një koleg."
+readMinutes: 20
+practiceMinutes: 70
+needs: një detyrë reale nga java juaj dhe një mjet AI
+openerNote: "Kjo detyrë përdor të gjashtë njësitë. Në krah të çdo pjese shkruhet nga cila njësi vjen."
+sections:
+  - { id: situata, label: Detyra, minutes: 5 }
+  - { id: pse, label: Si lidhen pjesët, minutes: 8 }
+  - { id: shembull, label: Detyra e Elirës, minutes: 7 }
+  - { id: provojeni, label: Bëni tuajën, minutes: 50 }
+  - { id: kontrolloni, label: Kontrolloni, minutes: 12 }
+  - { id: merrni, label: Paraqiteni, minutes: 8 }
+outcomes:
+  - të bëni një detyrë reale nga puna juaj me AI, nga fillimi deri në fund;
+  - ta kontrolloni tekstin me rutinën dhe rregullat e programit, para se ta dërgoni;
+  - ta paraqisni detyrën te një koleg në dy minuta, me atë që ndryshuat pas AI-t.
+summary:
+  - Një pyetje i lidh të gjitha hapat. Kush i sjell faktet?
+  - AI ndihmon me formën në çdo hap, por çdo fakt dhe çdo e dhënë kalon nga ju.
+  - Mbajeni prompt-in dhe listën e ndryshimeve. Herën tjetër ndryshoni vetëm kllapat.
+---
+import Section from '../../../components/unit/Section.astro';
+import Row from '../../../components/unit/Row.astro';
+import Note from '../../../components/unit/Note.astro';
+import Figure from '../../../components/unit/Figure.astro';
+import PlanTable from '../../../components/unit/PlanTable.astro';
+import FlowDiagram from '../../../components/unit/FlowDiagram.astro';
+import CopyPrompt from '../../../components/unit/CopyPrompt.astro';
+import ButtonLink from '../../../components/unit/ButtonLink.astro';
+import Callout from '../../../components/unit/Callout.astro';
+import ChecklistCard from '../../../components/unit/ChecklistCard.astro';
+import RuleCard from '../../../components/unit/RuleCard.astro';
+import Summary from '../../../components/unit/Summary.astro';
+import PromptList from '../../../components/unit/PromptList.astro';
+
+<Section id="situata" title="Një detyrë reale, nga fillimi deri në fund.">
+
+Në gjashtë njësi ndoqëm Elirën në një detyrë pas tjetrës. Secila ishte një hap. Në këtë detyrë i bashkoni.
+
+<Row>
+
+Detyra është një tekst i vërtetë nga puna juaj, që duhet ta dërgoni këtë javë: një email, një raport, një njoftim ose një përmbledhje. E bëni me AI, hap pas hapi, dhe në fund e paraqisni te një koleg në dy minuta.
+
+<Note slot="note">Ju duhen rreth 90 minuta: 20 për të lexuar dhe për të zgjedhur detyrën, 70 për ta bërë, kontrolluar dhe paraqitur.</Note>
+</Row>
+
+<Figure n={1} caption="Pesë hapat e detyrës suaj. Pranë secilit, njësia ku e mësuat.">
+  <PlanTable
+    label="Detyra juaj"
+    rows={[
+      { label: '1 · Faktet', text: 'Zgjidhni detyrën dhe vendosni kush i sjell faktet. Njësitë 01 dhe 02.' },
+      { label: '2 · Të dhënat', text: 'Pastroni çdo tekst para se ta ngjitni. Njësia 06.' },
+      { label: '3 · Prompt-i', text: 'Kontekst, detyrë, format dhe një shembull. Njësia 03.' },
+      { label: '4 · Dokumenti', text: 'Nëse faktet janë në një dokument, jepjani dhe kërkoni citimin. Njësia 04.' },
+      { label: '5 · Kontrolli', text: 'Niveli dhe katër pyetjet, para se ta dërgoni. Njësia 05.' },
+    ]}
+  />
+</Figure>
+
+</Section>
+
+<Section id="pse" title="Një pyetje i lidh të gjitha hapat: kush i sjell faktet?">
+
+<Row>
+
+Pesë hapat nuk janë pesë detyra të ndara. Pyetja e njësisë 02 vendos çdo hap tjetër: çfarë duhet pastruar para se ta ngjitni, çfarë i jepni AI-t në prompt, a i duhet një dokument, dhe çfarë kontrolloni në fund. Kur faktet i sillni ju, kontrolli është i shkurtër. Kur i sjell AI, kontrolli shkon deri te burimi.
+
+<Note slot="note">Rregulli i njësisë 01 vlen në çdo hap: AI për formën, burimi për faktet.</Note>
+</Row>
+
+<Figure n={2} caption="Rruga e detyrës suaj. Faktet dhe të dhënat i përgatitni para AI-t; kontrolli dhe vendimi janë pas tij, dhe janë tuajat.">
+  <FlowDiagram
+    lanes={[
+      {
+        label: 'Para AI-t',
+        tone: 'sky',
+        nodes: [
+          { text: 'Detyra dhe faktet tuaja', tone: 'navy' },
+          { text: 'Teksti i pastruar nga të dhënat personale' },
+          { text: 'Prompt-i me katër pjesë' },
+          { text: 'Dokumenti, me kërkesën për citim' },
+        ],
+      },
+      {
+        label: 'Pas AI-t',
+        tone: 'sky',
+        nodes: [
+          { text: 'Përgjigjja e AI' },
+          { text: 'Niveli dhe katër pyetjet', tone: 'navy' },
+          { text: 'Lista e ndryshimeve' },
+          { text: 'Teksti dërgohet', tone: 'navy' },
+        ],
+      },
+    ]}
+  />
+</Figure>
+
+<Callout type="kujdes">Asnjë tekst i AI nuk del nga duart tuaja pa kontrollin tuaj. Asnjë e dhënë personale nuk hyn në mjetin e AI, as në këtë detyrë.</Callout>
+
+</Section>
+
+<Section id="shembull" title="Raporti i nëntorit i Elirës.">
+
+Në fund të nëntorit, Elira e bëri raportin e muajit me pesë hapat. Kështu duket detyra e saj, me atë që ndryshoi pas AI-t në secilin hap.
+
+<Figure n={3} caption="Detyra e Elirës. Pas çdo «Ndryshoi» është ajo që e bën raportin të sajin.">
+  <PlanTable
+    label="Raporti i nëntorit · Për drejtoreshën"
+    rows={[
+      { label: '1 · Faktet', text: 'Shifrat nga shënimet e saj, grupi «Me AI, por kontrolloni faktet». Ndryshoi: hoqi kërkesën për krahasim me tetorin, që AI të mos e shpikte.' },
+      { label: '2 · Të dhënat', text: 'Pesë ankesat me Klienti 1 deri 5, pa telefona. Ndryshoi: hoqi nga shënimet emrin e një kolegu.' },
+      { label: '3 · Prompt-i', text: 'Kontekst, detyrë, format dhe raporti i tetorit si shembull. Ndryshoi: AI mori nga shembulli muajin «tetor» në një fjali.' },
+      { label: '4 · Dokumenti', text: 'Neni 6 i rregullores për orët jashtë orarit, me citim. Ndryshoi: AI shkroi «paguhen»; neni thotë «me pagesë ose me pushim».' },
+      { label: '5 · Kontrolli', text: 'Rutina e plotë, sepse gabimi bie në sy. Ndryshoi: «të gjitha ankesat u zgjidhën» ishte «4 nga 5».', highlight: '«të gjitha ankesat u zgjidhën» ishte «4 nga 5»' },
+    ]}
+  />
+</Figure>
+
+<Row>
+
+Në çdo hap, AI dha një draft të shpejtë, dhe në çdo hap kishte diçka për të ndryshuar. Asnjë ndryshim nuk kërkoi shumë kohë, por të gjitha kërkuan që Elira ta dinte ku të shihte. Pa hapat, raporti do të ishte dërguar me të njëjtat gabime si raporti i tetorit.
+
+<Note slot="note">Këtë kolonë e tregoni edhe në paraqitje. Është prova që teksti është i juaji.</Note>
+</Row>
+
+</Section>
+
+<Section id="provojeni" title="Detyra juaj, hap pas hapi.">
+
+Tani detyra juaj. Keni rreth pesëdhjetë minuta. Nuk keni pse t’i bëni të gjitha nga e para: përdorni hartën, prompt-et dhe kartat e njësive.
+
+<Row>
+
+1. **Detyra dhe faktet** (5 minuta). Zgjidhni një tekst që duhet ta dërgoni këtë javë. Shkruani faktet që i sillni ju dhe ato që duhen marrë nga një dokument.
+2. **Të dhënat** (5 minuta). Pastroni shënimet dhe dokumentet: vendmbajtëse në vend të emrave, asnjë e dhënë e ndjeshme.
+3. **Prompt-i** (10 minuta). Plotësoni modelin më poshtë, me të katër pjesët dhe me dokumentin nëse ju duhet.
+4. **Përgjigjja dhe kontrolli** (20 minuta). Vendosni nivelin, bëni katër pyetjet dhe përmirësojeni tekstin në të njëjtën bisedë.
+5. **Lista e ndryshimeve** (10 minuta). Për çdo hap, shkruani në një rresht çfarë ndryshuat pas AI-t.
+
+<Note slot="note">Asnjë emër, kontakt ose e dhënë e ndjeshme në mjetin e AI, në asnjë hap. Nëse detyra nuk bëhet pa to, zgjidhni një tjetër.</Note>
+</Row>
+
+<Row>
+  <CopyPrompt
+    label="Modeli · Detyra nga fillimi deri në fund"
+    prompt={'Kontekst: [kush jeni, për kë është, çfarë ka ndodhur]\nDetyrë: [çfarë duhet të shkruajë]\nFormat: [gjatësia, toni, forma]\nShembull: [një tekst i ngjashëm, pa emra dhe pa të dhëna personale]\n\nFaktet: [shënimet tuaja, të pastruara]\nPërdor vetëm faktet dhe dokumentin që të kam dhënë. Për çdo gjë nga dokumenti, cito fjalinë dhe nenin. Nëse të mungon diçka, më pyet.\nNë fund, listo çdo shifër dhe datë që ke përdorur.'}
+  />
+  <Note slot="note">Ky model bashkon prompt-et e njësive 02, 03 dhe 04. Pjesën që nuk ju duhet, hiqeni.</Note>
+</Row>
+
+<Row>
+  <CopyPrompt
+    label="Modeli · Lista e ndryshimeve"
+    prompt={'Detyra: [teksti dhe për kë është].\n1 · Faktet: [kush i solli, çfarë ndryshova].\n2 · Të dhënat: [çfarë pastrova].\n3 · Prompt-i: [çfarë ndryshova pas AI-t].\n4 · Dokumenti: [çfarë gjeta te citimet].\n5 · Kontrolli: [niveli dhe çfarë gjeta me katër pyetjet].'}
+  />
+  <Note slot="note">Ky nuk është prompt për AI. Është modeli i listës që e mbani pranë tekstit dhe e tregoni në paraqitje.</Note>
+</Row>
+
+</Section>
+
+<Section id="kontrolloni" title="Pesë hapa, një kontroll i fundit.">
+
+Kartat e programit i keni për çdo hap. Kjo kartë e fundit kontrollon që hapat të lidhen mes tyre, para se teksti të dalë nga duart tuaja.
+
+<ChecklistCard
+  title="Detyra, para se ta dërgoni"
+  steps={[
+    { q: 'Faktet: nga kush erdhi secili?', text: 'Nga ju, nga dokumenti me citim, apo nga AI? Ato të AI-t hiqen ose kontrollohen, si te njësia 02.' },
+    { q: 'Prompt-i: a i kishte të katër pjesët?', text: 'Dhe a mori AI nga shembulli vetëm zërin, si te njësia 03?' },
+    { q: 'Kontrolli: a ishte aq i thellë sa duhej?', text: 'Sipas asaj që kushton gabimi, me katër pyetjet e njësisë 05.' },
+    { q: 'Të dhënat: a doli ndonjë person?', text: 'Asnjë emër, kontakt ose e dhënë e ndjeshme në mjetin e AI, si te njësia 06.' },
+  ]}
+  note="Shkruani pranë çdo hapi çfarë ndryshuat pas AI-t."
+  footer="UMT AI Hub · Bazat e AI"
+/>
+
+</Section>
+
+<Section id="merrni" title="Paraqiteni detyrën te një koleg.">
+
+<Row>
+
+Paraqiteni detyrën te një koleg, në dy minuta. Mos e lexoni gjithë tekstin. Thoni çfarë detyre ishte dhe kush i solli faktet, tregoni një hap ku AI ju kurseu kohë, dhe lexoni nga lista një ndryshim që bëtë pas AI-t, dhe pse. Kolegu ju bën një pyetje. Pastaj ndërroni.
+
+<Note slot="note">Në trajnim paraqitjet bëhen në çifte. Pas trajnimit, bëni të njëjtën gjë me një detyrë tjetër, këtë herë vetëm.</Note>
+</Row>
+
+<RuleCard eyebrow="Rregulli" rule={'Faktet nga ju ose nga burimi.\nKontrolli gjithmonë nga ju.'} />
+
+### Përmbledhje
+
+<Summary />
+
+### Tri prompt-e për detyrën e radhës
+
+<Row>
+  <PromptList
+    items={[
+      {
+        title: 'Prompt i gatshëm për një detyrë që përsëritet',
+        text: 'Për raportin e çdo muaji ose emailin e çdo jave.',
+        prompt: 'Kjo është një detyrë që e bëj çdo [javë ose muaj]: [detyra].\nMë ndihmo të shkruaj një prompt të gatshëm, me kontekst, detyrë, format dhe vend për një shembull, që ta përdor çdo herë.\nLër në [kllapa] gjithçka që ndryshon nga një herë te tjetra.\n\nMos shto fakte. Faktet do t’i jap unë çdo herë.',
+      },
+      {
+        title: 'Pyetje kontrolli për një lloj teksti',
+        text: 'Ku gabon më shpesh AI te teksti që shkruani ju.',
+        prompt: 'Shkruaj shpesh [lloji i tekstit] për [kujt i drejtohet].\nMë jep pesë pyetje kontrolli për tekstin që do të marr nga AI, sipas gabimeve më të shpeshta në këtë lloj teksti: shifra, data, kushte, premtime, të dhëna personale.\nVetëm pyetjet, pa përgjigje.',
+      },
+      {
+        title: 'Ide për detyrat e radhës',
+        text: 'Ku tjetër ju ndihmon AI në punën tuaj.',
+        prompt: 'Punoj si [roli] në [lloji i organizatës].\nMë jep pesë detyra të zakonshme në punën time ku AI mund të ndihmojë me formën.\nPër secilën, shkruaj në një rresht kush duhet t’i sjellë faktet: unë, një dokument, apo një burim zyrtar.',
+      },
+    ]}
+  />
+  <Note slot="note">Prompt-et e të gjitha njësive i gjeni në një faqe, me butonin më poshtë.</Note>
+</Row>
+
+### Ku gabojnë detyrat e bëra me AI
+
+<Row>
+
+**Nxitimi.** Detyra e parë me AI kontrollohet me kujdes, e dhjeta dërgohet pa u parë, prandaj niveli vendoset çdo herë. **Shembulli i vjetër.** Një raport i muajit të kaluar si shembull sjell edhe muajin e kaluar në tekst. **Llogaria personale.** Me nxitim hapet llogaria e gabuar, dhe të dhënat dalin pa u vënë re. **Kontrolli me AI.** «A je i sigurt?» nuk është kontroll. Kontrolli bëhet te burimi.
+
+<Note slot="note">**Në punën tuaj.** Mbajeni prompt-in dhe listën e ndryshimeve pranë detyrës. Herën tjetër, e njëjta detyrë ju merr më pak kohë dhe gabimet e njëjta nuk përsëriten.</Note>
+</Row>
+
+<ButtonLink href="/materiale/bazat-e-ai/prompte/" finish>Hapni prompt-et e kësaj njësie</ButtonLink>
+
+</Section>
