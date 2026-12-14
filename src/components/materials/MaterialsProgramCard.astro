@@ -1,0 +1,315 @@
+---
+/**
+ * A program card on the materials index (/materiale/). The whole card is one link to the
+ * program's materials (the name's link covers the card), with the anatomy of the home grid
+ * cards: a band in the program's surface colour (emblem on a white circle, path badge), the
+ * name and short text, the program's path, and a bottom row with the facts and the action.
+ *
+ * The path ("Rruga e programit") has one small block per unit, grouped by stage with a gap
+ * between stages. A group is as wide as its share of the units but never narrower than its
+ * label (the verb and the unit count, "+ ★" when it holds the final task). The key stage's
+ * label is in the program's accent, with a dot.
+ *
+ * Progress (JavaScript only, src/scripts/progress.ts): finished units fill with the accent (by
+ * slug), a line under the bar says how many are done and which unit comes next, and the action
+ * becomes "Vazhdoni". Without progress or without JavaScript the card stays as rendered.
+ * Spec: docs/design-system.md (Components: Learning materials, materials index).
+ */
+import Emblem from '../Emblem.astro';
+import Icon from '../Icon.astro';
+import { url } from '../../lib/url';
+import { pathBadge, type MaterialsSummary } from '../../lib/program-materials';
+
+interface Props {
+  program: MaterialsSummary;
+}
+
+const { program } = Astro.props;
+const d = program.entry.data;
+const blocks = program.groups.filter((g) => g.units.length > 0);
+const total = program.steps.length;
+const plan = JSON.stringify(program.steps.map((s) => ({ slug: s.slug, next: s.next })));
+const countLabel = (g: (typeof blocks)[number]) =>
+  g.hasFinal ? (g.regular > 0 ? `${g.regular} + ★` : '★') : String(g.regular);
+---
+<article
+  class:list={['card', { dark: d.color.dark }]}
+  style={`--band-bg: ${d.color.surface}; --accent: ${d.color.accent}`}
+  data-path-program={program.id}
+  data-plan={plan}
+>
+  <div class="band">
+    <span class="circle"><Emblem name={d.emblem} width={42} /></span>
+    <span class="badge">{pathBadge(program.id, d.requiresBasics)}</span>
+  </div>
+  <div class="body">
+    <h3><a class="card-link" href={url(`/materiale/${program.id}/`)}>{d.name}</a></h3>
+    <p class="desc">{d.short}</p>
+
+    <div class="path">
+      <span class="path-label">Rruga e programit</span>
+      <div class="stages">
+        {blocks.map((g) => (
+          <div class="stage" style={`flex-grow: ${g.units.length}`}>
+            <span class="blocks" aria-hidden="true">
+              {g.units.map((u) => <span class="block" data-block={u.slug}></span>)}
+            </span>
+            <span class:list={['stage-label', { key: g.stage.key }]}>
+              <span class="verb">{g.stage.name}</span>
+              <span class="count">{countLabel(g)}</span>
+              {g.stage.key && <span class="dot" aria-hidden="true"></span>}
+            </span>
+          </div>
+        ))}
+      </div>
+      <p class="path-status" data-path-status hidden>
+        <span><span data-path-done>0</span> nga {total} njësi të përfunduara</span>
+        <span class="path-next" data-path-next></span>
+      </p>
+    </div>
+
+    <div class="foot">
+      <span class="facts">
+        <span><Icon name="book" size={16} strokeWidth={1.9} />{program.units.length} njësi{program.final && ' + detyrë'}</span>
+        <span><Icon name="clock" size={16} strokeWidth={1.9} />rreth {program.hours} orë</span>
+        {d.audienceShort && <span><Icon name="users" size={16} strokeWidth={1.9} />{d.audienceShort}</span>}
+      </span>
+      <span class="go" aria-hidden="true">
+        <span class="go-label" data-go-label>Hapni materialet</span>
+        <Icon name="arrow" size={18} strokeWidth={2} />
+      </span>
+    </div>
+  </div>
+</article>
+
+<style>
+  .card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-card);
+    background: var(--color-white);
+    transition: transform .3s var(--ease-out), box-shadow .3s var(--ease-out);
+  }
+  .card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 20px 40px rgba(11, 17, 60, .10);
+  }
+  /* Whole-card link: the name's link stretches over the card. */
+  .card-link { color: inherit; text-decoration: none; }
+  .card-link::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    border-radius: inherit;
+  }
+  .card-link:focus-visible { outline: none; }
+  .card:has(.card-link:focus-visible) { outline: 3px solid var(--color-sky); outline-offset: 3px; }
+
+  .band {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    height: 108px;
+    padding: 0 24px;
+    background: var(--band-bg);
+  }
+  .circle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 64px;
+    height: 64px;
+    border-radius: var(--radius-pill);
+    background: var(--color-white);
+  }
+  .badge {
+    flex-shrink: 0;
+    padding: 6px 12px;
+    border-radius: var(--radius-pill);
+    background: var(--color-white);
+    font-family: var(--font-heading);
+    font-weight: 600;
+    font-size: 12.5px;
+    color: var(--color-navy);
+  }
+  .card.dark .badge {
+    background: rgba(255, 255, 255, .14);
+    color: var(--color-white);
+  }
+
+  .body {
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+    gap: 14px;
+    padding: 24px 24px 20px;
+  }
+  h3 {
+    font-size: 26px;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+  }
+  .desc {
+    margin: 0;
+    font-size: 15.5px;
+    line-height: 1.6;
+    color: var(--color-text);
+  }
+
+  .path {
+    container-type: inline-size;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 4px;
+    padding: 16px 18px 14px;
+    border: 1px solid var(--color-border);
+    border-radius: 16px;
+    background: #FAFBFD;
+  }
+  .path-label {
+    font-family: var(--font-heading);
+    font-weight: 700;
+    font-size: 11.5px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--color-label);
+  }
+  .stages {
+    display: flex;
+    gap: 10px;
+  }
+  /* Width follows the unit count (flex-grow, set inline); never narrower than the label. */
+  .stage {
+    flex-basis: 0;
+    flex-shrink: 1;
+    min-width: max-content;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .blocks {
+    display: flex;
+    gap: 3px;
+  }
+  .block {
+    flex: 1 1 0;
+    min-width: 4px;
+    height: 10px;
+    border-radius: 3px;
+    background: color-mix(in srgb, var(--accent) 26%, white);
+    transition: background-color .5s var(--ease-out);
+  }
+  .block:global(.on) { background: var(--accent); }
+  .stage-label {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 12.5px;
+    line-height: 1.3;
+    white-space: nowrap;
+    color: var(--color-meta);
+  }
+  .verb {
+    font-family: var(--font-heading);
+    font-weight: 600;
+    color: var(--color-text-secondary);
+  }
+  .stage-label.key .verb { color: var(--accent); font-weight: 700; }
+  .dot {
+    width: 6px;
+    height: 6px;
+    border-radius: var(--radius-pill);
+    background: var(--accent);
+  }
+  /* Narrow cards: the verb sits above its count so four stages still fit. */
+  @container (max-width: 380px) {
+    .stage { min-width: min-content; }
+    .stage-label { flex-wrap: wrap; column-gap: 4px; row-gap: 0; }
+    .verb { flex-basis: 100%; }
+  }
+
+  .path-status {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 4px 16px;
+    margin: 2px 0 0;
+    padding-top: 10px;
+    border-top: 1px solid var(--color-border);
+    font-size: 13px;
+    line-height: 1.4;
+    color: var(--color-text-secondary);
+  }
+  .path-status[hidden] { display: none; }
+  .path-next { color: var(--color-meta); }
+
+  .foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px 16px;
+    margin-top: auto;
+    padding-top: 16px;
+    border-top: 1px solid #EDF0F5;
+  }
+  .facts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 14px;
+    font-size: 13px;
+    color: var(--color-text-secondary);
+  }
+  .facts > span { display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; }
+  .facts :global(svg) { flex-shrink: 0; color: var(--color-meta); }
+  .go {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-family: var(--font-heading);
+    font-weight: 700;
+    font-size: 15px;
+    color: var(--color-navy);
+  }
+  .go :global(svg) {
+    flex-shrink: 0;
+    color: var(--accent);
+    transition: transform .25s var(--ease-out);
+  }
+  .card:hover .go :global(svg) { transform: translateX(4px); }
+
+  @media (max-width: 699px) {
+    .band { height: 96px; padding: 0 18px; }
+    .body { padding: 20px 18px 18px; }
+    h3 { font-size: 24px; }
+    .path { padding: 14px 14px 12px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .card, .go :global(svg), .block { transition: none; }
+    .card:hover { transform: none; }
+    .card:hover .go :global(svg) { transform: none; }
+  }
+</style>
+
+<script>
+  import { finishedUnits } from '../../scripts/progress';
+
+  // Progress on each card's path: only when at least one unit of the program is finished.
+  document.querySelectorAll<HTMLElement>('[data-path-program]').forEach((card) => {
+    const done = finishedUnits(card.dataset.pathProgram!);
+    const plan: { slug: string; next: string }[] = JSON.parse(card.dataset.plan || '[]');
+    const count = plan.filter((step) => done.has(step.slug)).length;
+    if (count === 0) return;
+    card.querySelectorAll<HTMLElement>('[data-block]').forEach((block) => block.classList.toggle('on', done.has(block.dataset.block!)));
+    card.querySelector('[data-path-done]')!.textContent = String(count);
+    card.querySelector('[data-path-next]')!.textContent = plan.find((step) => !done.has(step.slug))?.next ?? '';
+    card.querySelector<HTMLElement>('[data-path-status]')!.hidden = false;
+    card.querySelector('[data-go-label]')!.textContent = 'Vazhdoni';
+  });
+</script>

@@ -18,17 +18,12 @@ import Emblem from '../Emblem.astro';
 import Icon from '../Icon.astro';
 import { url } from '../../lib/url';
 import { keepTogether } from '../../lib/keep-together';
+import { pathBadge } from '../../lib/program-materials';
 
 const programs = (await getCollection('programs')).sort((a, b) => a.data.order - b.data.order);
 
 // Facts shared by every program, said once above the cards.
 const SHARED = ['Në shqip', 'Ballë për ballë', 'Në UMT ose te ju'];
-
-// The badge shows where a program sits on the path.
-function pathBadge(id: string, requiresBasics: boolean): string {
-  if (id === 'bazat-e-ai') return 'Nisni këtu';
-  return requiresBasics ? 'Pas Bazave' : 'Program më vete';
-}
 
 const ORG_CHECKS = ['Program mbi proceset tuaja', 'Raste nga puna e ekipit', 'Certifikata për ekipin'];
 ---
