@@ -3,16 +3,28 @@
  * /materiale/: the materials index.
  * Intro with three facts, "Vazhdoni ku e latë" (only with progress in this browser), then the programs that have materials (one card each, with the
  * program's path). Everything comes from src/data/materials.ts, the program pages and their
- * stages (src/lib/program-materials.ts); nothing is written per program.
+ * stages (src/lib/program-materials.ts); nothing is written per program. Below the grid, the
+ * programs without materials yet ("Së shpejti"), then the ready tools (every resource in
+ * MATERIALS with a page) and a closing band.
  * Spec: docs/design-system.md (Components: Learning materials, materials index).
  */
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import Emblem from '../../components/Emblem.astro';
 import Icon from '../../components/Icon.astro';
 import ContinueStrip from '../../components/materials/ContinueStrip.astro';
 import MaterialsProgramCard from '../../components/materials/MaterialsProgramCard.astro';
 import { materialsIndex } from '../../lib/program-materials';
+import { MATERIALS } from '../../data/materials';
+import { url } from '../../lib/url';
 
-const { withMaterials } = await materialsIndex();
+const { withMaterials, upcoming } = await materialsIndex();
+
+// Ready tools: every resource with a page, across programs, in MATERIALS order.
+const tools = withMaterials.flatMap((p) =>
+  (MATERIALS[p.id].resources ?? []).filter((r) => r.href).map((r) => ({ ...r, href: r.href!, program: p.entry.data })),
+);
+// Same icon tints as the resources on the program overview.
+const RES_TINTS = { ai: '#EEF7FC', done: '#E6F3EF', source: '#EEF0F6' } as const;
 
 // Facts: programs with materials, units without the final tasks, and their average length
 // rounded to the nearest 5 minutes.
@@ -54,6 +66,78 @@ const facts = [
       </header>
       <div class="grid">
         {withMaterials.map((program) => <MaterialsProgramCard program={program} />)}
+      </div>
+
+      {upcoming.length > 0 && (
+        <div class="upcoming">
+          <div class="upcoming-head">
+            <h3>Së shpejti</h3>
+            <span class="rule" aria-hidden="true"></span>
+            <p>Materialet e tyre po përgatiten.</p>
+          </div>
+          <ul class="upcoming-grid">
+            {upcoming.map((p) => (
+              <li class="soon-card">
+                <span class="soon-tile" style={`background: ${p.data.color.surface}`}><Emblem name={p.data.emblem} width={34} /></span>
+                <div class="soon-main">
+                  <h4><a class="soon-link" href={url(`/programet/${p.id}/`)}>{p.data.name}</a></h4>
+                  <p>{p.data.short}</p>
+                  <div class="soon-foot">
+                    <span class="soon-pill">Së shpejti</span>
+                    <span class="soon-go" aria-hidden="true">Shikoni programin →</span>
+                  </div>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+    </div>
+  </section>
+
+  {tools.length > 0 && (
+    <section class="tools" aria-labelledby="mjete-title">
+      <div class="wrap tools-inner">
+        <header class="head">
+          <div class="title">
+            <span class="eyebrow">Mjete të gatshme</span>
+            <h2 id="mjete-title">Gati për punën e përditshme.</h2>
+          </div>
+          <p class="aside">Prompt-et dhe udhëzuesit që përdorni më shpesh, pa kaluar nëpër njësi.</p>
+        </header>
+        <ul class="tool-grid">
+          {tools.map((t) => (
+            <li>
+              <a class="tool" href={url(t.href)}>
+                <span class="tool-top">
+                  <span class="tool-icon" style={`background: ${RES_TINTS[t.tone]}`}><Icon name={t.icon} /></span>
+                  <span class="tool-pill" style={`background: ${t.program.color.surface}; color: ${t.program.color.secondaryText}`}>{t.program.name}</span>
+                </span>
+                <b>{t.title}</b>
+                <span class="tool-text">{t.text}</span>
+                <span class="tool-go" aria-hidden="true">Hapeni →</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  )}
+
+  <section class="closing">
+    <div class="wrap closing-inner">
+      <div class="band">
+        <svg class="motif" aria-hidden="true" viewBox="0 0 400 500">
+          <path d="M60 500V60H340V500" fill="none" stroke="currentColor" stroke-width="56" />
+        </svg>
+        <div class="band-text">
+          <h2>Doni t’i provoni në trajnim?</h2>
+          <p>Në trajnim punoni me detyrat tuaja, me ndihmën e trajnerit, dhe merrni certifikatë. Për ju ose për gjithë ekipin.</p>
+        </div>
+        <div class="actions">
+          <a class="btn-primary" href={url('/#programet')}>Shikoni programet <span class="arrow" aria-hidden="true">→</span></a>
+          <a class="link-underline" href={url('/organizatat/')}>Për organizatat <span aria-hidden="true">→</span></a>
+        </div>
       </div>
     </div>
   </section>
@@ -144,6 +228,158 @@ const facts = [
     gap: 22px;
   }
 
+  /* Upcoming programs */
+  .upcoming { display: flex; flex-direction: column; gap: 20px; margin-top: 12px; }
+  .upcoming-head { display: flex; align-items: center; gap: 18px; }
+  .upcoming-head h3 { font-size: 20px; line-height: 1.2; letter-spacing: -0.01em; white-space: nowrap; }
+  .rule { flex: 1; height: 1px; background: var(--color-border-strong); }
+  .upcoming-head p { margin: 0; font-size: 14.5px; color: var(--color-meta); }
+  .upcoming-grid {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+  }
+  .soon-card {
+    position: relative;
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    padding: 20px;
+    border: 1.5px dashed var(--color-border-strong);
+    border-radius: 20px;
+    background: var(--color-white);
+    transition: border-color .3s var(--ease-out);
+  }
+  .soon-card:hover { border-color: var(--color-sky-soft-border); }
+  .soon-card:has(.soon-link:focus-visible) { outline: 3px solid var(--color-sky); outline-offset: 3px; }
+  .soon-tile {
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 52px;
+    height: 52px;
+    border-radius: 14px;
+  }
+  .soon-main { display: flex; flex-direction: column; flex-grow: 1; gap: 6px; min-width: 0; }
+  h4 { font-size: 18px; line-height: 1.25; letter-spacing: -0.01em; }
+  .soon-link { color: var(--color-navy); text-decoration: none; }
+  .soon-link::after { content: ''; position: absolute; inset: 0; border-radius: inherit; }
+  .soon-link:focus-visible { outline: none; }
+  .soon-main p { margin: 0; font-size: 14.5px; line-height: 1.5; color: var(--color-text-secondary); }
+  .soon-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px; margin-top: 8px; }
+  .soon-pill {
+    padding: 4px 10px;
+    border-radius: var(--radius-pill);
+    background: #EEF0F6;
+    font-family: var(--font-heading);
+    font-weight: 600;
+    font-size: 12px;
+    color: var(--color-label);
+  }
+  .soon-go { font-family: var(--font-heading); font-weight: 600; font-size: 14px; color: var(--color-sky-text); }
+
+  /* Ready tools */
+  .tools { background: var(--color-white); }
+  .tools-inner { display: flex; flex-direction: column; gap: 40px; padding-top: var(--section-y); padding-bottom: 72px; }
+  .tool-grid {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+  }
+  .tool-grid li { display: flex; }
+  .tool {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    width: 100%;
+    padding: 22px;
+    border: 1px solid var(--color-border-strong);
+    border-radius: 20px;
+    background: var(--color-white);
+    box-shadow: 0 1px 2px rgba(11, 17, 60, .05), 0 10px 24px rgba(11, 17, 60, .07);
+    color: var(--color-text-secondary);
+    text-decoration: none;
+    transition: transform .3s var(--ease-out), box-shadow .3s var(--ease-out), border-color .3s;
+  }
+  .tool:hover { color: var(--color-text-secondary); transform: translateY(-4px); border-color: var(--color-sky-soft-border); box-shadow: 0 18px 36px rgba(11, 17, 60, .10); }
+  .tool:focus-visible { outline: 3px solid var(--color-sky); outline-offset: 3px; }
+  .tool-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 4px; }
+  .tool-icon { flex-shrink: 0; display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 12px; color: var(--color-navy); }
+  .tool-pill {
+    padding: 4px 10px;
+    border-radius: var(--radius-pill);
+    font-family: var(--font-heading);
+    font-weight: 600;
+    font-size: 12px;
+    white-space: nowrap;
+  }
+  .tool b { font-family: var(--font-heading); font-size: 18px; line-height: 1.25; color: var(--color-navy); }
+  .tool-text { font-size: 14.5px; line-height: 1.55; }
+  .tool-go {
+    margin-top: auto;
+    padding-top: 6px;
+    font-family: var(--font-heading);
+    font-weight: 600;
+    font-size: 14px;
+    color: var(--color-sky-text);
+    transition: transform .25s var(--ease-out);
+  }
+  .tool:hover .tool-go { transform: translateX(4px); }
+
+  /* Closing band, like the organizations band on the home page. */
+  .closing-inner { padding-bottom: var(--section-y); }
+  .band {
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 28px 48px;
+    padding: clamp(36px, 5vw, 60px) clamp(24px, 4.5vw, 56px);
+    border-radius: var(--radius-band);
+    background: var(--color-sky-soft);
+  }
+  .motif {
+    position: absolute;
+    right: -40px;
+    top: -60px;
+    width: 340px;
+    height: 420px;
+    color: var(--motif-band);
+    pointer-events: none;
+  }
+  .band-text { position: relative; display: flex; flex: 1 1 460px; flex-direction: column; gap: 14px; }
+  .band h2 { font-size: clamp(30px, 3.6vw, 44px); }
+  .band p { max-width: 560px; margin: 0; font-size: var(--text-body-lg); line-height: 1.6; color: #24365A; }
+  .actions { position: relative; display: flex; flex-wrap: wrap; align-items: center; gap: 14px 24px; }
+  .actions .link-underline { display: inline-block; padding: 11px 0; font-size: 16px; }
+
+  @media (max-width: 1100px) {
+    .tool-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 760px) {
+    .upcoming-grid { grid-template-columns: minmax(0, 1fr); }
+    .upcoming-head { flex-wrap: wrap; row-gap: 4px; }
+    .rule { display: none; }
+    .upcoming-head p { flex-basis: 100%; }
+    .motif { display: none; }
+  }
+  @media (max-width: 640px) {
+    .tool-grid { grid-template-columns: minmax(0, 1fr); }
+    .tools-inner { padding-bottom: 56px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .soon-card, .tool, .tool-go { transition: none; }
+    .tool:hover, .tool:hover .tool-go { transform: none; }
+  }
   @media (max-width: 760px) {
     .intro-inner { padding-top: 48px; padding-bottom: 48px; }
     .facts { flex-direction: column; align-self: stretch; }
