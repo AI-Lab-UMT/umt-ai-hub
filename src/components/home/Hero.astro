@@ -1,11 +1,18 @@
 ---
 /**
- * Home page hero: question headline, one-line subtitle and the hand of program cards.
- * Spec: docs/design-system.md (Components: Hero, Hand of cards).
+ * Home page hero: question headline, the need chooser ("Dua të …"), a short muted line and
+ * the hand of program cards, on plain white.
+ * Spec: docs/design-system.md (Components: Hero, Need chooser, Hand of cards).
  *
- * Layout goal: headline, subtitle and all five cards visible in the first view on a
+ * Layout goal: headline, chooser and the cards visible in the first view on a
  * 1366x768 laptop. Cards sit on a gentle curve with little overlap. Hovering or focusing
  * a card straightens and lifts it. Clicking a card opens its program page.
+ *
+ * Each card: a colour band (the top ~38%, the program's surface colour, the emblem on a soft
+ * white circle) over a white body with the name, the one-line text and an arrow in the
+ * program's accent. Bazat e AI sits in the middle, slightly larger, with a "Nisni këtu" pill
+ * above its name. The cards are spaced so only their corners touch: no card covers another
+ * card's text at any width from 1024px (the cards get smaller instead).
  *
  * Works without JavaScript (cards render already spread). With JavaScript, the cards
  * spread from a single stack on load, unless the visitor prefers reduced motion.
@@ -13,6 +20,7 @@
  */
 import { getCollection } from 'astro:content';
 import Emblem from '../Emblem.astro';
+import NeedChooser from './NeedChooser.astro';
 import { url } from '../../lib/url';
 
 const hand = (await getCollection('programs')).sort(
@@ -20,38 +28,28 @@ const hand = (await getCollection('programs')).sort(
 );
 ---
 <section class="hero" data-hero>
-  <svg class="motif motif-left" aria-hidden="true" viewBox="0 0 400 600">
-    <path d="M60 600V60H340V600" fill="none" stroke="currentColor" stroke-width="56" />
-    <path d="M150 230V450H250V230" fill="none" stroke="currentColor" stroke-width="40" />
-  </svg>
-  <svg class="motif motif-right" aria-hidden="true" viewBox="0 0 400 600">
-    <path d="M60 0V420H340V0" fill="none" stroke="currentColor" stroke-width="56" />
-    <path d="M200 0V300" fill="none" stroke="currentColor" stroke-width="40" />
-  </svg>
-
   <div class="container intro">
     <h1>Ku mund t’ju ndihmojë AI në <span class="highlight">punën tuaj</span>?</h1>
-    <p class="lead">
-      Trajnime praktike nga Universiteti Metropolitan Tirana. Mësoni ku ju ndihmon AI dhe përdoreni për të punuar më mirë e më shpejt.
-    </p>
+    <NeedChooser />
+    <p class="lead">Zgjidhni një nevojë dhe ju tregojmë programin.</p>
   </div>
 
   <div class="hand is-open" data-hand>
     <ul class="hand-list" aria-label="Programet">
       {hand.map((program) => (
-        <li class="slot" style={`--pos: ${program.data.handPosition - 2}; --order: ${program.data.order}`}>
+        <li class:list={['slot', { start: program.id === 'bazat-e-ai' }]} style={`--pos: ${program.data.handPosition - 2}; --side: ${Math.sign(program.data.handPosition - 2)}; --order: ${program.data.order}`}>
           <a
             class:list={['card', { dark: program.data.color.dark }]}
             href={url(`/programet/${program.id}/`)}
-            style={`--card-bg: ${program.data.color.surface}; --card-sub: ${program.data.color.secondaryText}`}
+            style={`--card-bg: ${program.data.color.surface}; --card-accent: ${program.data.color.accent}`}
           >
+            <span class="card-band">
+              <span class="emblem-circle"><Emblem name={program.data.emblem} width={46} /></span>
+            </span>
             <span class="card-body">
-              <Emblem name={program.data.emblem} width={56} />
+              {program.id === 'bazat-e-ai' && <span class="start-pill">Nisni këtu</span>}
               <span class="card-name">{program.data.name}</span>
               <span class="card-line">{program.data.short}</span>
-            </span>
-            <span class="card-meta">
-              <span>{program.data.cardMeta}</span>
               <span class="card-arrow" aria-hidden="true">→</span>
             </span>
           </a>
@@ -75,29 +73,21 @@ const hand = (await getCollection('programs')).sort(
 <style>
   .hero {
     position: relative;
-    overflow: hidden;
+    /* Clip the fanned cards sideways only, so the chooser's list can open downwards. */
+    overflow-x: clip;
     background: var(--color-white);
     padding-bottom: 28px;
   }
 
-  /* Background motif: pale UMT U-bars, cropped at the edges */
-  .motif {
-    position: absolute;
-    width: 400px;
-    height: 600px;
-    pointer-events: none;
-  }
-  .motif-left { left: -140px; top: 10px; color: var(--motif-sky); }
-  .motif-right { right: -150px; top: -60px; color: var(--motif-lavender); }
-
   /* Text */
   .intro {
     position: relative;
-    z-index: 1;
+    /* Above the cards, so the chooser's list opens over them. */
+    z-index: 5;
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 14px;
+    gap: 22px;
     padding-top: clamp(24px, 4vh, 48px);
     text-align: center;
   }
@@ -113,18 +103,22 @@ const hand = (await getCollection('programs')).sort(
   }
   .lead {
     max-width: 620px;
-    margin: 0;
-    font-size: 18px;
+    margin: -8px 0 0;
+    text-wrap: balance;
+    font-size: 14.5px;
     line-height: 1.5;
-    color: var(--color-text);
+    color: var(--color-meta);
   }
 
   /* Hand of cards: a gentle curve, little overlap.
      --cw: card width, --step: horizontal distance between cards. */
   .hand {
-    --cw: clamp(176px, 16vw, 236px);
-    --ch: calc(var(--cw) * 1.2);
-    --step: calc(var(--cw) * 0.94);
+    /* Cards are spaced so only the corners touch (a step a little wider than a card, a gentle
+       rotation; the side cards move out a little more, since Bazat e AI in the middle is
+       larger); on narrower screens the cards get smaller rather than overlapping more. */
+    --cw: clamp(172px, 16vw, 232px);
+    --ch: max(calc(var(--cw) * 1.26), 270px);
+    --step: calc(var(--cw) * 1.08);
     position: relative;
     z-index: 1;
     height: calc(var(--ch) + 86px);
@@ -138,6 +132,7 @@ const hand = (await getCollection('programs')).sort(
     list-style: none;
   }
   .slot {
+    --scale: 1;
     position: absolute;
     left: 50%;
     top: 22px;
@@ -145,32 +140,34 @@ const hand = (await getCollection('programs')).sort(
     height: var(--ch);
     margin-left: calc(var(--cw) / -2);
     z-index: calc(10 - var(--pos) * var(--pos));
-    transform: translate(0, 40px) rotate(0deg);
+    transform: translate(0, 40px) rotate(0deg) scale(var(--scale));
     transition: transform .8s var(--ease-out);
   }
+  /* Bazat e AI, the place to start: in the middle and slightly larger. */
+  .slot.start { --scale: 1.07; }
   .hand.is-open .slot {
     transform:
-      translate(calc(var(--pos) * var(--step)), calc(var(--pos) * var(--pos) * 12px))
-      rotate(calc(var(--pos) * 4.5deg));
+      translate(calc(var(--pos) * var(--step) + var(--side) * var(--cw) * .05), calc(var(--pos) * var(--pos) * 10px))
+      rotate(calc(var(--pos) * 3.5deg))
+      scale(var(--scale));
   }
   .hand.is-open .slot:hover,
   .hand.is-open .slot:focus-within {
     z-index: 20;
     transform:
-      translate(calc(var(--pos) * var(--step)), calc(var(--pos) * var(--pos) * 12px - 18px))
-      rotate(0deg);
+      translate(calc(var(--pos) * var(--step) + var(--side) * var(--cw) * .05), calc(var(--pos) * var(--pos) * 10px - 18px))
+      rotate(0deg)
+      scale(var(--scale));
     transition: transform .4s var(--ease-out);
   }
 
   .card {
     display: flex;
     flex-direction: column;
-    justify-content: space-between;
-    gap: 12px;
     height: 100%;
-    padding: 20px 20px 18px;
+    overflow: hidden;
     border-radius: var(--radius-card);
-    background: var(--card-bg);
+    background: var(--color-white);
     color: var(--color-navy);
     text-decoration: none;
     box-shadow: var(--shadow-card);
@@ -181,14 +178,47 @@ const hand = (await getCollection('programs')).sort(
     color: var(--color-navy);
     box-shadow: var(--shadow-card-hover);
   }
-  .card.dark,
-  .slot:hover .card.dark,
-  .slot:focus-within .card.dark { color: var(--color-white); }
+  .card:focus-visible { outline: 3px solid var(--color-sky); outline-offset: 3px; }
 
+  /* The colour band with the emblem on a soft circle. */
+  .card-band {
+    position: relative;
+    flex: 0 0 38%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--card-bg);
+  }
+  .emblem-circle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: min(64px, calc(var(--cw) * .27));
+    aspect-ratio: 1;
+    border-radius: var(--radius-pill);
+    background: rgba(255, 255, 255, .78);
+  }
+  .emblem-circle :global(svg) { width: 66%; height: auto; }
+  .card.dark .emblem-circle { background: rgba(255, 255, 255, .10); }
+  .start-pill {
+    align-self: flex-start;
+    margin-bottom: -2px;
+    padding: 2px 9px;
+    border-radius: var(--radius-pill);
+    background: var(--card-bg);
+    font-family: var(--font-heading);
+    font-weight: 700;
+    font-size: 11.5px;
+    color: var(--color-navy);
+  }
+
+  /* The white body. */
   .card-body {
+    flex: 1;
     display: flex;
     flex-direction: column;
-    gap: 10px;
+    gap: 8px;
+    padding: 16px 18px 16px;
   }
   .card-name {
     font-family: var(--font-heading);
@@ -199,31 +229,23 @@ const hand = (await getCollection('programs')).sort(
   }
   .card-line {
     display: -webkit-box;
-    -webkit-line-clamp: 3;
+    -webkit-line-clamp: 4;
     -webkit-box-orient: vertical;
     overflow: hidden;
     font-size: 13.5px;
     line-height: 1.42;
-    color: var(--card-sub);
+    color: var(--color-text-secondary);
   }
-  .card-meta {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 8px;
-    padding-top: 10px;
-    border-top: 1px solid rgba(11, 17, 60, .14);
-    font-family: var(--font-heading);
-    font-weight: 600;
-    font-size: 12px;
-    color: var(--card-sub);
-  }
-  .card.dark .card-meta { border-top-color: rgba(255, 255, 255, .18); }
   .card-arrow {
-    font-size: 15px;
+    margin-top: auto;
+    align-self: flex-end;
+    font-family: var(--font-heading);
+    font-weight: 700;
+    font-size: 17px;
+    color: var(--card-accent);
     transition: transform .25s var(--ease-out);
   }
-  .slot:hover .card-arrow { transform: translateX(3px); }
+  .slot:hover .card-arrow { transform: translateX(4px); }
 
   /* Below 1024px: a horizontal swipe row instead of the hand */
   @media (max-width: 1023px) {
@@ -243,9 +265,11 @@ const hand = (await getCollection('programs')).sort(
     }
     .hand-list::-webkit-scrollbar { display: none; }
     .slot,
+    .slot.start,
     .hand.is-open .slot,
     .hand.is-open .slot:hover,
     .hand.is-open .slot:focus-within {
+      --scale: 1;
       position: relative;
       left: auto;
       top: auto;
@@ -255,5 +279,17 @@ const hand = (await getCollection('programs')).sort(
       scroll-snap-align: center;
       order: var(--order);
     }
+  }
+
+  /* Reduced motion: hover only deepens the shadow, the card doesn't lift or turn. */
+  @media (prefers-reduced-motion: reduce) and (min-width: 1024px) {
+    .hand.is-open .slot:hover,
+    .hand.is-open .slot:focus-within {
+      transform:
+        translate(calc(var(--pos) * var(--step) + var(--side) * var(--cw) * .05), calc(var(--pos) * var(--pos) * 10px))
+        rotate(calc(var(--pos) * 3.5deg))
+        scale(var(--scale));
+    }
+    .slot:hover .card-arrow { transform: none; }
   }
 </style>

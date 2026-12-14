@@ -27,12 +27,18 @@ The Starlight placeholder pages in `src/content/docs/` are no longer used and wi
 
 ## Home page sections (in order)
 1. Header
-2. Hero: question with highlighter, subtitle, hand of five program cards
-3. About ("Çfarë është UMT AI Hub"): photo background, text, three proof cards
-4. Programs ("Programet"): shared facts as pills, whole-card links to the program pages,
-   one line to the organizations page under the grid
-5. Method ("Metoda"): the six sections of a tutorial unit as a horizontal timeline
-6. For organizations ("Për organizatat"): band with three steps
+2. Hero: question with highlighter, the need chooser ("Dua të …", needs in
+   `src/data/needs.ts`, each linking to a program page), a short line, hand of five program
+   cards
+3. About ("Çfarë është UMT AI Hub"): text and a rounded photo in two columns, the three proof
+   points in one row
+4. Programs ("Programet"): shared facts as pills, a 3×2 grid of whole-card links: the five
+   program pages (outcomes and `audienceShort` from the program files) and the organizations
+   page
+5. Method ("Metoda"): the six sections of a tutorial unit as a horizontal timeline, and a
+   link to a sample unit (AI për Mësuesit unit 01)
+6. For organizations ("Për organizatat"): band with the meeting button, a link to the offer
+   and three steps
 7. Footer
 
 ## Program page sections (in order)
