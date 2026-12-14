@@ -37,7 +37,6 @@ import Conversation from '../../../components/unit/Conversation.astro';
 import AnnotatedPrompt from '../../../components/unit/AnnotatedPrompt.astro';
 import PlanTable from '../../../components/unit/PlanTable.astro';
 import PromptBuilder from '../../../components/unit/PromptBuilder.astro';
-import CopyPrompt from '../../../components/unit/CopyPrompt.astro';
 import ButtonLink from '../../../components/unit/ButtonLink.astro';
 import ErrorHunt from '../../../components/unit/ErrorHunt.astro';
 import ChecklistCard from '../../../components/unit/ChecklistCard.astro';
@@ -274,11 +273,10 @@ Tani me një detyrë tuajën. Ju duhen dhjetë minuta.
 />
 
 <Row>
-  <CopyPrompt
-    label="Modeli · Prompt-i me katër pjesë"
-    prompt={'Kontekst: [kush jeni, për kë është, çfarë ka ndodhur]\nDetyrë: [çfarë duhet të shkruajë]\nFormat: [gjatësia, toni, forma]\nShembull: [një tekst i ngjashëm që ju pëlqen]\n\nPërdor vetëm faktet që të kam dhënë. Nëse të mungon diçka, më pyet.'}
-  />
-  <Note slot="note">Në trajnim: punoni vetëm, pastaj shkëmbeni prompt-et me partnerin dhe provoni prompt-in e tij.</Note>
+
+Prompt-i që ju doli më mirë ruhet në këtë shfletues. Modelin bosh me katër pjesët e gjeni edhe në fund të njësisë, te prompt-et e gatshme.
+
+<Note slot="note">Në trajnim: punoni vetëm, pastaj shkëmbeni prompt-et me partnerin dhe provoni prompt-in e tij.</Note>
 </Row>
 
 </Section>
@@ -323,11 +321,11 @@ Një koleg i ri nuk e di kush janë klientët tuaj, çfarë doni dhe si e doni. 
 
 <Summary />
 
-### Katër prompt-e të gatshme
+### Pesë prompt-e të gatshme
 
 <Row>
 
-Për detyrat që bëni më shpesh. Secili i ka katër pjesët dhe rreshtin për faktet. Kopjojeni, plotësoni kllapat dhe përshtateni me punën tuaj.
+I pari është modeli bosh. Të tjerët janë për detyrat që bëni më shpesh. Secili i ka katër pjesët dhe rreshtin për faktet. Kopjojeni, plotësoni kllapat dhe përshtateni me punën tuaj.
 
 <Note slot="note">Te tekstet që ngjitni, hiqni emrat dhe të dhënat personale. Njësia 06 tregon si.</Note>
 </Row>
@@ -335,6 +333,11 @@ Për detyrat që bëni më shpesh. Secili i ka katër pjesët dhe rreshtin për 
 <Row>
   <PromptList
     items={[
+      {
+        title: 'Modeli me katër pjesë',
+        text: 'Për çdo detyrë: kontekst, detyrë, format dhe shembull.',
+        prompt: 'Kontekst: [kush jeni, për kë është, çfarë ka ndodhur]\nDetyrë: [çfarë duhet të shkruajë]\nFormat: [gjatësia, toni, forma]\nShembull: [një tekst i ngjashëm që ju pëlqen]\n\nPërdor vetëm faktet që të kam dhënë. Nëse të mungon diçka, më pyet.',
+      },
       {
         title: 'Rishkrim më i qartë',
         text: 'Një email tuajin, pa ndryshuar kuptimin.',
