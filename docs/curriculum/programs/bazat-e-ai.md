@@ -89,8 +89,8 @@ From the program page: kuptoni, perdorni, kontrolloni (key), zbatoni.
 - Also: `CheckLevels`; the existing `ErrorHunt` on the October report and `ChecklistCard` stay in Kontrolloni.
 
 ### 06 Të dhënat
-- **Key figure:** `RedactDemo`, the same request with the personal data replaced.
-- Also: `DataKinds`, `TaskSorter`, `ChecklistCard`.
+- **Key figure:** `DataKinds`, three kinds of information and what to do with each.
+- `RedactDemo` (the same request with the personal data replaced) is the worked example. Also: `TaskSorter`, `ChecklistCard`.
 
 ### ★ Detyra përfundimtare
 - One real task from the reader's work, start to end: choose the task (02), write the prompt (03),
