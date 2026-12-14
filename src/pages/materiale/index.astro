@@ -1,59 +1,151 @@
 ---
 /**
- * /materiale/: the programs that already have learning materials.
+ * /materiale/: the materials index.
+ * Intro with three facts, then the programs that have materials (one card each, with the
+ * program's path). Everything comes from src/data/materials.ts, the program pages and their
+ * stages (src/lib/program-materials.ts); nothing is written per program.
+ * Spec: docs/design-system.md (Components: Learning materials, materials index).
  */
-import { getEntry } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import Emblem from '../../components/Emblem.astro';
-import { url } from '../../lib/url';
-import { MATERIALS } from '../../data/materials';
+import Icon from '../../components/Icon.astro';
+import MaterialsProgramCard from '../../components/materials/MaterialsProgramCard.astro';
+import { materialsIndex } from '../../lib/program-materials';
 
-const programs = await Promise.all(
-  Object.keys(MATERIALS).map(async (id) => ({ id, entry: (await getEntry('programs', id))!, plan: MATERIALS[id] })),
-);
+const { withMaterials } = await materialsIndex();
+
+// Facts: programs with materials, units without the final tasks, and their average length
+// rounded to the nearest 5 minutes.
+const allUnits = withMaterials.flatMap((p) => p.units);
+const averageMinutes = Math.round(allUnits.reduce((sum, u) => sum + u.minutes, 0) / allUnits.length / 5) * 5;
+const facts = [
+  { icon: 'layers', title: `${withMaterials.length} programe`, text: 'me materiale të plota' },
+  { icon: 'book', title: `${allUnits.length} njësi`, text: `rreth ${averageMinutes} minuta secila` },
+  { icon: 'laptop', title: 'Pa llogari', text: 'progresi ruhet në shfletuesin tuaj' },
+] as const;
 ---
 <BaseLayout title="Materialet" description="Materialet e programeve të UMT AI Hub." chrome="materials">
-  <section class="list">
-    <div class="wrap">
+  <section class="intro">
+    <div class="wrap intro-inner">
       <span class="eyebrow">Materialet</span>
       <h1>Materialet e programeve</h1>
-      <p class="lead">Njësitë që përdorni gjatë trajnimit dhe pas tij. Programet e tjera shtohen me radhë.</p>
-      <ul>
-        {programs.map(({ id, entry, plan }) => (
+      <p class="lead">Njësi të shkurtra, me shembuj nga puna e vërtetë. I lexoni vetë, i provoni me punën tuaj dhe u ktheheni kur t’ju duhen.</p>
+      <ul class="facts">
+        {facts.map((f) => (
           <li>
-            <a href={url(`/materiale/${id}/`)} style={`--bg: ${entry.data.color.surface}`}>
-              <Emblem name={entry.data.emblem} width={56} />
-              <span class="name">{entry.data.name}</span>
-              <span class="meta">{plan.units.filter((u) => !u.final).length} njësi + 1 detyrë</span>
-              <span class="go">Hapni materialet <span aria-hidden="true">→</span></span>
-            </a>
+            <span class="fact-icon"><Icon name={f.icon} size={20} strokeWidth={1.8} /></span>
+            <span class="fact-text"><b>{f.title}</b><span>{f.text}</span></span>
           </li>
         ))}
       </ul>
     </div>
   </section>
+
+  <section class="programs" aria-labelledby="programet-title">
+    <div class="wrap programs-inner">
+      <header class="head">
+        <div class="title">
+          <span class="eyebrow">Programet</span>
+          <h2 id="programet-title">Ku doni të filloni?</h2>
+        </div>
+        <p class="aside">Nëse jeni të rinj me AI, filloni me Bazat e AI. Shumica e programeve ndërtohen mbi to.</p>
+      </header>
+      <div class="grid">
+        {withMaterials.map((program) => <MaterialsProgramCard program={program} />)}
+      </div>
+    </div>
+  </section>
 </BaseLayout>
 
 <style>
-  .wrap { max-width: 1360px; margin: 0 auto; padding: 64px 32px 110px; display: flex; flex-direction: column; gap: 16px; }
-  h1 { font-size: clamp(40px, 5vw, 64px); line-height: 1.02; letter-spacing: -0.04em; }
-  .lead { margin: 0 0 24px; max-width: 620px; font-size: 18px; line-height: 1.6; color: var(--color-text); }
-  ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 18px; }
-  a {
+  .wrap { max-width: 1360px; margin: 0 auto; padding-inline: var(--gutter); }
+
+  /* Intro */
+  .intro-inner {
     display: flex;
     flex-direction: column;
-    gap: 12px;
-    min-height: 220px;
-    padding: 24px;
-    border-radius: var(--radius-card);
-    background: var(--bg);
-    color: var(--color-navy);
-    text-decoration: none;
-    transition: transform .3s var(--ease-out), box-shadow .3s var(--ease-out);
+    align-items: flex-start;
+    gap: 16px;
+    padding-top: 64px;
+    padding-bottom: 64px;
   }
-  a:hover { color: var(--color-navy); transform: translateY(-4px); box-shadow: 0 18px 36px rgba(11, 17, 60, .10); }
-  .name { font-family: var(--font-heading); font-weight: 800; font-size: 24px; }
-  .meta { font-size: 15px; color: var(--color-text-secondary); }
-  .go { margin-top: auto; font-family: var(--font-heading); font-weight: 600; font-size: 14.5px; }
-  @media (prefers-reduced-motion: reduce) { a { transition: none; } }
+  h1 { font-size: clamp(40px, 5vw, 64px); line-height: 1.02; letter-spacing: -0.04em; }
+  .lead { margin: 0; max-width: 660px; font-size: var(--text-body-lg); line-height: 1.6; color: var(--color-text); }
+  .facts {
+    list-style: none;
+    margin: 20px 0 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+  }
+  .facts li {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding-right: 32px;
+  }
+  .facts li + li {
+    padding-left: 32px;
+    border-left: 1px solid var(--color-border);
+  }
+  .fact-icon {
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: var(--motif-sky);
+    color: var(--color-sky-text);
+  }
+  .fact-text { display: flex; flex-direction: column; gap: 2px; }
+  .fact-text b {
+    font-family: var(--font-heading);
+    font-weight: 800;
+    font-size: 18px;
+    line-height: 1.25;
+    color: var(--color-navy);
+  }
+  .fact-text span { font-size: 14px; line-height: 1.4; color: var(--color-meta); }
+
+  /* Section heads: title on the left, a muted note on the right. */
+  .head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 16px 48px;
+  }
+  .title { display: flex; flex-direction: column; gap: 14px; }
+  h2 { font-size: var(--text-h2); line-height: 1.08; letter-spacing: -0.03em; }
+  .aside {
+    margin: 0;
+    max-width: 440px;
+    font-size: 15.5px;
+    line-height: 1.55;
+    color: var(--color-meta);
+  }
+
+  /* Programs */
+  .programs { background: var(--color-surface-pale); }
+  .programs-inner {
+    display: flex;
+    flex-direction: column;
+    gap: 44px;
+    padding-block: var(--section-y);
+  }
+  /* Two columns with two programs; a third program makes three columns on wide screens. */
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(420px, 100%), 1fr));
+    gap: 22px;
+  }
+
+  @media (max-width: 760px) {
+    .intro-inner { padding-top: 48px; padding-bottom: 48px; }
+    .facts { flex-direction: column; align-self: stretch; }
+    .facts li { padding: 14px 0; }
+    .facts li + li { padding-left: 0; border-left: 0; border-top: 1px solid var(--color-border); }
+    .programs-inner { gap: 32px; }
+  }
 </style>
