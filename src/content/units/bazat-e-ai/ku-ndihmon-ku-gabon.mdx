@@ -1,21 +1,48 @@
 ---
 program: bazat-e-ai
 slug: ku-ndihmon-ku-gabon
+model: tutorial
 makes: Hartën e detyrave tuaja
 headline: Shkruan mirë. Kjo nuk do të thotë që i di faktet.
 description: "Njësia 02 e Bazave të AI: si ta dalloni, detyrë pas detyre, ku ju ndihmon AI dhe ku duhet të shkoni te burimi."
-stepMinutes: [5, 10, 8, 10, 7, 5, 5]
+readMinutes: 25
+practiceMinutes: 25
+needs: një mjet AI dhe pesë detyra nga java juaj
+openerNote: "Kjo njësi mbështetet te njësia 01: AI shkruan atë që ka më shumë gjasa të vijë."
+sections:
+  - { id: situata, label: Situata, minutes: 4 }
+  - { id: pse, label: Pse ndodh, minutes: 12 }
+  - { id: shembull, label: Shembull i plotë, minutes: 8 }
+  - { id: provojeni, label: Provojeni, minutes: 12 }
+  - { id: kontrolloni, label: Kontrolloni, minutes: 9 }
+  - { id: merrni, label: Merrni me vete, minutes: 5 }
+outcomes:
+  - ta ndani një përgjigje të AI në formë dhe në fakte;
+  - të vendosni, detyrë pas detyre, kush duhet t’i sjellë faktet;
+  - të gjeni në një përmbledhje të AI faktet që humbën ose që u shtuan.
+summary:
+  - Çdo përgjigje ka formë dhe fakte. Formën e kontrolloni duke e lexuar, faktet vetëm te burimi.
+  - Para çdo detyre pyesni veten kush i sjell faktet.
+  - Kur faktet i sillni ju, kërkojini AI-t të mos shtojë asgjë dhe t’i listojë në fund.
 ---
-import Step from '../../../components/unit/Step.astro';
+import Section from '../../../components/unit/Section.astro';
+import Row from '../../../components/unit/Row.astro';
+import Note from '../../../components/unit/Note.astro';
+import Figure from '../../../components/unit/Figure.astro';
 import Chat from '../../../components/unit/Chat.astro';
 import Callout from '../../../components/unit/Callout.astro';
 import AnswerLayers from '../../../components/unit/AnswerLayers.astro';
 import TaskSorter from '../../../components/unit/TaskSorter.astro';
 import TaskMap from '../../../components/unit/TaskMap.astro';
-import Exercise from '../../../components/unit/Exercise.astro';
-import Quiz from '../../../components/unit/Quiz.astro';
+import AnnotatedPrompt from '../../../components/unit/AnnotatedPrompt.astro';
+import PlanTable from '../../../components/unit/PlanTable.astro';
+import CopyPrompt from '../../../components/unit/CopyPrompt.astro';
+import ButtonLink from '../../../components/unit/ButtonLink.astro';
+import ErrorHunt from '../../../components/unit/ErrorHunt.astro';
+import ChecklistCard from '../../../components/unit/ChecklistCard.astro';
 import RuleCard from '../../../components/unit/RuleCard.astro';
-import Risks from '../../../components/unit/Risks.astro';
+import Summary from '../../../components/unit/Summary.astro';
+import PromptList from '../../../components/unit/PromptList.astro';
 
 export const GROUPS = [
   { id: 'ai', label: 'Jepjani AI-t', short: 'AI', tone: 'ai' },
@@ -23,26 +50,55 @@ export const GROUPS = [
   { id: 'source', label: 'Bëjeni vetë ose nga burimi', short: 'Te burimi', tone: 'source' },
 ];
 
-<Step n={1} title="Një email i bukur, me një fakt që nuk e dha askush.">
+{/* Elira's meeting notes, next to the AI summary in the ErrorHunt (figure 5). */}
+export const NOTES = [
+  { id: 'm1', text: 'Orari i ri i dorëzimeve nis më 1 dhjetor.' },
+  { id: 'm2', text: 'Përveç klientëve në Kavajë: për ta mbetet orari i vjetër deri në janar.' },
+  { id: 'm3', text: 'Ankesat i trajton Elira, jo më recepsioni.' },
+  { id: 'm4', text: 'Furnitori i ri: oferta pritet të premten. Ende pa vendim.' },
+  { id: 'm5', text: 'Mbledhja tjetër: pas dy javësh.' },
+];
+
+{/* The summary the AI wrote from those notes, checked in the ErrorHunt (figure 5). */}
+export const SUMMARY = [
+  { id: 's1', text: 'Nga 1 dhjetori nis orari i ri i dorëzimeve për të gjithë klientët.', error: 'Humbi një «përveç»', note: ['m1', 'm2'], why: 'Shënimet e lënë Kavajën me orarin e vjetër deri në janar. Përmbledhja e hoqi përjashtimin, dhe klientët e Kavajës do të marrin një njoftim të gabuar.' },
+  { id: 's2', text: 'Ankesat e klientëve do t’i trajtojë Elira.', note: 'm3', why: 'E saktë. Vendimi është i plotë, me më pak fjalë.', whyMarked: 'Duket e shkurtuar, por vendimi është i plotë.' },
+  { id: 's3', text: 'U vendos të kalohet te furnitori i ri, me ofertën që pritet të premten.', error: 'Vendim që nuk u mor', note: 'm4', why: 'Shënimet thonë «ende pa vendim». AI e ktheu pritjen në vendim, sepse në përmbledhjet e mbledhjeve zakonisht shkruhen vendime.' },
+  { id: 's4', text: 'Oferta e re pritet të jetë rreth 10% më e lirë.', error: 'Detaj i shtuar', why: 'Për ofertën nuk ka asnjë shifër në shënime. AI plotësoi një boshllëk me një detaj të besueshëm që nuk e dha askush.' },
+  { id: 's5', text: 'Mbledhja e radhës do të bëhet pas dy javësh.', note: 'm5', why: 'E saktë.' },
+];
+
+<Section id="situata" title="Një email i bukur, me një fakt që nuk e dha askush.">
 
 Elira duhet t’i dërgojë drejtueses një përmbledhje të shkurtër për muajin tetor. Ka shënimet e saj dhe i kërkon AI-t ta shkruajë emailin.
 
-<Chat
-  question="Shkruaj një email të shkurtër për drejtuesen time me përmbledhjen e tetorit. Shënimet: 1.240 dërgesa, 38 me vonesë, 6 ankesa nga klientët, të gjitha të zgjidhura."
-  answer="Përshëndetje, ju dërgoj përmbledhjen e tetorit. Këtë muaj realizuam 1.240 dërgesa, 8% më shumë se në shtator. Vetëm 38 dërgesa patën vonesë dhe të 6 ankesat e klientëve u zgjidhën. Jam në dispozicion për çdo pyetje."
-  highlight="8% më shumë se në shtator"
-  checkLead="Elira e kontrollon:"
-  check="shtatori nuk ishte në shënimet e saj. AI e shtoi vetë."
-/>
+<Figure n={1} caption="Shënimet e Elirës janë të gjitha në email. Krahasimi me shtatorin nuk ishte mes tyre.">
+  <Chat
+    question="Shkruaj një email të shkurtër për drejtuesen time me përmbledhjen e tetorit. Shënimet: 1.240 dërgesa, 38 me vonesë, 6 ankesa nga klientët, të gjitha të zgjidhura."
+    answer="Përshëndetje, ju dërgoj përmbledhjen e tetorit. Këtë muaj realizuam 1.240 dërgesa, 8% më shumë se në shtator. Vetëm 38 dërgesa patën vonesë dhe të 6 ankesat e klientëve u zgjidhën. Jam në dispozicion për çdo pyetje."
+    highlight="8% më shumë se në shtator"
+    checkLead="Elira e kontrollon:"
+    check="shtatori nuk ishte në shënimet e saj. AI e shtoi vetë."
+  />
+</Figure>
 
-Emaili është i qartë, i sjellshëm dhe i mirëorganizuar. Ka edhe një fakt që Elira nuk e dha kurrë. AI e shtoi sepse një raport mujor zakonisht krahason me muajin e kaluar. E njëjta përgjigje mund të jetë shumë e mirë dhe e gabuar njëkohësisht.
+Emaili është i qartë, i sjellshëm dhe i mirëorganizuar. Ka edhe një fakt që Elira nuk e dha kurrë. E njëjta përgjigje mund të jetë shumë e mirë dhe e gabuar njëkohësisht.
 
-</Step>
+</Section>
 
-<Step n={2} title="Në çdo përgjigje ka dy pjesë: forma dhe faktet.">
+<Section id="pse" title="Në çdo përgjigje ka dy pjesë: forma dhe faktet.">
 
 Forma është mënyra si shkruhet: radha, toni, fjalitë, gjatësia. Faktet janë shifrat, datat, emrat dhe çdo pohim që mund të jetë i vërtetë ose jo. AI është shumë i mirë me formën. Faktet i merr nga ju kur ia jepni, ose i krijon vetë kur nuk ia jepni.
 
+<Row>
+
+Pse e shtoi shtatorin? Kujtoni njësinë 01: AI shkruan atë që ka më shumë gjasa të vijë. Në raportet mujore që ka lexuar, pas numrit të dërgesave vjen shpesh një krahasim me muajin e kaluar. Krahasimi dukej i natyrshëm, prandaj hyri në email. Shifrën e shtatorit AI nuk e kishte, ndaj e shkroi sipas gjasave.
+
+</Row>
+
+Kjo e bën gabimin të vështirë për t’u parë. Forma e mirë e mbulon faktin e shtuar: një fjali e shkruar mirë duket e saktë. Prandaj dy pjesët kontrollohen ndryshe.
+
+<Figure n={2} caption="Forma lexohet dhe kontrollohet me sy. Faktet krahasohen me shënimet, një nga një, dhe vetëm kështu del ai që shtoi AI.">
 <AnswerLayers
   segments={[
     { kind: 'form', text: 'Përshëndetje, ju dërgoj përmbledhjen e ' },
@@ -63,15 +119,17 @@ Forma është mënyra si shkruhet: radha, toni, fjalitë, gjatësia. Faktet jan�
     facts: 'Këto nuk i kontrolloni dot duke i lexuar. I krahasoni me burimin, një nga një.',
   }}
 />
+</Figure>
 
 <Callout type="kujdes">Formën e kontrolloni duke e lexuar. Faktet i kontrolloni vetëm te burimi.</Callout>
 
-</Step>
+### Kush i sjell faktet?
 
-<Step n={3} title="Një ditë pune e Elirës.">
+Kjo pyetje ju tregon, para se të filloni, si ta përdorni AI-n për një detyrë. Kur faktet i sillni ju, AI ju kursen kohë me formën. Kur faktet duhet t’i sjellë AI, ato duhen marrë nga burimi. Dhe kur janë të përziera, AI ndihmon, por çdo shifër, datë dhe emër kontrollohet.
 
-Elira ka gjashtë detyra sot. Për secilën, pyetja është e njëjtë: kush i sjell faktet? Zgjidhni ku do ta vendosnit secilën detyrë.
+Elira ka gjashtë detyra sot. Për secilën, pyetja është e njëjtë. Zgjidhni ku do ta vendosnit secilën detyrë.
 
+<Figure n={3} caption="Një ditë pune e Elirës. Grupin e vendos ai që sjell faktet, sado e lehtë ose e vështirë të jetë detyra.">
 <TaskSorter
   groups={GROUPS}
   tasks={[
@@ -84,24 +142,75 @@ Elira ka gjashtë detyra sot. Për secilën, pyetja është e njëjtë: kush i s
   ]}
   summary="Vini re: vetëm dy detyra shkojnë te AI pa kontroll. Te shumica, faktet duhet t’i sillni ju."
 />
+</Figure>
 
-<Callout type="ide">Shumica e detyrave të zyrës janë të përziera: pak fakte brenda shumë forme. Aty duhet syri juaj.</Callout>
+<Row>
 
-</Step>
+Shumica e detyrave të zyrës janë në grupin e mesëm: pak fakte brenda shumë forme. Aty AI ju kursen më shumë kohë, dhe aty duhet syri juaj.
 
-<Step n={4} title="Harta e detyrave tuaja.">
+<Note slot="note">Te gjoba sipas kontratës, AI-t i mungon dokumenti. Njësia 04 tregon si t’ia jepni.</Note>
+</Row>
 
-<Exercise
-  minutes={10}
-  mode="Vetëm, pastaj në çift"
-  steps={[
-    { title: 'Shkruani pesë detyra nga java juaj', text: 'Detyra të vërteta që i bëni shpesh: emaila, raporte, përmbledhje, llogari.' },
-    { title: 'Vendosni secilën në një nga tri grupet', text: 'Pyetja është e njëjtë: kush i sjell faktet?' },
-    { title: 'Bëni me AI një detyrë nga grupi i mesëm', text: 'Përdorni modelin e prompt-it që gjeni te hapi 6.' },
-    { title: 'Shënoni çdo fakt në përgjigje', text: 'A erdhi nga ju apo e shtoi AI? Krahasojeni me partnerin.' },
+</Section>
+
+<Section id="shembull" title="I njëjti email, vetëm me faktet e Elirës.">
+
+Elira e shkruan kërkesën sërish. Këtë herë i thotë qartë AI-t se faktet janë vetëm ato që i jep, dhe i kërkon t’i listojë në fund.
+
+<AnnotatedPrompt
+  label="Prompt-i"
+  lines={[
+    { marker: 1, text: 'Shkruaj një email të shkurtër për drejtuesen time me përmbledhjen e tetorit.' },
+    { marker: 2, text: 'Faktet: 1.240 dërgesa, 38 me vonesë, 6 ankesa nga klientët, të gjitha të zgjidhura.' },
+    { marker: 3, text: 'Shkruaj emailin vetëm me këto fakte. Mos shto asgjë që nuk është në to: asnjë krahasim, përqindje ose arsye.' },
+    { marker: 4, text: 'Toni: i shkurtër dhe profesional. Deri në 80 fjalë.' },
+    { marker: 5, text: 'Në fund, listo çdo shifër dhe datë që ke përdorur.' },
   ]}
-  warning="Mos përdorni emra ose të dhëna personale të kolegëve dhe klientëve."
+  notes={[
+    { title: 'Detyra.', text: 'Njësoj si herën e parë.' },
+    { title: 'Faktet.', text: 'Të gjitha nga shënimet e Elirës.' },
+    { title: 'Kufiri.', text: 'Emërton atë që AI shton më shpesh te një raport.' },
+    { title: 'Forma.', text: 'Kjo është pjesa që i lihet AI-t.' },
+    { title: 'Lista.', text: 'Ju jep në një vend gjithçka që duhet krahasuar.' },
+  ]}
 />
+
+Dhe ky është emaili që merr:
+
+<Figure n={4} caption="Asnjë krahasim, asnjë përqindje. Lista në fund ju lejon ta kontrolloni emailin në pak sekonda.">
+  <PlanTable
+    label="Emaili i AI"
+    rows={[
+      { label: 'Përshëndetja', text: 'Përshëndetje,' },
+      { label: 'Teksti', text: 'Ju dërgoj përmbledhjen e tetorit. Këtë muaj realizuam 1.240 dërgesa, nga të cilat 38 me vonesë. Morëm 6 ankesa nga klientët dhe të gjitha u zgjidhën.' },
+      { label: 'Mbyllja', text: 'Jam në dispozicion për çdo pyetje. Elira' },
+      { label: 'Shifrat', text: 'tetor · 1.240 dërgesa · 38 me vonesë · 6 ankesa', highlight: true },
+    ]}
+  />
+</Figure>
+
+<Row>
+
+Emaili është më i thjeshtë se i pari, dhe kjo është pikërisht ajo që duhej. Çdo shifër vjen nga shënimet. Elira krahason vetëm katër rreshta të listës me shënimet e saj, në vend që ta lexojë emailin fjali pas fjalie.
+
+<Note slot="note">Rreshtin «listo çdo shifër dhe datë» do ta përdorni sërish në njësinë 05.</Note>
+</Row>
+
+</Section>
+
+<Section id="provojeni" title="Harta e detyrave tuaja.">
+
+Tani me javën tuaj. Ju duhen dhjetë minuta.
+
+<Row>
+
+1. Shkruani pesë detyra të vërteta që i bëni shpesh: emaile, raporte, përmbledhje, llogari.
+2. Vendosni secilën në një nga tri grupet më poshtë. Pyetja është e njëjtë: kush i sjell faktet?
+3. Bëni me AI një detyrë nga grupi i mesëm, me modelin më poshtë.
+4. Shënoni çdo fakt në përgjigje: a erdhi nga ju apo e shtoi AI?
+
+<Note slot="note">Mos përdorni emra ose të dhëna personale të kolegëve dhe klientëve.</Note>
+</Row>
 
 <TaskMap
   groups={GROUPS}
@@ -111,78 +220,84 @@ Elira ka gjashtë detyra sot. Për secilën, pyetja është e njëjtë: kush i s
   storageKey="umt-ai-hub:task-map:bazat-e-ai"
 />
 
-</Step>
+<Row>
+  <CopyPrompt
+    label="Modeli · Vetëm me faktet tuaja"
+    prompt={'Shkruaj emailin vetëm me faktet më poshtë.\nMos shto asgjë që nuk është në to.\nNë fund, listo çdo shifër dhe datë që ke përdorur.\n\nFaktet: [ngjitni shënimet tuaja]'}
+  />
+  <Note slot="note">Në trajnim: punoni vetëm, pastaj krahasoni hartën dhe faktet me partnerin.</Note>
+</Row>
 
-<Step n={5} title="Kontrolloni veten.">
+</Section>
 
-Tri situata nga puna. Zgjidhni përgjigjen që do të jepnit ju. Nuk ka notë, vetëm shpjegim.
+<Section id="kontrolloni" title="Një përmbledhje që humbi një «përveç».">
 
-<Quiz
-  questions={[
-    {
-      q: 'Elira përkthen me AI një ofertë në anglisht. Çfarë kontrollon para se ta dërgojë?',
-      options: [
-        'Gramatikën e anglishtes, fjalë për fjalë.',
-        'Çmimet, datat dhe emrat, një nga një me ofertën origjinale.',
-        'Asgjë. Përkthimi është detyrë ku AI nuk gabon.',
-      ],
-      correct: 1,
-      ok: 'Gjuha është forma, dhe aty AI është i fortë. Çmimet, datat dhe emrat janë faktet, dhe aty një gabim kushton.',
-      no: 'Edhe në një përkthim ka fakte. Një çmim ose një datë e ndryshuar kalon pa u vënë re nëse nuk e krahasoni.',
-    },
-    {
-      q: 'Një koleg e pyet AI-n për afatin e dorëzimit të një deklarate tatimore. Çfarë lloj detyre është kjo?',
-      options: [
-        'Detyrë për AI-n, sepse afatet janë informacion publik.',
-        'Detyrë ku i kërkohen AI-t faktet, prandaj afati merret nga burimi zyrtar.',
-        'Detyrë për formën, sepse përgjigjja është vetëm një datë.',
-      ],
-      correct: 1,
-      ok: 'Këtu faktin e sjell AI, jo ju. Afatet ndryshojnë dhe AI mund të japë një datë të vjetër ose të shpikur. Burimi zyrtar e zgjidh.',
-      no: 'Një datë është fakt, jo formë. Kur faktin duhet ta sjellë AI, vendi i duhur është burimi zyrtar.',
-    },
-    {
-      q: 'Elira do të shkruajë përmbledhjen e muajit me shifra. Cila është mënyra më e sigurt?',
-      options: [
-        'I kërkon AI-t të shkruajë përmbledhjen e muajit, pa i dhënë shënime.',
-        'I jep shifrat vetë dhe i kërkon të mos shtojë asgjë që nuk është në to.',
-        'I jep shifrat dhe i kërkon të shtojë krahasime me muajt e kaluar.',
-      ],
-      correct: 1,
-      ok: 'Kur faktet i sillni ju, AI ka vetëm formën për të bërë. Dhe ju e dini saktësisht çfarë duhet kontrolluar.',
-      no: 'Pa shënime, AI i krijon shifrat. Kur i kërkoni krahasime, shton fakte që nuk ia keni dhënë, si te emaili i Elirës.',
-    },
+Edhe detyrat që duken vetëm formë kanë fakte brenda. Elira i ngjiti AI-t shënimet e mbledhjes së së hënës dhe i kërkoi një përmbledhje për kolegët. Faktet i dha ajo, por përmbledhja nuk i ka të gjitha siç ishin. Klikoni fjalitë që ju duken gabim, pastaj shikoni përgjigjet.
+
+<Figure n={5} caption="Përmbledhja pranë shënimeve. Një përjashtim humbi, një pritje u bë vendim dhe një shifër doli nga askund.">
+  <ErrorHunt
+    reportTitle="Përmbledhja e AI"
+    notesTitle="Shënimet e mbledhjes · E hënë"
+    notesCaption="Shembull i trilluar për këtë njësi"
+    notes={NOTES}
+    sentences={SUMMARY}
+  />
+</Figure>
+
+Përmbledhja ishte më e shkurtër dhe më e qartë se shënimet. Pikërisht shkurtimi i hoqi përjashtimin, dhe gjuha e mbledhjeve e ktheu pritjen në vendim. Këto janë katër pyetjet që i nxjerrin në pah:
+
+<ChecklistCard
+  title="Para se ta dërgoni një tekst me fakte"
+  steps={[
+    { q: 'Çdo shifër dhe datë: nga ju apo nga AI?', text: 'Krahasojini me shënimet, një nga një. Lista në fund të prompt-it ju ndihmon.' },
+    { q: 'A humbi ndonjë «përveç» ose «nëse»?', text: 'Janë të parat që humbasin në një përmbledhje.' },
+    { q: 'A u bë vendim diçka që ishte ende e hapur?', text: 'Pritjet dhe propozimet kthehen lehtë në «u vendos».' },
+    { q: 'A ka detaje që nuk ia dhatë?', text: 'Një shifër, një arsye, një krahasim. Nëse nuk e dini nga erdhi, hiqeni.' },
   ]}
+  note="Formën e lexoni. Faktet i krahasoni."
+  footer="UMT AI Hub · Bazat e AI"
 />
 
-</Step>
+</Section>
 
-<Step n={6} title="Rregulli që merrni me vete.">
+<Section id="merrni" title="Çfarë mbani nga kjo njësi.">
 
-<RuleCard
-  eyebrow="Rregulli juaj i dytë"
-  rule={'Para çdo detyre:\nkush i sjell faktet?'}
-  text="Nëse i sillni ju, AI ju kursen kohë. Nëse i kërkoni nga AI, shkoni te burimi. Nëse janë të përziera, kontrolloni çdo shifër, datë dhe emër."
-  promptLabel="Prompt · Vetëm me faktet tuaja"
-  prompt={'Shkruaj emailin vetëm me faktet më poshtë.\nMos shto asgjë që nuk është në to.\nNë fund, listo çdo shifër dhe datë që ke përdorur.\n\nFaktet: [ngjitni shënimet tuaja]'}
-  placeholder="[ngjitni shënimet tuaja]"
-/>
+<RuleCard eyebrow="Rregulli juaj i dytë" rule={'Para çdo detyre:\nkush i sjell faktet?'} />
 
-Rreshti i fundit i prompt-it ju jep një listë të gatshme për kontroll. Do ta përdorni sërish në njësinë 05.
+Nëse i sillni ju, AI ju kursen kohë. Nëse i kërkoni nga AI, shkoni te burimi. Nëse janë të përziera, kontrolloni çdo shifër, datë dhe emër.
 
-</Step>
+### Përmbledhje
 
-<Step n={7} title="Ku fshihen faktet.">
+<Summary />
 
-Edhe detyrat që duken vetëm formë kanë fakte brenda. Këto janë vendet ku kalojnë pa u vënë re.
+### Dy prompt-e me faktet tuaja
 
-<Risks
-  items={[
-    { title: 'Përkthimet', text: 'Shifrat, emrat dhe njësitë mund të ndryshojnë pa u vënë re.' },
-    { title: 'Përmbledhjet', text: 'Mund të humbasë një “nëse”, një “përveç” ose një vendim.' },
-    { title: 'Plotësimi i boshllëqeve', text: 'Shton një detaj të besueshëm që nuk ia keni dhënë.' },
-    { title: 'Tabelat', text: 'Totalet dhe përqindjet i llogarit me fjalë, jo me formulë.' },
-  ]}
-/>
+<Row>
+  <PromptList
+    items={[
+      {
+        title: 'Përmbledhje që mban përjashtimet',
+        text: 'Shënimet e një mbledhjeje, pa humbur «përveç» dhe «nëse».',
+        prompt: 'Përmbledhi këto shënime në [numri] pika.\nMbaj çdo «përveç», «nëse» dhe afat siç janë.\nMos e shkruaj si vendim atë që shënimet nuk e thonë si vendim.\n\nShënimet: [ngjitni shënimet]',
+      },
+      {
+        title: 'Përkthim me kontroll të fakteve',
+        text: 'Një tekst në gjuhë tjetër, me shifrat krah për krah.',
+        prompt: 'Përktheje këtë tekst në [gjuha].\nMos ndrysho shifrat, datat, emrat dhe njësitë.\nNë fund, listo çdo shifër, datë dhe emër në të dyja gjuhët, krah për krah.\n\nTeksti: [ngjitni tekstin]',
+      },
+    ]}
+  />
+</Row>
 
-</Step>
+### Ku fshihen faktet
+
+<Row>
+
+**Përkthimet.** Shifrat, emrat dhe njësitë mund të ndryshojnë pa u vënë re. **Përmbledhjet.** Mund të humbasë një «nëse», një «përveç» ose një vendim. **Plotësimi i boshllëqeve.** Shton një detaj të besueshëm që nuk ia keni dhënë. **Tabelat.** Totalet dhe përqindjet i llogarit me fjalë, jo me formulë.
+
+<Note slot="note">**Në punën tuaj.** Për totale dhe përqindje, bëni llogarinë në Excel. AI pastaj ju ndihmon ta shkruani.</Note>
+</Row>
+
+<ButtonLink href="/materiale/bazat-e-ai/prompte/" finish>Hapni prompt-et e kësaj njësie</ButtonLink>
+
+</Section>

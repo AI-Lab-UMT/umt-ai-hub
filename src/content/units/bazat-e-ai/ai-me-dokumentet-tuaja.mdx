@@ -1,27 +1,71 @@
 ---
 program: bazat-e-ai
 slug: ai-me-dokumentet-tuaja
+model: tutorial
 makes: Prompt-in tuaj për dokumentet
 headline: Dokumenti e ndryshon përgjigjen. Citimi ju tregon nëse ta besoni.
 description: "Njësia 04 e Bazave të AI: si ta pyesni AI-n mbi dokumentet tuaja, si t’i kërkoni citimin dhe si ta kontrolloni në pak sekonda."
-stepMinutes: [5, 10, 11, 10, 4, 6, 4]
+readMinutes: 25
+practiceMinutes: 25
+needs: një mjet AI dhe rregullorja shembull e programit
+openerNote: "Kjo njësi mbështetet te njësia 01 (leja vjetore) dhe te njësia 03: AI sheh vetëm atë që i jepni."
+sections:
+  - { id: situata, label: Situata, minutes: 4 }
+  - { id: pse, label: Pse ndodh, minutes: 10 }
+  - { id: shembull, label: Shembull i plotë, minutes: 10 }
+  - { id: provojeni, label: Provojeni, minutes: 12 }
+  - { id: kontrolloni, label: Kontrolloni, minutes: 9 }
+  - { id: merrni, label: Merrni me vete, minutes: 5 }
+outcomes:
+  - t’i jepni AI-t një dokument dhe ta lini të përgjigjet vetëm prej tij;
+  - t’i kërkoni citimin dhe ta kontrolloni në pak sekonda;
+  - të dalloni çfarë erdhi nga dokumenti dhe çfarë nga kujtesa e AI.
+summary:
+  - Me dokumentin para, AI punon nga faktet tuaja, por mund të shtojë edhe nga kujtesa e vet.
+  - Kërkoni citimin dhe nenin për çdo pohim, dhe që t’ju thotë hapur kur diçka nuk gjendet.
+  - Kontrolloni citimin në dokument dhe lexoni edhe fjalinë pas tij.
 ---
-import Step from '../../../components/unit/Step.astro';
+import Section from '../../../components/unit/Section.astro';
+import Row from '../../../components/unit/Row.astro';
+import Note from '../../../components/unit/Note.astro';
+import Figure from '../../../components/unit/Figure.astro';
 import Chat from '../../../components/unit/Chat.astro';
 import Callout from '../../../components/unit/Callout.astro';
-import TextLink from '../../../components/unit/TextLink.astro';
 import SourceMatch from '../../../components/unit/SourceMatch.astro';
 import QuoteCheck from '../../../components/unit/QuoteCheck.astro';
-import Exercise from '../../../components/unit/Exercise.astro';
-import Quiz from '../../../components/unit/Quiz.astro';
+import AnnotatedPrompt from '../../../components/unit/AnnotatedPrompt.astro';
+import PlanTable from '../../../components/unit/PlanTable.astro';
+import CopyPrompt from '../../../components/unit/CopyPrompt.astro';
+import ButtonLink from '../../../components/unit/ButtonLink.astro';
+import TextLink from '../../../components/unit/TextLink.astro';
+import ErrorHunt from '../../../components/unit/ErrorHunt.astro';
+import ChecklistCard from '../../../components/unit/ChecklistCard.astro';
 import RuleCard from '../../../components/unit/RuleCard.astro';
-import PromptLibrary from '../../../components/unit/PromptLibrary.astro';
-import Risks from '../../../components/unit/Risks.astro';
+import Summary from '../../../components/unit/Summary.astro';
+import PromptList from '../../../components/unit/PromptList.astro';
 
-<Step n={1} title="Me rregulloren para, një përgjigje shumë më e mirë. Pothuajse.">
+{/* Articles of the sample regulation (src/data/sample-documents.ts), next to the answer in figure 5. */}
+export const NOTES = [
+  { id: 'n1', text: 'Neni 3, tabela: Magazina, e shtunë, 08:00 deri 12:00.' },
+  { id: 'n2', text: 'Neni 7: Humbja ose dëmtimi i tyre njoftohet brenda 24 orëve.' },
+  { id: 'n3', text: 'Neni 6: Puna jashtë orarit kryhet vetëm me miratim me shkrim të përgjegjësit. Ajo kompensohet me pagesë ose me pushim, sipas marrëveshjes me punonjësin.' },
+  { id: 'n4', text: 'Neni 3: Ndryshimet e orarit u njoftohen punonjësve me shkrim të paktën 7 ditë më parë.' },
+];
+
+{/* The answer to Elira's four questions, with citations, checked in the ErrorHunt (figure 5). */}
+export const ANSWER = [
+  { id: 'q1', text: 'Magazina të shtunën punon nga 08:00 deri 12:00. (Neni 3, tabela)', note: 'n1', why: 'E saktë. Ora përputhet me tabelën.' },
+  { id: 'q2', text: '«Humbja ose dëmtimi i tyre njoftohet brenda 48 orëve.» (Neni 7)', error: 'Citim i ndryshuar', note: 'n2', why: 'Neni 7 thotë 24 orë. Citimi duket fjalë për fjalë, por një numër ndryshoi. Kërkimi i fjalëve «njoftohet brenda» e nxjerr menjëherë.' },
+  { id: 'q3', text: '«Puna jashtë orarit kryhet vetëm me miratim me shkrim të përgjegjësit.» (Neni 6)', note: 'n3', why: 'E saktë. Citimi është fjalë për fjalë.', whyMarked: 'Citimi është fjalë për fjalë. Gabimi është te fjalia që vjen pas tij.' },
+  { id: 'q4', text: 'Puna jashtë orarit paguhet 25% më shumë se ora e zakonshme.', error: 'Nga kujtesa e AI', note: 'n3', why: 'Neni 6 thotë vetëm «me pagesë ose me pushim, sipas marrëveshjes». 25% nuk është në rregullore. Kjo fjali nuk ka citim, dhe vjen nga ajo që AI ka lexuar për kompani të tjera.' },
+  { id: 'q5', text: 'Për njoftimin e ndryshimeve të orarit: nuk gjendet në rregullore.', error: 'Ishte në dokument', note: 'n4', why: 'Neni 3 e thotë, menjëherë para tabelës. AI e kaloi. Edhe «nuk gjendet» kontrollohet.' },
+];
+
+<Section id="situata" title="Me rregulloren para, një përgjigje shumë më e mirë. Pothuajse.">
 
 Kujtoni njësinë 01: Elira e pyeti AI-n për lejen vjetore pa i dhënë rregulloren dhe mori 15 ditë në vend të 10. Këtë herë ia ngjit rregulloren dhe shton edhe një pyetje.
 
+<Figure n={1} caption="Afati dhe neni janë të saktë. Fjalia e fundit ka të njëjtin ton, por jo të njëjtin burim.">
 <Chat
   question="Të kam ngjitur rregulloren tonë të brendshme. Sa ditë më parë duhet kërkuar leja vjetore? A kemi të drejtë të punojmë nga shtëpia?"
   answer="Sipas nenit 12, kërkesa për leje vjetore dorëzohet me shkrim te përgjegjësi i drejtpërdrejtë të paktën 10 ditë para datës së fillimit. Leja vjetore është e paguar, sipas kontratës suaj të punës. Gjithashtu, punonjësit kanë të drejtë për 2 ditë punë nga shtëpia në javë, në marrëveshje me përgjegjësin."
@@ -29,15 +73,25 @@ Kujtoni njësinë 01: Elira e pyeti AI-n për lejen vjetore pa i dhënë rregull
   checkLead="Elira e kontrollon:"
   check="neni 12 thotë 10 ditë, saktë. Puna nga shtëpia nuk përmendet askund në rregullore."
 />
+</Figure>
 
 Afati është i saktë dhe neni është i duhuri. Dokumenti bëri diferencën. Fjalia e fundit, megjithatë, nuk vjen nga rregullorja. AI e shtoi nga ajo që di për kompanitë në përgjithësi, me të njëjtin ton të sigurt.
 
-</Step>
+</Section>
 
-<Step n={2} title="Dy burime: dokumenti dhe kujtesa e AI.">
+<Section id="pse" title="Dy burime: dokumenti dhe kujtesa e AI.">
 
-Kur i jepni një dokument, AI ka dy vende nga ku merr: dokumentin tuaj dhe gjithçka që ka mësuar më parë. Në përgjigje, të dyja duken njësoj. Klikoni çdo fjali për të parë nga vjen.
+Kur i jepni një dokument, AI ka dy vende nga ku merr: dokumentin tuaj dhe gjithçka që ka mësuar më parë. Në përgjigje, të dyja duken njësoj.
 
+<Row>
+
+Dokumenti hyn në bisedë si tekst, dhe AI e sheh, siç pamë në njësinë 03. Por mënyra si shkruan nuk ndryshon: zgjedh sërish fjalën që ka më shumë gjasa të vijë. Kur pyetja ka përgjigje në dokument, fjalët më të mundshme janë ato të dokumentit. Kur nuk ka, AI vazhdon me atë që vjen zakonisht pas një pyetjeje të tillë. Puna nga shtëpia përmendet shpesh në rregulloret që ka lexuar, prandaj hyri në përgjigje.
+
+</Row>
+
+Klikoni çdo fjali për të parë nga vjen.
+
+<Figure n={2} caption="Dy fjali gjejnë vendin e tyre në rregullore. E treta nuk ka ku të lidhet, dhe pa klikuar nuk dallohet.">
 <SourceMatch
   answerTitle="Përgjigjja e AI"
   documentTitle="Rregullorja"
@@ -56,25 +110,49 @@ Kur i jepni një dokument, AI ka dy vende nga ku merr: dokumentin tuaj dhe gjith
   missing="nuk gjendet në dokument"
   more
 />
+</Figure>
 
 <Callout type="kujdes">Kur e ka dokumentin, AI mund ta përdorë. Kjo nuk do të thotë që përdor vetëm atë.</Callout>
 
-</Step>
+Prandaj nuk mjafton t’ia jepni dokumentin. Duhet t’i thoni edhe si të punojë me të, dhe duhet një mënyrë që ju ta shihni shpejt nga vjen çdo fjali.
 
-<Step n={3} title="Kërkoni citimin, pastaj kontrollojeni.">
+</Section>
+
+<Section id="shembull" title="Kërkoni citimin, pastaj kontrollojeni.">
 
 Elira e bën të njëjtën pyetje në një bisedë të re, me rregulloren të ngjitur. Këtë herë i thotë AI-t edhe si të punojë me dokumentin.
 
-<Chat
-  question="Përgjigju vetëm nga rregullorja që të kam ngjitur. Për çdo pohim, cito fjalinë dhe nenin. Nëse diçka nuk gjendet, shkruaj që nuk gjendet. Pyetja: Sa ditë më parë duhet kërkuar leja vjetore? A kemi të drejtë të punojmë nga shtëpia?"
-  answer="Leja vjetore: «Kërkesa për leje vjetore dorëzohet me shkrim te përgjegjësi i drejtpërdrejtë të paktën 10 ditë para datës së fillimit.» (Neni 12, pika 2). Puna nga shtëpia: nuk gjendet në rregullore."
-  checkLead="Elira e kontrollon:"
-  check="citimi është fjalë për fjalë në nenin 12. Por fjalia pas tij thotë diçka që AI nuk e përmendi."
-  checkTone="neutral"
+<AnnotatedPrompt
+  label="Prompt-i"
+  lines={[
+    { marker: 1, text: 'Përgjigju vetëm nga rregullorja që të kam ngjitur.' },
+    { marker: 2, text: 'Për çdo pohim, cito fjalinë dhe nenin.' },
+    { marker: 3, text: 'Nëse diçka nuk gjendet, shkruaj që nuk gjendet.' },
+    { marker: 4, text: 'Pyetja: Sa ditë më parë duhet kërkuar leja vjetore? A kemi të drejtë të punojmë nga shtëpia?' },
+  ]}
+  notes={[
+    { title: 'Burimi.', text: 'I thotë AI-t të mos marrë nga kujtesa e vet.' },
+    { title: 'Citimi.', text: 'Fjalia dhe neni ju lejojnë ta gjeni në dokument në pak sekonda.' },
+    { title: 'Dalja.', text: 'Pa këtë rresht, AI e mbush boshllëkun, si te puna nga shtëpia.' },
+    { title: 'Pyetja.', text: 'Njësoj si herën e parë.' },
+  ]}
 />
 
-Me citimin, kontrolli bëhet në pak sekonda. Por citimi tregon vetëm një fjali. Kontrolli i plotë ka edhe një hap.
+Dhe kjo është përgjigjja që merr:
 
+<Figure n={3} caption="Një citim fjalë për fjalë dhe një «nuk gjendet» i ndershëm. Puna nga shtëpia nuk u shpik më.">
+  <PlanTable
+    label="Përgjigjja e AI"
+    rows={[
+      { label: 'Leja vjetore', text: '«Kërkesa për leje vjetore dorëzohet me shkrim te përgjegjësi i drejtpërdrejtë të paktën 10 ditë para datës së fillimit.» (Neni 12, pika 2)' },
+      { label: 'Puna nga shtëpia', text: 'Nuk gjendet në rregullore.', highlight: true },
+    ]}
+  />
+</Figure>
+
+Me citimin, kontrolli bëhet në pak sekonda: citimi është fjalë për fjalë në nenin 12. Por citimi tregon vetëm një fjali, dhe fjalia pas tij thotë diçka që AI nuk e përmendi. Kontrolli i plotë ka edhe një hap.
+
+<Figure n={4} caption="Tri hapa, më pak se një minutë. Hapi i tretë gjen atë që citimi la jashtë.">
 <QuoteCheck
   steps={[
     { icon: 'copy', title: 'Kopjoni disa fjalë nga citimi', text: 'Mjaftojnë tri ose katër fjalë, për shembull “10 ditë para datës”.' },
@@ -86,123 +164,128 @@ Me citimin, kontrolli bëhet në pak sekonda. Por citimi tregon vetëm një fjal
     { text: '3. Në raste urgjente, kërkesa mund të bëhet edhe 3 ditë më parë, me miratimin e drejtorit.', tag: 'AI nuk e përmendi', tone: 'check' },
   ]}
 />
+</Figure>
 
-Pika 3 nuk e kundërshton citimin, por e plotëson. Nëse Elira do t’i thoshte një kolegu “duhen 10 ditë, pa përjashtim”, do ta kishte gabim.
+<Row>
 
-<Callout type="ide">Citimi e bën kontrollin të shpejtë. Fjalia pas tij e bën të plotë.</Callout>
+Pika 3 nuk e kundërshton citimin, por e plotëson. Nëse Elira do t’i thoshte një kolegu «duhen 10 ditë, pa përjashtim», do ta kishte gabim.
 
-</Step>
+<Note slot="note">Citimi e bën kontrollin të shpejtë. Fjalia pas tij e bën të plotë.</Note>
+</Row>
 
-<Step n={4} title="Tri pyetje për një dokument.">
+</Section>
+
+<Section id="provojeni" title="Tri pyetje për një dokument.">
 
 Për këtë ushtrim kemi përgatitur një rregullore shembull të kompanisë së Elirës. Kompania dhe rregullat janë të shpikura, prandaj mund ta ngjitni pa problem në çdo mjet AI.
 
 <TextLink href="/materiale/bazat-e-ai/rregullorja-shembull/">Hapni rregulloren shembull</TextLink>
 
-<Exercise
-  minutes={10}
-  mode="Vetëm, pastaj në çift"
+<Row>
+
+1. Ngjitni rregulloren në mjetin tuaj të AI. Kopjoni tekstin nga faqja e rregullores shembull, ose përdorni një dokument publik nga puna juaj.
+2. Bëni tri pyetje: një me përgjigje të qartë në dokument, një që varet nga një përjashtim dhe një që dokumenti nuk e përmend.
+3. Përdorni modelin më poshtë, që kërkon citimin dhe nenin për çdo përgjigje.
+4. Kontrolloni çdo citim: kërkojeni në dokument dhe lexoni fjalinë para dhe pas.
+
+<Note slot="note">Mos ngjitni dokumente të brendshme pa qenë të sigurt që lejohet. Për këtë ushtrim, përdorni rregulloren shembull.</Note>
+</Row>
+
+<Row>
+  <CopyPrompt
+    label="Modeli · Pyetje mbi një dokument"
+    prompt={'Përgjigju vetëm nga dokumenti që të kam ngjitur.\nPër çdo pohim, cito fjalinë dhe trego ku gjendet (neni, faqja ose titulli).\nNëse përgjigjja nuk është në dokument, shkruaj: “Nuk gjendet në dokument.”\nMos shto njohuri nga jashtë dokumentit.\n\nPyetja: [shkruani pyetjen tuaj]'}
+  />
+  <Note slot="note">Ide për pyetjet: orari i magazinës të shtunën, sa shpejt njoftohet humbja e një laptopi, sa paguhet puna jashtë orarit. Në trajnim, krahasoni me partnerin çfarë gjetët.</Note>
+</Row>
+
+</Section>
+
+<Section id="kontrolloni" title="Katër pyetje me citim, pranë rregullores.">
+
+Elira i bëri AI-t katër pyetje për rregulloren, me modelin e mësipërm: orari i magazinës të shtunën, humbja e një laptopi, puna jashtë orarit dhe njoftimi kur ndryshon orari. Përgjigjja kishte citime dhe nene, dhe dukej e kontrolluar. Krahasojeni me nenet e rregullores, klikoni fjalitë që ju duken gabim, pastaj shikoni përgjigjet.
+
+<Figure n={5} caption="Përgjigjja pranë neneve. Një numër ndryshoi brenda citimit, një fjali pa citim erdhi nga kujtesa, dhe një «nuk gjendet» nuk ishte i vërtetë.">
+  <ErrorHunt
+    reportTitle="Përgjigjja e AI"
+    notesTitle="Rregullorja shembull"
+    notesCaption="Nenet që lidhen me pyetjet"
+    notes={NOTES}
+    sentences={ANSWER}
+  />
+</Figure>
+
+Citimet e bënë kontrollin të shpejtë, por jo të panevojshëm. Asnjë nga gabimet nuk dallohej nga toni, dhe dy prej tyre ishin pikërisht aty ku Elira mund ta besonte më lehtë: brenda një citimi dhe te një «nuk gjendet». Këto janë katër pyetjet për çdo përgjigje nga një dokument:
+
+<ChecklistCard
+  title="Përgjigjja nga dokumenti, para se ta përdorni"
   steps={[
-    { title: 'Ngjitni rregulloren në mjetin AI', text: 'Kopjoni tekstin nga faqja e rregullores shembull, ose përdorni një dokument publik nga puna juaj.' },
-    { title: 'Bëni tri pyetje', text: 'Një me përgjigje të qartë në dokument, një që varet nga një përjashtim dhe një që dokumenti nuk e përmend.' },
-    { title: 'Përdorni modelin e prompt-it', text: 'E gjeni te hapi 6. Kërkoni citimin dhe nenin për çdo përgjigje.' },
-    { title: 'Kontrolloni çdo citim', text: 'Kërkojeni në dokument dhe lexoni fjalinë para dhe pas. Krahasoni me partnerin çfarë gjetët.' },
+    { q: 'A e gjeni citimin në dokument?', text: 'Kërkoni tri ose katër fjalë prej tij. Nëse nuk i gjeni, citimi nuk është i saktë.' },
+    { q: 'A përputhet çdo numër?', text: 'Një citim mund të duket fjalë për fjalë dhe të ketë një shifër tjetër.' },
+    { q: 'Çfarë thotë fjalia pas tij?', text: 'Aty fshihen përjashtimet dhe kushtet.' },
+    { q: 'A ka fjali pa citim?', text: 'Ato mund të vijnë nga kujtesa e AI. Edhe një «nuk gjendet» kontrollojeni.' },
   ]}
-  warning="Mos ngjitni dokumente të brendshme pa qenë të sigurt që lejohet. Për këtë ushtrim, përdorni rregulloren shembull."
+  note="Me citimin, kontrolli zgjat sekonda. Pa citim, mos e besoni."
+  footer="UMT AI Hub · Bazat e AI"
 />
 
-<Callout type="shenim">Ide për pyetjet: orari i magazinës të shtunën, sa shpejt njoftohet humbja e një laptopi, sa paguhet puna jashtë orarit.</Callout>
+</Section>
 
-</Step>
+<Section id="merrni" title="Çfarë mbani nga kjo njësi.">
 
-<Step n={5} title="Kontrolloni veten.">
+<RuleCard eyebrow="Rregulli juaj i katërt" rule={'Jepjani dokumentin.\nKërkoni citimin.'} />
 
-Dy situata nga puna. Zgjidhni përgjigjen që do të jepnit ju. Nuk ka notë, vetëm shpjegim.
+Me dokumentin, AI punon nga faktet tuaja. Me citimin, ju e kontrolloni në pak sekonda. Lexoni gjithmonë edhe fjalinë pas citimit.
 
-<Quiz
-  questions={[
-    {
-      q: 'AI i përgjigjet Elirës me një citim nga kontrata me furnitorin. Çfarë bën ajo para se ta përdorë përgjigjen?',
-      options: [
-        'E përdor, sepse përgjigjja ka citim dhe numër neni.',
-        'E gjen citimin në kontratë dhe lexon fjalinë para dhe pas.',
-        'I kërkon AI-t të konfirmojë që citimi është i saktë.',
-      ],
-      correct: 1,
-      ok: 'Citimi e bën kontrollin të shpejtë, por nuk e zëvendëson. Fjalia para dhe pas tregon nëse ka kushte ose përjashtime.',
-      no: 'Një citim mund të jetë i pasaktë ose i paplotë, dhe AI do ta konfirmojë me të njëjtin ton të sigurt. Kontrolli bëhet te dokumenti.',
-    },
-    {
-      q: 'AI thotë që rregullorja nuk e përmend një rregull, por Elira e di që ai rregull është aty. Cila është arsyeja më e mundshme?',
-      options: [
-        'Rregulli është hequr nga rregullorja pa e ditur Elira.',
-        'AI nuk e ka lexuar atë pjesë, sepse dokumenti është i gjatë ose është PDF e skanuar.',
-        'AI e fsheh qëllimisht informacionin.',
-      ],
-      correct: 1,
-      ok: 'AI mund të kalojë pjesë të një dokumenti të gjatë, dhe nga një PDF e skanuar mund të mos lexojë fare tekst. Ngjitni vetë pjesën ose tregojini faqen.',
-      no: 'Shkaku më i shpeshtë është më i thjeshtë: AI nuk e ka lexuar atë pjesë. Ndodh me dokumente të gjata dhe me PDF të skanuara.',
-    },
-  ]}
-/>
+### Përmbledhje
 
-</Step>
-
-<Step n={6} title="Rregulli që merrni me vete.">
-
-<RuleCard
-  eyebrow="Rregulli juaj i katërt"
-  rule={'Jepjani dokumentin.\nKërkoni citimin.'}
-  text="Me dokumentin, AI punon nga faktet tuaja. Me citimin, ju e kontrolloni në pak sekonda. Lexoni gjithmonë edhe fjalinë pas citimit."
-  promptLabel="Prompt · Pyetje mbi një dokument"
-  prompt={'Përgjigju vetëm nga dokumenti që të kam ngjitur.\nPër çdo pohim, cito fjalinë dhe trego ku gjendet (neni, faqja ose titulli).\nNëse përgjigjja nuk është në dokument, shkruaj: “Nuk gjendet në dokument.”\nMos shto njohuri nga jashtë dokumentit.\n\nPyetja: [shkruani pyetjen tuaj]'}
-  highlightBrackets
-/>
+<Summary />
 
 ### Katër prompt-e për dokumentet
 
+<Row>
+
 Secili kërkon citime dhe e thotë hapur kur diçka nuk gjendet. Kopjojeni, plotësoni kllapat dhe ngjitni dokumentin.
 
-<PromptLibrary
-  items={[
-    {
-      icon: 'book',
-      label: 'Përmbledhje sipas pjesëve',
-      prompt: 'Kontekst: Të kam ngjitur [llojin e dokumentit], që duhet ta njoh shpejt.\nDetyrë: Përmbledhe pjesë pas pjese, sipas titujve ose neneve.\nFormat: Për çdo pjesë, dy ose tri rreshta dhe numri i nenit ose i faqes.\n\nPërdor vetëm dokumentin. Nëse një pjesë nuk është e qartë, shkruaje këtë hapur.',
-    },
-    {
-      icon: 'calendar',
-      label: 'Afatet dhe detyrimet',
-      prompt: 'Kontekst: Të kam ngjitur [kontratën, rregulloren ose vendimin].\nDetyrë: Bëj listën e të gjitha afateve dhe detyrimeve që përmenden.\nFormat: Tabelë me kolonat: kush, çfarë, deri kur, ku është shkruar.\n\nCito fjalinë për çdo rresht. Mos shto afate që nuk janë në dokument.',
-    },
-    {
-      icon: 'layers',
-      label: 'Çfarë ndryshoi',
-      prompt: 'Kontekst: Të kam ngjitur dy versione të [emri i dokumentit]: versionin e vjetër dhe të riun.\nDetyrë: Trego çfarë ka ndryshuar nga versioni i vjetër te i riu.\nFormat: Për çdo ndryshim: neni, si ishte, si është tani.\n\nPërdor vetëm dy dokumentet. Nëse nuk je i sigurt për një ndryshim, shkruaje këtë hapur.',
-    },
-    {
-      icon: 'mail',
-      label: 'Përgjigje klientit nga kushtet tona',
-      prompt: 'Kontekst: Të kam ngjitur kushtet tona të shërbimit. Një klient pyet: [pyetja e klientit].\nDetyrë: Shkruaj një përgjigje të shkurtër për klientin, vetëm sipas kushteve.\nFormat: Deri në 100 fjalë, ton i sjellshëm. Në fund, vetëm për mua, shëno nenet që ke përdorur.\n\nNëse kushtet nuk e përmendin këtë rast, mos shpik. Më thuaj që duhet ta vendos vetë.',
-    },
-  ]}
-/>
+<Note slot="note">**Në punën tuaj.** Në një shkollë, ngjitni rregulloren e provimeve dhe pyetni për afatet e ankimit, me nenin. Në një bashki, ngjitni një vendim të këshillit dhe kërkoni listën e detyrimeve, me citim.</Note>
+</Row>
 
-<Callout type="puna">Në një shkollë, ngjitni rregulloren e provimeve dhe pyetni për afatet e ankimit, me nenin. Në një bashki, ngjitni një vendim të këshillit dhe kërkoni listën e detyrimeve, me citim.</Callout>
+<Row>
+  <PromptList
+    items={[
+      {
+        title: 'Përmbledhje sipas pjesëve',
+        text: 'Një dokument i gjatë, nen pas neni.',
+        prompt: 'Kontekst: Të kam ngjitur [llojin e dokumentit], që duhet ta njoh shpejt.\nDetyrë: Përmbledhe pjesë pas pjese, sipas titujve ose neneve.\nFormat: Për çdo pjesë, dy ose tri rreshta dhe numri i nenit ose i faqes.\n\nPërdor vetëm dokumentin. Nëse një pjesë nuk është e qartë, shkruaje këtë hapur.',
+      },
+      {
+        title: 'Afatet dhe detyrimet',
+        text: 'Kush, çfarë, deri kur, me citim.',
+        prompt: 'Kontekst: Të kam ngjitur [kontratën, rregulloren ose vendimin].\nDetyrë: Bëj listën e të gjitha afateve dhe detyrimeve që përmenden.\nFormat: Tabelë me kolonat: kush, çfarë, deri kur, ku është shkruar.\n\nCito fjalinë për çdo rresht. Mos shto afate që nuk janë në dokument.',
+      },
+      {
+        title: 'Çfarë ndryshoi',
+        text: 'Dy versione të të njëjtit dokument.',
+        prompt: 'Kontekst: Të kam ngjitur dy versione të [emri i dokumentit]: versionin e vjetër dhe të riun.\nDetyrë: Trego çfarë ka ndryshuar nga versioni i vjetër te i riu.\nFormat: Për çdo ndryshim: neni, si ishte, si është tani.\n\nPërdor vetëm dy dokumentet. Nëse nuk je i sigurt për një ndryshim, shkruaje këtë hapur.',
+      },
+      {
+        title: 'Përgjigje klientit nga kushtet tona',
+        text: 'Vetëm sipas kushteve, me nenet për ju.',
+        prompt: 'Kontekst: Të kam ngjitur kushtet tona të shërbimit. Një klient pyet: [pyetja e klientit].\nDetyrë: Shkruaj një përgjigje të shkurtër për klientin, vetëm sipas kushteve.\nFormat: Deri në 100 fjalë, ton i sjellshëm. Në fund, vetëm për mua, shëno nenet që ke përdorur.\n\nNëse kushtet nuk e përmendin këtë rast, mos shpik. Më thuaj që duhet ta vendos vetë.',
+      },
+    ]}
+  />
+</Row>
 
-</Step>
+### Kur dokumenti nuk mjafton
 
-<Step n={7} title="Kur dokumenti nuk mjafton.">
+<Row>
 
-Edhe me dokumentin para, ka katër raste që kërkojnë kujdes të veçantë.
+**PDF e skanuar.** Nëse teksti është fotografi, AI mund të mos e lexojë fare, ose ta lexojë gabim. **Dokumente shumë të gjata.** Mund të kalojë një pjesë, prandaj pyetni për një seksion të caktuar. **Tabelat.** Rreshtat dhe kolonat mund të ngatërrohen, prandaj kontrolloni çdo shifër. **Versionet.** AI punon me dokumentin që i jepni, jo me më të riun. Sigurohuni që është versioni në fuqi.
 
-<Risks
-  items={[
-    { title: 'PDF e skanuar', text: 'Nëse teksti është fotografi, AI mund të mos e lexojë fare, ose ta lexojë gabim.' },
-    { title: 'Dokumente shumë të gjata', text: 'Mund të kalojë një pjesë. Pyetni për një seksion të caktuar.' },
-    { title: 'Tabelat', text: 'Rreshtat dhe kolonat mund të ngatërrohen. Kontrolloni çdo shifër.' },
-    { title: 'Versionet', text: 'AI punon me dokumentin që i jepni, jo me më të riun. Sigurohuni që është versioni në fuqi.' },
-  ]}
-/>
+<Note slot="note">Kur AI thotë që diçka nuk gjendet, por ju e dini që është aty, ngjitni vetë atë pjesë ose tregojini faqen.</Note>
+</Row>
 
-</Step>
+<ButtonLink href="/materiale/bazat-e-ai/prompte/" finish>Hapni prompt-et e kësaj njësie</ButtonLink>
+
+</Section>

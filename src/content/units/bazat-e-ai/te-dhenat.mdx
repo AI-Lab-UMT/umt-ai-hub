@@ -1,22 +1,47 @@
 ---
 program: bazat-e-ai
 slug: te-dhenat
+model: tutorial
 makes: Rregullat tuaja për të dhënat
 headline: Gabimi me të dhënat nuk duket në përgjigje. Duket te ajo që ngjitni.
 description: "Njësia 06 e Bazave të AI: çfarë mund t’i jepni AI-t, çfarë jo, dhe si të merrni të njëjtën ndihmë pa të dhënat personale të njerëzve."
-stepMinutes: [5, 10, 11, 10, 4, 6, 4]
+readMinutes: 25
+practiceMinutes: 25
+needs: një mjet AI dhe një tekst nga puna që përmend njerëz
+openerNote: "Kjo njësi vazhdon ankesën që mbeti e hapur te njësia 05."
+sections:
+  - { id: situata, label: Situata, minutes: 4 }
+  - { id: pse, label: Pse ndodh, minutes: 12 }
+  - { id: shembull, label: Shembull i plotë, minutes: 8 }
+  - { id: provojeni, label: Provojeni, minutes: 12 }
+  - { id: kontrolloni, label: Kontrolloni, minutes: 9 }
+  - { id: merrni, label: Merrni me vete, minutes: 5 }
+outcomes:
+  - të dalloni në një tekst informacionin publik, të brendshëm dhe personal;
+  - ta pastroni një tekst me vendmbajtëse, pa humbur ndihmën e AI;
+  - të gjeni çfarë e tregon ende një person, edhe kur emri është hequr.
+summary:
+  - Gabimi me të dhënat nuk duket në përgjigje. Ndodh te ajo që ngjitni.
+  - Para se të ngjitni, pyesni kujt i përket informacioni dhe nëse keni të drejtë ta jepni.
+  - AI-t i jepni vetëm detyrën. Emrat i vendosni vetë në fund, në tekstin tuaj.
 ---
-import Step from '../../../components/unit/Step.astro';
+import Section from '../../../components/unit/Section.astro';
+import Row from '../../../components/unit/Row.astro';
+import Note from '../../../components/unit/Note.astro';
+import Figure from '../../../components/unit/Figure.astro';
 import Chat from '../../../components/unit/Chat.astro';
 import Callout from '../../../components/unit/Callout.astro';
 import DataKinds from '../../../components/unit/DataKinds.astro';
 import TaskSorter from '../../../components/unit/TaskSorter.astro';
 import RedactDemo from '../../../components/unit/RedactDemo.astro';
-import Exercise from '../../../components/unit/Exercise.astro';
-import Quiz from '../../../components/unit/Quiz.astro';
-import RuleCard from '../../../components/unit/RuleCard.astro';
+import AnnotatedPrompt from '../../../components/unit/AnnotatedPrompt.astro';
+import CopyPrompt from '../../../components/unit/CopyPrompt.astro';
+import ButtonLink from '../../../components/unit/ButtonLink.astro';
+import ErrorHunt from '../../../components/unit/ErrorHunt.astro';
 import ChecklistCard from '../../../components/unit/ChecklistCard.astro';
-import Risks from '../../../components/unit/Risks.astro';
+import RuleCard from '../../../components/unit/RuleCard.astro';
+import Summary from '../../../components/unit/Summary.astro';
+import PromptList from '../../../components/unit/PromptList.astro';
 
 export const PASTE = [
   { text: 'Shkruaj një përgjigje të sjellshme për këtë ankesë.' },
@@ -35,10 +60,29 @@ export const PASTE = [
   { text: '.', remove: true },
 ];
 
-<Step n={1} title="Përgjigjja ishte e mirë. Problemi ishte te ajo që ngjiti.">
+{/* Elira's data rules, next to the cleaned text in the ErrorHunt (figure 5). */}
+export const NOTES = [
+  { id: 'r1', text: 'Emrat dhe kontaktet zëvendësohen me vendmbajtëse.' },
+  { id: 'r2', text: 'Edhe pa emër, pozicioni, vendi dhe një datë bashkë mund ta tregojnë personin.' },
+  { id: 'r3', text: 'Shëndet, paga, borxhe, dokumente identiteti: nuk ngjiten fare.' },
+  { id: 'r4', text: 'Ngjitet vetëm ajo që i duhet detyrës.' },
+];
+
+{/* The text Elira cleaned for a summary of three complaints, checked in the ErrorHunt (figure 5). */}
+export const CLEANED = [
+  { id: 'c1', text: 'Klienti 1, një dyqan në Durrës: porosia erdhi me 4 ditë vonesë.', note: 'r1', why: 'E pastër. Qyteti dhe vonesa i duhen përmbledhjes dhe nuk tregojnë kush është klienti.', whyMarked: 'Qyteti është aty, por me «një dyqan» nuk tregon kush është klienti.' },
+  { id: 'c2', text: 'Klienti 2, farmacia e vetme në Shkozet, telefonoi tri herë për faturën nr. 2026-0533.', error: 'E tregon pa emër', note: 'r2', why: '«Farmacia e vetme në Shkozet» e tregon klientin pa emër, dhe numri i faturës e lidh drejtpërdrejt me të. Mjafton «një farmaci».' },
+  { id: 'c3', text: 'Klienti 3: malli erdhi i dëmtuar. Kolegia shënon që klienti ka probleme shëndetësore dhe nuk mund të vijë vetë.', error: 'E dhënë e ndjeshme', note: ['r3', 'r4'], why: 'Shëndeti i klientit nuk i duhet përmbledhjes dhe është nga të dhënat më të ndjeshme. Hiqeni krejt.' },
+  { id: 'c4', text: 'Përgjegjësi i ri i magazinës, që filloi punë në shtator, nuk e regjistroi dërgesën.', error: 'Koleg që njihet', note: 'r2', why: 'Pozicioni dhe muaji tregojnë një person të vetëm. Për përmbledhjen mjafton «dërgesa nuk u regjistrua».' },
+  { id: 'c5', text: 'Klienti 1 kërkon kompensim për vonesën.', note: 'r1', why: 'E saktë. Vendmbajtësja e mbron, dhe kërkesa i duhet përmbledhjes.' },
+  { id: 'c6', text: 'Të tria ankesat erdhën në tetor.', why: 'E saktë. Një muaj për tri ankesa nuk tregon asnjë person.' },
+];
+
+<Section id="situata" title="Përgjigjja ishte e mirë. Problemi ishte te ajo që ngjiti.">
 
 Kujtoni ankesën që mbeti e hapur në njësinë 05. Elira duhet t’i përgjigjet klientit sot. Me nxitim, hap llogarinë e saj personale të AI dhe ngjit gjithë emailin, bashkë me shënimin e kolegës.
 
+<Figure n={1} caption="Elira ngjiti gjithçka, me nxitim. Përgjigjja doli e mirë, dhe pikërisht kjo e fshehu gabimin.">
 <Chat
   question={PASTE.filter((s) => !s.add).map((s) => s.text).join('')}
   questionMarks={PASTE.filter((s) => s.personal).map((s) => s.text)}
@@ -46,15 +90,28 @@ Kujtoni ankesën që mbeti e hapur në njësinë 05. Elira duhet t’i përgjigj
   checkLead="Të nesërmen, Elira e kupton:"
   check="përgjigjja ishte e mirë, por emri, telefoni, adresa dhe borxhi i klientit përfunduan në llogarinë e saj personale. Neni 9 i rregullores së kompanisë e ndalon këtë."
 />
+</Figure>
 
 Në njësitë e tjera, gabimi dukej në përgjigje. Këtu përgjigjja nuk kishte asgjë të gabuar. Gabimi ishte te ajo që Elira ngjiti, dhe ai nuk rregullohet duke e rilexuar përgjigjen.
 
-</Step>
+</Section>
 
-<Step n={2} title="Tri lloje informacioni.">
+<Section id="pse" title="Ajo që ngjitni ka dalë tashmë nga duart tuaja.">
+
+Në njësitë 01 deri 05, gabimet ishin në tekstin që shkroi AI, dhe kontrolli i gjente pas. Me të dhënat ndodh e kundërta. Në çastin kur e ngjitni një tekst, ai shkon te kompania që e ofron mjetin, në serverët e saj. Përgjigjja mund të jetë e përsosur dhe fshirja e bisedës nuk e kthen mbrapsht. Prandaj ky kontroll bëhet para se ta ngjitni.
+
+<Row>
+
+Ka rëndësi edhe ku i ngjitni. Një llogari pune, e miratuar nga organizata, zakonisht vjen me kushte që i mbrojnë të dhënat. Një llogari personale falas mund të mos i ketë, dhe disa mjete mund ta përdorin atë që shkruani për të përmirësuar modelet e tyre.
+
+<Note slot="note">Neni 9 i rregullores shembull: «Nuk lejohet ngjitja në këto mjete e të dhënave personale të klientëve ose të punonjësve.»</Note>
+</Row>
+
+### Tri lloje informacioni
 
 Para se të ngjitni diçka, mjafton një pyetje: çfarë lloj informacioni është ky? Përgjigjja ju tregon çfarë të bëni.
 
+<Figure n={2} caption="Çdo lloj të dhëne ka veprimin e vet. Te të dhënat personale, AI-t i mjafton detyra.">
 <DataKinds
   kinds={[
     { tone: 'open', title: 'Publike ose e juaja', examples: 'Tekste që i keni shkruar vetë, pa emra të të tjerëve. Rregullore dhe ligje publike. Informacion nga faqja e organizatës.', action: 'Mund ta ngjitni.' },
@@ -62,11 +119,13 @@ Para se të ngjitni diçka, mjafton një pyetje: çfarë lloj informacioni ësht
     { tone: 'personal', title: 'Personale', examples: 'Emra me kontakte, adresa, numra identiteti, paga, borxhe, të dhëna shëndetësore.', action: 'Hiqeni ose zëvendësojeni. Të dhënat shëndetësore, pagat dhe numrat e identitetit mos i ngjitni fare.' },
   ]}
 />
+</Figure>
 
-Ka rëndësi edhe ku i ngjitni. Një llogari pune, e miratuar nga organizata, zakonisht vjen me kushte që i mbrojnë të dhënat. Një llogari personale falas mund të mos i ketë, dhe disa mjete mund ta përdorin atë që shkruani për të përmirësuar modelet e tyre.
+<Callout type="kujdes">Pyetja nuk është nëse AI e ruan. Pyetja është nëse keni të drejtë ta jepni.</Callout>
 
 Provojeni. Ku do ta vendosnit secilën?
 
+<Figure n={3} caption="Gjashtë gjëra nga një ditë pune, secila në grupin e vet.">
 <TaskSorter
   groups={[
     { id: 'ok', label: 'Mund ta ngjitni', tone: 'ai' },
@@ -83,15 +142,31 @@ Provojeni. Ku do ta vendosnit secilën?
   ]}
   summary="Vini re: vetëm dy gjëra shkojnë lirisht. Te të tjerat, pyetja e parë është kujt i përket informacioni."
 />
+</Figure>
 
-<Callout type="kujdes">Pyetja nuk është nëse AI e ruan. Pyetja është nëse keni të drejtë ta jepni.</Callout>
+</Section>
 
-</Step>
+<Section id="shembull" title="E njëjta ndihmë, pa emrat.">
 
-<Step n={3} title="E njëjta ndihmë, pa emrat.">
+Elira e provon sërish, këtë herë si duhet. Para se ta ngjitë, heq gjithçka që tregon kush është klienti. Ky është prompt-i që dërgon:
 
-Elira e provon sërish, këtë herë si duhet. Para se ta ngjitë, heq gjithçka që tregon kush është klienti.
+<AnnotatedPrompt
+  label="Prompt-i i pastruar"
+  lines={[
+    { marker: 1, text: 'Shkruaj një përgjigje të sjellshme për këtë ankesë. Mbaji vendmbajtëset siç janë.' },
+    { marker: 2, text: 'Email nga [Klienti], tel. [telefoni], [adresa]:' },
+    { marker: 3, text: '«Porosia ime me faturën nr. [numri i faturës] erdhi me 4 ditë vonesë dhe askush nuk më lajmëroi.»' },
+  ]}
+  notes={[
+    { title: 'Vendmbajtëset.', text: 'Rreshti i shtuar i thotë AI-t të mos i ndryshojë dhe të mos shpikë emra.' },
+    { title: 'Kontaktet.', text: 'Emri, telefoni dhe adresa bëhen vendmbajtëse. Përgjigjja nuk ka nevojë për to.' },
+    { title: 'Ankesa.', text: 'Mbetet e plotë, sepse kjo është ajo që i duhet AI-t. Shënimi për borxhin u hoq krejt.' },
+  ]}
+/>
 
+Hapat dhe përgjigjja, nga teksti i parë te ai i pastruar:
+
+<Figure n={4} caption="Pesë të dhëna dalin nga teksti, dhe përgjigjja nuk humbet asgjë.">
 <RedactDemo
   segments={PASTE}
   actions={['Hiqni të dhënat personale', 'Shikoni përgjigjen']}
@@ -102,105 +177,114 @@ Elira e provon sërish, këtë herë si duhet. Para se ta ngjitë, heq gjithçka
   ]}
   answer="I nderuar [Klienti], ju kërkojmë ndjesë për vonesën e porosisë me faturën nr. [numri i faturës] dhe për mungesën e njoftimit. E kuptojmë sa e bezdisshme është kjo. Po e shqyrtojmë rastin tuaj dhe do t’ju njoftojmë sapo të kemi përgjigje. Faleminderit për durimin."
 />
+</Figure>
 
-<Callout type="ide">AI-t i duhet ankesa, jo klienti.</Callout>
+<Row>
 
-</Step>
+Të dhënat personale mbetën te Elira, në programin e postës së kompanisë. Në mjetin e AI shkoi vetëm ankesa.
 
-<Step n={4} title="Pastrojeni para se ta ngjitni.">
+<Note slot="note">Njësoj edhe me numrat e faturave dhe të porosive: i vendosni vetë në fund.</Note>
+</Row>
 
-<Exercise
-  minutes={10}
-  mode="Vetëm, pastaj në çift"
-  steps={[
-    { title: 'Merrni një tekst nga puna juaj', text: 'Një email ose shënime që përmendin njerëz: klientë, kolegë, nxënës.' },
-    { title: 'Shënoni të dhënat personale', text: 'Në letër, nënvizoni çdo gjë që tregon kush është dikush: emra, kontakte, numra, data lindjeje.' },
-    { title: 'Zëvendësojini dhe provojeni', text: 'Përdorni vendmbajtëse si [Klienti] dhe modelin e prompt-it te hapi 6.' },
-    { title: 'Shkëmbejeni me partnerin', text: 'A ka mbetur diçka që e tregon personin? Ndonjëherë mjafton pozicioni, qyteti dhe një datë.' },
-    { title: 'Gjeni rregullin e organizatës suaj', text: 'A ka rregull për mjetet e AI? Nëse nuk e dini, shkruani pyetjen që do t’i bëni IT-së.' },
-  ]}
-  warning="Në këtë ushtrim, mos ngjitni asnjë tekst në mjetin AI para se ta keni pastruar dhe kontrolluar me partnerin."
-/>
+</Section>
 
-</Step>
+<Section id="provojeni" title="Pastrojeni para se ta ngjitni.">
 
-<Step n={5} title="Kontrolloni veten.">
+Tani me një tekst tuajin. Ju duhen dhjetë minuta.
 
-Dy situata nga puna. Zgjidhni përgjigjen që do të jepnit ju. Nuk ka notë, vetëm shpjegim.
+<Row>
 
-<Quiz
-  questions={[
-    {
-      q: 'Elira do një përmbledhje të 20 ankesave të klientëve. Ankesat kanë emra dhe numra telefoni. Cila është mënyra më e sigurt?',
-      options: [
-        'I ngjit siç janë, sepse përmbledhja nuk do t’i përmendë emrat.',
-        'Zëvendëson emrat me Klienti 1 deri 20, heq numrat e telefonit dhe pastaj i ngjit.',
-        'I ngjit siç janë dhe e fshin bisedën menjëherë pas.',
-      ],
-      correct: 1,
-      ok: 'Për përmbledhjen, AI-t i duhen ankesat, jo klientët. Me vendmbajtëse, ndihma është e njëjtë dhe të dhënat nuk dalin nga duart tuaja.',
-      no: 'Ajo që ngjitni ka dalë tashmë nga duart tuaja, edhe nëse përgjigjja nuk i përmend emrat ose e fshini bisedën. Pastrimi bëhet para.',
-    },
-    {
-      q: 'Si e merrni vesh nëse lejohet të përdorni një mjet AI me dokumentet e punës?',
-      options: [
-        'Nga faqja e mjetit, ku shkruhet që të dhënat janë të sigurta.',
-        'Nga rregullat e organizatës suaj, ose duke pyetur IT-në ose përgjegjësin e të dhënave.',
-        'Nëse kolegët e përdorin tashmë, lejohet.',
-      ],
-      correct: 1,
-      ok: 'Vendimin e merr organizata, sepse ajo përgjigjet për të dhënat e klientëve dhe të punonjësve. Faqja e mjetit nuk i di rregullat tuaja.',
-      no: 'Premtimet e mjetit dhe zakonet e kolegëve nuk janë leje. Leje jep organizata, me rregullat e saj.',
-    },
-  ]}
-/>
+1. Merrni një tekst nga puna juaj: një email ose shënime që përmendin njerëz, klientë ose kolegë.
+2. Në letër, nënvizoni çdo gjë që tregon kush është dikush: emra, kontakte, numra, data lindjeje.
+3. Zëvendësojini me vendmbajtëse si [Klienti] dhe provojeni me modelin më poshtë.
+4. Rilexojeni tekstin e pastruar: a ka mbetur diçka që e tregon personin? Ndonjëherë mjafton pozicioni, qyteti dhe një datë.
+5. Gjeni rregullin e organizatës suaj për mjetet e AI. Nëse nuk e dini, shkruani pyetjen që do t’i bëni IT-së.
 
-</Step>
+<Note slot="note">Mos ngjitni asnjë tekst në mjetin e AI para se ta keni pastruar dhe kontrolluar.</Note>
+</Row>
 
-<Step n={6} title="Rregulli që merrni me vete.">
+<Row>
+  <CopyPrompt
+    label="Modeli · Me vendmbajtëse"
+    prompt={'Teksti më poshtë ka vendmbajtëse si [Klienti], [Data] dhe [Numri]. Mbaji ashtu siç janë dhe mos shpik emra ose të dhëna.\n\nDetyra: [çfarë duhet të bëjë]\nTeksti: [ngjitni tekstin e pastruar]'}
+  />
+  <Note slot="note">Në trajnim: shkëmbejeni tekstin e pastruar me partnerin para se ta ngjitni. A e gjen ai kush është personi?</Note>
+</Row>
 
-<RuleCard
-  eyebrow="Rregulli juaj i gjashtë"
-  rule={'Jepjani AI-t detyrën,\njo njerëzit.'}
-  text="Pothuajse çdo detyrë mund të bëhet pa emra, kontakte dhe numra. Zëvendësojini me vendmbajtëse, dhe vendosini vetë në fund, në tekstin tuaj."
-  promptLabel="Prompt · Me vendmbajtëse"
-  prompt={'Teksti më poshtë ka vendmbajtëse si [Klienti], [Data] dhe [Numri]. Mbaji ashtu siç janë dhe mos shpik emra ose të dhëna.\n\nDetyra: [çfarë duhet të bëjë]\nTeksti: [ngjitni tekstin e pastruar]'}
-  highlightBrackets
-/>
+</Section>
 
-### Rregullat tuaja për të dhënat
+<Section id="kontrolloni" title="Një tekst i pastruar, me emra që mbetën.">
 
-Katër pyetje para se të ngjitni çdo gjë. Printojeni dhe mbajeni pranë kompjuterit, ose kopjojeni në shënimet tuaja.
+Për mbledhjen e muajit, Elira do t’i kërkojë AI-t një përmbledhje të tri ankesave të tetorit. I ka pastruar: klientët janë Klienti 1, 2 dhe 3. Por emri nuk është e vetmja gjë që tregon kush është dikush. Krahasojeni me rregullat, klikoni fjalitë që ende tregojnë një person ose që nuk duhen ngjitur, pastaj shikoni përgjigjet.
 
-<ChecklistCard
-  title="Para se të ngjitni"
-  steps={[
-    { q: 'A ka emra ose të dhëna që tregojnë kush është dikush?', text: 'Hiqini ose zëvendësojini me vendmbajtëse.' },
-    { q: 'A ka të dhëna të ndjeshme?', text: 'Shëndet, paga, borxhe, dokumente identiteti. Mos i ngjitni.' },
-    { q: 'A është informacion i brendshëm i organizatës?', text: 'Vetëm në mjetin që ka miratuar organizata.' },
-    { q: 'A jam në llogarinë e punës?', text: 'Jo në një llogari personale për punë të organizatës.' },
-  ]}
-  note="Nëse nuk jeni të sigurt, mos e ngjitni. Pyetni më parë."
-  footer="UMT AI Hub · Bazat e AI"
-/>
+<Figure n={5} caption="Asnjë emër në tekst, dhe megjithatë dy persona njihen dhe një e dhënë e ndjeshme mbeti.">
+  <ErrorHunt
+    reportTitle="Teksti që do të ngjitë"
+    notesTitle="Rregullat për të dhënat"
+    notesCaption="Nga kjo njësi dhe neni 9 i rregullores shembull"
+    notes={NOTES}
+    sentences={CLEANED}
+  />
+</Figure>
 
-<Callout type="shenim">Në Shqipëri, të dhënat personale mbrohen me ligjin nr. 124/2024, që ndjek rregullat europiane (GDPR). Për rregullat e organizatës suaj, pyesni përgjegjësin e të dhënave ose IT-në.</Callout>
+Zëvendësimi i emrave është vetëm hapi i parë. Një përshkrim i saktë mund ta tregojë personin njësoj si emri, dhe një shënim i kolegës mund të sjellë një të dhënë që nuk duhej të dilte kurrë. Këto janë katër pyetjet para se të ngjitni çdo gjë:
 
-<Callout type="puna">Në një shkollë, emrat e nxënësve zëvendësohen me Nxënësi 1, 2, 3 para se t’i kërkoni AI-t komente për punimet. Në një klinikë, asnjë e dhënë pacienti nuk shkon në një mjet AI pa rregullat e institucionit.</Callout>
+<Row>
+  <ChecklistCard
+    title="Para se të ngjitni"
+    steps={[
+      { q: 'A ka emra ose të dhëna që tregojnë kush është dikush?', text: 'Hiqini ose zëvendësojini me vendmbajtëse.' },
+      { q: 'A ka të dhëna të ndjeshme?', text: 'Shëndet, paga, borxhe, dokumente identiteti. Mos i ngjitni.' },
+      { q: 'A është informacion i brendshëm i organizatës?', text: 'Vetëm në mjetin që ka miratuar organizata.' },
+      { q: 'A jam në llogarinë e punës?', text: 'Jo në një llogari personale për punë të organizatës.' },
+    ]}
+    note="Nëse nuk jeni të sigurt, mos e ngjitni. Pyetni më parë."
+    footer="UMT AI Hub · Bazat e AI"
+  />
+  <Note slot="note">Printojeni dhe mbajeni pranë kompjuterit, ose kopjojeni në shënimet tuaja.</Note>
+</Row>
 
-</Step>
+</Section>
 
-<Step n={7} title="Ku rrjedhin të dhënat pa u vënë re.">
+<Section id="merrni" title="Çfarë mbani nga kjo njësi.">
 
-Edhe kur i hiqni emrat, të dhënat mund të dalin nga katër vende.
+<RuleCard eyebrow="Rregulli juaj i gjashtë" rule={'Jepjani AI-t detyrën,\njo njerëzit.'} />
 
-<Risks
-  items={[
-    { title: 'Emri nuk është e vetmja e dhënë', text: 'Pozicioni, qyteti dhe një datë bashkë mund ta tregojnë personin.' },
-    { title: 'Pamjet e ekranit dhe skedarët', text: 'Mbajnë më shumë se sa shihni: adresa emaili, emra në kolona, faqe të tjera.' },
-    { title: 'Llogaria personale për punë', text: 'E shpejtë sot, problem nesër. Përdorni mjetin që ka miratuar organizata.' },
-    { title: 'Fshirja pas', text: 'Fshirja e bisedës nuk ju garanton që të dhënat janë fshirë kudo. Rregulli vlen para se të ngjitni.' },
-  ]}
-/>
+Pothuajse çdo detyrë mund të bëhet pa emra, kontakte dhe numra. Zëvendësojini me vendmbajtëse, dhe vendosini vetë në fund, në tekstin tuaj.
 
-</Step>
+### Përmbledhje
+
+<Summary />
+
+### Dy prompt-e pa të dhëna personale
+
+<Row>
+  <PromptList
+    items={[
+      {
+        title: 'Përmbledhje ankesash pa klientët',
+        text: 'Disa ankesa, të grupuara sipas problemit.',
+        prompt: 'Këto janë [numri] ankesa klientësh. Klientët janë zëvendësuar me Klienti 1, Klienti 2 e me radhë.\nDetyrë: Grupoji sipas llojit të problemit dhe shkruaj sa ankesa ka çdo grup.\nFormat: Një tabelë e shkurtër, pastaj dy fjali me problemin më të shpeshtë.\n\nMbaji vendmbajtëset siç janë dhe mos shto asgjë që nuk është në ankesa.\n\nAnkesat: [ngjitni ankesat e pastruara]',
+      },
+      {
+        title: 'Pyetje për rregullat e organizatës',
+        text: 'Një email për IT-në ose përgjegjësin e të dhënave.',
+        prompt: 'Shkruaj një email të shkurtër për [IT-në ose përgjegjësin e të dhënave].\nPyetjet: cilat mjete AI lejohen për punë, me çfarë llogarie, dhe çfarë lloj dokumentesh mund të ngjiten në to.\nFormat: Ton i sjellshëm, deri në 80 fjalë.',
+      },
+    ]}
+  />
+  <Note slot="note">Në Shqipëri, të dhënat personale mbrohen me ligjin nr. 124/2024, që ndjek rregullat europiane (GDPR). Për rregullat e organizatës suaj, pyesni përgjegjësin e të dhënave ose IT-në.</Note>
+</Row>
+
+### Ku rrjedhin të dhënat pa u vënë re
+
+<Row>
+
+**Emri nuk është e vetmja e dhënë.** Pozicioni, qyteti dhe një datë bashkë mund ta tregojnë personin. **Pamjet e ekranit dhe skedarët.** Mbajnë më shumë se sa shihni: adresa emaili, emra në kolona, faqe të tjera. **Llogaria personale për punë.** E shpejtë sot, problem nesër, prandaj përdorni mjetin që ka miratuar organizata. **Fshirja pas.** Fshirja e bisedës nuk ju garanton që të dhënat janë fshirë kudo. Rregulli vlen para se të ngjitni.
+
+<Note slot="note">**Në punën tuaj.** Në një shkollë, emrat e nxënësve zëvendësohen me Nxënësi 1, 2, 3 para se t’i kërkoni AI-t komente për punimet. Në një klinikë, asnjë e dhënë pacienti nuk shkon në një mjet AI pa rregullat e institucionit.</Note>
+</Row>
+
+<ButtonLink href="/materiale/bazat-e-ai/prompte/" finish>Hapni prompt-et e kësaj njësie</ButtonLink>
+
+</Section>

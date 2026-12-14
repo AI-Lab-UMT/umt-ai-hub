@@ -1,46 +1,98 @@
 ---
 program: bazat-e-ai
 slug: prompt-i-i-mire
+model: tutorial
 makes: Prompt-in tuaj të parë të gatshëm
 headline: AI nuk e di situatën tuaj. Prompt-i ia tregon.
 description: "Njësia 03 e Bazave të AI: si t’i jepni AI-t kontekstin, detyrën, formatin dhe një shembull, që përgjigjja të vlejë që herën e parë."
-stepMinutes: [5, 10, 11, 10, 4, 6, 4]
+readMinutes: 25
+practiceMinutes: 25
+needs: një mjet AI dhe harta e detyrave nga njësia 02
+openerNote: "Kjo njësi mbështetet te njësia 02: këtu shkruani prompt-in për një detyrë nga harta juaj."
+sections:
+  - { id: situata, label: Situata, minutes: 3 }
+  - { id: pse, label: Pse ndodh, minutes: 13 }
+  - { id: shembull, label: Shembull i plotë, minutes: 8 }
+  - { id: provojeni, label: Provojeni, minutes: 12 }
+  - { id: kontrolloni, label: Kontrolloni, minutes: 9 }
+  - { id: merrni, label: Merrni me vete, minutes: 5 }
+outcomes:
+  - t’i jepni AI-t kontekstin, detyrën, formatin dhe një shembull;
+  - ta përmirësoni një përgjigje në të njëjtën bisedë, ose ta lini AI-n t’ju pyesë;
+  - të kontrolloni çfarë mori AI nga shembulli dhe cilat udhëzime nuk i ndoqi.
+summary:
+  - AI sheh vetëm atë që është në bisedë. Atë që nuk ia jepni, e plotëson vetë.
+  - Shkruajeni prompt-in si për një koleg të ri, me kontekst, detyrë, format dhe një shembull.
+  - Një prompt i mirë e përmirëson formën. Faktet dhe atë që AI mori nga shembulli i kontrolloni njësoj.
 ---
-import Step from '../../../components/unit/Step.astro';
+import Section from '../../../components/unit/Section.astro';
+import Row from '../../../components/unit/Row.astro';
+import Note from '../../../components/unit/Note.astro';
+import Figure from '../../../components/unit/Figure.astro';
 import Chat from '../../../components/unit/Chat.astro';
 import Callout from '../../../components/unit/Callout.astro';
 import PromptLayers from '../../../components/unit/PromptLayers.astro';
 import ContextBox from '../../../components/unit/ContextBox.astro';
 import Conversation from '../../../components/unit/Conversation.astro';
-import Exercise from '../../../components/unit/Exercise.astro';
+import AnnotatedPrompt from '../../../components/unit/AnnotatedPrompt.astro';
+import PlanTable from '../../../components/unit/PlanTable.astro';
 import PromptBuilder from '../../../components/unit/PromptBuilder.astro';
-import Quiz from '../../../components/unit/Quiz.astro';
+import ButtonLink from '../../../components/unit/ButtonLink.astro';
+import ErrorHunt from '../../../components/unit/ErrorHunt.astro';
+import ChecklistCard from '../../../components/unit/ChecklistCard.astro';
 import RuleCard from '../../../components/unit/RuleCard.astro';
-import PromptLibrary from '../../../components/unit/PromptLibrary.astro';
-import Risks from '../../../components/unit/Risks.astro';
+import Summary from '../../../components/unit/Summary.astro';
+import PromptList from '../../../components/unit/PromptList.astro';
 
 export const FIRST_ANSWER = 'Të nderuar klientë, me rastin e festave të fundvitit, ju urojmë gëzim dhe mbarësi! Ju njoftojmë se zyrat tona do të jenë të mbyllura nga 24 dhjetori deri më 1 janar. Faleminderit për besimin tuaj gjatë gjithë vitit dhe ju presim me kënaqësi në vitin e ri!';
 
-<Step n={1} title="Një kërkesë e shkurtër, një njoftim që nuk vlen.">
+{/* What Elira's prompt asked for, next to the AI notice in the ErrorHunt (figure 6). */}
+export const NOTES = [
+  { id: 'k1', text: 'Detyra: nuk ka dërgesa nga 31 dhjetori deri më 2 janar.' },
+  { id: 'k2', text: 'Detyra: porositë e këtyre ditëve dorëzohen më 3 janar.' },
+  { id: 'k3', text: 'Formati: email i shkurtër, pa emoji.' },
+  { id: 'k4', text: 'Shembulli: «Të nderuar klientë, më 28 dhe 29 nëntor nuk do të ketë dërgesa. Porositë e këtyre ditëve do t’i merrni më 30 nëntor. Faleminderit për mirëkuptimin. Shërbimi i klientëve»' },
+];
+
+{/* The notice the AI wrote from that prompt, checked in the ErrorHunt (figure 6). */}
+export const NOTICE = [
+  { id: 't1', text: 'Të nderuar klientë, nga 31 dhjetori deri më 2 janar nuk do të ketë dërgesa.', note: 'k1', why: 'E saktë. Datat janë ato të detyrës.' },
+  { id: 't2', text: 'Porositë e këtyre ditëve do t’i merrni më 30 nëntor.', error: 'Data u kopjua nga shembulli', note: ['k2', 'k4'], why: 'Kjo është data e njoftimit të nëntorit. AI e mori fjalinë e shembullit të plotë, me datën brenda. Duhej 3 janar.' },
+  { id: 't3', text: 'Zyra jonë mbetet e hapur për porosi edhe gjatë festave.', error: 'Fakt i shtuar', why: 'Prompt-i nuk thotë asgjë për zyrën. Fjalia duket e dobishme, por mund të mos jetë e vërtetë.' },
+  { id: 't4', text: 'Faleminderit për mirëkuptimin.', note: 'k4', why: 'E saktë. Është marrë nga shembulli, dhe kjo është ajo që duhej marrë prej tij: zëri i kompanisë, pa asnjë fakt.', whyMarked: 'Është marrë nga shembulli, dhe kështu duhet: zëri i kompanisë, pa asnjë fakt.' },
+  { id: 't5', text: 'Gëzuar festat! 🎄', error: 'Udhëzim i shkelur', note: 'k3', why: 'Prompt-i thoshte «pa emoji». Një rresht i vogël, por tregon që AI nuk i ndjek gjithmonë të gjitha udhëzimet.' },
+  { id: 't6', text: 'Shërbimi i klientëve', note: 'k4', why: 'E saktë, si te shembulli.' },
+];
+
+<Section id="situata" title="Një kërkesë e shkurtër, një njoftim që nuk vlen.">
 
 Fundviti po afron dhe Elira duhet t’u njoftojë klientëve se për disa ditë nuk do të ketë dërgesa. I shkruan AI-t një rresht të shkurtër.
 
-<Chat
-  question="Shkruaj një njoftim për klientët për festat."
-  answer={FIRST_ANSWER}
-  highlight="nga 24 dhjetori deri më 1 janar"
-  checkLead="Elira e kontrollon:"
-  check="datat ishin të shpikura dhe për porositë nuk thoshte asgjë. U desh ta rishkruante krejt."
-/>
+<Figure n={1} caption="Një njoftim festash i rregullt, për një kompani të çfarëdoshme.">
+  <Chat
+    question="Shkruaj një njoftim për klientët për festat."
+    answer={FIRST_ANSWER}
+    highlight="nga 24 dhjetori deri më 1 janar"
+    checkLead="Elira e kontrollon:"
+    check="datat ishin të shpikura dhe për porositë nuk thoshte asgjë. U desh ta rishkruante krejt."
+  />
+</Figure>
 
 AI nuk gaboi nga pakujdesia. Thjesht nuk dinte asgjë: as kush janë klientët, as cilat ditë, as çfarë ndodh me porositë. I mbushi boshllëqet me atë që tingëllon si një njoftim festash.
 
-</Step>
+</Section>
 
-<Step n={2} title="Katër gjëra që i duhen çdo kolegu të ri.">
+<Section id="pse" title="Katër gjëra që i duhen çdo kolegu të ri.">
 
-Mendoni sikur ia jepni këtë detyrë një kolegu që nisi punë sot. Do t’i tregonit për kë është njoftimi, çfarë duhet të thotë, si duhet të duket, dhe ndoshta do t’i tregonit një njoftim të vjetër. AI-t i duhen të njëjtat katër gjëra.
+<Row>
 
+Kujtoni njësinë 01: kur AI-t i mungon një fakt, shkruan atë që ka më shumë gjasa të vijë. Një rresht i shkurtër i lë boshllëqe kudo, dhe AI i mbush të gjitha. Prandaj njoftimi i parë ishte një njoftim mesatar festash, me data që vijnë shpesh në njoftime të tilla.
+
+</Row>
+
+Mendoni sikur ia jepni këtë detyrë një kolegu që nisi punë sot. Do t’i tregonit për kë është njoftimi, çfarë duhet të thotë, si duhet të duket, dhe ndoshta do t’i tregonit një njoftim të vjetër. AI-t i duhen të njëjtat katër gjëra. Shtojini një nga një dhe shikoni si ndryshon përgjigjja.
+
+<Figure n={2} caption="Çdo pjesë mbyll një boshllëk. Datat e sakta vijnë vetëm kur i jepni ju, me detyrën.">
 <PromptLayers
   start={{
     prompt: 'Shkruaj një njoftim për klientët për festat.',
@@ -81,15 +133,22 @@ Mendoni sikur ia jepni këtë detyrë një kolegu që nisi punë sot. Do t’i t
     },
   ]}
 />
+</Figure>
 
-<Callout type="ide">Fjalët magjike nuk ekzistojnë. Ekziston konteksti që AI nuk e ka.</Callout>
+<Row>
 
-</Step>
+Vini re që asnjë nga pjesët nuk është një fjalë e veçantë. Prompt-i u përmirësua vetëm sepse AI mori atë që i mungonte.
 
-<Step n={3} title="AI sheh vetëm atë që i jepni.">
+<Note slot="note">Fjalët magjike nuk ekzistojnë. Ekziston konteksti që AI nuk e ka.</Note>
+</Row>
+
+<Callout type="kujdes">Një prompt i mirë e përmirëson formën. Faktet e përgjigjes i kontrolloni njësoj si më parë.</Callout>
+
+### AI sheh vetëm atë që i jepni
 
 Pse duhen këto katër gjëra? Sepse AI nuk e sheh punën tuaj. Sheh vetëm atë që është në bisedë.
 
+<Figure n={3} caption="Gjithçka te «Çfarë nuk sheh» është e qartë për ju dhe e padukshme për AI-n.">
 <ContextBox
   inside={{
     title: 'Çfarë sheh AI',
@@ -110,9 +169,13 @@ Pse duhen këto katër gjëra? Sepse AI nuk e sheh punën tuaj. Sheh vetëm atë
   }}
   note="Disa mjete mbajnë shënime nga bisedat e mëparshme ose lidhen me emailin. Edhe atëherë, mos supozoni. Jepjani kontekstin."
 />
+</Figure>
+
+### Kur nuk e dini çfarë t’i jepni
 
 Kjo ka dy pasoja të dobishme. Kur nuk e dini çfarë t’i jepni, mund ta lini AI-n t’ju pyesë. Dhe kur përgjigjja nuk është ajo që doni, e përmirësoni në të njëjtën bisedë, sepse aty AI sheh gjithçka që i keni thënë.
 
+<Figure n={4} caption="AI pyet për tri gjërat që i mungojnë, pastaj përmirëson në të njëjtën bisedë.">
 <Conversation
   turns={[
     { who: 'person', name: 'Elira', tag: 'Le t’ju pyesë', text: 'Duhet t’u shkruaj klientëve se për festat nuk ka dërgesa. Para se të shkruash, më bëj pyetjet që të duhen.' },
@@ -123,24 +186,77 @@ Kjo ka dy pasoja të dobishme. Kur nuk e dini çfarë t’i jepni, mund ta lini 
     { who: 'ai', name: 'AI', text: 'Të nderuar klientë, nga 31 dhjetori deri më 2 janar nuk do të ketë dërgesa. Porositë e këtyre ditëve do të dorëzohen më 3 janar. Gëzuar festat!' },
   ]}
 />
+</Figure>
 
-<Callout type="shenim">Një bisedë e re nis nga zero. Përmirësimet bëjini aty ku keni nisur.</Callout>
+<Row>
 
-</Step>
+Në bisedë, çdo mesazh i ri lexohet bashkë me të gjithë të mëparshmit. Prandaj mjafton «më shkurt», pa e shkruar kërkesën nga e para.
 
-<Step n={4} title="Nga një rresht në një prompt të plotë.">
+<Note slot="note">Një bisedë e re nis nga zero. Përmirësimet bëjini aty ku keni nisur.</Note>
+</Row>
 
-<Exercise
-  minutes={10}
-  mode="Vetëm, pastaj në çift"
-  steps={[
-    { title: 'Zgjidhni një detyrë nga harta juaj', text: 'Një detyrë nga grupi “Jepjani AI-t” ose “Me AI, por kontrolloni faktet” në njësinë 02.' },
-    { title: 'Shkruajeni në një rresht', text: 'Siç do ta shkruanit zakonisht. Shikoni përgjigjen.' },
-    { title: 'Shkruajeni sërish me katër pjesët', text: 'Kontekst, detyrë, format dhe, nëse keni, një shembull. Mund të përdorni fushat më poshtë.' },
-    { title: 'Krahasoni dy përgjigjet', text: 'Cilën do t’ju duhej ta rregullonit më pak? Mbani prompt-in më të mirë.' },
+</Section>
+
+<Section id="shembull" title="Një email i vështirë, me të katër pjesët.">
+
+Një dyqan i mërzitur, që porosit çdo javë, i shkruan kompanisë: dërgesa e së martës erdhi me dy ditë vonesë, pikërisht para fundjavës. Elira e di çfarë ndodhi. Kësaj radhe e shkruan prompt-in me të katër pjesët që në fillim.
+
+<AnnotatedPrompt
+  label="Prompt-i"
+  lines={[
+    { marker: 1, text: 'Punoj në shërbimin e klientëve të një kompanie shpërndarjeje në Durrës. Një dyqan që porosit çdo javë na shkruan se dërgesa e së martës erdhi me dy ditë vonesë, para fundjavës.' },
+    { text: 'Çfarë ndodhi: kamioni u prish gjatë rrugës. Nga java e ardhshme kemi një kamion rezervë.' },
+    { marker: 2, text: 'Shkruaj një përgjigje që e kupton shqetësimin e tyre dhe u thotë qartë çfarë ndryshon.' },
+    { marker: 3, text: 'Deri në 100 fjalë, ton i qetë dhe i sjellshëm, pa premtime që nuk i kam përmendur.' },
+    { marker: 4, text: 'Ja si u përgjigjemi zakonisht: «Faleminderit që na shkruat. E kemi parë çfarë ndodhi me porosinë tuaj. [...] Shërbimi i klientëve»' },
+    { marker: 5, text: 'Përdor vetëm faktet që të kam dhënë. Nëse të mungon diçka, më pyet.' },
   ]}
-  warning="Mos përdorni emra ose të dhëna personale të kolegëve dhe klientëve."
+  notes={[
+    { title: 'Konteksti.', text: 'Kush shkruan, kujt, dhe çfarë ka ndodhur, me faktet e vërteta.' },
+    { title: 'Detyra.', text: 'Dy gjëra: të kuptojë shqetësimin dhe të thotë çfarë ndryshon.' },
+    { title: 'Formati.', text: 'Gjatësia, toni dhe kufiri që AI shkel më shpesh te ankesat: premtimet.' },
+    { title: 'Shembulli.', text: 'Zëri i kompanisë, pa emra dhe pa të dhëna nga një klient tjetër.' },
+    { title: 'Fundi.', text: 'Faktet janë vetëm ato të prompt-it. Për të tjerat, AI pyet.' },
+  ]}
 />
+
+Dhe kjo është përgjigjja që merr:
+
+<Figure n={5} caption="Çdo fakt vjen nga prompt-i. Asnjë zbritje dhe asnjë premtim që Elira nuk e përmendi.">
+  <PlanTable
+    label="Përgjigjja e AI"
+    rows={[
+      { label: 'Hyrja', text: 'Faleminderit që na shkruat. E kemi parë çfarë ndodhi me porosinë tuaj.' },
+      { label: 'Shqetësimi', text: 'Na vjen keq që dërgesa e së martës erdhi me dy ditë vonesë, pikërisht para fundjavës.' },
+      { label: 'Çfarë ndodhi', text: 'Kamioni u prish gjatë rrugës.' },
+      { label: 'Çfarë ndryshon', text: 'Nga java e ardhshme kemi një kamion rezervë, që një prishje të mos e vonojë më dërgesën tuaj.', highlight: 'Nga java e ardhshme kemi një kamion rezervë' },
+      { label: 'Mbyllja', text: 'Faleminderit për durimin. Shërbimi i klientëve' },
+    ]}
+  />
+</Figure>
+
+<Row>
+
+Përgjigjja është e qetë dhe konkrete, dhe tingëllon si kompania e Elirës. Pjesa më e vështirë e një ankese, premtimi, është vetëm ai që Elira i dha. Pa rreshtin e formatit, AI shton shpesh një zbritje ose një «nuk do të ndodhë më», sepse në shumë përgjigje ankesash janë aty.
+
+<Note slot="note">Shembulli jep zërin. Hiqni prej tij emrat dhe të dhënat e klientit të mëparshëm para se ta ngjitni.</Note>
+</Row>
+
+</Section>
+
+<Section id="provojeni" title="Nga një rresht në një prompt të plotë.">
+
+Tani me një detyrë tuajën. Ju duhen dhjetë minuta.
+
+<Row>
+
+1. Zgjidhni një detyrë nga harta juaj e njësisë 02, nga grupi «Jepjani AI-t» ose «Me AI, por kontrolloni faktet».
+2. Shkruajeni në një rresht, siç do ta shkruanit zakonisht, dhe shikoni përgjigjen.
+3. Shkruajeni sërish me katër pjesët: kontekst, detyrë, format dhe, nëse keni, një shembull. Mund të përdorni fushat më poshtë.
+4. Krahasoni dy përgjigjet. Cilën do t’ju duhej ta rregullonit më pak? Mbani prompt-in më të mirë.
+
+<Note slot="note">Mos përdorni emra ose të dhëna personale të kolegëve dhe klientëve.</Note>
+</Row>
 
 <PromptBuilder
   fields={[
@@ -155,94 +271,104 @@ Kjo ka dy pasoja të dobishme. Kur nuk e dini çfarë t’i jepni, mund ta lini 
   storageKey="umt-ai-hub:prompt-builder:bazat-e-ai"
 />
 
-</Step>
+<Row>
 
-<Step n={5} title="Kontrolloni veten.">
+Prompt-i që ju doli më mirë ruhet në këtë shfletues. Modelin bosh me katër pjesët e gjeni edhe në fund të njësisë, te prompt-et e gatshme.
 
-Dy situata nga puna. Zgjidhni përgjigjen që do të jepnit ju. Nuk ka notë, vetëm shpjegim.
+<Note slot="note">Në trajnim: punoni vetëm, pastaj shkëmbeni prompt-et me partnerin dhe provoni prompt-in e tij.</Note>
+</Row>
 
-<Quiz
-  questions={[
-    {
-      q: 'Elira merr një përgjigje të mirë, por shumë të gjatë dhe në formë tabele. Çfarë bën?',
-      options: [
-        'Hap një bisedë të re dhe e shkruan kërkesën nga e para.',
-        'Në të njëjtën bisedë i kërkon një tekst të shkurtër, pa tabelë.',
-        'E pranon siç është dhe e shkurton vetë.',
-      ],
-      correct: 1,
-      ok: 'Në të njëjtën bisedë, AI sheh gjithçka që i keni thënë. Mjafton t’i thoni çfarë të ndryshojë.',
-      no: 'Një bisedë e re nis nga zero dhe humbet kontekstin. Më shpejt është ta përmirësoni aty ku jeni.',
-    },
-    {
-      q: 'Elira do që njoftimi të tingëllojë si njoftimet e zakonshme të kompanisë. Si e përdor një njoftim të vjetër si shembull?',
-      options: [
-        'E ngjit siç është, me emrat e klientëve dhe numrat e porosive.',
-        'E ngjit pasi heq emrat dhe të dhënat personale, dhe pastaj kontrollon që AI nuk ka marrë data nga shembulli.',
-        'Nuk e përdor, sepse shembujt e ngatërrojnë AI-n.',
-      ],
-      correct: 1,
-      ok: 'Shembulli e tregon zërin dhe formën më mirë se çdo përshkrim. Por emrat dhe të dhënat personale nuk i duhen AI-t, dhe datat e shembullit mund të kalojnë në tekstin e ri.',
-      no: 'Shembulli ndihmon shumë për zërin dhe formën. Rreziku është tjetër: të dhënat personale brenda tij dhe detajet që AI mund t’i kopjojë.',
-    },
+</Section>
+
+<Section id="kontrolloni" title="Çfarë mori AI nga shembulli.">
+
+Elira i shtoi njoftimit të festave edhe shembullin e nëntorit, që të tingëllonte si kompania. Njoftimi që mori ishte i shkurtër dhe me zërin e duhur. Por shembulli dha më shumë sesa zërin. Krahasojeni me atë që kërkonte prompt-i, klikoni fjalitë që ju duken gabim, pastaj shikoni përgjigjet.
+
+<Figure n={6} caption="Njoftimi pranë prompt-it. Një datë erdhi nga shembulli, një fakt nga askund, dhe një udhëzim u shkel.">
+  <ErrorHunt
+    reportTitle="Njoftimi i AI"
+    notesTitle="Prompt-i i Elirës"
+    notesCaption="Shembull i trilluar për këtë njësi"
+    notes={NOTES}
+    sentences={NOTICE}
+  />
+</Figure>
+
+Me një prompt të mirë, gabimet janë më të pakta dhe më të vështira për t’u parë. Data e nëntorit ishte në një fjali të shkruar bukur, me zërin e saktë të kompanisë. Këto janë katër pyetjet për çdo përgjigje që merrni nga një prompt i plotë:
+
+<ChecklistCard
+  title="Para se ta përdorni përgjigjen"
+  steps={[
+    { q: 'A erdhën data, emra ose shifra nga shembulli?', text: 'Krahasojini me detyrën, jo me shembullin.' },
+    { q: 'A i ndoqi të gjitha udhëzimet?', text: 'Gjatësinë, tonin dhe atë që i thatë të mos e bëjë.' },
+    { q: 'A shtoi fakte që nuk ia dhatë?', text: 'Një orar, një premtim, një zbritje. Nëse nuk e dini nga erdhi, hiqeni.' },
+    { q: 'A mungon diçka që e prisnit?', text: 'Kërkojeni në të njëjtën bisedë, jo në një të re.' },
   ]}
+  note="Një prompt i mirë kursen kohë. Kontrollin nuk e kursen."
+  footer="UMT AI Hub · Bazat e AI"
 />
 
-</Step>
+</Section>
 
-<Step n={6} title="Rregulli që merrni me vete.">
+<Section id="merrni" title="Çfarë mbani nga kjo njësi.">
 
-<RuleCard
-  eyebrow="Rregulli juaj i tretë"
-  rule={'Shkruajeni si për\nnjë koleg të ri.'}
-  text="Një koleg i ri nuk e di kush janë klientët tuaj, çfarë doni dhe si e doni. As AI. Jepini kontekstin, detyrën, formatin dhe, kur mundeni, një shembull."
-  promptLabel="Prompt · Modeli me katër pjesë"
-  prompt={'Kontekst: [kush jeni, për kë është, çfarë ka ndodhur]\nDetyrë: [çfarë duhet të shkruajë]\nFormat: [gjatësia, toni, forma]\nShembull: [një tekst i ngjashëm që ju pëlqen]\n\nPërdor vetëm faktet që të kam dhënë. Nëse të mungon diçka, më pyet.'}
-  highlightBrackets
-/>
+<RuleCard eyebrow="Rregulli juaj i tretë" rule={'Shkruajeni si për\nnjë koleg të ri.'} />
 
-### Katër prompt-e të gatshme
+Një koleg i ri nuk e di kush janë klientët tuaj, çfarë doni dhe si e doni. As AI. Jepini kontekstin, detyrën, formatin dhe, kur mundeni, një shembull.
 
-Për detyrat që bëni më shpesh. Secili i ka katër pjesët dhe rreshtin për faktet. Kopjojeni, plotësoni kllapat dhe përshtateni me punën tuaj.
+### Përmbledhje
 
-<PromptLibrary
-  items={[
-    {
-      icon: 'pen',
-      label: 'Rishkrim më i qartë',
-      prompt: 'Kontekst: Ky është një email që e kam shkruar vetë për [kujt i drejtohet].\nDetyrë: Rishkruaje më qartë dhe më shkurt, pa ndryshuar kuptimin.\nFormat: Të njëjtët paragrafë, ton i sjellshëm, jo më i gjatë se origjinali.\n\nMos shto data, shifra ose fakte që nuk janë në tekstin tim.\n\nTeksti: [ngjitni emailin tuaj]',
-    },
-    {
-      icon: 'doc',
-      label: 'Përmbledhje e shënimeve',
-      prompt: 'Kontekst: Këto janë shënimet e mia nga mbledhja për [tema e mbledhjes].\nDetyrë: Bëj një përmbledhje për kolegët që nuk ishin aty.\nFormat: Tri pjesë: vendimet, detyrat me përgjegjësin dhe afatin, pyetjet e hapura. Pika të shkurtra.\n\nPërdor vetëm atë që është në shënime. Nëse diçka nuk është e qartë, shkruaje te pyetjet e hapura.\n\nShënimet: [ngjitni shënimet tuaja]',
-    },
-    {
-      icon: 'mail',
-      label: 'Përgjigje për një email të vështirë',
-      prompt: 'Kontekst: Një klient më ka shkruar emailin më poshtë. [Shkruani shkurt çfarë ka ndodhur në të vërtetë.]\nDetyrë: Shkruaj një përgjigje që e kupton shqetësimin e tij dhe i thotë qartë çfarë do të bëjmë.\nFormat: Deri në 120 fjalë, ton i qetë dhe i sjellshëm, pa premtime që nuk i kam përmendur.\n\nPërdor vetëm faktet që të kam dhënë. Nëse të mungon diçka, më pyet.\n\nEmaili i klientit: [ngjitni emailin, pa të dhëna personale]',
-    },
-    {
-      icon: 'bulb',
-      label: 'Ide dhe variante',
-      prompt: 'Kontekst: [Për çfarë është dhe kush do ta lexojë.]\nDetyrë: Më jep pesë variante të ndryshme për [titullin, hyrjen ose mesazhin].\nFormat: Një rresht për secilin variant. Bëji të ndryshëm nga njëri-tjetri në ton dhe gjatësi.\n\nMos shto fakte. Unë do të zgjedh dhe do ta përshtas vetë.',
-    },
-  ]}
-/>
+<Summary />
 
-</Step>
+### Pesë prompt-e të gatshme
 
-<Step n={7} title="Kur prompt-i nuk mjafton.">
+<Row>
 
-Edhe me një prompt të mirë, ka katër gabime që përsëriten.
+I pari është modeli bosh. Të tjerët janë për detyrat që bëni më shpesh. Secili i ka katër pjesët dhe rreshtin për faktet. Kopjojeni, plotësoni kllapat dhe përshtateni me punën tuaj.
 
-<Risks
-  items={[
-    { title: 'Fjalët magjike', text: '“Si ekspert” ose “hap pas hapi” nuk zëvendësojnë kontekstin që AI nuk e ka.' },
-    { title: 'Shembulli kopjohet', text: 'AI mund të marrë edhe emrat, datat ose shifrat e shembullit. Kontrollojini.' },
-    { title: 'Udhëzime që përplasen', text: '“Shumë shkurt” dhe “me të gjitha detajet” nuk shkojnë bashkë. AI zgjedh njërën.' },
-    { title: 'Prompt i mirë, fakte për t’u kontrolluar', text: 'Forma përmirësohet, por faktet i kontrolloni njësoj si më parë.' },
-  ]}
-/>
+</Row>
 
-</Step>
+<Row>
+  <PromptList
+    items={[
+      {
+        title: 'Modeli me katër pjesë',
+        text: 'Për çdo detyrë: kontekst, detyrë, format dhe shembull.',
+        prompt: 'Kontekst: [kush jeni, për kë është, çfarë ka ndodhur]\nDetyrë: [çfarë duhet të shkruajë]\nFormat: [gjatësia, toni, forma]\nShembull: [një tekst i ngjashëm që ju pëlqen]\n\nPërdor vetëm faktet që të kam dhënë. Nëse të mungon diçka, më pyet.',
+      },
+      {
+        title: 'Rishkrim më i qartë',
+        text: 'Një email tuajin, pa ndryshuar kuptimin.',
+        prompt: 'Kontekst: Ky është një email që e kam shkruar vetë për [kujt i drejtohet].\nDetyrë: Rishkruaje më qartë dhe më shkurt, pa ndryshuar kuptimin.\nFormat: Të njëjtët paragrafë, ton i sjellshëm, jo më i gjatë se origjinali.\n\nMos shto data, shifra ose fakte që nuk janë në tekstin tim.\n\nTeksti: [ngjitni emailin tuaj]',
+      },
+      {
+        title: 'Përmbledhje e shënimeve',
+        text: 'Për kolegët që nuk ishin në mbledhje.',
+        prompt: 'Kontekst: Këto janë shënimet e mia nga mbledhja për [tema e mbledhjes].\nDetyrë: Bëj një përmbledhje për kolegët që nuk ishin aty.\nFormat: Tri pjesë: vendimet, detyrat me përgjegjësin dhe afatin, pyetjet e hapura. Pika të shkurtra.\n\nPërdor vetëm atë që është në shënime. Nëse diçka nuk është e qartë, shkruaje te pyetjet e hapura.\n\nShënimet: [ngjitni shënimet tuaja]',
+      },
+      {
+        title: 'Përgjigje për një email të vështirë',
+        text: 'E qetë, e qartë dhe pa premtime të reja.',
+        prompt: 'Kontekst: Një klient më ka shkruar emailin më poshtë. [Shkruani shkurt çfarë ka ndodhur në të vërtetë.]\nDetyrë: Shkruaj një përgjigje që e kupton shqetësimin e tij dhe i thotë qartë çfarë do të bëjmë.\nFormat: Deri në 120 fjalë, ton i qetë dhe i sjellshëm, pa premtime që nuk i kam përmendur.\n\nPërdor vetëm faktet që të kam dhënë. Nëse të mungon diçka, më pyet.\n\nEmaili i klientit: [ngjitni emailin, pa të dhëna personale]',
+      },
+      {
+        title: 'Ide dhe variante',
+        text: 'Pesë variante për një titull, një hyrje ose një mesazh.',
+        prompt: 'Kontekst: [Për çfarë është dhe kush do ta lexojë.]\nDetyrë: Më jep pesë variante të ndryshme për [titullin, hyrjen ose mesazhin].\nFormat: Një rresht për secilin variant. Bëji të ndryshëm nga njëri-tjetri në ton dhe gjatësi.\n\nMos shto fakte. Unë do të zgjedh dhe do ta përshtas vetë.',
+      },
+    ]}
+  />
+</Row>
+
+### Kur prompt-i nuk mjafton
+
+<Row>
+
+**Fjalët magjike.** «Si ekspert» ose «hap pas hapi» nuk e zëvendësojnë kontekstin që AI nuk e ka. **Shembulli kopjohet.** AI mund të marrë edhe emrat, datat ose shifrat e shembullit, prandaj kontrollojini. **Udhëzime që përplasen.** «Shumë shkurt» dhe «me të gjitha detajet» nuk shkojnë bashkë, dhe AI zgjedh njërën. **Prompt i mirë, fakte për t’u kontrolluar.** Forma përmirësohet, por faktet i kontrolloni njësoj si më parë.
+
+<Note slot="note">**Në punën tuaj.** Mbani prompt-et që ju dolën mirë në një dokument. Herën tjetër ndryshoni vetëm kllapat.</Note>
+</Row>
+
+<ButtonLink href="/materiale/bazat-e-ai/prompte/" finish>Hapni prompt-et e kësaj njësie</ButtonLink>
+
+</Section>

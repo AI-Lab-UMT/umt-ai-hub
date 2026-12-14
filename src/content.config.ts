@@ -126,7 +126,8 @@ const section = z.object({
 });
 
 const units = defineCollection({
-  loader: glob({ pattern: '**/*.mdx', base: './src/content/units' }),
+  // id = "<program>/<slug>" from the file path, so two programs can share a slug (both final tasks).
+  loader: glob({ pattern: '**/*.mdx', base: './src/content/units', generateId: ({ entry }) => entry.replace(/\.mdx$/, '') }),
   schema: z
     .object({
       program: z.string(),
