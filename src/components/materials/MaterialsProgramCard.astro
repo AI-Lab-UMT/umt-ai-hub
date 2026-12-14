@@ -9,6 +9,10 @@
  * between stages. A group is as wide as its share of the units but never narrower than its
  * label (the verb and the unit count, "+ ★" when it holds the final task). The key stage's
  * label is in the program's accent, with a dot.
+ *
+ * Progress (JavaScript only, src/scripts/progress.ts): finished units fill with the accent (by
+ * slug), a line under the bar says how many are done and which unit comes next, and the action
+ * becomes "Vazhdoni". Without progress or without JavaScript the card stays as rendered.
  * Spec: docs/design-system.md (Components: Learning materials, materials index).
  */
 import Emblem from '../Emblem.astro';
@@ -23,12 +27,16 @@ interface Props {
 const { program } = Astro.props;
 const d = program.entry.data;
 const blocks = program.groups.filter((g) => g.units.length > 0);
+const total = program.steps.length;
+const plan = JSON.stringify(program.steps.map((s) => ({ slug: s.slug, next: s.next })));
 const countLabel = (g: (typeof blocks)[number]) =>
   g.hasFinal ? (g.regular > 0 ? `${g.regular} + ★` : '★') : String(g.regular);
 ---
 <article
   class:list={['card', { dark: d.color.dark }]}
   style={`--band-bg: ${d.color.surface}; --accent: ${d.color.accent}`}
+  data-path-program={program.id}
+  data-plan={plan}
 >
   <div class="band">
     <span class="circle"><Emblem name={d.emblem} width={42} /></span>
@@ -54,6 +62,10 @@ const countLabel = (g: (typeof blocks)[number]) =>
           </div>
         ))}
       </div>
+      <p class="path-status" data-path-status hidden>
+        <span><span data-path-done>0</span> nga {total} njësi të përfunduara</span>
+        <span class="path-next" data-path-next></span>
+      </p>
     </div>
 
     <div class="foot">
@@ -63,7 +75,7 @@ const countLabel = (g: (typeof blocks)[number]) =>
         {d.audienceShort && <span><Icon name="users" size={16} strokeWidth={1.9} />{d.audienceShort}</span>}
       </span>
       <span class="go" aria-hidden="true">
-        <span class="go-label">Hapni materialet</span>
+        <span class="go-label" data-go-label>Hapni materialet</span>
         <Icon name="arrow" size={18} strokeWidth={2} />
       </span>
     </div>
@@ -191,7 +203,9 @@ const countLabel = (g: (typeof blocks)[number]) =>
     height: 10px;
     border-radius: 3px;
     background: color-mix(in srgb, var(--accent) 26%, white);
+    transition: background-color .5s var(--ease-out);
   }
+  .block:global(.on) { background: var(--accent); }
   .stage-label {
     display: flex;
     align-items: center;
@@ -219,6 +233,21 @@ const countLabel = (g: (typeof blocks)[number]) =>
     .stage-label { flex-wrap: wrap; column-gap: 4px; row-gap: 0; }
     .verb { flex-basis: 100%; }
   }
+
+  .path-status {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 4px 16px;
+    margin: 2px 0 0;
+    padding-top: 10px;
+    border-top: 1px solid var(--color-border);
+    font-size: 13px;
+    line-height: 1.4;
+    color: var(--color-text-secondary);
+  }
+  .path-status[hidden] { display: none; }
+  .path-next { color: var(--color-meta); }
 
   .foot {
     display: flex;
@@ -262,8 +291,25 @@ const countLabel = (g: (typeof blocks)[number]) =>
     .path { padding: 14px 14px 12px; }
   }
   @media (prefers-reduced-motion: reduce) {
-    .card, .go :global(svg) { transition: none; }
+    .card, .go :global(svg), .block { transition: none; }
     .card:hover { transform: none; }
     .card:hover .go :global(svg) { transform: none; }
   }
 </style>
+
+<script>
+  import { finishedUnits } from '../../scripts/progress';
+
+  // Progress on each card's path: only when at least one unit of the program is finished.
+  document.querySelectorAll<HTMLElement>('[data-path-program]').forEach((card) => {
+    const done = finishedUnits(card.dataset.pathProgram!);
+    const plan: { slug: string; next: string }[] = JSON.parse(card.dataset.plan || '[]');
+    const count = plan.filter((step) => done.has(step.slug)).length;
+    if (count === 0) return;
+    card.querySelectorAll<HTMLElement>('[data-block]').forEach((block) => block.classList.toggle('on', done.has(block.dataset.block!)));
+    card.querySelector('[data-path-done]')!.textContent = String(count);
+    card.querySelector('[data-path-next]')!.textContent = plan.find((step) => !done.has(step.slug))?.next ?? '';
+    card.querySelector<HTMLElement>('[data-path-status]')!.hidden = false;
+    card.querySelector('[data-go-label]')!.textContent = 'Vazhdoni';
+  });
+</script>

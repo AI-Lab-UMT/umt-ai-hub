@@ -1,13 +1,14 @@
 ---
 /**
  * /materiale/: the materials index.
- * Intro with three facts, then the programs that have materials (one card each, with the
+ * Intro with three facts, "Vazhdoni ku e latë" (only with progress in this browser), then the programs that have materials (one card each, with the
  * program's path). Everything comes from src/data/materials.ts, the program pages and their
  * stages (src/lib/program-materials.ts); nothing is written per program.
  * Spec: docs/design-system.md (Components: Learning materials, materials index).
  */
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Icon from '../../components/Icon.astro';
+import ContinueStrip from '../../components/materials/ContinueStrip.astro';
 import MaterialsProgramCard from '../../components/materials/MaterialsProgramCard.astro';
 import { materialsIndex } from '../../lib/program-materials';
 
@@ -39,6 +40,8 @@ const facts = [
       </ul>
     </div>
   </section>
+
+  <ContinueStrip programs={withMaterials} />
 
   <section class="programs" aria-labelledby="programet-title">
     <div class="wrap programs-inner">

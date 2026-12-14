@@ -1,0 +1,171 @@
+---
+/**
+ * "Vazhdoni ku e latë" on the materials index: one card per program that is started and not
+ * finished (at least one unit done and at least one left), from the progress kept in this
+ * browser (src/scripts/progress.ts). Every program with materials is rendered hidden; the
+ * script shows the started ones, and the strip only when it shows a card. Without JavaScript
+ * or without progress the strip never shows.
+ *
+ * A card: emblem tile in the program's surface colour, the program name and "<done> nga
+ * <total>", the first unfinished unit in plan order, a thin bar in the program's accent and a
+ * "Vazhdoni" button to that unit.
+ * Spec: docs/design-system.md (Components: Learning materials, materials index).
+ */
+import Emblem from '../Emblem.astro';
+import type { MaterialsSummary } from '../../lib/program-materials';
+
+interface Props {
+  programs: MaterialsSummary[];
+}
+
+const { programs } = Astro.props;
+---
+<section class="continue" aria-labelledby="vazhdoni-title" data-continue hidden>
+  <div class="inner">
+    <header class="head">
+      <h2 id="vazhdoni-title">Vazhdoni ku e latë</h2>
+      <p class="note">Progresi ruhet vetëm në këtë shfletues.</p>
+    </header>
+    <ul class="cards">
+      {programs.map((p) => {
+        const d = p.entry.data;
+        const steps = JSON.stringify(p.steps.map((s) => ({ slug: s.slug, href: s.href, label: s.label })));
+        return (
+          <li class="card" style={`--accent: ${d.color.accent}`} data-continue-program={p.id} data-steps={steps} hidden>
+            <span class="tile" style={`background: ${d.color.surface}`}><Emblem name={d.emblem} width={34} /></span>
+            <div class="main">
+              <p class="meta">
+                <span>{d.name}</span>
+                <span><span data-continue-done>0</span> nga {p.steps.length}</span>
+              </p>
+              <p class="next" data-continue-next></p>
+              <span class="bar" aria-hidden="true"><span class="fill" data-continue-fill></span></span>
+            </div>
+            <a class="btn-primary" href={p.steps[0]?.href} data-continue-go>
+              Vazhdoni <span class="arrow" aria-hidden="true">→</span>
+            </a>
+          </li>
+        );
+      })}
+    </ul>
+  </div>
+</section>
+
+<script>
+  import { finishedUnits } from '../../scripts/progress';
+
+  const strip = document.querySelector<HTMLElement>('[data-continue]');
+  if (strip) {
+    let shown = 0;
+    strip.querySelectorAll<HTMLElement>('[data-continue-program]').forEach((card) => {
+      const done = finishedUnits(card.dataset.continueProgram!);
+      const steps: { slug: string; href: string; label: string }[] = JSON.parse(card.dataset.steps || '[]');
+      const count = steps.filter((step) => done.has(step.slug)).length;
+      const next = steps.find((step) => !done.has(step.slug));
+      if (count === 0 || !next) return;
+      card.querySelector('[data-continue-done]')!.textContent = String(count);
+      card.querySelector('[data-continue-next]')!.textContent = next.label;
+      card.querySelector<HTMLElement>('[data-continue-fill]')!.style.width = `${(count / steps.length) * 100}%`;
+      const go = card.querySelector<HTMLAnchorElement>('[data-continue-go]')!;
+      go.href = next.href;
+      go.setAttribute('aria-label', `Vazhdoni: ${next.label}`);
+      card.hidden = false;
+      shown += 1;
+    });
+    if (shown > 0) strip.hidden = false;
+  }
+</script>
+
+<style>
+  .continue[hidden], .card[hidden] { display: none; }
+  .inner {
+    max-width: 1360px;
+    margin: 0 auto;
+    padding-inline: var(--gutter);
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    padding-bottom: 64px;
+  }
+  .head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 6px 24px;
+  }
+  h2 {
+    font-size: 24px;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+  }
+  .note { margin: 0; font-size: 14px; color: var(--color-meta); }
+
+  .cards {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(460px, 100%), 1fr));
+    gap: 16px;
+  }
+  .card {
+    display: grid;
+    grid-template-columns: 56px minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 18px;
+    padding: 18px 20px;
+    border: 1px solid var(--color-border);
+    border-radius: 20px;
+    background: var(--color-white);
+    box-shadow: 0 1px 2px rgba(11, 17, 60, .05), 0 10px 24px rgba(11, 17, 60, .06);
+  }
+  .tile {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 56px;
+    height: 56px;
+    border-radius: 14px;
+  }
+  .main { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+  .meta {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    margin: 0;
+    font-size: 13px;
+    color: var(--color-meta);
+  }
+  .meta > span:last-child { white-space: nowrap; }
+  .next {
+    margin: 0;
+    font-family: var(--font-heading);
+    font-weight: 700;
+    font-size: 16px;
+    line-height: 1.3;
+    color: var(--color-navy);
+  }
+  .bar {
+    display: block;
+    height: 5px;
+    margin-top: 4px;
+    border-radius: var(--radius-pill);
+    background: color-mix(in srgb, var(--accent) 22%, white);
+    overflow: hidden;
+  }
+  .fill {
+    display: block;
+    width: 0;
+    height: 100%;
+    border-radius: inherit;
+    background: var(--accent);
+  }
+  .btn-primary { white-space: nowrap; }
+
+  @media (max-width: 560px) {
+    .card { grid-template-columns: 48px minmax(0, 1fr); gap: 14px 16px; padding: 16px; }
+    .tile { width: 48px; height: 48px; border-radius: 12px; }
+    .btn-primary { grid-column: 1 / -1; justify-content: center; }
+  }
+</style>
