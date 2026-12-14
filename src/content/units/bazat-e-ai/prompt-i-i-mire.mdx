@@ -58,7 +58,7 @@ export const NOTES = [
 export const NOTICE = [
   { id: 't1', text: 'Të nderuar klientë, nga 31 dhjetori deri më 2 janar nuk do të ketë dërgesa.', note: 'k1', why: 'E saktë. Datat janë ato të detyrës.' },
   { id: 't2', text: 'Porositë e këtyre ditëve do t’i merrni më 30 nëntor.', error: 'Data u kopjua nga shembulli', note: ['k2', 'k4'], why: 'Kjo është data e njoftimit të nëntorit. AI e mori fjalinë e shembullit të plotë, me datën brenda. Duhej 3 janar.' },
-  { id: 't3', text: 'Zyra jonë mbetet e hapur për porosi edhe gjatë festave.', error: 'Fakt i shtuar', why: 'Prompt-i nuk thotë asgjë për zyrën. Fjalia tingëllon e dobishme, por mund të mos jetë e vërtetë.' },
+  { id: 't3', text: 'Zyra jonë mbetet e hapur për porosi edhe gjatë festave.', error: 'Fakt i shtuar', why: 'Prompt-i nuk thotë asgjë për zyrën. Fjalia duket e dobishme, por mund të mos jetë e vërtetë.' },
   { id: 't4', text: 'Faleminderit për mirëkuptimin.', note: 'k4', why: 'E saktë. Është marrë nga shembulli, dhe kjo është ajo që duhej marrë prej tij: zëri i kompanisë, pa asnjë fakt.', whyMarked: 'Është marrë nga shembulli, dhe kështu duhet: zëri i kompanisë, pa asnjë fakt.' },
   { id: 't5', text: 'Gëzuar festat! 🎄', error: 'Udhëzim i shkelur', note: 'k3', why: 'Prompt-i thoshte «pa emoji». Një rresht i vogël, por tregon që AI nuk i ndjek gjithmonë të gjitha udhëzimet.' },
   { id: 't6', text: 'Shërbimi i klientëve', note: 'k4', why: 'E saktë, si te shembulli.' },
@@ -137,7 +137,7 @@ Mendoni sikur ia jepni këtë detyrë një kolegu që nisi punë sot. Do t’i t
 
 <Row>
 
-Vini re që asnjë nga pjesët nuk është një fjalë e veçantë. Prompt-i u përmirësua sepse AI mori atë që i mungonte, jo sepse u shkrua më bukur.
+Vini re që asnjë nga pjesët nuk është një fjalë e veçantë. Prompt-i u përmirësua vetëm sepse AI mori atë që i mungonte.
 
 <Note slot="note">Fjalët magjike nuk ekzistojnë. Ekziston konteksti që AI nuk e ka.</Note>
 </Row>

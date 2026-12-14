@@ -23,7 +23,7 @@ outcomes:
 summary:
   - Gabimi me të dhënat nuk duket në përgjigje. Ndodh te ajo që ngjitni.
   - Para se të ngjitni, pyesni kujt i përket informacioni dhe nëse keni të drejtë ta jepni.
-  - Jepjani AI-t detyrën, jo njerëzit. Emrat i vendosni vetë në fund, në tekstin tuaj.
+  - AI-t i jepni vetëm detyrën. Emrat i vendosni vetë në fund, në tekstin tuaj.
 ---
 import Section from '../../../components/unit/Section.astro';
 import Row from '../../../components/unit/Row.astro';
@@ -98,7 +98,7 @@ Në njësitë e tjera, gabimi dukej në përgjigje. Këtu përgjigjja nuk kishte
 
 <Section id="pse" title="Ajo që ngjitni ka dalë tashmë nga duart tuaja.">
 
-Në njësitë 01 deri 05, gabimet ishin në tekstin që shkroi AI, dhe kontrolli i gjente pas. Me të dhënat ndodh e kundërta. Në çastin kur e ngjitni një tekst, ai shkon te kompania që e ofron mjetin, në serverët e saj. Përgjigjja mund të jetë e përsosur dhe fshirja e bisedës nuk e kthen mbrapsht. Prandaj ky kontroll bëhet para, jo pas.
+Në njësitë 01 deri 05, gabimet ishin në tekstin që shkroi AI, dhe kontrolli i gjente pas. Me të dhënat ndodh e kundërta. Në çastin kur e ngjitni një tekst, ai shkon te kompania që e ofron mjetin, në serverët e saj. Përgjigjja mund të jetë e përsosur dhe fshirja e bisedës nuk e kthen mbrapsht. Prandaj ky kontroll bëhet para se ta ngjitni.
 
 <Row>
 
@@ -111,7 +111,7 @@ Ka rëndësi edhe ku i ngjitni. Një llogari pune, e miratuar nga organizata, za
 
 Para se të ngjitni diçka, mjafton një pyetje: çfarë lloj informacioni është ky? Përgjigjja ju tregon çfarë të bëni.
 
-<Figure n={2} caption="Tri lloje, tri veprime. Te e treta, AI-t i duhet detyra, jo personi.">
+<Figure n={2} caption="Çdo lloj të dhëne ka veprimin e vet. Te të dhënat personale, AI-t i mjafton detyra.">
 <DataKinds
   kinds={[
     { tone: 'open', title: 'Publike ose e juaja', examples: 'Tekste që i keni shkruar vetë, pa emra të të tjerëve. Rregullore dhe ligje publike. Informacion nga faqja e organizatës.', action: 'Mund ta ngjitni.' },
@@ -166,7 +166,7 @@ Elira e provon sërish, këtë herë si duhet. Para se ta ngjitë, heq gjithçka
 
 Hapat dhe përgjigjja, nga teksti i parë te ai i pastruar:
 
-<Figure n={4} caption="Përgjigjja është po aq e mirë. AI-t i duhej ankesa, jo klienti.">
+<Figure n={4} caption="Përgjigjja është po aq e mirë, sepse AI-t i mjaftonte ankesa.">
 <RedactDemo
   segments={PASTE}
   actions={['Hiqni të dhënat personale', 'Shikoni përgjigjen']}
@@ -227,7 +227,7 @@ Për mbledhjen e muajit, Elira do t’i kërkojë AI-t një përmbledhje të tri
   />
 </Figure>
 
-Zëvendësimi i emrave është hapi i parë, jo i fundit. Një përshkrim i saktë mund ta tregojë personin njësoj si emri, dhe një shënim i kolegës mund të sjellë një të dhënë që nuk duhej të dilte kurrë. Këto janë katër pyetjet para se të ngjitni çdo gjë:
+Zëvendësimi i emrave është vetëm hapi i parë. Një përshkrim i saktë mund ta tregojë personin njësoj si emri, dhe një shënim i kolegës mund të sjellë një të dhënë që nuk duhej të dilte kurrë. Këto janë katër pyetjet para se të ngjitni çdo gjë:
 
 <Row>
   <ChecklistCard
