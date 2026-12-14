@@ -107,29 +107,61 @@ Emblems are line drawings built from the thick U-bars of the UMT logo
 - Not used on dense navy areas (it read as noise in an earlier version).
 
 ## Components
-1. **Header:** color UMT logo, divider, "AI Hub" wordmark, navigation, navy "Për organizatat" button.
-2. **Hero:** centered question (H1) with a highlighter on the key phrase, one-line subtitle,
-   and the hand of cards. Everything fits above the fold at 1366x768.
-3. **Hand of cards:** five program cards in a flat arc, each showing emblem, name, a short
-   line and metadata ("Program · 1 ditë"). Hover or focus straightens and lifts a card. On
-   load the cards spread from a stack (wide screens only). Below 1024px they become a
-   horizontal swipe row.
+1. **Header:** color UMT logo, divider, "AI Hub" wordmark, navigation, the primary "Për
+   organizatat" button.
+2. **Hero (home v3, 2026-12-14):** plain white, no background motif. Centered question (H1)
+   with a highlighter on the key phrase, the need chooser, a short muted line (14.5px,
+   `--color-meta`), and the hand of cards. Fits above the fold at 1366x768.
+   - **Need chooser** (`NeedChooser.astro`, data in `src/data/needs.ts`): a white field up to
+     640px wide and 64px tall (radius 18px, standard border, soft shadow; sky border and a
+     4px sky ring on focus) with a search icon, the bold prefix "Dua të", the input and a
+     navy "Gjeni programin" button inside on the right (an arrow-only button below 560px).
+     When empty and unfocused, an example need in `--color-meta` rotates every 2.6s with a
+     thin sky-text caret (the first example only, and no blinking, under reduced motion).
+     The list opens under the field: white panel, radius 18px, deep shadow, a small
+     "DUA TË…" label, then one row per need (16px navy text) with the program as a pill in
+     its surface colour and text colour (white on navy). The highlighted row is
+     `--color-surface-pale` with a 3px sky bar. It is a combobox (listbox, options,
+     `aria-activedescendant`); typing filters without case or accents; no match shows
+     "Nuk e gjetëm." with a link to the programs. Without JavaScript the needs show as a
+     two-column list of links under the field (one column on phones).
+3. **Hand of cards:** five program cards in a flat arc. Each card: a band (the top ~38%) in
+   the program's surface colour with the emblem on a soft white circle (78% white; 10% on the
+   navy AI për Drejtuesit band), then a white body with the name, the one-line text and an
+   arrow in the program's accent. No metadata line. Bazat e AI sits in the middle, slightly
+   larger, with a small white "Nisni këtu" pill in its band (its emblem shifts right to stay
+   clear of it). Hover or focus straightens and lifts a card and deepens its shadow (shadow
+   only under reduced motion). On load the cards spread from a stack (wide screens only).
+   Narrow laptops (1024 to 1359px) use a fixed 200 × 296px card; below 1024px the cards
+   become a horizontal swipe row (scroll snap, no rotation).
 4. **Profile chips:** removed from the hero (2026-12-01).
-5. **About section:** pale background with a photo covering the right side and a left-to-right
-   scrim (the only allowed gradient besides the highlighter); text left; three white proof
-   cards in a row below.
-6. **Program detail cards:** program-colored header band with emblem, title and a path badge
-   ("Për të gjithë", "Pas Bazave", "Program më vete"); outcome line; four label/value fields
-   (audience, duration, group, certificate). The whole card is one link (the button's
-   `::after` covers the card). Shared facts sit once above the grid as pills. Two per row;
-   the leaders card spans the full row in navy.
-7. **Method timeline:** the six sections of a tutorial unit in a horizontal row on a thin line
-   (the columns and the line follow the number of steps): line icon (22px,
-   stroke 1.7) in a 48px circle, number, title, one-line description. Step 5 "Kontrolloni"
-   uses sky-soft and carries the tag "Hapi më i rëndësishëm" (sentence case). Stacks
-   vertically on small screens.
-8. **Organizations band:** sky-soft rounded band with heading, text, navy button, and three
-   numbered steps in white cards.
+5. **About section:** white. Two columns: text on the left, the photo on the right as a
+   rounded image (radius 28px, 4:3), no gradient or overlap. Under both, the three proof
+   points as one quiet row between hairlines, thin vertical dividers between them: icon, bold
+   title (17px) and one line each; no cards or shadows. On phones everything stacks, with
+   horizontal dividers.
+6. **Program grid:** on `--color-surface-pale`, shared facts as white pills above the grid.
+   Three columns from 1240px, two below, one on phones; the five programs in order, then the
+   organizations card. A program card is one link (the name's link `::after` covers the
+   card): a 108px band in the program's surface colour with the emblem on a 64px white circle
+   at the left and the path badge as a white pill at the right ("Nisni këtu", "Pas Bazave",
+   "Program më vete"; a translucent white pill on the navy band); then the name (24px), the
+   description, the three `page.outcomes` with checks in the program's accent, and a bottom
+   row above a hairline: clock + duration, users + `audienceShort`, award + "Certifikatë",
+   and an accent arrow that moves 4px on hover. Hover lifts the card 4px with a soft shadow
+   (no lift under reduced motion). The organizations card: white with a 1.5px dashed border,
+   a light grey (#EDF0F5) band with a users icon on a white circle and the badge
+   "Për organizatat", three checks and "Shikoni ofertën" with the arrow.
+7. **Method timeline:** white section. The six sections of a tutorial unit in a horizontal
+   row on a thin line (the columns and the line follow the number of steps): line icon
+   (22px, stroke 1.7) in a 48px circle, number, title, one-line description. Step 5
+   "Kontrolloni" has a filled navy circle with a white icon and its tag "Hapi më i
+   rëndësishëm" (sky-soft, sentence case) right under the title. The principles are one line
+   of text with middle dots ("Ju vendosni" in sky-text). A centred text link under the steps
+   opens a sample unit. Stacks vertically on small screens.
+8. **Organizations band:** sky-soft rounded band (it stays pale, since the footer below is
+   navy) with heading, text, the primary button and the text link "Shikoni ofertën →", and
+   three numbered steps in white cards.
 9. **Footer:** navy, white UMT logo, short description, curriculum credit in brass
    (the only place the credit appears), link columns, copyright.
 
@@ -334,14 +366,20 @@ Emblems are line drawings built from the thick U-bars of the UMT logo
     Phones: one column, smaller padding, contact card after the questions, no drawing.
 
 ### Buttons and links
-- **Primary:** navy background, white text, Plus Jakarta Sans 600, 15 to 16px, radius 10px,
-  trailing arrow that moves 4px right on hover.
+One shape for every button (`src/styles/global.css`): radius 12px (`--radius-button`), at
+least 48px tall, padding 12px 20px, Plus Jakarta Sans 600 15px, a 1.5px border, a trailing
+arrow that moves 4px right on hover, and a 3px sky focus ring. No lift, glow or gradient.
+- **Primary (`.btn-primary`):** navy with white text; on hover a slightly lighter navy
+  (`--color-navy-raised`). The one main action of a section, and the header button.
+- **Secondary (`.btn-secondary`):** white with a `--color-border-strong` border and navy text;
+  the border turns navy on hover. For actions that aren't the main one.
 - **Text link:** navy text with a 2px sky underline, offset 5 to 6px.
 
 ## Motion
 - Hand of cards: 0.9s, `cubic-bezier(.2,.8,.2,1)`. Card hover lift: 0.35s.
 - Motion runs once or on interaction. The only loops are tiny and functional: the pulsing
-  "next group" dot, the text caret in the word visual, and the drifting piece on the 404 page.
+  "next group" dot, the text caret in the word visual, the rotating example and its caret in
+  the hero's need chooser, and the drifting piece on the 404 page.
 - Scroll reveal: sections marked `data-reveal` get the class `in`; children with `.rv` fade
   and rise (`src/styles/motion.css`, `src/scripts/reveal.ts`).
 - `prefers-reduced-motion: reduce` turns all transitions and the opening animation off.

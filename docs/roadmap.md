@@ -10,7 +10,7 @@ Update this file at the end of every work session: move finished tasks, add new 
 
 **Phase 1: Site v1 (done, 2026-12-02)**
 - Design tokens and fonts; shared header (compact menu on phones) and footer
-- Home page: hero with hand of cards, about, programs, method, organizations
+- Home page: hero with the need chooser and hand of cards, about, program grid, method, organizations
 - Programs content collection and the five program pages, with header photos
 - Organizations page with the plan builder; custom 404; share previews
 - Albanian language pass on every public page
@@ -114,6 +114,9 @@ Update this file at the end of every work session: move finished tasks, add new 
 - [x] Tutorial unit model (decision 0006): tutorial layout and components, AI për Mësuesit
       unit 01 rewritten as a tutorial (45 minutes), the idea map on the AI për Mësuesit
       overview, the home page method in six sections, and the curriculum docs (2026-12-08)
+- [x] Home page v3: need chooser in the hero, hero cards with a colour band, calmer "Çfarë
+      është" section, 3×2 program grid with outcomes and an organizations card, Metoda and
+      organizations band refinements, one primary and one secondary button style (2026-12-14)
 
 ## Open questions
 - Subdomain approval and DNS records from UMT IT (`ai.umt.edu.al`)
