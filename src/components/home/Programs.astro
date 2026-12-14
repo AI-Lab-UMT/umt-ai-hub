@@ -17,6 +17,7 @@ import { getCollection } from 'astro:content';
 import Emblem from '../Emblem.astro';
 import Icon from '../Icon.astro';
 import { url } from '../../lib/url';
+import { keepTogether } from '../../lib/keep-together';
 
 const programs = (await getCollection('programs')).sort((a, b) => a.data.order - b.data.order);
 
@@ -57,10 +58,10 @@ const ORG_CHECKS = ['Program mbi proceset tuaja', 'Raste nga puna e ekipit', 'Ce
             <div class="body">
               {/* The link covers the whole card (see .card-link::after), so the card is one click target. */}
               <h3><a class="card-link" href={url(`/programet/${program.id}/`)}>{d.name}</a></h3>
-              <p class="desc">{d.outcome}</p>
+              <p class="desc">{keepTogether(d.outcome).map((p) => (p.keep ? <span class="nowrap">{p.text}</span> : p.text))}</p>
               <ul class="checks">
                 {d.page.outcomes.map((o) => (
-                  <li><Icon name="check" size={16} strokeWidth={2.6} class="check" />{o}</li>
+                  <li><Icon name="check" size={16} strokeWidth={2.6} class="check" /><span>{keepTogether(o).map((p) => (p.keep ? <span class="nowrap">{p.text}</span> : p.text))}</span></li>
                 ))}
               </ul>
               <div class="foot">
@@ -248,6 +249,7 @@ const ORG_CHECKS = ['Program mbi proceset tuaja', 'Raste nga puna e ekipit', 'Ce
     line-height: 1.45;
     color: var(--color-navy);
   }
+  .nowrap { white-space: nowrap; }
   .checks :global(.check) { flex-shrink: 0; margin-top: 2px; color: var(--accent); }
 
   .foot {
@@ -287,6 +289,10 @@ const ORG_CHECKS = ['Program mbi proceset tuaja', 'Raste nga puna e ekipit', 'Ce
   }
   @media (max-width: 699px) {
     .grid { grid-template-columns: minmax(0, 1fr); }
+    /* Phones: the facts stay on one line where they fit. */
+    .facts { gap: 4px 9px; font-size: 12px; }
+    .facts > span { gap: 4px; }
+    .facts :global(svg) { width: 14px; height: 14px; }
     .band { height: 96px; padding: 0 18px; }
     .body { padding: 20px 20px 18px; }
     h3 { font-size: 22px; }

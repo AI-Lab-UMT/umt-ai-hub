@@ -10,7 +10,9 @@
  *
  * Each card: a colour band (the top ~38%, the program's surface colour, the emblem on a soft
  * white circle) over a white body with the name, the one-line text and an arrow in the
- * program's accent. Bazat e AI sits in the middle, slightly larger, with "Nisni këtu".
+ * program's accent. Bazat e AI sits in the middle, slightly larger, with a "Nisni këtu" pill
+ * above its name. The cards are spaced so only their corners touch: no card covers another
+ * card's text at any width from 1024px (the cards get smaller instead).
  *
  * Works without JavaScript (cards render already spread). With JavaScript, the cards
  * spread from a single stack on load, unless the visitor prefers reduced motion.
@@ -29,23 +31,23 @@ const hand = (await getCollection('programs')).sort(
   <div class="container intro">
     <h1>Ku mund t’ju ndihmojë AI në <span class="highlight">punën tuaj</span>?</h1>
     <NeedChooser />
-    <p class="lead">Trajnime praktike nga Universiteti Metropolitan Tirana. Zgjidhni një nevojë dhe ju tregojmë programin.</p>
+    <p class="lead">Zgjidhni një nevojë dhe ju tregojmë programin.</p>
   </div>
 
   <div class="hand is-open" data-hand>
     <ul class="hand-list" aria-label="Programet">
       {hand.map((program) => (
-        <li class:list={['slot', { start: program.id === 'bazat-e-ai' }]} style={`--pos: ${program.data.handPosition - 2}; --order: ${program.data.order}`}>
+        <li class:list={['slot', { start: program.id === 'bazat-e-ai' }]} style={`--pos: ${program.data.handPosition - 2}; --side: ${Math.sign(program.data.handPosition - 2)}; --order: ${program.data.order}`}>
           <a
             class:list={['card', { dark: program.data.color.dark }]}
             href={url(`/programet/${program.id}/`)}
             style={`--card-bg: ${program.data.color.surface}; --card-accent: ${program.data.color.accent}`}
           >
             <span class="card-band">
-              {program.id === 'bazat-e-ai' && <span class="start-pill">Nisni këtu</span>}
               <span class="emblem-circle"><Emblem name={program.data.emblem} width={46} /></span>
             </span>
             <span class="card-body">
+              {program.id === 'bazat-e-ai' && <span class="start-pill">Nisni këtu</span>}
               <span class="card-name">{program.data.name}</span>
               <span class="card-line">{program.data.short}</span>
               <span class="card-arrow" aria-hidden="true">→</span>
@@ -102,6 +104,7 @@ const hand = (await getCollection('programs')).sort(
   .lead {
     max-width: 620px;
     margin: -8px 0 0;
+    text-wrap: balance;
     font-size: 14.5px;
     line-height: 1.5;
     color: var(--color-meta);
@@ -110,9 +113,12 @@ const hand = (await getCollection('programs')).sort(
   /* Hand of cards: a gentle curve, little overlap.
      --cw: card width, --step: horizontal distance between cards. */
   .hand {
-    --cw: clamp(176px, 16vw, 236px);
-    --ch: calc(var(--cw) * 1.24);
-    --step: calc(var(--cw) * 0.94);
+    /* Cards are spaced so only the corners touch (a step a little wider than a card, a gentle
+       rotation; the side cards move out a little more, since Bazat e AI in the middle is
+       larger); on narrower screens the cards get smaller rather than overlapping more. */
+    --cw: clamp(172px, 16vw, 232px);
+    --ch: max(calc(var(--cw) * 1.26), 270px);
+    --step: calc(var(--cw) * 1.08);
     position: relative;
     z-index: 1;
     height: calc(var(--ch) + 86px);
@@ -141,15 +147,15 @@ const hand = (await getCollection('programs')).sort(
   .slot.start { --scale: 1.07; }
   .hand.is-open .slot {
     transform:
-      translate(calc(var(--pos) * var(--step)), calc(var(--pos) * var(--pos) * 12px))
-      rotate(calc(var(--pos) * 4.5deg))
+      translate(calc(var(--pos) * var(--step) + var(--side) * var(--cw) * .05), calc(var(--pos) * var(--pos) * 10px))
+      rotate(calc(var(--pos) * 3.5deg))
       scale(var(--scale));
   }
   .hand.is-open .slot:hover,
   .hand.is-open .slot:focus-within {
     z-index: 20;
     transform:
-      translate(calc(var(--pos) * var(--step)), calc(var(--pos) * var(--pos) * 12px - 18px))
+      translate(calc(var(--pos) * var(--step) + var(--side) * var(--cw) * .05), calc(var(--pos) * var(--pos) * 10px - 18px))
       rotate(0deg)
       scale(var(--scale));
     transition: transform .4s var(--ease-out);
@@ -193,16 +199,13 @@ const hand = (await getCollection('programs')).sort(
     background: rgba(255, 255, 255, .78);
   }
   .emblem-circle :global(svg) { width: 66%; height: auto; }
-  /* The start card: the emblem sits a little right, clear of the "Nisni këtu" pill. */
-  .slot.start .card-band { padding-left: 40px; }
   .card.dark .emblem-circle { background: rgba(255, 255, 255, .10); }
   .start-pill {
-    position: absolute;
-    left: 10px;
-    top: 10px;
-    padding: 3px 9px;
+    align-self: flex-start;
+    margin-bottom: -2px;
+    padding: 2px 9px;
     border-radius: var(--radius-pill);
-    background: var(--color-white);
+    background: var(--card-bg);
     font-family: var(--font-heading);
     font-weight: 700;
     font-size: 11.5px;
@@ -244,11 +247,6 @@ const hand = (await getCollection('programs')).sort(
   }
   .slot:hover .card-arrow { transform: translateX(4px); }
 
-  /* Narrow laptops: fixed card size with room for the text. */
-  @media (min-width: 1024px) and (max-width: 1359px) {
-    .hand { --cw: 200px; --ch: 296px; --step: 176px; }
-  }
-
   /* Below 1024px: a horizontal swipe row instead of the hand */
   @media (max-width: 1023px) {
     .hand {
@@ -288,8 +286,8 @@ const hand = (await getCollection('programs')).sort(
     .hand.is-open .slot:hover,
     .hand.is-open .slot:focus-within {
       transform:
-        translate(calc(var(--pos) * var(--step)), calc(var(--pos) * var(--pos) * 12px))
-        rotate(calc(var(--pos) * 4.5deg))
+        translate(calc(var(--pos) * var(--step) + var(--side) * var(--cw) * .05), calc(var(--pos) * var(--pos) * 10px))
+        rotate(calc(var(--pos) * 3.5deg))
         scale(var(--scale));
     }
     .slot:hover .card-arrow { transform: none; }

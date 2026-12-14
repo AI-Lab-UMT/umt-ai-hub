@@ -2,7 +2,7 @@
 order: 1
 handPosition: 2
 name: "Bazat e AI"
-short: "Çfarë di të bëjë AI, ku gabon dhe si mos t’i besoni verbërisht."
+short: "Çfarë di të bëjë AI, ku gabon dhe si ta kontrolloni."
 outcome: "Mësoni çfarë di të bëjë AI, ku gabon dhe si ta përdorni pa rrezikuar të dhënat tuaja."
 cardMeta: "Program · 1 ditë"
 audience: "Të gjithë"

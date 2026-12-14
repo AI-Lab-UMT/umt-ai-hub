@@ -15,6 +15,7 @@ import { getCollection } from 'astro:content';
 import Icon from '../Icon.astro';
 import { url } from '../../lib/url';
 import { NEEDS, NEED_EXAMPLES, PILL_NAMES } from '../../data/needs';
+import { keepTogether } from '../../lib/keep-together';
 
 const programs = new Map((await getCollection('programs')).map((p) => [p.id, p.data]));
 const options = NEEDS.map((need, i) => {
@@ -58,7 +59,7 @@ const options = NEEDS.map((need, i) => {
     <ul class="options" id="need-list" role="listbox" aria-labelledby="need-label">
       {options.map((o) => (
         <li class="option" id={o.id} role="option" aria-selected="false" data-href={o.href} data-text={o.text}>
-          <span class="option-text">{o.text}</span>
+          <span class="option-text">{keepTogether(o.text).map((p) => (p.keep ? <span class="nowrap">{p.text}</span> : p.text))}</span>
           <span class="pill" style={o.style}>{o.pill}</span>
         </li>
       ))}
@@ -70,7 +71,7 @@ const options = NEEDS.map((need, i) => {
 
   <ul class="nojs-list">
     {options.map((o) => (
-      <li><a href={o.href}><span>{o.text}</span><span class="pill" style={o.style}>{o.pill}</span></a></li>
+      <li><a href={o.href}><span>{keepTogether(o.text).map((p) => (p.keep ? <span class="nowrap">{p.text}</span> : p.text))}</span><span class="pill" style={o.style}>{o.pill}</span></a></li>
     ))}
   </ul>
 </div>
@@ -284,6 +285,7 @@ const options = NEEDS.map((need, i) => {
   .option[hidden] { display: none; }
   .option[aria-selected='true'] { background: var(--color-surface-pale); box-shadow: inset 3px 0 0 var(--color-sky); }
   .option-text { font-size: 16px; line-height: 1.4; color: var(--color-navy); }
+  .nowrap { white-space: nowrap; }
   .pill { flex-shrink: 0; padding: 4px 10px; border-radius: var(--radius-pill); font-family: var(--font-heading); font-weight: 600; font-size: 12.5px; white-space: nowrap; }
   .empty { margin: 0; padding: 8px 12px 10px; font-size: 15.5px; line-height: 1.5; color: var(--color-text); }
   .empty[hidden] { display: none; }

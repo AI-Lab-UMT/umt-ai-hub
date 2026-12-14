@@ -47,7 +47,8 @@ const steps = [
 
 <style>
   .organizations { background: var(--color-white); }
-  .inner { padding-block: var(--section-y); }
+  /* Metoda above already ends with a section's padding, so no second one on top. */
+  .inner { padding-top: 0; padding-bottom: var(--section-y); }
 
   .band {
     position: relative;

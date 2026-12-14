@@ -129,11 +129,14 @@ Emblems are line drawings built from the thick U-bars of the UMT logo
    the program's surface colour with the emblem on a soft white circle (78% white; 10% on the
    navy AI për Drejtuesit band), then a white body with the name, the one-line text and an
    arrow in the program's accent. No metadata line. Bazat e AI sits in the middle, slightly
-   larger, with a small white "Nisni këtu" pill in its band (its emblem shifts right to stay
-   clear of it). Hover or focus straightens and lifts a card and deepens its shadow (shadow
-   only under reduced motion). On load the cards spread from a stack (wide screens only).
-   Narrow laptops (1024 to 1359px) use a fixed 200 × 296px card; below 1024px the cards
-   become a horizontal swipe row (scroll snap, no rotation).
+   larger, with a small "Nisni këtu" pill (in its surface colour) right above its name, lined
+   up with the text; its emblem is centred like the others. The cards are spaced so only
+   their corners come close (a step of 1.08 card widths, 3.5° per position, the side cards a
+   little further out): no card ever covers another card's text from 1024px up, and on
+   narrower screens the cards get smaller (172 to 232px wide) rather than overlapping more.
+   Hover or focus straightens and lifts a card and deepens its shadow (shadow only under
+   reduced motion). On load the cards spread from a stack (wide screens only). Below 1024px
+   the cards become a horizontal swipe row (scroll snap, no rotation).
 4. **Profile chips:** removed from the hero (2026-12-01).
 5. **About section:** white. Two columns: text on the left, the photo on the right as a
    rounded image (radius 28px, 4:3), no gradient or overlap. Under both, the three proof
