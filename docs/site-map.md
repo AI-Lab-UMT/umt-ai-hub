@@ -12,10 +12,10 @@ All slugs are lowercase ASCII with hyphens.
 | `/programet/<slug>/` | Program page (five programs) | `src/pages/programet/[slug].astro` + programs collection | live |
 | `/organizatat/` | For organizations | `src/pages/organizatat.astro` | live |
 | `/materiale/` | Materials index: intro and facts, "Vazhdoni ku e latë" (with progress only), programs with materials and their path, "Së shpejti" programs, ready tools, closing band | `src/pages/materiale/index.astro` + `src/components/materials/{MaterialsProgramCard,ContinueStrip}.astro` + `src/lib/program-materials.ts` | live |
-| `/materiale/<program>/` | Materials overview of a program | `src/pages/materiale/[program]/index.astro` | live (Bazat e AI, AI për Mësuesit) |
+| `/materiale/<program>/` | Materials overview of a program | `src/pages/materiale/[program]/index.astro` | live (Bazat e AI, AI për Mësuesit, AI për Profesionet e Zyrës) |
 | `/materiale/<program>/<unit>/` | Unit page: tutorial (`TutorialLayout`) or legacy seven steps (`UnitLayout`) | `src/pages/materiale/[program]/[unit].astro` + units collection | live (Bazat e AI units 01 to 06, legacy; AI për Mësuesit unit 01, tutorial) |
 | `/materiale/bazat-e-ai/rregullorja-shembull/` | Sample regulation for the unit 04 exercise (invented) | `src/pages/materiale/bazat-e-ai/rregullorja-shembull.astro` + `src/data/sample-documents.ts` | live |
-| `/materiale/<program>/prompte/` | Core prompts of a program ("Prompt-et kryesore"), by task | `src/pages/materiale/<program>/prompte.astro` + `src/components/prompts/PromptsPage.astro` + `src/lib/prompts.ts` (read from the units) | live (Bazat e AI, AI për Mësuesit) |
+| `/materiale/<program>/prompte/` | Core prompts of a program ("Prompt-et kryesore"), by task | `src/pages/materiale/<program>/prompte.astro` + `src/components/prompts/PromptsPage.astro` + `src/lib/prompts.ts` (read from the units) | live (Bazat e AI, AI për Mësuesit, AI për Profesionet e Zyrës) |
 | `/404` | Not found | `src/pages/404.astro` | live |
 | `/materiale/fjalorth/` | Glossary | planned | phase 2 |
 | `/materiale/<program>/pas-trajnimit/` | After-training tasks | planned | phase 2 |

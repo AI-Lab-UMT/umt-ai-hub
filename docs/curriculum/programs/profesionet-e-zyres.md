@@ -150,13 +150,14 @@ a unit, so that every number matches the files.
 
 ## New components
 
-Built with unit 03, designed on the canvas first:
+`RoleTabs` and `DocToTable` were built with unit 03 (`src/components/unit/`); `WeekMap` comes with
+unit 01, designed on the canvas first:
 - **`RoleTabs`** ("Në rolin tuaj"): three tabs (Burime njerëzore · Financë · Koordinim), each with
   a short situation and a `CopyPrompt`. Keyboard accessible, no JS fallback shows all three.
 - **`WeekMap`** (unit 01): the participant lists up to ten tasks with minutes per week and places
   each in a 2×2 grid (sa përsëritet × sa rrezik ka). Saved in the browser like unit progress.
-- **`DocToTable`** (unit 03 key figure): source documents on the left, the AI table on the right,
-  with the wrong or invented cell linked to the line of the document it should have come from.
+- **`DocToTable`** (unit 03 key figure): the AI table without and with the rules, with a switch, and
+  under it the document each wrong or invented cell should have come from, with the same number.
 
 ## Unit notes
 
@@ -192,7 +193,7 @@ Built with unit 03, designed on the canvas first:
 - **Kontrolloni**: a sample check: three random rows, the total, and every MUNGON, against the originals (`ErrorHunt` on the AI table).
 - **Rule**: «Mos e lini AI-n të mbushë boshllëqet.»
 - **Makes**: a checked table from the exercise folder, and the prompt for your own documents.
-- **Core prompts**: "Tabelë nga dokumentet" (featured) and "Kontroll me mostër", tasks nxirr and kontrollo.
+- **Core prompts**: "Tabelë nga dokumentet" (featured) and "Kontroll rastësisht", tasks nxirr and kontrollo.
 - **Tools**: Copilot Chat with the files, or Copilot in Excel; any chat that accepts files.
 
 ### 04 Pyetjet që përsëriten
