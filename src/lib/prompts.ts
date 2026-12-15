@@ -6,7 +6,7 @@
  *
  * Each unit's MDX is parsed to its syntax tree with satteri (the parser Astro's MDX uses) and
  * the JavaScript inside { } with Vite's parser, so the order of the fields, the quotes and the
- * line breaks don't matter. Both packages come with Starlight and Astro.
+ * line breaks don't matter. satteri is in package.json; Vite comes with Astro.
  *
  * The build fails, naming the unit and the prompt, when a core prompt lacks a field or names an
  * unknown task, when a program has more than 3 featured prompts, or when two core prompts of a

@@ -100,11 +100,10 @@ Emblems are line drawings built from the thick U-bars of the UMT logo
 - Card shadow (hover): `0 2px 4px rgba(11,17,60,.06), 0 28px 48px rgba(11,17,60,.18)`.
 
 ## Motif: UMT U-bars
-- Large U-bar shapes from the UMT logo, drawn as thick strokes in very pale tints
-  (#EEF7FC, #F5F1FB, #E6EEF7; #C6E4F5 inside the sky band; #141B4D on navy).
-- Cropped at section edges, never behind running text, at most two per section. It may draw
-  itself once when its section appears; it never moves after that.
-- Not used on dense navy areas (it read as noise in an earlier version).
+- The large, faint U shape is used in one place only: the footer (#141B4D on navy).
+- Since 2026-12-15 it is not used behind any other section: white and pale surfaces stay plain.
+- The emblems, the logo mark on checklist cards and the drawing on the 404 page are content,
+  not decoration, and stay.
 
 ## Components
 1. **Header:** color UMT logo, divider, "AI Hub" wordmark, navigation, the primary "Për
@@ -213,7 +212,9 @@ Emblems are line drawings built from the thick U-bars of the UMT logo
       "Shikoni programin →"; the whole card is one link.
 11. **Organizations page:** plan card in the header; plan builder (tabs, team lanes, program
     blocks that grow on tab change); horizontal steps; bordered inclusion grid; two drawn
-    certificates on a warm panel; compact navy closing band.
+    certificates on a warm panel; FAQ (item 13); a pale sky closing band (#E4F2FB, radius 28px,
+    never navy, because the navy footer follows) with navy text, the primary button, the email
+    line and the three next steps as white tiles.
 12. **Learning materials:** materials header (logo, "Materialet" pill, links); overview with a
     progress card, "Çfarë krijoni" and the running example, an idea map (programs that have
     one), the unit map, visual-language legend. The idea map (`IdeaMap.astro`, `ideaMap` in
@@ -272,7 +273,7 @@ Emblems are line drawings built from the thick U-bars of the UMT logo
       raised whole-card links (icon tile in the resource tone, a pill with the program name in
       its surface and text colours, title, text, "Hapeni →"); 4 columns, 2 below 1100px, 1
       below 640px.
-    - Closing band: the organizations band style (sky-soft, radius 28, U motif) with the
+    - Closing band: the organizations band style (sky-soft, radius 28) with the
       H2, text, a primary button to `/#programet` and a text link to `/organizatat/`.
     - Cards lift 4px with a soft shadow and the arrow moves 4px on hover; none of it with
       reduced motion.
@@ -458,18 +459,17 @@ Emblems are line drawings built from the thick U-bars of the UMT logo
     - Overview resources: three cards in a row (stacked on phones). A resource that exists is
       a whole-card link (resting shadow, arrow, hover lift); one that does not is flat and
       dashed on #FAFBFD with "Së shpejti", like an unwritten unit.
-13. **FAQ panel** (organizations page, `src/components/Faq.astro`; the question list,
-    `src/components/FaqList.astro`, is shared with the program pages):
-    one rounded panel (radius 28px) in the page's pale tint (`--p-pale`, default #EEF7FC),
-    like the logistics panel. Left: eyebrow, heading and a navy contact card (white title,
-    email in #C9D0EA, light button: white with navy text), pinned while the list scrolls on
-    wide screens. Right: each question is a white card (radius 18px) with a line icon in a
-    pale circle, its number (01, 02, ...), the question and a +/– toggle. The open card gets
-    the resting card shadow and a 3px accent bar (`--p-accent`) beside the answer; the first
+13. **FAQ** (`src/components/Faq.astro` on the organizations page, `program/Faq.astro` on the
+    program pages; both use the question list `src/components/FaqList.astro`): on white. Left:
+    eyebrow, heading and a pale contact card (organizations: #EEF7FC; programs: their pale
+    colour; radius 24px, 28px padding) with a large "?" cut by its corner (organizations:
+    #D7EDF9), the email and the primary button, pinned while the list scrolls on wide screens.
+    Right: each question is a white card (radius 18px, thin border) with a line icon in a pale
+    circle, its number (01, 02, ...), the question and a +/– toggle. The open card gets the
+    resting card shadow and a 3px accent bar (`--p-accent`) beside the answer; the first
     question is open. Opening animates its height where `::details-content` and
-    `interpolate-size` are supported, otherwise it opens at once. The U-with-question-mark
-    drawing sits large and cropped in the panel's lower-left corner and draws itself once.
-    Phones: one column, smaller padding, contact card after the questions, no drawing.
+    `interpolate-size` are supported, otherwise it opens at once. Phones: one column, contact
+    card after the questions.
 
 ### Buttons and links
 One shape for every button (`src/styles/global.css`): radius 12px (`--radius-button`), at
@@ -500,3 +500,4 @@ arrow that moves 4px right on hover, and a 3px sky focus ring. No lift, glow or 
 - Real photos of UMT trainings and people, bright and natural, no stock "AI" imagery.
 - AI-generated placeholder images may be used during development only, and must be
   replaced with real UMT photos before public launch.
+- Files in `public/images/`: 1600px wide, progressive JPEG at quality about 80, under 300 KB each.

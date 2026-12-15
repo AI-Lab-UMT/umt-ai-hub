@@ -24,7 +24,6 @@ There is no separate `/programet/` page: "Programet" links go to the programs se
 home page (`/#programet`). Program slugs: `bazat-e-ai`, `ai-per-mesuesit`,
 `profesionet-e-zyres`, `ekipet-teknike`, `ai-per-drejtuesit`.
 
-The Starlight placeholder pages in `src/content/docs/` are no longer used and will be removed.
 
 ## Home page sections (in order)
 1. Header

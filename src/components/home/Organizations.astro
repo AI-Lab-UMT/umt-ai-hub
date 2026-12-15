@@ -14,10 +14,6 @@ const steps = [
 <section id="organizatat" class="organizations">
   <div class="container inner">
     <div class="band">
-      <svg class="motif" aria-hidden="true" viewBox="0 0 400 500">
-        <path d="M60 500V60H340V500" fill="none" stroke="currentColor" stroke-width="56" />
-      </svg>
-
       <div class="text">
         <span class="eyebrow">Për organizatat</span>
         <h2>Trajnim i përshtatur për ekipin tuaj.</h2>
@@ -61,15 +57,6 @@ const steps = [
     padding: clamp(36px, 5vw, 64px) clamp(24px, 4.5vw, 56px);
     border-radius: var(--radius-band);
     background: var(--color-sky-soft);
-  }
-  .motif {
-    position: absolute;
-    right: -40px;
-    top: -60px;
-    width: 340px;
-    height: 420px;
-    color: var(--motif-band);
-    pointer-events: none;
   }
 
   .text {
@@ -134,10 +121,5 @@ const steps = [
     font-weight: 800;
     font-size: 22px;
     color: #0096DB;
-  }
-
-  /* Small screens: drop the motif so it never sits behind text */
-  @media (max-width: 700px) {
-    .motif { display: none; }
   }
 </style>

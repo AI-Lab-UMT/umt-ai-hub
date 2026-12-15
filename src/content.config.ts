@@ -1,8 +1,6 @@
 import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
-import { docsLoader, i18nLoader } from '@astrojs/starlight/loaders';
-import { docsSchema, i18nSchema } from '@astrojs/starlight/schema';
 import { ICON_NAMES } from './lib/icons';
 
 /**
@@ -172,9 +170,6 @@ const units = defineCollection({
 });
 
 export const collections = {
-  docs: defineCollection({ loader: docsLoader(), schema: docsSchema() }),
-  // Albanian labels for the Starlight interface (src/content/i18n/sq.json).
-  i18n: defineCollection({ loader: i18nLoader(), schema: i18nSchema() }),
   programs,
   units,
 };

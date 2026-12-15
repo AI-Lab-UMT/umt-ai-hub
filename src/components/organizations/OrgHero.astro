@@ -18,7 +18,6 @@ const rows = HERO_PLAN.map((row) => {
 const POINTS = ['Në shqip', 'Në UMT ose te ju', 'Certifikata nga UMT'];
 ---
 <section class="hero">
-  <svg class="motif" aria-hidden="true" viewBox="0 0 400 600"><path d="M60 600V60H340V600" /></svg>
   <div class="container inner">
     <div class="text">
       <nav class="crumbs" aria-label="Navigimi i faqes">
@@ -74,20 +73,8 @@ const POINTS = ['Në shqip', 'Në UMT ose te ju', 'Certifikata nga UMT'];
 </section>
 
 <style>
-  .hero { position: relative; overflow: hidden; background: var(--color-white); }
-  .motif {
-    position: absolute;
-    left: -130px;
-    top: 80px;
-    width: 400px;
-    height: 600px;
-    pointer-events: none;
-    fill: none;
-    stroke: #F1F7FC;
-    stroke-width: 56;
-  }
+  .hero { overflow: hidden; background: var(--color-white); }
   .inner {
-    position: relative;
     display: flex;
     gap: 64px;
     align-items: center;
@@ -189,9 +176,6 @@ const POINTS = ['Në shqip', 'Në UMT ose te ju', 'Certifikata nga UMT'];
   @media (max-width: 1000px) {
     .inner { flex-direction: column; align-items: stretch; gap: 56px; padding-bottom: 80px; }
     .visual { flex: none; max-width: 520px; }
-  }
-  @media (max-width: 700px) {
-    .motif { display: none; }
   }
   @media (max-width: 480px) {
     .backdrop { inset: 20px -8px -14px 16px; }

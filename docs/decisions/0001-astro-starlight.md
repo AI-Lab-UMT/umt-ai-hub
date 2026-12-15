@@ -1,6 +1,7 @@
 # 0001: Astro with Starlight as the site framework
 
-- **Status:** accepted
+- **Status:** accepted; the Starlight part ended on 2026-12-15 (the site is plain Astro with
+  `@astrojs/mdx` and `@astrojs/sitemap`; see 0005 for why the materials left Starlight)
 - **Date:** 2026-12-01
 
 ## Context

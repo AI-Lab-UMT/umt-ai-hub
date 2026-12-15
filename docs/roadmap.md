@@ -54,10 +54,8 @@ Update this file at the end of every work session: move finished tasks, add new 
 - [ ] Final task page ("Detyra përfundimtare"), next after units 01 to 06
 - [ ] Glossary page (`/materiale/fjalorth/`) from `docs/curriculum/fjalorth-ai.md`
 - [ ] After-training page ("Pas trajnimit"): three small tasks over two weeks
-- [ ] Remove the old Starlight placeholder pages (`src/content/docs/`) and, if nothing else
-      uses it, the Starlight integration
 - [ ] Add the Microsoft Forms links in `src/lib/site.ts` once the forms exist
-- [ ] Raise touch targets of exercise tick boxes and copy buttons to 44px (shared components, both programs).
+- [ ] Final tab icon, once the AI Hub mark is chosen (`public/favicon.svg` and the two PNG files made from it)
 - [ ] AI për Mësuesit units 02 to 12 and the final task as tutorial units, by the teaching
       assistant, modelled on unit 01
       (`docs/curriculum/programs/ai-per-mesuesit.md`, `CONTRIBUTING.md`)
@@ -121,6 +119,9 @@ Update this file at the end of every work session: move finished tasks, add new 
       Mësuesit (12), linked from units, overview, header and program page (2026-12-15)
 - [x] Program page v2: white header with a framed photo, facts bar with one action, path strip,
       aligned learning path, contact card and small program cards (2026-12-15)
+- [x] Cleanup before the pilot: Starlight and its placeholder pages removed, temporary tab icon,
+      photos from about 16 MB to 0.7 MB, the faint U shapes removed except in the footer, lighter
+      organizations FAQ and closing band, 44px touch targets in the units (2026-12-15)
 
 ## Open questions
 - Subdomain approval and DNS records from UMT IT (`ai.umt.edu.al`)

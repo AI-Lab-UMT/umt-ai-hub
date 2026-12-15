@@ -16,4 +16,5 @@ consistent development language.
 
 ## Consequences
 - Albanian characters appear only in content and titles, never in paths or URLs.
-- An English version of the site can be added later through Starlight's locale support.
+- An English version of the site can be added later through Astro's i18n routing
+  (Starlight, first planned for this, was removed on 2026-12-15).
