@@ -23,9 +23,11 @@ export interface PathGroup {
   hasFinal: boolean;
 }
 
-/** A unit as the progress scripts need it: slug, link and the two labels. */
+/** A unit as the progress scripts need it: slug, whether it has a page, link and the two labels. */
 export interface PlanStep {
   slug: string;
+  /** Only written units are suggested as the next one (nextStep in src/scripts/progress.ts). */
+  written: boolean;
   href: string;
   /** "Njësia 04 · AI me dokumentet tuaja", or "Detyra përfundimtare". */
   label: string;
@@ -81,10 +83,10 @@ export async function materialsIndex(): Promise<{ withMaterials: MaterialsSummar
         return { stage, units, regular: units.filter((u) => !u.final).length, hasFinal: units.some((u) => u.final) };
       });
       const minutes = plan.reduce((sum, u) => sum + u.minutes, 0);
-      // A unit without a page yet links to the program's overview, where it shows as "Së shpejti".
       const steps = plan.map((u) => ({
         slug: u.slug,
-        href: url(written.has(`${id}/${u.slug}`) ? `/materiale/${id}/${u.slug}/` : `/materiale/${id}/`),
+        written: written.has(`${id}/${u.slug}`),
+        href: url(`/materiale/${id}/${u.slug}/`),
         label: unitLabel(u),
         next: nextLabel(u),
       }));

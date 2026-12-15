@@ -7,12 +7,14 @@
  * or without progress the strip never shows.
  *
  * A card: emblem tile in the program's surface colour, the program name and "<done> nga
- * <total>", the first unfinished unit in plan order, a thin bar in the program's accent and a
- * "Vazhdoni" button to that unit.
+ * <total>", the first unfinished unit in plan order that has a page, a thin bar in the program's
+ * accent and a "Vazhdoni" button to that unit. When every written unit is finished and others
+ * are still to come, the card suggests the program's overview instead.
  * Spec: docs/design-system.md (Components: Learning materials, materials index).
  */
 import Emblem from '../Emblem.astro';
 import type { MaterialsSummary } from '../../lib/program-materials';
+import { url } from '../../lib/url';
 
 interface Props {
   programs: MaterialsSummary[];
@@ -29,7 +31,7 @@ const { programs } = Astro.props;
     <ul class="cards">
       {programs.map((p) => {
         const d = p.entry.data;
-        const steps = JSON.stringify(p.steps.map((s) => ({ slug: s.slug, href: s.href, label: s.label })));
+        const steps = JSON.stringify(p.steps.map((s) => ({ slug: s.slug, written: s.written, href: s.href, label: s.label })));
         return (
           <li class="card" style={`--accent: ${d.color.accent}`} data-continue-program={p.id} data-steps={steps} hidden>
             <span class="tile" style={`background: ${d.color.surface}`}><Emblem name={d.emblem} width={34} /></span>
@@ -38,10 +40,10 @@ const { programs } = Astro.props;
                 <span>{d.name}</span>
                 <span><span data-continue-done>0</span> nga {p.steps.length}</span>
               </p>
-              <p class="next" data-continue-next></p>
+              <p class="next" data-continue-next>Përmbledhja e materialeve</p>
               <span class="bar" aria-hidden="true"><span class="fill" data-continue-fill></span></span>
             </div>
-            <a class="btn-primary" href={p.steps[0]?.href} data-continue-go>
+            <a class="btn-primary" href={url(`/materiale/${p.id}/`)} data-continue-go>
               Vazhdoni <span class="arrow" aria-hidden="true">→</span>
             </a>
           </li>
@@ -52,23 +54,27 @@ const { programs } = Astro.props;
 </section>
 
 <script>
-  import { finishedUnits } from '../../scripts/progress';
+  import { finishedUnits, nextStep } from '../../scripts/progress';
 
   const strip = document.querySelector<HTMLElement>('[data-continue]');
   if (strip) {
     let shown = 0;
     strip.querySelectorAll<HTMLElement>('[data-continue-program]').forEach((card) => {
       const done = finishedUnits(card.dataset.continueProgram!);
-      const steps: { slug: string; href: string; label: string }[] = JSON.parse(card.dataset.steps || '[]');
+      const steps: { slug: string; written: boolean; href: string; label: string }[] = JSON.parse(card.dataset.steps || '[]');
       const count = steps.filter((step) => done.has(step.slug)).length;
-      const next = steps.find((step) => !done.has(step.slug));
-      if (count === 0 || !next) return;
+      if (count === 0 || count === steps.length) return;
       card.querySelector('[data-continue-done]')!.textContent = String(count);
-      card.querySelector('[data-continue-next]')!.textContent = next.label;
       card.querySelector<HTMLElement>('[data-continue-fill]')!.style.width = `${(count / steps.length) * 100}%`;
       const go = card.querySelector<HTMLAnchorElement>('[data-continue-go]')!;
-      go.href = next.href;
-      go.setAttribute('aria-label', `Vazhdoni: ${next.label}`);
+      const label = card.querySelector<HTMLElement>('[data-continue-next]')!;
+      // Without a written unit left, the card keeps the link to the overview it is rendered with.
+      const next = nextStep(steps, done);
+      if (next) {
+        go.href = next.href;
+        label.textContent = next.label;
+      }
+      go.setAttribute('aria-label', `Vazhdoni: ${label.textContent}`);
       card.hidden = false;
       shown += 1;
     });
