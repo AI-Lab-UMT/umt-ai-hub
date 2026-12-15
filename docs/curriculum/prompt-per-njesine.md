@@ -15,6 +15,47 @@ How to use it:
 - Read the plan Claude Code replies with before it builds. Stop it if it changes a shared
   component or another unit.
 
+## Core prompts
+
+"Prompt-et kryesore" (`/materiale/<program>/prompte/`) shows the program's best prompts by task.
+A core prompt is marked where it lives, in the unit, so there is one text to maintain. The
+curriculum lead decides which prompts are core. Mark one only if it works for someone who has
+not read the unit.
+
+On a `PromptList` item, after `prompt`:
+
+```js
+core: true,
+task: 'krijo',
+when: 'Kur një material është i vështirë për disa nxënës.',
+check: 'asnjë pyetje nuk mungon dhe përmbajtja nuk ka ndryshuar.',
+```
+
+On `CopyPrompt` (the model), after `prompt`:
+
+```mdx
+core
+task="krijo"
+when="Kur doni pyetje vetëm nga teksti i kapitullit."
+check="çdo përgjigje e saktë ka citim nga teksti."
+featured
+```
+
+- `task`: the id of one of the program's `promptTasks` in `src/data/materials.ts`.
+- `when`: one line that starts with "Kur…" or "Para se…" and ends with a full stop.
+- `check`: one line that follows "Kontrolloni:", so it starts with a lowercase letter.
+- `featured`: the prompts in the strip on the materials overview. Mark exactly three in a program
+  with core prompts (the strip says "Tri për të filluar"); more than three fail the build.
+- Write the values as plain text in quotes, not as variables.
+
+The card's address is the slug of the title without "Modeli · " (`#kuiz-nga-kapitulli`), so
+renaming a core prompt changes its link. The build fails, naming the unit and the prompt, when a
+field is missing, the task is unknown, or two core prompts of a program get the same address.
+
+The pill, the link and the card at the end of the unit appear by themselves. A unit with a core
+prompt therefore has no `ButtonLink` to the prompts page; a unit without one ends with
+`<ButtonLink href="/materiale/<program>/prompte/" finish>Hapni prompt-et kryesore të programit</ButtonLink>`.
+
 ---
 
 ## The prompt
@@ -49,6 +90,8 @@ Task: build [program name] unit [nn] "[Albanian title]" as a tutorial unit in
 - Running example: [name], [role]. *(Every unit follows the same person from the skeleton.)*
 - Albanian text: [final: use it exactly | fields marked [draft]: draft them following
   udhezues-stili.md, show them to me in your plan, and after I confirm use them exactly]
+- Core prompts: [none | title, task, when, check, featured for each, as in "Core prompts" of
+  docs/curriculum/prompt-per-njesine.md] *(decided by the curriculum lead)*
 
 Shared content: [content that two components show, for example the AI output in figure 1 and in
 the ErrorHunt, or "none"]. Define it once as `export const` in the MDX and pass it to each.

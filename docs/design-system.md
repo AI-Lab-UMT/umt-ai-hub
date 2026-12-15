@@ -12,7 +12,7 @@ The reference mockup is a private design canvas owned by the curriculum lead; as
 - Show real things (people, programs, steps), never abstract "intelligence" imagery.
 
 ## What to avoid
-- Gradients, glows, neon, glass effects (the only exceptions: the headline highlighter and the photo scrim, see below).
+- Gradients, glows, neon, glass effects (the only exceptions: the headline highlighter, the photo scrim, and on the core prompts page the hero's fade from white to the program's pale tint and the fade of a cut prompt, see below).
 - Abstract AI imagery: networks, brains, robots, particle fields, glowing screens.
 - Dark-mode-first heroes and cream or paper backgrounds.
 - Serif-accent "editorial AI" headlines, emoji, typewriter or chat-bubble effects.
@@ -245,6 +245,35 @@ Emblems are line drawings built from the thick U-bars of the UMT logo
     - Cards lift 4px with a soft shadow and the arrow moves 4px on hover; none of it with
       reduced motion.
 
+    **Core prompts** (`/materiale/<program>/prompte/`, `src/components/prompts/PromptsPage.astro`
+    for every program). The prompts are marked in the units and read by `src/lib/prompts.ts`;
+    tasks, anatomy and the lead's ending are in `materials.ts`. Field chips and section tints
+    use the program's surface, pale and secondary text colours.
+    - Hero, white fading to the pale tint: back link, eyebrow, H1, lead and three numbered
+      steps on the left; on the right the white card "Si ndërtohet një prompt i mirë", one row
+      per part (label pill and a 3px left border in the same tone: sky, the program's accent,
+      navy, green or indigo).
+    - [Fields] are chips (surface colour, 600) without visible brackets; copying keeps them.
+    - Filter "Dua të…": a 44px chip per task (icon, name, count), the active one navy, in a
+      pale bar that sticks to the top of the window and scrolls sideways on narrow screens.
+      Without JavaScript the chips are links to the sections.
+    - Sections: a 52px surface-colour icon tile, H2 with a muted count, the task's line; cards
+      in 2 columns (1 below 860px), featured ones first, then unit order.
+    - Card (white, radius 22): title and "Njësia NN", the "Kur…" line, the prompt in prompt type
+      on #FFFDF7, cut to six lines with a fade (JavaScript only), "Kontrolloni:" with a green
+      shield, then "Kopjo" (primary; green "U kopjua" for 2 seconds, announced), "Shiko të
+      plotë" / "Mbylle" (secondary) and the link to the unit. Arriving at `#<id>` puts a sky
+      ring on the card for 2.4 seconds; it doesn't fade with reduced motion.
+    - "Më shumë në njësi" (white): links to every unit with a page, number in the accent.
+    - In units, a core prompt has the pill "★ Prompt kryesor" (sky-soft) and the link "Te
+      prompt-et kryesore →". After the sections, the unit's link card (surface-colour icon tile,
+      title, one line, arrow) leads to its first core prompt and marks the unit finished.
+      A unit without a core prompt ends with a `ButtonLink` with `finish` instead.
+    - Materials overview: a strip on the pale tint with the three featured prompts and "Kopjo".
+      Materials header: "Prompt-et", underlined in sky on the prompts page; on phones it takes
+      the place of the "Materialet" pill. Program page: one line under the text of "Çfarë
+      përfitoni".
+
     **Tutorial unit page** (`model: tutorial`, `TutorialLayout.astro`, decision 0006): a 3px
     sky reading-progress line that sticks to the top of the window (JavaScript only); a 220px
     sticky sidebar with a back link to the program, "Në këtë njësi" (eyebrow style) and the
@@ -253,7 +282,8 @@ Emblems are line drawings built from the thick U-bars of the UMT logo
     hairline. Main column: the opener (eyebrow "<program> · Njësia NN · <stage>", H1 up to
     56px, the headline as a 22px heading-font dek, a meta line with reading and practice time
     and "Ju duhet:", and "Në fund të njësisë do të dini:" in a #EEF7FC block with a 3px sky
-    bar), then the sections, then the finish button "E përfundova këtë njësi" (navy, green when
+    bar), then the sections, then, in a unit with a core prompt, its link card (below), then
+    the finish button "E përfundova këtë njësi" (navy, green when
     finished) and the previous/next cards. Text sits in a reading column of up to 680px
     (18px / 1.7, #2E3555) with a 240px margin column (48px gap) for notes; figures span both.
     No right rail. Below 1200px the notes fall under their paragraph; below 1000px the section
