@@ -26,6 +26,7 @@ profileChip: "Jam zhvillues"
 page:
   eyebrow: "Program · Për ekipet teknike"
   photoAlt: "Zhvillues duke punuar në kod gjatë një trajnimi"
+  photoPosition: "100% 50%"
   outcomes:
     - "Përgjigje me citime"
     - "Leje dhe regjistrim"
@@ -33,6 +34,7 @@ page:
   ticket:
     duration: "5 ditë + projekt"
     certificate: "Aftësie profesionale"
+  pathNote: "Program më vete. Kërkon përvojë pune në programim, mundësisht në Python."
   audience:
     heading: "Për ekipe që ndërtojnë mjete për organizatën."
     text: "Për zhvillues dhe ekipe IT që duan asistentë të besueshëm për përdorim të përditshëm."
@@ -41,7 +43,6 @@ page:
       - { label: "QA", icon: "test", text: "Teste për përgjigjet dhe sjelljen e agjentëve." }
       - { label: "Ekipe IT", icon: "server", text: "Akses, siguri dhe vendosje në infrastrukturë." }
       - { label: "Analistë të dhënash", icon: "chart", text: "Kërkim dhe përmbledhje në të dhënat e organizatës." }
-    note: "Kërkohet përvojë pune në programim, mundësisht në Python."
   path:
     heading: "Nga dokumentet, te asistenti në pilot."
     text: "Ndërtoni hap pas hapi një asistent që tregon burimin dhe kërkon miratim para se të veprojë."

@@ -74,14 +74,17 @@ const programs = defineCollection({
     page: z.object({
       eyebrow: z.string(),
       photoAlt: z.string(),
+      /** CSS object-position of the header photo. The photos have empty space on their left. */
+      photoPosition: z.string().default('74% 50%'),
       outcomes: z.array(z.string()).length(3),
+      /** Path strip: where the program sits on the path. The first sentence shows in bold. */
+      pathNote: z.string().optional(),
       ticket: z.object({ duration: z.string(), certificate: z.string() }),
       audience: z.object({
         heading: z.string(),
         text: z.string(),
         // Each tile: who, an icon and one short line on where AI helps them.
         tiles: z.array(z.object({ label: z.string(), icon, text: z.string() })).length(4),
-        note: z.string().optional(),
       }),
       path: z.object({
         heading: z.string(),

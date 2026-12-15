@@ -1,0 +1,110 @@
+---
+/**
+ * Where the program sits on the path, under the audience tiles: chips on the left and one line
+ * of text (`page.pathNote`, its first sentence in bold) on the right, on the program's pale
+ * colour. The chips come from `requiresBasics` and `page.ticket.duration`:
+ * - Bazat e AI: this program, then every program that builds on it;
+ * - a program that builds on Bazat e AI: Bazat, then this program;
+ * - any other program: its own chip.
+ * The current program's chip is outlined in its accent; the others link to their page.
+ */
+import { getCollection, type CollectionEntry } from 'astro:content';
+import Emblem from '../Emblem.astro';
+import Icon from '../Icon.astro';
+import { url } from '../../lib/url';
+
+type Program = CollectionEntry<'programs'>;
+interface Props {
+  program: Program;
+}
+
+const BASICS = 'bazat-e-ai';
+const HERE = 'ju jeni këtu';
+
+const { program } = Astro.props;
+const all = (await getCollection('programs')).sort((a, b) => a.data.order - b.data.order);
+/** "Bazat + 2 ditë" -> "+ 2 ditë": the chip before already says Bazat. */
+const duration = (entry: Program) => entry.data.page.ticket.duration.replace(/^Bazat /, '');
+
+const chips: { entry: Program; line: string; here: boolean }[] =
+  program.id === BASICS
+    ? [
+        { entry: program, line: `${duration(program)} · ${HERE}`, here: true },
+        ...all.filter((e) => e.data.requiresBasics).map((entry) => ({ entry, line: duration(entry), here: false })),
+      ]
+    : program.data.requiresBasics
+      ? [
+          ...all.filter((e) => e.id === BASICS).map((entry) => ({ entry, line: duration(entry), here: false })),
+          { entry: program, line: `${duration(program)} · ${HERE}`, here: true },
+        ]
+      : [{ entry: program, line: 'program më vete', here: true }];
+
+// The first sentence in bold, the rest after it.
+const [, lead, rest] = program.data.page.pathNote?.match(/^(.+?[.!?])(?:\s+(.*))?$/s) ?? [];
+---
+<div class="strip rv">
+  <ol class="chips">
+    {chips.map(({ entry, line, here }, i) => {
+      const Tag = here ? 'span' : 'a';
+      return (
+        <li>
+          {i === 1 && <Icon name="arrow" size={20} strokeWidth={1.9} class="to" />}
+          <Tag class:list={['chip', { here }]} href={here ? undefined : url(`/programet/${entry.id}/`)} aria-current={here ? 'page' : undefined}>
+            <span class="tile" style={`background: ${entry.data.color.surface}`}><Emblem name={entry.data.emblem} width={26} /></span>
+            <span class="words"><b>{entry.data.name}</b><span>{line}</span></span>
+          </Tag>
+        </li>
+      );
+    })}
+  </ol>
+  {lead && <p><b>{lead}</b>{rest && ` ${rest}`}</p>}
+</div>
+
+<style>
+  .strip {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px 36px;
+    padding: 22px;
+    border-radius: var(--radius-card);
+    background: var(--p-pale);
+  }
+  .chips { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+  .chips li { display: flex; align-items: center; gap: 12px; }
+  .chips :global(.to) { flex-shrink: 0; color: var(--p-accent); }
+  .chip {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 56px;
+    padding: 8px 16px 8px 8px;
+    border: 1.5px solid transparent;
+    border-radius: 16px;
+    color: var(--color-navy);
+    text-decoration: none;
+  }
+  .chip.here { background: var(--color-white); border-color: var(--p-accent); }
+  a.chip { transition: border-color .25s var(--ease-out); }
+  a.chip:hover { color: var(--color-navy); border-color: color-mix(in srgb, var(--p-accent) 45%, white); }
+  a.chip:focus-visible { outline: 3px solid var(--color-sky); outline-offset: 2px; }
+  .tile { flex-shrink: 0; display: flex; align-items: center; justify-content: center; width: 42px; height: 42px; border-radius: 12px; }
+  .words { display: flex; flex-direction: column; gap: 1px; }
+  .words b { font-family: var(--font-heading); font-weight: 700; font-size: 15px; line-height: 1.25; }
+  .words span { font-size: 13.5px; line-height: 1.4; color: var(--color-label); }
+  p { flex: 0 1 330px; min-width: 240px; margin: 0; font-size: 15.5px; line-height: 1.55; color: var(--color-text); }
+  p b { color: var(--color-navy); }
+
+  @media (max-width: 1100px) {
+    .strip { flex-direction: column; align-items: flex-start; }
+    p { flex: none; max-width: 620px; }
+  }
+  @media (max-width: 640px) {
+    .strip { padding: 18px; }
+    .chips { gap: 8px; }
+    .chips li { gap: 8px; }
+    /* In line with the chip after the arrow. */
+    .chips li:nth-child(n + 3) { margin-left: 28px; }
+  }
+  @media (prefers-reduced-motion: reduce) { a.chip { transition: none; } }
+</style>

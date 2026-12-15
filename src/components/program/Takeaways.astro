@@ -1,10 +1,12 @@
 ---
 /**
- * "Çfarë përfitoni": heading on the left, four tilted objects on a dotted "desk".
- * Programs with core prompts have a line with their number and a link to the prompts page.
+ * "Çfarë përfitoni": heading on the left, four slightly tilted objects on a dotted "desk".
+ * Each object sits in an area of equal height with its caption under it, so the captions of a
+ * row share one line. Programs with core prompts have a link card to their prompts page.
  * Objects settle into their tilt on reveal and straighten on hover.
  */
 import type { CollectionEntry } from 'astro:content';
+import Icon from '../Icon.astro';
 import TakeawayObject from './TakeawayObject.astro';
 import { getCorePrompts } from '../../lib/prompts';
 import { promptsHref } from '../../lib/prompt-links';
@@ -16,7 +18,7 @@ interface Props {
 const { program } = Astro.props;
 const t = program.data.page.takeaways;
 const core = getCorePrompts(program.id).length;
-const TILTS = [-3, 2.5, 2, -2.5];
+const TILTS = [-1.5, 1.5, 1.5, -1.5];
 ---
 <section class="takeaways" data-reveal>
   <div class="container inner">
@@ -25,21 +27,24 @@ const TILTS = [-3, 2.5, 2, -2.5];
       <h2>{t.heading}</h2>
       <p>{t.text}</p>
       {core > 0 && (
-        <div class="core">
-          <span>{core} prompt-e kryesore, gati për t’i kopjuar</span>
-          <a class="link-underline" href={promptsHref(program.id)}>Shikojini <span aria-hidden="true">→</span></a>
-        </div>
+        <a class="core" href={promptsHref(program.id)}>
+          <span class="core-tile"><Icon name="copy" size={20} strokeWidth={1.9} /></span>
+          <span class="core-text"><b>{core} prompt-e kryesore</b><span>Gati për t’i kopjuar, që sot.</span></span>
+          <span class="core-go" aria-hidden="true"><Icon name="arrow" size={20} strokeWidth={2} /></span>
+        </a>
       )}
     </div>
     <div class="desk">
       <ul class="objects">
         {t.items.map((item, i) => (
           <li>
-            <div
-              class:list={['obj', { certificate: item.type === 'certificate' }]}
-              style={`--r: ${TILTS[i % TILTS.length]}deg; transition-delay: ${i * 0.12}s`}
-            >
-              <TakeawayObject item={item} />
+            <div class="area">
+              <div
+                class:list={['obj', { certificate: item.type === 'certificate' }]}
+                style={`--r: ${TILTS[i % TILTS.length]}deg; transition-delay: ${i * 0.12}s`}
+              >
+                <TakeawayObject item={item} />
+              </div>
             </div>
             <span class="caption">{item.caption}</span>
           </li>
@@ -61,14 +66,33 @@ const TILTS = [-3, 2.5, 2, -2.5];
   h2 { font-size: clamp(30px, 3.4vw, 42px); line-height: 1.1; letter-spacing: -0.03em; }
   .intro p { margin: 0; font-size: 17px; line-height: 1.6; color: var(--color-text); }
 
-  .core { display: flex; flex-wrap: wrap; align-items: center; gap: 0 14px; padding-top: 8px; border-top: 1px solid var(--color-border); font-size: 16px; line-height: 1.5; color: var(--color-navy); }
-  .core a { display: inline-block; padding: 10px 0; }
+  .core {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-top: 6px;
+    padding: 14px 16px 14px 14px;
+    border: 1.5px solid transparent;
+    border-radius: 18px;
+    background: var(--p-pale);
+    color: var(--color-navy);
+    text-decoration: none;
+    transition: border-color .25s var(--ease-out);
+  }
+  .core:hover { color: var(--color-navy); border-color: color-mix(in srgb, var(--p-accent) 45%, white); }
+  .core:focus-visible { outline: 3px solid var(--color-sky); outline-offset: 2px; }
+  .core-tile { flex-shrink: 0; display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 12px; background: var(--p-surface); color: var(--p-text); }
+  .core-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+  .core-text b { font-family: var(--font-heading); font-weight: 700; font-size: 16.5px; line-height: 1.3; }
+  .core-text span { font-size: 14px; line-height: 1.45; color: var(--color-label); }
+  .core-go { flex-shrink: 0; display: flex; margin-left: auto; color: var(--p-accent); transition: transform .25s var(--ease-out); }
+  .core:hover .core-go { transform: translateX(4px); }
 
   .desk {
     position: relative;
     flex: 1 1 640px;
     min-width: 0;
-    padding: 48px 40px;
+    padding: 36px 40px 40px;
     border-radius: var(--radius-band);
     background-color: var(--color-surface-pale);
     background-image: radial-gradient(#D5DDE8 1.3px, transparent 1.4px);
@@ -80,9 +104,11 @@ const TILTS = [-3, 2.5, 2, -2.5];
     padding: 0;
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 40px 34px;
+    gap: 0 34px;
   }
-  .objects li { display: flex; flex-direction: column; gap: 14px; }
+  /* Object and caption on two shared rows: the areas of a row are equally tall. */
+  .objects li { display: grid; grid-template-rows: subgrid; grid-row: span 2; }
+  .area { display: flex; flex-direction: column; justify-content: center; min-height: 188px; }
   .obj {
     padding: 18px;
     border-radius: 16px;
@@ -96,7 +122,8 @@ const TILTS = [-3, 2.5, 2, -2.5];
   :global(.js) .takeaways:global(.in) .obj { opacity: 1; transform: rotate(var(--r)); }
   :global(.js) .takeaways:global(.in) .obj:hover,
   .obj:hover { transform: rotate(0deg) translateY(-6px); }
-  .caption { font-family: var(--font-heading); font-weight: 700; font-size: 16px; }
+  .caption { padding: 16px 0 32px; font-family: var(--font-heading); font-weight: 700; font-size: 16px; line-height: 1.35; }
+  .objects li:nth-last-child(-n + 2) .caption { padding-bottom: 0; }
 
   @media (max-width: 1000px) {
     .inner { flex-direction: column; align-items: stretch; gap: 40px; padding-block: 88px; }
@@ -105,5 +132,12 @@ const TILTS = [-3, 2.5, 2, -2.5];
   @media (max-width: 560px) {
     .desk { padding: 32px 20px; }
     .objects { grid-template-columns: minmax(0, 1fr); }
+    .area { min-height: 0; }
+    .objects li .caption, .objects li:nth-last-child(-n + 2) .caption { padding-bottom: 32px; }
+    .objects li:last-child .caption { padding-bottom: 0; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .core, .core-go { transition: none; }
+    .core:hover .core-go { transform: none; }
   }
 </style>

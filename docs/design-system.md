@@ -12,7 +12,7 @@ The reference mockup is a private design canvas owned by the curriculum lead; as
 - Show real things (people, programs, steps), never abstract "intelligence" imagery.
 
 ## What to avoid
-- Gradients, glows, neon, glass effects (the only exceptions: the headline highlighter, the photo scrim, and on the core prompts page the hero's fade from white to the program's pale tint and the fade of a cut prompt, see below).
+- Gradients, glows, neon, glass effects (the only exceptions: the headline highlighter, and on the core prompts page the hero's fade from white to the program's pale tint and the fade of a cut prompt, see below).
 - Abstract AI imagery: networks, brains, robots, particle fields, glowing screens.
 - Dark-mode-first heroes and cream or paper backgrounds.
 - Serif-accent "editorial AI" headlines, emoji, typewriter or chat-bubble effects.
@@ -51,7 +51,7 @@ The reference mockup is a private design canvas owned by the curriculum lead; as
 | AI për Drejtuesit | #0B113C (navy) | #D3B160 (brass), #3A4580 | #C9D0EA, title white |
 
 Each program also has an `accent` (checks, progress lines, the key step) and a `pale` tint
-(learning path and FAQ backgrounds), set in its content file: Bazat #0096DB / #EEF7FC,
+(hero pills, path strip, learning path background, contact card), set in its content file: Bazat #0096DB / #EEF7FC,
 Mësuesit #B4644F / #FBF1EC, Zyra #2F7A6C / #EDF6F3, Teknike #5457A6 / #F1F1FA,
 Drejtuesit #B8913A / #F3F1EA.
 
@@ -168,17 +168,49 @@ Emblems are line drawings built from the thick U-bars of the UMT logo
 9. **Footer:** navy, white UMT logo, short description, curriculum credit in brass
    (the only place the credit appears), link columns, copyright.
 
-10. **Program page:** photo header (photo on the right 70%, eased fade from the program
-    surface), outcome pills, "Në një vështrim" facts bar overlapping the next section (two
-    text links under its button, separated by a middle dot; they stack when the card is too
-    narrow); audience tiles with a program-colour line drawn across the top on reveal;
-    learning path on a line (same pattern as the method timeline). For programs with
-    materials, each stage lists its units as compact rows (radius 14px, 44px tall): a written
-    unit is a white row with an accent arrow, an unwritten one is faded (dashed outline on the
-    pale tint, no badge, not a link). When a regular unit (not the final task) is unwritten,
-    one centered muted line under the stages says "Njësitë e zbehura vijnë së shpejti."; a centered row below holds the
-    primary button and a text link. Drawn takeaway objects tilted on a dotted desk; logistics panel;
-    FAQ panel (see below).
+10. **Program page (v2, 2026-12-15):** one template for the five programs; white and the
+    program's pale colour alternate. Every section below is in `src/components/program/`.
+    - **Header** (`ProgramHero`): white for every program, no colour field, no fade, no
+      parallax. Two columns (1fr / 1.02fr, 72px gap): breadcrumb, eyebrow in the program's text
+      colour (Drejtuesit: the accent mixed 70% with navy, 5:1 on white), navy H1, outcome and
+      three pills on the pale colour with accent checks; on the right the photo (radius 26px,
+      up to 420px tall, soft shadow) over a block in the surface colour (radius 30px) offset
+      36px down and left, with the emblem in an 84px circle on that corner (white; navy for the
+      dark program). The crop follows `page.photoPosition`. Below 860px the photo comes first,
+      with a 16px offset and a 52px circle.
+    - **Facts bar** (`FactsBar`): a white card (radius 22px) 40px below the photo frame: four
+      facts with icons and hairlines, each value on one line; after a hairline, a status pill
+      with an amber dot ("Grupi i radhës: …") and the one action, "Shprehni interesin". Below
+      1120px the facts form a 2×2 grid; on phones the button takes the full width.
+    - **Për kë është** (`Audience`): audience tiles with a program-colour line drawn across the
+      top on reveal, then the **path strip** (`PathStrip`) on the pale colour: program chips
+      (42px emblem tile, name, muted duration) and one line of text with its first sentence in
+      bold. The current program's chip is white with a 1.5px accent border; the others link to
+      their pages. Chips come from `requiresBasics` and `page.ticket.duration`, the text from
+      `page.pathNote`.
+    - **Çfarë do të mësoni** (`LearningPath`): pale background, no motif. Four columns on one
+      row grid (CSS subgrid: tag, icon, number, verb, text, units), so every row lines up and
+      the first units start on one line; the line runs through the icon centres. Icons are 64px
+      white circles; the key stage has the navy "Hapi më i rëndësishëm" pill above a 72px navy
+      circle with a white icon and an 8px solid ring. For programs with materials, each stage
+      lists its units as compact rows (radius 14px, 44px tall): a written unit is a white row
+      with an accent arrow, an unwritten one is faded (dashed outline on the pale tint, no
+      badge, not a link). When a regular unit (not the final task) is unwritten, one centered
+      muted line under the stages says "Njësitë e zbehura vijnë së shpejti."; a centered row
+      below holds the primary button and a text link. Two columns below 900px, one on phones.
+    - **Çfarë përfitoni** (`Takeaways`): white. Four drawn objects, tilted 1.5°, on a dotted
+      panel in a 2×2 grid; objects sit in areas of equal height (188px or the tallest of the
+      row), so the captions of a row share a line. Programs with core prompts have a link card
+      on the pale colour.
+    - **Si zhvillohet** (`Logistics`): a panel in the surface colour with four white tiles.
+    - **Pyetje të shpeshta** (`Faq`): on white, no panel. The contact card (radius 24px, pale
+      colour) has a 260px "?" in the surface colour cut by its corner (Drejtuesit: a 22% tint of
+      the accent, so the text stays readable), the email, the primary button and, under a
+      hairline, the link to the organizations page. The question list is the shared one
+      (`FaqList`, item 13) with a thin border on each card.
+    - **More programs** (`MorePrograms`): small home grid cards: a 76px band in the surface
+      colour with the emblem on a white circle (translucent on navy), name, short text and
+      "Shikoni programin →"; the whole card is one link.
 11. **Organizations page:** plan card in the header; plan builder (tabs, team lanes, program
     blocks that grow on tab change); horizontal steps; bordered inclusion grid; two drawn
     certificates on a warm panel; compact navy closing band.
@@ -426,7 +458,8 @@ Emblems are line drawings built from the thick U-bars of the UMT logo
     - Overview resources: three cards in a row (stacked on phones). A resource that exists is
       a whole-card link (resting shadow, arrow, hover lift); one that does not is flat and
       dashed on #FAFBFD with "Së shpejti", like an unwritten unit.
-13. **FAQ panel** (program pages and the organizations page, `src/components/Faq.astro`):
+13. **FAQ panel** (organizations page, `src/components/Faq.astro`; the question list,
+    `src/components/FaqList.astro`, is shared with the program pages):
     one rounded panel (radius 28px) in the page's pale tint (`--p-pale`, default #EEF7FC),
     like the logistics panel. Left: eyebrow, heading and a navy contact card (white title,
     email in #C9D0EA, light button: white with navy text), pinned while the list scrolls on

@@ -32,7 +32,8 @@ page:
     - "Vendimi mbetet i juaji"
   ticket:
     duration: "Bazat + 2 ditë"
-    certificate: "Pjesëmarrjeje ose aftësie"
+    certificate: "Pjesëmarrjeje / aftësie"
+  pathNote: "Nis pas Bazave të AI. Nëse i keni ndjekur, vazhdoni drejtpërdrejt këtu."
   audience:
     heading: "Për mësues që duan më shumë kohë për nxënësit."
     text: "Për mësues të çdo lënde dhe niveli. Ushtrimet bëhen me temat dhe klasat tuaja."

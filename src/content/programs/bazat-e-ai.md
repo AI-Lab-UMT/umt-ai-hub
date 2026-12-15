@@ -33,6 +33,7 @@ page:
   ticket:
     duration: "1 ditë"
     certificate: "Pjesëmarrjeje"
+  pathNote: "Filloni këtu. Bazat i ndiqni një herë dhe vlejnë për çdo program që ndërtohet mbi to."
   audience:
     heading: "Për këdo që do ta bëjë AI pjesë të punës së përditshme."
     text: "Nuk ju duhen njohuri teknike. Mjafton të punoni rregullisht me kompjuter, email dhe dokumente."
@@ -41,7 +42,6 @@ page:
       - { label: "Mësues", icon: "book", text: "Materiale mësimi dhe komente për nxënësit." }
       - { label: "Specialistë", icon: "briefcase", text: "Analiza dhe përmbledhje për punën e përditshme." }
       - { label: "Drejtues", icon: "compass", text: "Të kuptoni ku ia vlen AI për ekipin." }
-    note: "Është hapi i parë për programet e tjera. E ndiqni vetëm një herë."
   path:
     heading: "Nga të kuptuarit, te zbatimi."
     text: "Hapat vijnë njëri pas tjetrit dhe secili mbyllet me diçka që e përdorni në punë."

@@ -26,6 +26,7 @@ profileChip: "Drejtoj një organizatë"
 page:
   eyebrow: "Program · Për drejtuesit"
   photoAlt: "Drejtues në një diskutim rreth tavolinës"
+  photoPosition: "100% 50%"
   outcomes:
     - "Ku ia vlen AI"
     - "Rreziqet nën kontroll"
@@ -33,6 +34,7 @@ page:
   ticket:
     duration: "1–2 ditë"
     certificate: "Pjesëmarrjeje"
+  pathNote: "Program më vete. Nuk kërkon Bazat e AI."
   audience:
     heading: "Për ata që vendosin ku shkon AI në organizatë."
     text: "Nuk kërkohet njohuri teknike. Sillni pyetjet dhe sfidat e organizatës suaj."
@@ -41,7 +43,6 @@ page:
       - { label: "Drejtues institucionesh", icon: "building", text: "Shërbime më të mira, me rregulla të qarta." }
       - { label: "Drejtues shkollash", icon: "school", text: "Një qëndrim i qartë për AI në mësim." }
       - { label: "Menaxherë departamentesh", icon: "users", text: "Si ta përdorë ekipi juaj AI çdo ditë." }
-    note: "Program më vete. Mund ta ndiqni pa Bazat e AI."
   path:
     heading: "Nga pyetja, te plani."
     text: "Merrni vendime të qarta për ku nisni, cilat rreziqe menaxhoni dhe si e matni rezultatin."

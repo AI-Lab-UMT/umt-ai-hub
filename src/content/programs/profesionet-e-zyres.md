@@ -26,13 +26,15 @@ profileChip: "Punoj në zyrë"
 page:
   eyebrow: "Program · Për profesionet e zyrës"
   photoAlt: "Profesionistë zyre duke punuar së bashku mbi një proces"
+  photoPosition: "100% 50%"
   outcomes:
     - "Më pak punë manuale"
     - "Ju miratoni rezultatin"
     - "E dini sa kohë kurseni"
   ticket:
     duration: "Bazat + 3 ditë"
-    certificate: "Pjesëmarrjeje ose aftësie"
+    certificate: "Pjesëmarrjeje / aftësie"
+  pathNote: "Nis pas Bazave të AI. Nëse i keni ndjekur, vazhdoni drejtpërdrejt këtu."
   audience:
     heading: "Për ekipe që humbin orë me detyra të përsëritura."
     text: "Nuk kërkohet programim. Sillni një proces që e bëni çdo javë dhe e automatizojmë bashkë."
