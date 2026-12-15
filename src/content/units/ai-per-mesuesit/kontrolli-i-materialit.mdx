@@ -32,7 +32,6 @@ import Figure from '../../../components/unit/Figure.astro';
 import PlanTable from '../../../components/unit/PlanTable.astro';
 import CheckRoutine from '../../../components/unit/CheckRoutine.astro';
 import CopyPrompt from '../../../components/unit/CopyPrompt.astro';
-import ButtonLink from '../../../components/unit/ButtonLink.astro';
 import Callout from '../../../components/unit/Callout.astro';
 import ErrorHunt from '../../../components/unit/ErrorHunt.astro';
 import ChecklistCard from '../../../components/unit/ChecklistCard.astro';
@@ -143,6 +142,10 @@ Tani me një material që keni bërë me AI në njësitë e mëparshme: kuizin, 
   <CopyPrompt
     label="Modeli · AI si sy i dytë"
     prompt={'Ky është një material për nxënës [mosha]-vjeçarë, klasa [klasa]: [ngjitni materialin].\nMos e ndrysho. Vetëm trego, rresht për rresht:\n1. fjalitë që tingëllojnë të përkthyera nga anglishtja dhe termat që nuk janë në tekstin e klasës [klasa];\n2. shembujt ku një rol jepet vetëm burrave ose vetëm grave, ose ku përsëritet një stereotip;\n3. çdo gjë që nuk është e sigurt ose e përshtatshme për këtë moshë.\nFormat: tabelë me rreshtin, problemin dhe një propozim. Nëse nuk gjen asgjë, thuaje.'}
+    core
+    task="kontrollo"
+    when="Para se një material të hyjë në klasë."
+    check="vendimi për çdo ndryshim mbetet i juaji."
   />
   <Note slot="note">Në trajnim: shkëmbeni materialet dhe bëni secili katër kontrollet te materiali i tjetrit. Krahasoni çfarë gjetët.</Note>
 </Row>
@@ -218,7 +221,5 @@ Kjo është fleta e punës para se të hynte në klasë. Mësuesi gjeti gabimin 
 
 <Note slot="note">**Në punën tuaj.** Në letërsi, kontrolloni kë zgjedh AI si autor shembull: shpesh të njëjtët emra. Në histori, kush është në qendër të ngjarjes dhe kush mungon. Në shkollën 9-vjeçare, kontrolli i moshës bëhet edhe më i rëndësishëm.</Note>
 </Row>
-
-<ButtonLink href="/materiale/ai-per-mesuesit/prompte/" finish>Hapni prompt-et kryesore të programit</ButtonLink>
 
 </Section>

@@ -59,9 +59,10 @@ From the program page: kuptoni, perdorni, kontrolloni (key), zbatoni.
 - **One "kujdes" per unit**, plus the data warning as a margin note in Provojeni.
 - **Documents for exercises** are invented: the sample regulation
   (`/materiale/bazat-e-ai/rregullorja-shembull/`, `src/data/sample-documents.ts`).
-- **Ready prompts** of every unit are collected on `/materiale/bazat-e-ai/prompte/` (from each
-  unit's `CopyPrompt` «Modeli · …» and `PromptList`), and each unit ends with the button
-  «Hapni prompt-et e kësaj njësie».
+- **Core prompts**: 8 prompts, marked in units 01, 03, 04, 05 and 06, are on
+  `/materiale/bazat-e-ai/prompte/`; the others stay in their units. A unit with a core prompt ends
+  with its link card; unit 02 and the final task end with the button «Hapni prompt-et kryesore
+  të programit». How to mark one: `docs/curriculum/prompt-per-njesine.md`.
 - One day: 6 × 50 minutes and the final task, 90 minutes.
 
 ## Unit notes

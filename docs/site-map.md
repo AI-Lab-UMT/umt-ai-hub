@@ -15,6 +15,7 @@ All slugs are lowercase ASCII with hyphens.
 | `/materiale/<program>/` | Materials overview of a program | `src/pages/materiale/[program]/index.astro` | live (Bazat e AI, AI për Mësuesit) |
 | `/materiale/<program>/<unit>/` | Unit page: tutorial (`TutorialLayout`) or legacy seven steps (`UnitLayout`) | `src/pages/materiale/[program]/[unit].astro` + units collection | live (Bazat e AI units 01 to 06, legacy; AI për Mësuesit unit 01, tutorial) |
 | `/materiale/bazat-e-ai/rregullorja-shembull/` | Sample regulation for the unit 04 exercise (invented) | `src/pages/materiale/bazat-e-ai/rregullorja-shembull.astro` + `src/data/sample-documents.ts` | live |
+| `/materiale/<program>/prompte/` | Core prompts of a program ("Prompt-et kryesore"), by task | `src/pages/materiale/<program>/prompte.astro` + `src/components/prompts/PromptsPage.astro` + `src/lib/prompts.ts` (read from the units) | live (Bazat e AI, AI për Mësuesit) |
 | `/404` | Not found | `src/pages/404.astro` | live |
 | `/materiale/fjalorth/` | Glossary | planned | phase 2 |
 | `/materiale/<program>/pas-trajnimit/` | After-training tasks | planned | phase 2 |
@@ -52,7 +53,8 @@ The Starlight placeholder pages in `src/content/docs/` are no longer used and wi
    page links to it; an unwritten unit is a faded chip. When a regular unit (not the final
    task) is unwritten, one line under the stages says "Njësitë e zbehura vijnë së shpejti.". Below the stages: "Hapni materialet e programit" and
    "Provoni njësinë 01" (the first unit with a page)
-4. Çfarë përfitoni: four drawn takeaway objects on a dotted desk
+4. Çfarë përfitoni: four drawn takeaway objects on a dotted desk;
+   programs with core prompts add a line with their number and a link
 5. Si zhvillohet: four logistics tiles on a program-coloured panel
 6. Pyetje të shpeshta: one pale panel; heading and navy contact card on the left, question
    cards (icon, number, question) on the right

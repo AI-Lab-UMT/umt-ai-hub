@@ -37,7 +37,6 @@ import Conversation from '../../../components/unit/Conversation.astro';
 import AnnotatedPrompt from '../../../components/unit/AnnotatedPrompt.astro';
 import PlanTable from '../../../components/unit/PlanTable.astro';
 import PromptBuilder from '../../../components/unit/PromptBuilder.astro';
-import ButtonLink from '../../../components/unit/ButtonLink.astro';
 import ErrorHunt from '../../../components/unit/ErrorHunt.astro';
 import ChecklistCard from '../../../components/unit/ChecklistCard.astro';
 import RuleCard from '../../../components/unit/RuleCard.astro';
@@ -345,11 +344,21 @@ I pari është modeli bosh. Të tjerët janë për detyrat që bëni më shpesh.
         title: 'Përmbledhje e shënimeve',
         text: 'Për kolegët që nuk ishin në mbledhje.',
         prompt: 'Kontekst: Këto janë shënimet e mia nga mbledhja për [tema e mbledhjes].\nDetyrë: Bëj një përmbledhje për kolegët që nuk ishin aty.\nFormat: Tri pjesë: vendimet, detyrat me përgjegjësin dhe afatin, pyetjet e hapura. Pika të shkurtra.\n\nPërdor vetëm atë që është në shënime. Nëse diçka nuk është e qartë, shkruaje te pyetjet e hapura.\n\nShënimet: [ngjitni shënimet tuaja]',
+        core: true,
+        task: 'organizo',
+        when: 'Kur duhet t’u tregoni kolegëve çfarë u vendos në mbledhje.',
+        check: 'çdo detyrë ka përgjegjësin dhe afatin që janë në shënime.',
+        featured: true,
       },
       {
         title: 'Përgjigje për një email të vështirë',
         text: 'E qetë, e qartë dhe pa premtime të reja.',
         prompt: 'Kontekst: Një klient më ka shkruar emailin më poshtë. [Shkruani shkurt çfarë ka ndodhur në të vërtetë.]\nDetyrë: Shkruaj një përgjigje që e kupton shqetësimin e tij dhe i thotë qartë çfarë do të bëjmë.\nFormat: Deri në 120 fjalë, ton i qetë dhe i sjellshëm, pa premtime që nuk i kam përmendur.\n\nPërdor vetëm faktet që të kam dhënë. Nëse të mungon diçka, më pyet.\n\nEmaili i klientit: [ngjitni emailin, pa të dhëna personale]',
+        core: true,
+        task: 'shkruaj',
+        when: 'Kur një klient ju shkruan i pakënaqur.',
+        check: 'asnjë premtim që nuk e keni dhënë ju.',
+        featured: true,
       },
       {
         title: 'Ide dhe variante',
@@ -368,7 +377,5 @@ I pari është modeli bosh. Të tjerët janë për detyrat që bëni më shpesh.
 
 <Note slot="note">**Në punën tuaj.** Mbani prompt-et që ju dolën mirë në një dokument. Herën tjetër ndryshoni vetëm kllapat.</Note>
 </Row>
-
-<ButtonLink href="/materiale/bazat-e-ai/prompte/" finish>Hapni prompt-et e kësaj njësie</ButtonLink>
 
 </Section>

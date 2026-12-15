@@ -1,0 +1,26 @@
+---
+/**
+ * Prompt text with its [fields] as chips in the program's colours (--field-bg, --field-text,
+ * set by the parent). The brackets are there but not drawn, so text selected and copied by
+ * hand keeps them. Line breaks are kept by the parent (white-space: pre-wrap).
+ */
+import { splitFields } from '../../lib/prompt-links';
+
+interface Props {
+  text: string;
+}
+
+const { text } = Astro.props;
+---
+{splitFields(text).map((part) => (part.field ? <span class="field"><span class="b">[</span>{part.text.slice(1, -1)}<span class="b">]</span></span> : part.text))}<style>
+  .field {
+    padding: 1px 6px;
+    border-radius: 6px;
+    background: var(--field-bg);
+    color: var(--field-text);
+    font-weight: 600;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+  }
+  .b { font-size: 0; line-height: 0; }
+</style>

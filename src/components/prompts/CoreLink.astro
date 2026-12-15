@@ -1,0 +1,21 @@
+---
+/**
+ * "Te prompt-et kryesore →": from a core prompt in a unit to its card on the prompts page.
+ * The program comes from the page's address (/materiale/<program>/<unit>/).
+ */
+import { programOfPath, promptId, promptsHref } from '../../lib/prompt-links';
+
+interface Props {
+  /** The prompt's title or label; its id comes from it. */
+  title: string;
+}
+
+const program = programOfPath(Astro.url.pathname);
+---
+{program && <a class="core-link" href={promptsHref(program, promptId(Astro.props.title))}>Te prompt-et kryesore <span aria-hidden="true">→</span></a>}
+
+<style>
+  .core-link { display: inline-flex; align-items: center; gap: 5px; min-height: 44px; font-family: var(--font-heading); font-weight: 600; font-size: 14px; color: var(--color-sky-text); text-decoration: none; }
+  .core-link:hover { text-decoration: underline; text-underline-offset: 4px; }
+  .core-link:focus-visible { outline: 3px solid var(--color-sky); outline-offset: 2px; border-radius: 8px; }
+</style>

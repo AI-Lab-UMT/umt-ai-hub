@@ -1,0 +1,45 @@
+---
+/**
+ * The navy "Kopjo" button of a core prompt: copies the whole prompt, brackets included, then
+ * says "U kopjua" in green for 2 seconds and announces it. It needs JavaScript, so without it
+ * the button is not shown. `describedby` is the id of the prompt's title.
+ */
+import Icon from '../Icon.astro';
+
+interface Props {
+  prompt: string;
+  describedby: string;
+}
+
+const { prompt, describedby } = Astro.props;
+---
+<span class="copy">
+  <button type="button" class="btn-primary copy-btn" data-copy-prompt={prompt} aria-describedby={describedby}>
+    <Icon name="copy" size={16} strokeWidth={2} />
+    <span data-copy-label>Kopjo</span>
+  </button>
+  <span class="sr" role="status" data-copy-status></span>
+</span>
+
+<script>
+  import { bindCopy } from '../../scripts/copy-prompt';
+
+  document.querySelectorAll<HTMLButtonElement>('[data-copy-prompt]').forEach((button) =>
+    bindCopy({
+      button,
+      label: button.querySelector('[data-copy-label]')!,
+      status: button.parentElement!.querySelector('[data-copy-status]'),
+      text: () => button.dataset.copyPrompt!,
+      duration: 2000,
+    }),
+  );
+</script>
+
+<style>
+  .copy { display: inline-flex; }
+  :global(html:not(.js)) .copy { display: none; }
+  .copy-btn { cursor: pointer; min-width: 108px; padding-inline: 16px; }
+  .copy-btn:global(.done) { background: #2F7A6C; border-color: #2F7A6C; }
+  .copy-btn:global(.failed) { background: var(--color-navy); border-color: var(--color-navy); }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+</style>

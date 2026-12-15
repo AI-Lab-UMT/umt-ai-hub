@@ -36,7 +36,6 @@ import QuoteCheck from '../../../components/unit/QuoteCheck.astro';
 import AnnotatedPrompt from '../../../components/unit/AnnotatedPrompt.astro';
 import PlanTable from '../../../components/unit/PlanTable.astro';
 import CopyPrompt from '../../../components/unit/CopyPrompt.astro';
-import ButtonLink from '../../../components/unit/ButtonLink.astro';
 import TextLink from '../../../components/unit/TextLink.astro';
 import ErrorHunt from '../../../components/unit/ErrorHunt.astro';
 import ChecklistCard from '../../../components/unit/ChecklistCard.astro';
@@ -257,11 +256,19 @@ Secili kërkon citime dhe e thotë hapur kur diçka nuk gjendet. Kopjojeni, plot
         title: 'Përmbledhje sipas pjesëve',
         text: 'Një dokument i gjatë, nen pas neni.',
         prompt: 'Kontekst: Të kam ngjitur [llojin e dokumentit], që duhet ta njoh shpejt.\nDetyrë: Përmbledhe pjesë pas pjese, sipas titujve ose neneve.\nFormat: Për çdo pjesë, dy ose tri rreshta dhe numri i nenit ose i faqes.\n\nPërdor vetëm dokumentin. Nëse një pjesë nuk është e qartë, shkruaje këtë hapur.',
+        core: true,
+        task: 'permblidh',
+        when: 'Kur duhet ta njihni shpejt një dokument të gjatë.',
+        check: 'çdo pjesë e dokumentit është aty, me përjashtimet e saj.',
       },
       {
         title: 'Afatet dhe detyrimet',
         text: 'Kush, çfarë, deri kur, me citim.',
         prompt: 'Kontekst: Të kam ngjitur [kontratën, rregulloren ose vendimin].\nDetyrë: Bëj listën e të gjitha afateve dhe detyrimeve që përmenden.\nFormat: Tabelë me kolonat: kush, çfarë, deri kur, ku është shkruar.\n\nCito fjalinë për çdo rresht. Mos shto afate që nuk janë në dokument.',
+        core: true,
+        task: 'organizo',
+        when: 'Kur një kontratë ose rregullore ka afate që nuk duhen humbur.',
+        check: 'çdo afat gjendet në dokument, me fjalinë e cituar.',
       },
       {
         title: 'Çfarë ndryshoi',
@@ -285,7 +292,5 @@ Secili kërkon citime dhe e thotë hapur kur diçka nuk gjendet. Kopjojeni, plot
 
 <Note slot="note">Kur AI thotë që diçka nuk gjendet, por ju e dini që është aty, ngjitni vetë atë pjesë ose tregojini faqen.</Note>
 </Row>
-
-<ButtonLink href="/materiale/bazat-e-ai/prompte/" finish>Hapni prompt-et e kësaj njësie</ButtonLink>
 
 </Section>

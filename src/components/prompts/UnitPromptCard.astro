@@ -1,0 +1,44 @@
+---
+/**
+ * The link card at the end of a unit that has a core prompt: to that prompt's card on the
+ * prompts page (the first one, when the unit has two). Opening it also marks the unit finished;
+ * the script is in TutorialLayout, next to the finish button.
+ */
+import { getEntry } from 'astro:content';
+import Icon from '../Icon.astro';
+import { getCorePrompts, type CorePrompt } from '../../lib/prompts';
+import { promptsHref } from '../../lib/prompt-links';
+
+interface Props {
+  program: string;
+  prompt: CorePrompt;
+}
+
+const { program, prompt } = Astro.props;
+const { color } = (await getEntry('programs', program))!.data;
+const others = getCorePrompts(program).length - 1;
+---
+<a class="up" href={promptsHref(program, prompt.id)} style={`--tile: ${color.surface}; --tile-text: ${color.secondaryText}`} data-end-prompt>
+  <span class="tile"><Icon name="copy" size={22} strokeWidth={1.8} /></span>
+  <span class="text">
+    <b>Prompt-i i kësaj njësie, gati për punë</b>
+    <span>{prompt.title}, me {others} prompt-e të tjera për punën e përditshme</span>
+  </span>
+  <span class="go" aria-hidden="true"><Icon name="arrow" size={20} strokeWidth={2} /></span>
+</a>
+
+<style>
+  .up { display: flex; align-items: center; gap: 18px; max-width: 680px; margin-top: 64px; padding: 20px 22px; border: 1px solid var(--color-border-strong); border-radius: 20px; background: var(--color-white); box-shadow: 0 1px 2px rgba(11, 17, 60, .05), 0 10px 24px rgba(11, 17, 60, .07); color: var(--color-text-secondary); text-decoration: none; transition: transform .3s var(--ease-out), box-shadow .3s var(--ease-out); }
+  .up:hover { color: var(--color-text-secondary); transform: translateY(-3px); box-shadow: 0 18px 36px rgba(11, 17, 60, .10); }
+  .up:focus-visible { outline: 3px solid var(--color-sky); outline-offset: 3px; }
+  .tile { flex-shrink: 0; display: flex; align-items: center; justify-content: center; width: 52px; height: 52px; border-radius: 14px; background: var(--tile); color: var(--tile-text); }
+  .text { display: flex; flex-direction: column; gap: 4px; min-width: 0; font-size: 15px; line-height: 1.5; }
+  .text b { font-family: var(--font-heading); font-size: 18px; line-height: 1.3; color: var(--color-navy); }
+  .go { flex-shrink: 0; display: flex; margin-left: auto; color: var(--color-sky-text); transition: transform .25s var(--ease-out); }
+  .up:hover .go { transform: translateX(4px); }
+  @media (max-width: 640px) { .up { align-items: flex-start; gap: 14px; padding: 18px; } .go { align-self: center; } }
+  @media (prefers-reduced-motion: reduce) {
+    .up, .go { transition: none; }
+    .up:hover, .up:hover .go { transform: none; }
+  }
+</style>

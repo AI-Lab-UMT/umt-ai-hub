@@ -255,6 +255,11 @@ Tani me orën tuaj. Ju duhen dhjetë minuta dhe programi i lëndës.
   <CopyPrompt
     label="Modeli · Skelet për një orë mësimi"
     prompt={'Jap [lënda] në klasën [klasa]. Kam [numri] nxënës dhe këto mjete: [mjetet].\nBëj një skelet plani për një orë mësimi për temën [tema].\nRezultatet e të nxënit: [rezultatet, me folje që shihen].\nProgrami për këtë temë: [rreshtat e programit]. Tema që vijon është [tema e radhës], mos e përfshi.\nFormat: tema, rezultatet e të nxënit, situata e të nxënit, fjalët kyçe, burimet, ecuria e orës, vlerësimi, detyrë shtëpie. Shkurt, si skelet që unë ta plotësoj.\nQëndro brenda programit. Nëse të mungon diçka, më pyet.'}
+    core
+    task="planifiko"
+    when="Kur nisni planin e një ore të re."
+    check="rezultatet dhe temat përputhen me programin."
+    featured
   />
   <Note slot="note">Në trajnim: shkëmbejeni skeletin me partnerin dhe kontrollojeni me katër pyetjet e hapit tjetër.</Note>
 </Row>

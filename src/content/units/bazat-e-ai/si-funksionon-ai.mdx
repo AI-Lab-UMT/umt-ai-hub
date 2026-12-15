@@ -37,7 +37,6 @@ import SearchVsAi from '../../../components/unit/SearchVsAi.astro';
 import AnnotatedPrompt from '../../../components/unit/AnnotatedPrompt.astro';
 import PlanTable from '../../../components/unit/PlanTable.astro';
 import CopyPrompt from '../../../components/unit/CopyPrompt.astro';
-import ButtonLink from '../../../components/unit/ButtonLink.astro';
 import ErrorHunt from '../../../components/unit/ErrorHunt.astro';
 import ChecklistCard from '../../../components/unit/ChecklistCard.astro';
 import TextLink from '../../../components/unit/TextLink.astro';
@@ -209,6 +208,10 @@ Dy prova të shkurtra, me punën tuaj. Ju duhen dhjetë minuta dhe një mjet AI,
   <CopyPrompt
     label="Modeli · Rishkrim i sigurt"
     prompt={'Rishkruaje këtë email më qartë dhe më shkurt.\nToni: [toni]. Deri në [numri] fjalë.\nMos shto data, shifra ose fakte që nuk janë në tekstin tim.\nNëse diçka nuk është e qartë, më pyet.\n\nTeksti: [ngjitni emailin tuaj]'}
+    core
+    task="shkruaj"
+    when="Kur një email duhet të jetë më i qartë dhe më i shkurtër."
+    check="datat, shifrat dhe faktet janë ato të tekstit tuaj."
   />
   <Note slot="note">Në trajnim: punoni në çift dhe krahasoni çfarë mori secili te hapi 2.</Note>
 </Row>
@@ -276,6 +279,10 @@ Përdoreni AI-n për të shkruar më qartë, më shkurt ose më mirë atë që e
         title: 'Shkurtim pa humbur faktet',
         text: 'Një tekst i gjatë, në pak rreshta.',
         prompt: 'Shkurtoje këtë tekst në [numri] rreshta.\nMbaj çdo datë, shifër dhe emër siç është.\nMos shto asgjë që nuk është në tekst.\n\nTeksti: [ngjitni tekstin]',
+        core: true,
+        task: 'permblidh',
+        when: 'Kur një tekst është më i gjatë se ç’duhet.',
+        check: 'çdo datë, shifër dhe emër është si në tekstin tuaj.',
       },
       {
         title: 'I njëjti mesazh, tjetër ton',
@@ -294,7 +301,5 @@ Përdoreni AI-n për të shkruar më qartë, më shkurt ose më mirë atë që e
 
 <Note slot="note">**Në punën tuaj.** Njësia tjetër e çon këtë më tej: detyrë pas detyre, ku ju ndihmon AI dhe ku duhet të shkoni te burimi.</Note>
 </Row>
-
-<ButtonLink href="/materiale/bazat-e-ai/prompte/" finish>Hapni prompt-et e kësaj njësie</ButtonLink>
 
 </Section>

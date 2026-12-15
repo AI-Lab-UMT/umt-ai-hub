@@ -49,6 +49,21 @@ export interface IdeaMap {
   spokes: { stage: StageId; text: string; units: string }[];
 }
 
+/** A task on the prompts page ("Dua të…"); a core prompt names one by `id`. */
+export interface PromptTask {
+  id: string;
+  name: string;
+  icon: IconName;
+  line: string;
+}
+
+/** The example on the prompts page that shows the parts of a good prompt. */
+export interface PromptAnatomy {
+  source: string;
+  /** `accent` is the program's own colour; [fields] in `text` show as chips. */
+  parts: { label: string; tone: 'sky' | 'accent' | 'navy' | 'green' | 'indigo'; text: string }[];
+}
+
 export interface ProgramMaterials {
   program: string;
   lead: string;
@@ -67,6 +82,11 @@ export interface ProgramMaterials {
   resources?: Resource[];
   /** The idea map between "Çfarë krijoni" and the unit map; not shown when absent. */
   ideaMap?: IdeaMap;
+  /** Tasks of the core prompts, in page order (the prompts are marked in the units). */
+  promptTasks?: PromptTask[];
+  promptAnatomy?: PromptAnatomy;
+  /** Follows "… për punën e përditshme" in the lead of the prompts page, e.g. " në shkollë". */
+  promptsContext?: string;
 }
 
 export const MATERIALS: Record<string, ProgramMaterials> = {
@@ -101,8 +121,23 @@ export const MATERIALS: Record<string, ProgramMaterials> = {
       { icon: 'book', tone: 'ai', title: 'Fjalorth', text: 'Termat e AI të shpjeguar thjesht, me një shembull për secilin.' },
       { icon: 'calendar', tone: 'done', title: 'Pas trajnimit', text: 'Tri detyra të vogla në dy javë, që AI të bëhet pjesë e punës.' },
       { icon: 'doc', tone: 'source', title: 'Rregullorja shembull', text: 'Dokument i shpikur për ushtrimet me dokumente.', href: '/materiale/bazat-e-ai/rregullorja-shembull/' },
-      { icon: 'copy', tone: 'ai', title: 'Prompt-e të gatshme', text: 'Prompt-et e të gjitha njësive në një faqe, sipas hapave, gati për t’i kopjuar.', href: '/materiale/bazat-e-ai/prompte/' },
+      { icon: 'copy', tone: 'ai', title: 'Prompt-et kryesore', text: 'Prompt-et për punën e përditshme, sipas detyrës, gati për t’i kopjuar.', href: '/materiale/bazat-e-ai/prompte/' },
     ],
+    promptTasks: [
+      { id: 'shkruaj', name: 'Shkruaj', icon: 'pen', line: 'Email-e, mesazhe dhe tekste më të qarta.' },
+      { id: 'permblidh', name: 'Përmblidh', icon: 'doc', line: 'Dokumente të gjata, në pak rreshta.' },
+      { id: 'organizo', name: 'Organizo', icon: 'layers', line: 'Tabela, plane dhe shënime nga teksti juaj.' },
+      { id: 'kontrollo', name: 'Kontrollo', icon: 'shield', line: 'Para se t’i besoni një përgjigjeje ose ta ndani.' },
+    ],
+    promptAnatomy: {
+      source: 'Shembull nga njësia 03',
+      parts: [
+        { label: 'Konteksti', tone: 'sky', text: 'Punoj në shërbimin e klientëve të një kompanie shpërndarjeje në Durrës. Një dyqan që porosit çdo javë na shkruan se dërgesa e së martës erdhi me dy ditë vonesë, para fundjavës.' },
+        { label: 'Detyra', tone: 'navy', text: 'Shkruaj një përgjigje që e kupton shqetësimin e tyre dhe u thotë qartë çfarë ndryshon.' },
+        { label: 'Formati', tone: 'green', text: 'Deri në 100 fjalë, ton i qetë dhe i sjellshëm, pa premtime që nuk i kam përmendur.' },
+        { label: 'Shembulli', tone: 'indigo', text: 'Ja si u përgjigjemi zakonisht: «Faleminderit që na shkruat. E kemi parë çfarë ndodhi me porosinë tuaj. [...] Shërbimi i klientëve»' },
+      ],
+    },
   },
   'ai-per-mesuesit': {
     program: 'ai-per-mesuesit',
@@ -141,7 +176,7 @@ export const MATERIALS: Record<string, ProgramMaterials> = {
       { icon: 'book', tone: 'ai', title: 'Fjalorth', text: 'Termat e AI të shpjeguar thjesht, me një shembull për secilin.' },
       { icon: 'calendar', tone: 'done', title: 'Pas trajnimit', text: 'Tri detyra të vogla në dy javë, që AI të bëhet pjesë e punës në klasë.' },
       { icon: 'book', tone: 'source', title: 'Gemini Notebook, hap pas hapi', text: 'Udhëzues për njësitë 05 deri 08, me atë që duhet të shihni pas çdo hapi.', href: '/materiale/ai-per-mesuesit/gemini-notebook/' },
-      { icon: 'copy', tone: 'ai', title: 'Prompt-e të gatshme', text: 'Prompt-et kryesore të programit në një faqe, sipas punës që bëni, gati për t’i kopjuar.', href: '/materiale/ai-per-mesuesit/prompte/' },
+      { icon: 'copy', tone: 'ai', title: 'Prompt-et kryesore', text: 'Prompt-et për punën e përditshme, sipas detyrës, gati për t’i kopjuar.', href: '/materiale/ai-per-mesuesit/prompte/' },
     ],
     ideaMap: {
       eyebrow: 'Si lidhen njësitë',
@@ -153,6 +188,23 @@ export const MATERIALS: Record<string, ProgramMaterials> = {
         { stage: 'krijoni', text: 'vendos çfarë materiali duhet', units: 'Njësitë 05–08' },
         { stage: 'kontrolloni', text: 'është masa e kontrollit', units: 'Njësitë 09–10' },
         { stage: 'vleresoni', text: 'është ajo që vlerësoni', units: 'Njësitë 11–12' },
+      ],
+    },
+    promptsContext: ' në shkollë',
+    promptTasks: [
+      { id: 'planifiko', name: 'Planifiko', icon: 'calendar', line: 'Plane për orën dhe kapitullin, brenda programit.' },
+      { id: 'krijo', name: 'Krijo materiale', icon: 'layers', line: 'Kuize, slajde dhe materiale nga teksti juaj.' },
+      { id: 'kontrollo', name: 'Kontrollo', icon: 'shield', line: 'Para se një material ose koment të dalë nga duart tuaja.' },
+      { id: 'vlereso', name: 'Vlerëso', icon: 'award', line: 'Rubrika dhe komente që i tregojnë nxënësit hapin e radhës.' },
+      { id: 'komuniko', name: 'Komuniko dhe raporto', icon: 'chat', line: 'Mesazhe për prindërit dhe raporte për shkollën.' },
+    ],
+    promptAnatomy: {
+      source: 'Shembull nga njësia 01',
+      parts: [
+        { label: 'Konteksti', tone: 'sky', text: 'Jap [lënda] në klasën [klasa]. Kam [numri] nxënës dhe këto mjete: [mjetet].' },
+        { label: 'Detyra', tone: 'accent', text: 'Bëj një skelet plani për një orë mësimi për temën [tema].' },
+        { label: 'Formati', tone: 'green', text: 'Format: tema, rezultatet e të nxënit, situata, ecuria e orës, vlerësimi.' },
+        { label: 'Kufijtë', tone: 'indigo', text: 'Qëndro brenda programit. Nëse të mungon diçka, më pyet.' },
       ],
     },
   },

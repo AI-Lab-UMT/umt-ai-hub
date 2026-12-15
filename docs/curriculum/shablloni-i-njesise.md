@@ -86,6 +86,8 @@ In `src/components/unit/`; the look is in `docs/design-system.md`.
   sky = AI, muted = the weaker path). Read as ordered lists without JavaScript.
 - `AnnotatedPrompt`: a complete prompt with numbered markers and the matching notes in the margin.
 - `CopyPrompt`: a prompt to copy, with every [ ... ] highlighted and a "Kopjoni" button.
+  A prompt can be marked as a core prompt of the program, here or in `PromptList`
+  (see "Core prompts" in [prompt-per-njesine.md](prompt-per-njesine.md)).
 - `PromptList`: ready prompts as quiet rows; "Shikoni dhe kopjoni" opens the full prompt.
 - `Summary`: the three summary lines from the frontmatter.
 - Reused: `CompareColumns` (two columns; a struck column and bold verbs for "doesn't show /
