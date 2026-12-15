@@ -55,7 +55,9 @@ Update this file at the end of every work session: move finished tasks, add new 
 - [ ] Glossary page (`/materiale/fjalorth/`) from `docs/curriculum/fjalorth-ai.md`
 - [ ] After-training page ("Pas trajnimit"): three small tasks over two weeks
 - [ ] Add the Microsoft Forms links in `src/lib/site.ts` once the forms exist
-- [ ] Final tab icon, once the AI Hub mark is chosen (`public/favicon.svg` and the two PNG files made from it)
+- [ ] Home page team block "Kush e zhvillon": waits for the names and for everyone's consent
+- [ ] Remove the `css-what` and `css-select` overrides from `package.json` once Astro's svgo depends
+      on fixed versions (after each Astro update, remove them, run `npm install` and `npm audit`)
 - [ ] AI për Mësuesit units 02 to 12 and the final task as tutorial units, by the teaching
       assistant, modelled on unit 01
       (`docs/curriculum/programs/ai-per-mesuesit.md`, `CONTRIBUTING.md`)
@@ -122,6 +124,8 @@ Update this file at the end of every work session: move finished tasks, add new 
 - [x] Cleanup before the pilot: Starlight and its placeholder pages removed, temporary tab icon,
       photos from about 16 MB to 0.7 MB, the faint U shapes removed except in the footer, lighter
       organizations FAQ and closing band, 44px touch targets in the units (2026-12-15)
+- [x] The AI Hub mark in the headers and as the tab icon, lighter program cards on the home page,
+      and an interactive Metoda with previews from AI për Mësuesit unit 01 (2026-12-15)
 
 ## Open questions
 - Subdomain approval and DNS records from UMT IT (`ai.umt.edu.al`)
