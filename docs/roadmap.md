@@ -119,6 +119,8 @@ Update this file at the end of every work session: move finished tasks, add new 
       organizations band refinements, one primary and one secondary button style (2026-12-14)
 - [x] Core prompts: marked in the units, one prompts page by task for Bazat e AI (8) and AI për
       Mësuesit (12), linked from units, overview, header and program page (2026-12-15)
+- [x] Program page v2: white header with a framed photo, facts bar with one action, path strip,
+      aligned learning path, contact card and small program cards (2026-12-15)
 
 ## Open questions
 - Subdomain approval and DNS records from UMT IT (`ai.umt.edu.al`)

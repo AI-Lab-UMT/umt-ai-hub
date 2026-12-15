@@ -43,10 +43,11 @@ The Starlight placeholder pages in `src/content/docs/` are no longer used and wi
 7. Footer
 
 ## Program page sections (in order)
-1. Header: photo with fade, title, outcome, three outcome pills, "Në një vështrim" facts bar;
-   under its button, "Për organizatën tuaj" and, for programs with materials,
-   "Shikoni materialet"
-2. Për kë është: heading and text, four audience tiles with one line each, entry note
+1. Header on white: breadcrumb, title, outcome, three outcome pills; the photo framed on the
+   program's colour with its emblem. Under it the facts bar: duration, format, group,
+   certificate, the next group and "Shprehni interesin"
+2. Për kë është: heading and text, four audience tiles with one line each, and the path strip
+   (where the program sits: after Bazat e AI, or on its own)
 3. Çfarë do të mësoni: four stages on a line (the third, Kontrolloni, is the key step).
    For programs with materials: each stage lists its units from `src/data/materials.ts` as
    chips, matched by stage id (the final task sits under the last stage). A unit with a
@@ -54,11 +55,11 @@ The Starlight placeholder pages in `src/content/docs/` are no longer used and wi
    task) is unwritten, one line under the stages says "Njësitë e zbehura vijnë së shpejti.". Below the stages: "Hapni materialet e programit" and
    "Provoni njësinë 01" (the first unit with a page)
 4. Çfarë përfitoni: four drawn takeaway objects on a dotted desk;
-   programs with core prompts add a line with their number and a link
+   programs with core prompts add a link card to their prompts page
 5. Si zhvillohet: four logistics tiles on a program-coloured panel
-6. Pyetje të shpeshta: one pale panel; heading and navy contact card on the left, question
-   cards (icon, number, question) on the right
-7. Other programs
+6. Pyetje të shpeshta: heading and contact card (email, interest, organizations) on the left,
+   question cards (icon, number, question) on the right
+7. Other programs: small cards with a colour band
 
 ## Organizations page sections (in order)
 Header with an example plan card; plan builder with tabs (company, public institution,
@@ -73,8 +74,10 @@ cards and the program pages all read from these files. The schema is in
 - Home page fields: `order`, `handPosition`, `name`, `short`, `outcome`, `cardMeta`,
   `audience`, `duration`, `groupSize`, `certificate`, `nextCohort`, `requiresBasics`,
   `emblem`, `color` (`surface`, `secondaryText`, `dark`, `accent`, `pale`).
-- `page`: everything the program page needs: `eyebrow`, `photoAlt`, `outcomes` (3),
-  `ticket`, `audience` (heading, text, 4 tiles with `label`, `icon`, `text`, optional note),
+- `page`: everything the program page needs: `eyebrow`, `photoAlt`,
+  `photoPosition` (optional CSS object-position of the photo, default "74% 50%"), `outcomes`
+  (3), `ticket`, `pathNote` (optional text of the path strip; its first sentence shows in
+  bold), `audience` (heading, text, 4 tiles with `label`, `icon`, `text`),
   `path` (heading, text, 4 stages), `takeaways` (4 drawn objects), `logistics`, `faq`
   (each item: `q`, `a` and an optional `icon` from `src/lib/icons.ts`, default `chat`).
 
