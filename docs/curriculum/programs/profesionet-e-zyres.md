@@ -34,9 +34,11 @@ or person. It is not a university, so that any office worker recognises their ow
 - **situation**: Ndjekim tre kolegë në zyrat e një organizate me rreth 150 punonjës në Tiranë: specialisten e burimeve njerëzore, financierin dhe koordinatoren. Në çdo njësi, një detyrë e njërit prej tyre tregon idenë, dhe te «Në rolin tuaj» shihni si duket e njëjta gjë te dy të tjerët.
 
 In Albanian text: «specialistja e burimeve njerëzore» (feminine), «financieri» (masculine),
-«koordinatorja» (feminine). Never a personal name. The fictional organisation's own name, and
-the names of its suppliers and partners, are chosen with the exercise folder and checked
-against real Albanian companies so none of them exists.
+«koordinatorja» (feminine). Never a personal name.
+
+The organisation is **Rivergate sh.p.k.**, a services and projects company. All company names
+(the organisation, its suppliers and its partners) are in English, and none of them turned up in
+searches of Albanian company registries (December 2026).
 
 ## Stages
 
@@ -126,18 +128,25 @@ so that nobody practises on real data. Albanian, realistic format, no real compa
 
 | file | what it is | used in |
 |---|---|---|
-| fatura-01 … fatura-08 (PDF) | eight supplier invoices, one scanned and slightly crooked, one without VAT shown, one with a missing invoice number | 03, 08 |
-| kerkesa-leje-01 … 06 (text/email) | six leave requests written in different ways, one without an end date | 03 (HR tab) |
-| regjistrimet-aktiviteti (xlsx) | registrations for a partners' event, with gaps and duplicates | 03 (coordination tab) |
-| rregullorja-e-personelit (PDF) | an internal staff regulation, about 8 pages, with articles on leave, working hours and remote work | 04, 08, 09 |
-| procedura-e-rimbursimit v1 and v2 (PDF) | two versions of the reimbursement procedure that disagree on one deadline | 04 |
-| shenimet-e-mbledhjes (text) | notes from a 45-minute meeting, with one pending item and one task without a deadline | 06 |
-| shpenzimet-tremujori (xlsx) | spending against budget for three months, by category | 07 |
-| kontrata-sherbimi (PDF) | a service contract with a 60-day payment term against a 30-day rule | 08 |
-| lista-e-pjesemarresve (xlsx) | a participant list with names, phones and emails, to anonymise | 09 |
+| `faturat/fatura-01.pdf` … `fatura-08.pdf` | eight supplier invoices, November 2026, in three layouts: one scanned and slightly crooked, one without VAT, one with a missing invoice number | 03, 08 |
+| `kerkesat-per-leje/kerkesa-leje-01.txt` … `kerkesa-leje-06.txt` | six leave requests, as emails written in different ways, one without an end date | 03 (HR tab) |
+| `regjistrimet-aktiviteti.xlsx` | 27 registrations for the partners' forum, with gaps and duplicates | 03 (coordination tab) |
+| `rregullorja-e-personelit.pdf` | staff regulation, version 3, 4 pages, with articles on leave, working hours, remote work and data | 04, 08, 09 |
+| `procedura-e-rimbursimit-v1.pdf`, `procedura-e-rimbursimit-v2.pdf` | two versions of the reimbursement procedure that disagree on one deadline | 04 |
+| `shenimet-e-mbledhjes.txt` | notes from a 45-minute meeting about the forum, with pending items and a task without a deadline | 06 |
+| `shpenzimet-tremujori.xlsx` | spending against budget, July to September 2026, by category, with formulas | 07 |
+| `kontrata-sherbimi.pdf` | an IT service contract with a 60-day payment term against a 30-day rule | 08 |
+| `rregullat-e-blerjeve.pdf` | purchasing and supplier contract rules, which the contract is checked against | 08 |
+| `lista-e-pjesemarresve.xlsx` | 24 participants of a training, with names, phones, emails and notes, to anonymise | 09 |
+| `LEXOME.txt` | what the folder is, in Albanian | all |
 
 The folder is versioned in the repo (`public/materiale/profesionet-e-zyres/dosja/`) and offered
-as one zip on the programme's materials page.
+as one zip (`public/materiale/profesionet-e-zyres/dosja-e-ushtrimeve.zip`) on the programme's
+materials page. The files are generated, so don't edit them by hand.
+
+The trainer key, with the correct values and the traps in every file, is not in this repository:
+the curriculum lead keeps it privately, together with the generator. Ask for it before you write
+a unit, so that every number matches the files.
 
 ## New components
 
