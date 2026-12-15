@@ -48,7 +48,7 @@ page:
     text: "Çdo njësi niset nga një detyrë e zakonshme e zyrës: tabela, përgjigje, shkresa, procesverbale dhe raporte."
     stages:
       - { verb: "Hartëzoni", icon: "map", text: "Ku shkon java juaj dhe cilat detyra ia vlen t’i nisni me AI." }
-      - { verb: "Përdorni", icon: "bolt", text: "Tabela nga dokumentet, përgjigje nga procedurat, shkresa, procesverbale dhe raporte." }
+      - { verb: "Përdorni", icon: "pen", text: "Tabela nga dokumentet, përgjigje nga procedurat, shkresa, procesverbale dhe raporte." }
       - { verb: "Kontrolloni", icon: "shield", key: true, text: "Numrat, rregullat dhe të dhënat personale, para se rezultati të dalë nga zyra." }
       - { verb: "Matni", icon: "chart", text: "Një detyrë e vërtetë, me kohën para dhe pas trajnimit." }
   takeaways:
@@ -73,7 +73,7 @@ page:
       - type: "certificate"
         caption: "Certifikatë nga UMT"
   logistics:
-    heading: "Me procesin tuaj, në mjedis testimi."
+    heading: "Dy ditë praktikë, me detyrat tuaja."
     place: "Në UMT, Tiranë, ose në ambientet tuaja"
     time: "Dy ditë, pas Bazave të AI"
     bring: "Laptopin dhe një detyrë që e bëni çdo javë, pa të dhëna personale"
@@ -86,7 +86,7 @@ page:
       icon: "lock"
       a: "Jo. Ushtrimet bëhen me një dosje dokumentesh shembull. Detyrën tuaj e sillni pa të dhëna personale."
     - q: "Çfarë merrni në fund?"
-      icon: "calendar"
+      icon: "bookmark"
       a: "Prompt-e të testuara, rregullat e zyrës për AI dhe një detyrë tuajën, me kohën e matur para dhe pas."
     - q: "Sa kushton?"
       icon: "tag"

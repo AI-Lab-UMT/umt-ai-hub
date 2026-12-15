@@ -163,12 +163,12 @@ Built with unit 03, designed on the canvas first:
 - **Core prompt**: "Lista e detyrave të javës" (turn notes or a calendar export into a task list with frequency and minutes), task hartezo.
 
 ### 02 Hapat e një detyre
-- **Leads**: financieri.
+- **Leads**: koordinatorja.
 - **Big idea**: AI does well on small steps with clear inputs; a task written as steps shows where AI helps, where you check and who approves.
 - **Misconception it corrects**: "If the result is bad, I need a better prompt."
-- **Running-example moment**: the finance officer asks for "the payment report" and gets something generic. Written as steps (receive invoices, extract, compare with orders, prepare the list, approval), two steps turn out to be AI's and one is never AI's: the approval.
+- **Running-example moment**: the coordinator asks for "the monthly project report" and gets something generic. Written as steps (collect the partners' updates, take out the numbers, compare with the plan, write the draft, approval by the manager), two steps turn out to be AI's and one is never AI's: the approval.
 - **Key figure**: the task as a flow (`FlowDiagram`): inputs → steps → check → approval, with each step marked AI, AI + kontroll or ju.
-- **Në rolin tuaj**: HR (onboarding a new employee) · Financë (paying an invoice) · Koordinim (the monthly project report).
+- **Në rolin tuaj**: HR (onboarding a new employee) · Financë (paying an invoice: receive, extract, compare with the order, prepare the list, approval) · Koordinim (preparing a partners' meeting).
 - **Makes**: "Karta e detyrës", a one-page template (task, inputs, steps, where AI helps, what you check, who approves, minutes now).
 - **Core prompt**: "Ndaje detyrën në hapa", task hartezo.
 
