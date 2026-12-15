@@ -57,7 +57,9 @@ const { minutes, mode, steps, warning } = Astro.props;
   .ex-steps { list-style: none; margin: 0; padding: 8px 22px; }
   .ex-steps li { display: flex; gap: 14px; align-items: flex-start; padding: 16px 0; border-bottom: 1px solid #EDF0F5; }
   .ex-steps li:last-child { border-bottom: 0; }
-  .tick { flex-shrink: 0; cursor: pointer; width: 26px; height: 26px; margin-top: 1px; padding: 0; border-radius: 8px; border: 1.5px solid #C7D0DD; background: var(--color-white); color: transparent; display: flex; align-items: center; justify-content: center; transition: background .2s, border-color .2s, color .2s; }
+  .tick { position: relative; flex-shrink: 0; cursor: pointer; width: 26px; height: 26px; margin-top: 1px; padding: 0; border-radius: 8px; border: 1.5px solid #C7D0DD; background: var(--color-white); color: transparent; display: flex; align-items: center; justify-content: center; transition: background .2s, border-color .2s, color .2s; }
+  /* The box looks 26px; the area that takes the click or touch is 44px. */
+  .tick::after { content: ''; position: absolute; left: 50%; top: 50%; width: 44px; height: 44px; transform: translate(-50%, -50%); }
   .tick[aria-pressed='true'] { background: #2F7A6C; border-color: #2F7A6C; color: var(--color-white); }
   .tick:focus-visible { outline: 3px solid var(--color-sky); outline-offset: 2px; }
   .ex-text { display: flex; flex-direction: column; gap: 4px; font-size: 15px; line-height: 1.55; color: var(--color-text-secondary); }
