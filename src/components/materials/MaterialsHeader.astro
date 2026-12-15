@@ -5,6 +5,7 @@
  * this program's page. Lighter than the site header, so the
  * materials feel like a workspace rather than the offer.
  */
+import HubMark from '../HubMark.astro';
 import { url } from '../../lib/url';
 import { getCorePrompts } from '../../lib/prompts';
 import { programOfPath, promptsHref } from '../../lib/prompt-links';
@@ -24,7 +25,7 @@ const onPrompts = /\/prompte\/?$/.test(Astro.url.pathname);
     <a class="brand" href={url('/')} aria-label="UMT AI Hub, faqja kryesore">
       <img src={url('/images/umt-logo-color.png')} alt="University Metropolitan Tirana" width="130" height="34" />
       <span class="divider" aria-hidden="true"></span>
-      <span class="wordmark">AI Hub</span>
+      <span class="hub"><HubMark size={26} /><span class="wordmark">AI Hub</span></span>
     </a>
     <a class:list={['pill', { 'yields': promptsLink }]} href={url('/materiale/')}>Materialet</a>
     <nav class="links" aria-label="Lidhje">
@@ -45,9 +46,12 @@ const onPrompts = /\/prompte\/?$/.test(Astro.url.pathname);
     align-items: center;
     gap: 14px;
   }
-  .brand { display: flex; align-items: center; gap: 14px; color: var(--color-navy); text-decoration: none; }
-  .brand img { height: 34px; width: auto; }
+  .brand { flex-shrink: 0; display: flex; align-items: center; gap: 14px; color: var(--color-navy); text-decoration: none; }
+  /* The UMT logo never shrinks or stretches; the links give way instead. */
+  .brand img { flex-shrink: 0; height: 34px; width: auto; }
   .divider { width: 1px; height: 26px; background: var(--color-border-strong); }
+  .hub { display: flex; align-items: center; gap: 8px; }
+  .hub :global(svg) { flex-shrink: 0; }
   .wordmark { font-family: var(--font-heading); font-weight: 800; font-size: 17px; }
   .pill {
     font-family: var(--font-heading);
@@ -73,11 +77,24 @@ const onPrompts = /\/prompte\/?$/.test(Astro.url.pathname);
     .inner { padding: 12px 20px; }
     .brand img { height: 28px; }
     /* Inside a program the "Prompt-et" link takes the pill's place. */
-    .divider, .wordmark, .plain, .yields { display: none; }
+    .divider, .hub, .plain, .yields { display: none; }
     .links { gap: 14px; }
+  }
+  @media (max-width: 420px) {
+    .inner { gap: 10px; }
+    .links { gap: 10px; font-size: 14px; }
+    .outline { padding: 9px 10px; font-size: 13px; }
+  }
+  @media (max-width: 374px) {
+    .inner, .links { gap: 8px; }
+    .links { font-size: 13px; }
+    .outline { padding: 9px 8px; font-size: 12.5px; }
   }
   @media (max-width: 360px) {
     .pill { display: none; }
-    .outline { padding: 7px 11px; font-size: 13.5px; }
+  }
+  /* Too narrow for both links: the program page stays reachable from the home page. */
+  @media (max-width: 345px) {
+    .prompts + .outline { display: none; }
   }
 </style>

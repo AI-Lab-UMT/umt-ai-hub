@@ -99,6 +99,19 @@ Emblems are line drawings built from the thick U-bars of the UMT logo
 - Card shadow (resting): `0 1px 2px rgba(11,17,60,.06), 0 14px 32px rgba(11,17,60,.12)`.
 - Card shadow (hover): `0 2px 4px rgba(11,17,60,.06), 0 28px 48px rgba(11,17,60,.18)`.
 
+## The AI Hub mark
+"U e dyfishtë": a small U inside a larger one (`src/components/HubMark.astro`, props `size` and
+`inverse`). On light: navy #0B113C outside, #0096DB inside. On navy (`inverse`): white outside,
+sky #00ACFD inside.
+- **Use:** in the header after the UMT logo and the divider, followed by "AI Hub"; as the tab and
+  app icon (the inverse mark filling 70% of a navy square, `public/favicon.svg`). After a change,
+  make `favicon.png` (32px) and `apple-touch-icon.png` (180px, square corners) from the SVG again.
+- **Don't** alter the UMT logo in any way: no recolouring, stretching, cropping or merging with
+  the mark. It never shrinks to make room; other header items give way.
+- **Don't** use the mark in the header without the UMT logo, and don't use it as a program emblem,
+  a bullet or a background shape.
+- **Don't** change its colours, proportions or stroke, and don't draw it smaller than 16px.
+
 ## Motif: UMT U-bars
 - The large, faint U shape is used in one place only: the footer (#141B4D on navy).
 - Since 2026-12-15 it is not used behind any other section: white and pale surfaces stay plain.
@@ -106,8 +119,10 @@ Emblems are line drawings built from the thick U-bars of the UMT logo
   not decoration, and stay.
 
 ## Components
-1. **Header:** color UMT logo, divider, "AI Hub" wordmark, navigation, the primary "Për
-   organizatat" button.
+1. **Header:** color UMT logo, divider, the AI Hub mark (26px, 22px on phones) and the "AI Hub"
+   wordmark on one centre line, navigation, the primary "Për organizatat" button. At 380px and
+   below the wordmark goes and the mark stays. The materials header has the same lockup; on
+   phones it shows the UMT logo only.
 2. **Hero (home v3, 2026-12-14):** plain white, no background motif. Centered question (H1)
    with a highlighter on the key phrase, the need chooser, a short muted line (14.5px,
    `--color-meta`), and the hand of cards. Fits above the fold at 1366x768.
@@ -145,22 +160,34 @@ Emblems are line drawings built from the thick U-bars of the UMT logo
 6. **Program grid:** on `--color-surface-pale`, shared facts as white pills above the grid.
    Three columns from 1240px, two below, one on phones; the five programs in order, then the
    organizations card. A program card is one link (the name's link `::after` covers the
-   card): a 108px band in the program's surface colour with the emblem on a 64px white circle
+   card): an 84px band (72px on phones) in the program's surface colour with the emblem on a 50px white circle
    at the left and the path badge as a white pill at the right ("Nisni këtu", "Pas Bazave",
-   "Program më vete"; a translucent white pill on the navy band); then the name (24px), the
-   description, the three `page.outcomes` with checks in the program's accent, and a bottom
+   "Program më vete"; a translucent white pill on the navy band); then the name (21px), the
+   program's `short` text, the three `page.outcomes` with checks in the program's accent, and a bottom
    row above a hairline: clock + duration, users + `audienceShort`, award + "Certifikatë",
    and an accent arrow that moves 4px on hover. Hover lifts the card 4px with a soft shadow
    (no lift under reduced motion). The organizations card: white with a 1.5px dashed border,
    a light grey (#EDF0F5) band with a users icon on a white circle and the badge
    "Për organizatat", three checks and "Shikoni ofertën" with the arrow.
-7. **Method timeline:** white section. The six sections of a tutorial unit in a horizontal
-   row on a thin line (the columns and the line follow the number of steps): line icon
-   (22px, stroke 1.7) in a 48px circle, number, title, one-line description. Step 5
-   "Kontrolloni" has a filled navy circle with a white icon and its tag "Hapi më i
-   rëndësishëm" (sky-soft, sentence case) right under the title. The principles are one line
-   of text with middle dots ("Ju vendosni" in sky-text). A centred text link under the steps
-   opens a sample unit. Stacks vertically on small screens.
+   Gap 28px (18px on phones); about 340px per card at 1440px.
+7. **Method (interactive, 2026-12-15):** white section, `Method.astro` and `MethodCard.astro`,
+   content in `src/data/method-preview.ts` (the example is Bazat e AI unit 03, "Prompt-i i
+   mirë", since the home page speaks to every program). The head has two columns on one baseline: eyebrow
+   and H2 (kept to two lines) on the left, the intro and the principles with middle dots
+   ("Ju vendosni" in sky-text) on the right, never higher than the heading.
+   - **Steps:** the six sections of a tutorial unit on a thin line: icon (22px) in a 48px
+     circle, number, title, one line. The active one is navy with a white icon and a 6px
+     sky-soft ring, earlier ones are sky-soft, later ones white; a sky line fills to the active
+     icon. Step 05 keeps its tag "Hapi më i rëndësishëm" (sky-soft) under the title.
+   - **Wide screens:** the steps are tabs over one pale panel (radius 26px). They open on click,
+     focus, hover (after 90ms) and arrow keys; nothing plays by itself. The panel keeps the
+     height of its tallest preview: label, title and text on the left, a small white card on the
+     right (a short chat with the invented dates in the soft red of AI për Mësuesit, the four
+     parts of a prompt, an annotated prompt with a legend, numbered steps, a checklist, a navy
+     rule card), and under a hairline the source of the example and the link to the unit.
+   - **900px and below:** an accordion; each preview opens under its step, one at a time, step 01
+     open at first. The tapped step keeps its place on the screen.
+   - **Without JavaScript:** a plain list and the preview of step 01.
 8. **Organizations band:** sky-soft rounded band (it stays pale, since the footer below is
    navy) with heading, text, the primary button and the text link "Shikoni ofertën →", and
    three numbered steps in white cards.

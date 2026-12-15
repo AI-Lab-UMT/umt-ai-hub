@@ -5,9 +5,9 @@
  * Spec: docs/design-system.md (Components: Program grid).
  *
  * A program card is one link to its page (the name's link covers the card):
- * - a ~108px band in the program's surface colour, the emblem on a white circle on the left
+ * - an 84px band in the program's surface colour, the emblem on a white circle on the left
  *   and the path badge as a white pill on the right ("Nisni këtu" for Bazat e AI);
- * - the name, the card description (`outcome`) and the three `page.outcomes` with checks in
+ * - the name, the short text (`short`) and the three `page.outcomes` with checks in
  *   the program's accent;
  * - a bottom row: duration (`page.ticket.duration`), the short audience (`audienceShort`),
  *   "Certifikatë", and an arrow that moves on hover.
@@ -47,13 +47,13 @@ const ORG_CHECKS = ['Program mbi proceset tuaja', 'Raste nga puna e ekipit', 'Ce
         return (
           <article class:list={['card', { dark: d.color.dark }]} style={`--band-bg: ${d.color.surface}; --accent: ${d.color.accent}`}>
             <div class="band">
-              <span class="circle"><Emblem name={d.emblem} width={42} /></span>
+              <span class="circle"><Emblem name={d.emblem} width={34} /></span>
               <span class="badge">{pathBadge(program.id, d.requiresBasics)}</span>
             </div>
             <div class="body">
               {/* The link covers the whole card (see .card-link::after), so the card is one click target. */}
               <h3><a class="card-link" href={url(`/programet/${program.id}/`)}>{d.name}</a></h3>
-              <p class="desc">{keepTogether(d.outcome).map((p) => (p.keep ? <span class="nowrap">{p.text}</span> : p.text))}</p>
+              <p class="desc">{keepTogether(d.short).map((p) => (p.keep ? <span class="nowrap">{p.text}</span> : p.text))}</p>
               <ul class="checks">
                 {d.page.outcomes.map((o) => (
                   <li><Icon name="check" size={16} strokeWidth={2.6} class="check" /><span>{keepTogether(o).map((p) => (p.keep ? <span class="nowrap">{p.text}</span> : p.text))}</span></li>
@@ -74,12 +74,12 @@ const ORG_CHECKS = ['Program mbi proceset tuaja', 'Raste nga puna e ekipit', 'Ce
 
       <article class="card org" style="--band-bg: #EDF0F5; --accent: var(--color-sky-text)">
         <div class="band">
-          <span class="circle"><Icon name="users" size={26} strokeWidth={1.8} /></span>
+          <span class="circle"><Icon name="users" size={22} strokeWidth={1.8} /></span>
           <span class="badge">Për organizatat</span>
         </div>
         <div class="body">
           <h3><a class="card-link" href={url('/organizatat/')}>Për gjithë ekipin tuaj</a></h3>
-          <p class="desc">Për shkolla, kompani dhe institucione. Ndërtojmë programin mbi proceset tuaja dhe e zhvillojmë në ambientet tuaja ose në UMT.</p>
+          <p class="desc">Për shkolla, kompani dhe institucione, në UMT ose te ju.</p>
           <ul class="checks">
             {ORG_CHECKS.map((o) => (
               <li><Icon name="check" size={16} strokeWidth={2.6} class="check" />{o}</li>
@@ -146,7 +146,7 @@ const ORG_CHECKS = ['Program mbi proceset tuaja', 'Raste nga puna e ekipit', 'Ce
   .grid {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 22px;
+    gap: 28px;
   }
 
   .card {
@@ -181,7 +181,7 @@ const ORG_CHECKS = ['Program mbi proceset tuaja', 'Raste nga puna e ekipit', 'Ce
     justify-content: space-between;
     align-items: center;
     gap: 16px;
-    height: 108px;
+    height: 84px;
     padding: 0 22px;
     background: var(--band-bg);
   }
@@ -189,8 +189,8 @@ const ORG_CHECKS = ['Program mbi proceset tuaja', 'Raste nga puna e ekipit', 'Ce
     display: flex;
     align-items: center;
     justify-content: center;
-    width: 64px;
-    height: 64px;
+    width: 50px;
+    height: 50px;
     border-radius: var(--radius-pill);
     background: var(--color-white);
     color: var(--color-navy);
@@ -214,33 +214,34 @@ const ORG_CHECKS = ['Program mbi proceset tuaja', 'Raste nga puna e ekipit', 'Ce
     display: flex;
     flex-direction: column;
     flex-grow: 1;
-    gap: 14px;
-    padding: 22px 22px 20px;
+    gap: 10px;
+    padding: 20px 22px 18px;
   }
   h3 {
-    font-size: 24px;
-    line-height: 1.15;
+    font-size: 21px;
+    line-height: 1.2;
     letter-spacing: -0.02em;
   }
   .desc {
     margin: 0;
-    font-size: 15.5px;
-    line-height: 1.6;
+    text-wrap: balance;
+    font-size: 15px;
+    line-height: 1.5;
     color: var(--color-text);
   }
   .checks {
     list-style: none;
-    margin: 2px 0 0;
+    margin: 2px 0 4px;
     padding: 0;
     display: flex;
     flex-direction: column;
-    gap: 8px;
+    gap: 6px;
   }
   .checks li {
     display: flex;
     align-items: flex-start;
-    gap: 10px;
-    font-size: 15px;
+    gap: 9px;
+    font-size: 14.5px;
     line-height: 1.45;
     color: var(--color-navy);
   }
@@ -253,7 +254,7 @@ const ORG_CHECKS = ['Program mbi proceset tuaja', 'Raste nga puna e ekipit', 'Ce
     justify-content: space-between;
     gap: 12px;
     margin-top: auto;
-    padding-top: 16px;
+    padding-top: 14px;
     border-top: 1px solid #EDF0F5;
   }
   .facts {
@@ -283,14 +284,15 @@ const ORG_CHECKS = ['Program mbi proceset tuaja', 'Raste nga puna e ekipit', 'Ce
     .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
   @media (max-width: 699px) {
-    .grid { grid-template-columns: minmax(0, 1fr); }
+    .grid { grid-template-columns: minmax(0, 1fr); gap: 18px; }
     /* Phones: the facts stay on one line where they fit. */
     .facts { gap: 4px 9px; font-size: 12px; }
     .facts > span { gap: 4px; }
     .facts :global(svg) { width: 14px; height: 14px; }
-    .band { height: 96px; padding: 0 18px; }
-    .body { padding: 20px 20px 18px; }
-    h3 { font-size: 22px; }
+    .band { height: 72px; padding: 0 18px; }
+    .circle { width: 46px; height: 46px; }
+    .body { gap: 8px; padding: 16px 18px 14px; }
+    .foot { padding-top: 12px; }
   }
   @media (prefers-reduced-motion: reduce) {
     .card:hover { transform: none; }

@@ -33,10 +33,10 @@ home page (`/#programet`). Program slugs: `bazat-e-ai`, `ai-per-mesuesit`,
 3. About ("Çfarë është UMT AI Hub"): text and a rounded photo in two columns, the three proof
    points in one row
 4. Programs ("Programet"): shared facts as pills, a 3×2 grid of whole-card links: the five
-   program pages (outcomes and `audienceShort` from the program files) and the organizations
+   program pages (`short`, outcomes and `audienceShort` from the program files) and the organizations
    page
-5. Method ("Metoda"): the six sections of a tutorial unit as a horizontal timeline, and a
-   link to a sample unit (AI për Mësuesit unit 01)
+5. Method ("Metoda"): the six sections of a tutorial unit, each with a preview from Bazat e
+   AI unit 03 (`src/data/method-preview.ts`) and a link to that unit
 6. For organizations ("Për organizatat"): band with the meeting button, a link to the offer
    and three steps
 7. Footer
