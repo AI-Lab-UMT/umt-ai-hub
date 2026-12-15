@@ -184,6 +184,11 @@ Tani me një mesazh tuajin. Ju duhen pesëmbëdhjetë minuta.
   <CopyPrompt
     label="Modeli · Mesazh për prindin"
     prompt={'Jam [mësues i lëndës / kujdestar] i klasës [klasa]. Shkruaj një mesazh për prindin e [Nxënësi].\nFaktet: [çfarë ndodhi, pa emra].\nQëllimi: [çfarë doni që prindi të bëjë].\nMos premto asgjë në emër të shkollës. Mos krahaso me nxënës të tjerë. Mos përmend pasoja që nuk i kam shkruar.\nToni: i qetë, i qartë, pa akuza. Deri në [numri] fjalë. Lëre [Nxënësi] si fushë.\nMë jep dy versione: një më zyrtar dhe një më të ngrohtë.'}
+    core
+    task="komuniko"
+    when="Kur duhet t’i shkruani një prindi."
+    check="asnjë premtim në emër të shkollës."
+    featured
   />
   <Note slot="note">Në trajnim: lexojeni mesazhin e partnerit si të ishit prindi. Çfarë do të prisnit pas tij?</Note>
 </Row>

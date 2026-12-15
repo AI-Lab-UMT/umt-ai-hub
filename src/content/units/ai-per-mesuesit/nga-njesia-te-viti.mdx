@@ -175,6 +175,10 @@ Tani me kapitullin tuaj. Ju duhen pesëmbëdhjetë minuta dhe programi i lëndë
   <CopyPrompt
     label="Modeli · Plan për një kapitull"
     prompt={'Jap [lënda] në klasën [klasa], [numri] orë në javë.\nBëj planin e kapitullit [kapitulli], orë pas ore.\nSipas programit, kapitulli ka [numri] orë: [tema 1, orët; tema 2, orët; ...]. Mos shto tema të tjera.\nDetyra përfundimtare: [detyra që keni zgjedhur].\nFormat: tabelë me ora, tema, rezultati i të nxënit, veprimtaria kryesore, vlerësimi.\nNë fund shkruaj shumën e orëve. Nëse diçka nuk hyn, më thuaj çfarë do të hiqje, mos shto orë.'}
+    core
+    task="planifiko"
+    when="Kur planifikoni një kapitull, orë pas ore."
+    check="shuma e orëve është sa ajo e programit."
   />
   <Note slot="note">Në trajnim: shkëmbejeni planin me partnerin. Secili mbledh orët e planit të tjetrit, pa parë shumën që shkroi AI.</Note>
 </Row>

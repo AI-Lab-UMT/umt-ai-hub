@@ -4,11 +4,22 @@
  * "Shikoni dhe kopjoni" button that opens the full prompt (CopyPrompt) underneath.
  *   <PromptList items={[{ title: '...', text: '...', prompt: '...' }]} />
  * Built on <details>, so it opens and closes without JavaScript too.
+ * A core prompt (shown on the program's prompts page) also has core, task, when, check and,
+ * for at most three in a program, featured (src/lib/prompts.ts reads them).
  */
 import CopyPrompt from './CopyPrompt.astro';
 
 interface Props {
-  items: { title: string; text: string; prompt: string }[];
+  items: {
+    title: string;
+    text: string;
+    prompt: string;
+    core?: boolean;
+    task?: string;
+    when?: string;
+    check?: string;
+    featured?: boolean;
+  }[];
 }
 
 const { items } = Astro.props;

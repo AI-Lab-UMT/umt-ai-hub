@@ -209,6 +209,10 @@ Dy prova të shkurtra, me punën tuaj. Ju duhen dhjetë minuta dhe një mjet AI,
   <CopyPrompt
     label="Modeli · Rishkrim i sigurt"
     prompt={'Rishkruaje këtë email më qartë dhe më shkurt.\nToni: [toni]. Deri në [numri] fjalë.\nMos shto data, shifra ose fakte që nuk janë në tekstin tim.\nNëse diçka nuk është e qartë, më pyet.\n\nTeksti: [ngjitni emailin tuaj]'}
+    core
+    task="shkruaj"
+    when="Kur një email duhet të jetë më i qartë dhe më i shkurtër."
+    check="datat, shifrat dhe faktet janë ato të tekstit tuaj."
   />
   <Note slot="note">Në trajnim: punoni në çift dhe krahasoni çfarë mori secili te hapi 2.</Note>
 </Row>
@@ -276,6 +280,10 @@ Përdoreni AI-n për të shkruar më qartë, më shkurt ose më mirë atë që e
         title: 'Shkurtim pa humbur faktet',
         text: 'Një tekst i gjatë, në pak rreshta.',
         prompt: 'Shkurtoje këtë tekst në [numri] rreshta.\nMbaj çdo datë, shifër dhe emër siç është.\nMos shto asgjë që nuk është në tekst.\n\nTeksti: [ngjitni tekstin]',
+        core: true,
+        task: 'permblidh',
+        when: 'Kur një tekst është më i gjatë se ç’duhet.',
+        check: 'çdo datë, shifër dhe emër është si në tekstin tuaj.',
       },
       {
         title: 'I njëjti mesazh, tjetër ton',

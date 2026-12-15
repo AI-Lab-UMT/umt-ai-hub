@@ -5,10 +5,18 @@
  * in RuleCard ("U kopjua", or "Kopjojeni me dorë" when the browser refuses).
  *   <CopyPrompt label="Modeli · Skelet për një orë mësimi" prompt={'...\n...'} />
  * Without a label the head shows only the button (as inside PromptList).
+ * A core prompt (shown on the program's prompts page) also has the props core, task, when,
+ * check and, for at most three in a program, featured. They are read by src/lib/prompts.ts;
+ * see docs/curriculum/prompt-per-njesine.md.
  */
 interface Props {
   label?: string;
   prompt: string;
+  core?: boolean;
+  task?: string;
+  when?: string;
+  check?: string;
+  featured?: boolean;
 }
 
 const { label, prompt } = Astro.props;

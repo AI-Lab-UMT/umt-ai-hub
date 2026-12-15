@@ -171,6 +171,10 @@ Tani me një klasë tuajën. Ju duhen pesëmbëdhjetë minuta dhe numrat e periu
   <CopyPrompt
     label="Modeli · Analizë rezultatesh"
     prompt={'Jam mësues [lënda] dhe shkruaj [lloji i raportit] për klasën [klasa], për [periudha]. E lexon [lexuesi].\nTë dhënat: [numrat e përmbledhur, me përqindjet e llogaritura nga ju].\nVëzhgimet e mia: [çfarë vutë re].\nMasat që kam vendosur: [masat].\nPërdor vetëm këto të dhëna. Mos shto krahasime, shkaqe apo masa që nuk i kam shkruar.\nFormat: [numri] paragrafë të shkurtër: [pjesët e raportit].\nNëse mendon se mungon diçka që pritet në këtë raport, mos e plotëso. Shkruaje si pyetje për mua në fund.'}
+    core
+    task="komuniko"
+    when="Kur shkruani një raport ose një analizë."
+    check="çdo numër vjen nga të dhënat tuaja."
   />
   <Note slot="note">Në trajnim: shkëmbejeni analizën me partnerin. Ai nënvizon çdo fjali që nuk e gjen te të dhënat tuaja.</Note>
 </Row>

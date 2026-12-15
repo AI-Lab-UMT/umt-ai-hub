@@ -184,6 +184,11 @@ Tani me një përgjigje tuajën. Ju duhen dhjetë minuta.
   <CopyPrompt
     label="Modeli · Listo faktet për kontroll"
     prompt={'Ky është një tekst që do ta dërgoj. Bëj një tabelë me çdo shifër, datë, emër dhe pohim që përmban.\nPër secilin, shëno fjalinë ku ndodhet.\nMos i ndrysho dhe mos i komento. Kontrollin do ta bëj vetë te burimi.\n\nTeksti: [ngjitni tekstin]'}
+    core
+    task="kontrollo"
+    when="Para se të dërgoni një tekst me shifra, data ose emra."
+    check="çdo fakt të listës e krahasoni vetë me burimin."
+    featured
   />
   <Note slot="note">Në trajnim: shkëmbejeni tekstin me partnerin dhe kontrolloni atë të njëri-tjetrit. Çfarë gjeti partneri që ju kishte shpëtuar?</Note>
 </Row>

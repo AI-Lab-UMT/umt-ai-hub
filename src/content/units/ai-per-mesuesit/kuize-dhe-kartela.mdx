@@ -221,6 +221,11 @@ Tani me notebook-un e njësisë 05. Kuizin për nxënësit e bëni në bisedë, 
   <CopyPrompt
     label="Modeli · Kuiz nga kapitulli"
     prompt={'Bëj një kuiz me [numri] pyetje për klasën [klasa], vetëm nga ky kapitull.\n[numri] pyetje me tri alternativa, [numri] të vërteta ose të gabuara, [numri] të hapura që kërkojnë shpjegim.\nÇdo pyetje me alternativa ka vetëm një përgjigje të saktë. Për çdo alternativë, shkruaj në një rresht pse është e saktë ose e gabuar, me citim.\nPërdor vetëm termat e tekstit.\nÇelësin dhe shpjegimet vendosi në fund, të ndara nga pyetjet.'}
+    core
+    task="krijo"
+    when="Kur doni pyetje vetëm nga teksti i kapitullit."
+    check="çdo përgjigje e saktë ka citim nga teksti."
+    featured
   />
   <Note slot="note">Në trajnim: shkëmbeni kuizet me partnerin dhe zgjidhni kuizin e tij pa çelës. Pyetja ku mendoni ndryshe nga çelësi është ajo që duhet parë.</Note>
 </Row>

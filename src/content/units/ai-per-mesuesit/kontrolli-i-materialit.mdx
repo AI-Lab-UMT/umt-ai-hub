@@ -143,6 +143,10 @@ Tani me një material që keni bërë me AI në njësitë e mëparshme: kuizin, 
   <CopyPrompt
     label="Modeli · AI si sy i dytë"
     prompt={'Ky është një material për nxënës [mosha]-vjeçarë, klasa [klasa]: [ngjitni materialin].\nMos e ndrysho. Vetëm trego, rresht për rresht:\n1. fjalitë që tingëllojnë të përkthyera nga anglishtja dhe termat që nuk janë në tekstin e klasës [klasa];\n2. shembujt ku një rol jepet vetëm burrave ose vetëm grave, ose ku përsëritet një stereotip;\n3. çdo gjë që nuk është e sigurt ose e përshtatshme për këtë moshë.\nFormat: tabelë me rreshtin, problemin dhe një propozim. Nëse nuk gjen asgjë, thuaje.'}
+    core
+    task="kontrollo"
+    when="Para se një material të hyjë në klasë."
+    check="vendimi për çdo ndryshim mbetet i juaji."
   />
   <Note slot="note">Në trajnim: shkëmbeni materialet dhe bëni secili katër kontrollet te materiali i tjetrit. Krahasoni çfarë gjetët.</Note>
 </Row>
