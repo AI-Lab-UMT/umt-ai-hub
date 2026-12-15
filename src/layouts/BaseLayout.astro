@@ -56,7 +56,10 @@ const imageUrl = new URL(url(image), Astro.site).href;
       </>
     )}
     <meta name="twitter:card" content="summary_large_image" />
-    <link rel="icon" href={url('/favicon.svg')} />
+    <!-- Temporary icon, until the AI Hub mark is chosen. The PNG is for browsers without SVG icons. -->
+    <link rel="icon" href={url('/favicon.png')} type="image/png" sizes="32x32" />
+    <link rel="icon" href={url('/favicon.svg')} type="image/svg+xml" sizes="any" />
+    <link rel="apple-touch-icon" href={url('/apple-touch-icon.png')} />
     <!-- Marks that JavaScript runs, so motion and the phone menu only hide things when they can show them again. -->
     <script is:inline>document.documentElement.classList.add('js');</script>
     <slot name="head" />
