@@ -8,9 +8,7 @@
  * (<PromptList> items), so a prompt changed in a unit changes here too. Grouped by the
  * program's stages (src/lib/stages.ts), units in the order of src/data/materials.ts.
  * The build fails if a unit with a page yields no prompt, so a change of format is noticed.
- * A unit's prompts open once the unit is finished (src/scripts/progress.ts, the same mark as
- * «E përfundova këtë njësi»); until then only its title shows, with a link to the unit. With
- * every unit finished, all are open. Without JavaScript every prompt shows.
+ * Every prompt is open for everyone: the page is a tool for the training too.
  */
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import { url } from '../../../lib/url';
@@ -56,13 +54,12 @@ const title = 'Prompt-e të gatshme';
 const note = `Të ${count} prompt-et e njësive të Bazave të AI, në një vend, sipas hapave të programit.`;
 ---
 <BaseLayout title={title} description={note} chrome="materials" programHref={url('/programet/bazat-e-ai/')}>
-  <div class="prompts" data-prompt-page data-program={program} data-total={units.length}>
+  <div class="prompts" data-prompt-page>
     <header class="head">
       <a class="back" href={url(`/materiale/${program}/`)} data-back><span aria-hidden="true">←</span> <span data-back-text>Bazat e AI</span></a>
       <span class="eyebrow">Prompt-e · Bazat e AI</span>
       <h1>{title}</h1>
       <p class="note">{note}</p>
-      <p class="status" data-status hidden></p>
       <nav class="jump" aria-label="Hapat e programit">
         <span>Kaloni te:</span>
         {groups.map(({ stage }) => <a class="link-underline" href={`#${stage.id}`}>{stage.name}</a>)}
@@ -87,11 +84,7 @@ const note = `Të ${count} prompt-et e njësive të Bazave të AI, në një vend
               <span class="num">{u.number}</span>
               <a class="link-underline" href={url(`/materiale/${program}/${u.slug}/`)}>{u.title}</a>
             </h3>
-            <div data-prompts><PromptList items={u.items} /></div>
-            <p class="locked" data-locked hidden>
-              Hapen kur ta mbaroni njësinë.
-              <a class="link-underline" href={url(`/materiale/${program}/${u.slug}/`)}>Hapni njësinë {u.number} →</a>
-            </p>
+            <PromptList items={u.items} />
           </div>
         ))}
       </section>
@@ -100,22 +93,8 @@ const note = `Të ${count} prompt-et e njësive të Bazave të AI, në një vend
 </BaseLayout>
 
 <script>
-  import { finishedUnits } from '../../../scripts/progress.ts';
-
-  // A unit's prompts open once it is finished; with every unit finished, all are open.
   const root = document.querySelector<HTMLElement>('[data-prompt-page]')!;
-  const program = root.dataset.program!;
-  const total = Number(root.dataset.total);
-  const done = finishedUnits(program);
   const blocks = Array.from(document.querySelectorAll<HTMLElement>('[data-unit]'));
-  let open = 0;
-  blocks.forEach((b) => {
-    const on = done.has(b.dataset.unit!);
-    if (on) open++;
-    b.querySelector<HTMLElement>('[data-prompts]')!.hidden = !on;
-    b.querySelector<HTMLElement>('[data-locked]')!.hidden = on;
-    b.classList.toggle('is-locked', !on);
-  });
   // Coming from a unit page: the back link returns to that unit, at «Merrni me vete».
   try {
     const from = new URL(document.referrer);
@@ -128,13 +107,6 @@ const note = `Të ${count} prompt-et e njësive të Bazave të AI, në një vend
     }
   } catch { /* no referrer: keep the link to the program */ }
 
-  const status = document.querySelector<HTMLElement>('[data-status]')!;
-  if (open < total) {
-    status.textContent = open === 0
-      ? 'Prompt-et e një njësie hapen këtu kur e mbaroni atë njësi.'
-      : `Keni mbaruar ${open} nga ${total} njësitë. Prompt-et e njësive të tjera hapen kur t’i mbaroni.`;
-    status.hidden = false;
-  }
 </script>
 
 <style>
@@ -159,11 +131,6 @@ const note = `Të ${count} prompt-et e njësive të Bazave të AI, në një vend
   .unit { display: flex; flex-direction: column; gap: 10px; }
   h3 { margin: 0; display: flex; align-items: baseline; gap: 12px; font-size: 18px; line-height: 1.35; }
   h3 a { display: inline-block; padding-block: 6px; }
-  .status { margin: 0; align-self: flex-start; padding: 10px 16px; border-radius: var(--radius-card-sm); background: var(--color-surface-pale); font-size: 15.5px; line-height: 1.55; color: var(--color-navy); }
-  .status[hidden], .locked[hidden], [data-prompts][hidden] { display: none; }
-  .locked { margin: 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; padding: 12px 0; border-top: 1px solid var(--color-border); font-size: 15px; color: var(--color-text-secondary); }
-  .locked a { display: inline-block; padding-block: 8px; font-size: 15px; }
-  .is-locked h3 { color: var(--color-text-secondary); }
   .num { flex-shrink: 0; font-family: var(--font-heading); font-weight: 700; font-size: 14px; color: var(--color-sky-text); }
 
   @media (max-width: 640px) {
