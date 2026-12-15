@@ -1,6 +1,6 @@
-Nga: Elona Marku <elona.marku@rivergate.al>
-Për: drejtuesja.finances@rivergate.al
-Cc: burimet.njerezore@rivergate.al
+Nga: Elona Marku <elona.marku@rivergate.shembull.al>
+Për: drejtuesja.finances@rivergate.shembull.al
+Cc: burimet.njerezore@rivergate.shembull.al
 Data: Wed, 2 Dec 2026 09:14
 Lënda: Kërkesë për leje vjetore
 

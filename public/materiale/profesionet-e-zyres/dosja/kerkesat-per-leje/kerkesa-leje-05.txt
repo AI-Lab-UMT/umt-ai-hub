@@ -1,6 +1,6 @@
-Nga: Klodiana Prifti <klodiana.prifti@rivergate.al>
-Për: drejtuesja.burimeve.njerezore@rivergate.al
-Cc: burimet.njerezore@rivergate.al
+Nga: Klodiana Prifti <klodiana.prifti@rivergate.shembull.al>
+Për: drejtuesja.burimeve.njerezore@rivergate.shembull.al
+Cc: burimet.njerezore@rivergate.shembull.al
 Data: Fri, 11 Dec 2026 13:20
 Lënda: Gjysmë dite, 17.12
 

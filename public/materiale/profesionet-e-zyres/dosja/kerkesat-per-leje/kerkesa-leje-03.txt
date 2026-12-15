@@ -1,6 +1,6 @@
-Nga: Mirela Shehu <mirela.shehu@rivergate.al>
-Për: drejtuesja.projekteve@rivergate.al
-Cc: burimet.njerezore@rivergate.al
+Nga: Mirela Shehu <mirela.shehu@rivergate.shembull.al>
+Për: drejtuesja.projekteve@rivergate.shembull.al
+Cc: burimet.njerezore@rivergate.shembull.al
 Data: Mon, 7 Dec 2026 11:02
 Lënda: Kërkesë për leje pa pagesë
 

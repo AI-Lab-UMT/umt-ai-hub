@@ -1,6 +1,6 @@
-Nga: Ardit Bajrami <ardit.bajrami@rivergate.al>
-Për: drejtuesi.it@rivergate.al
-Cc: burimet.njerezore@rivergate.al
+Nga: Ardit Bajrami <ardit.bajrami@rivergate.shembull.al>
+Për: drejtuesi.it@rivergate.shembull.al
+Cc: burimet.njerezore@rivergate.shembull.al
 Data: Wed, 9 Dec 2026 08:31
 Lënda: Leje 2 ditë
 
