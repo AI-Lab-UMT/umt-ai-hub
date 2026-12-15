@@ -1,6 +1,6 @@
 /**
- * The six steps of the home page's Metoda section and the preview of each one, from AI për
- * Mësuesit unit 01 "Plani i një ore mësimi" (the cards are shortened versions of its figures).
+ * The six steps of the home page's Metoda section and the preview of each one, from Bazat e AI
+ * unit 03 "Prompt-i i mirë" (the cards are shortened versions of its figures).
  * Order and names follow the unit spine in docs/curriculum/shablloni-i-njesise.md.
  * Drawn by src/components/home/Method.astro and MethodCard.astro.
  */
@@ -8,9 +8,11 @@ import type { IconName } from '../lib/icons';
 
 /** The small card on the right of the preview, one kind per step. */
 export type MethodCard =
-  | { kind: 'plan'; title: string; rows: { label: string; text: string; wrong?: boolean }[] }
-  | { kind: 'routes'; title: string; routes: { from: string; to: string; good: boolean }[] }
-  | { kind: 'prompt'; title: string; lines: { marker?: number; text: string }[] }
+  /** `highlight` is the part of the answer to mark as wrong. */
+  | { kind: 'chat'; title: string; question: string; answer: string; highlight: string; note: string }
+  | { kind: 'layers'; title: string; rows: { label: string; text: string }[] }
+  /** The lines are numbered in order; the legend names the numbers. */
+  | { kind: 'prompt'; title: string; lines: string[]; legend: string }
   | { kind: 'steps'; title: string; time: string; steps: string[] }
   | { kind: 'checklist'; title: string; items: { text: string; done: boolean }[] }
   | { kind: 'takeaways'; rule: { label: string; text: string }; cards: { icon: IconName; text: string }[] };
@@ -26,8 +28,8 @@ export interface MethodStep {
 
 /** The unit the previews come from. */
 export const PREVIEW_UNIT = {
-  label: 'Njësia 01 · AI për Mësuesit',
-  href: '/materiale/ai-per-mesuesit/plani-i-ores-mesimore/',
+  label: 'Njësia 03 · Bazat e AI',
+  href: '/materiale/bazat-e-ai/prompt-i-i-mire/',
 };
 
 export const METHOD_STEPS: MethodStep[] = [
@@ -36,18 +38,15 @@ export const METHOD_STEPS: MethodStep[] = [
     text: 'Një detyrë e vërtetë pune, ku AI ndihmon ose gabon.',
     icon: 'briefcase',
     preview: {
-      title: 'Një plan i plotë, për një klasë të çfarëdoshme.',
-      text: 'Mësuesi i kërkon AI-t një plan për qelizën. Pas njëzet sekondash e ka, të plotë dhe të rregullt. Por mitoza nuk është temë e kësaj ore.',
+      title: 'Një kërkesë e shkurtër, një njoftim që nuk vlen.',
+      text: 'Elira duhet t’u njoftojë klientëve se për disa ditë nuk do të ketë dërgesa. I shkruan AI-t një rresht të shkurtër dhe merr një njoftim të rregullt, por me data të shpikura.',
       card: {
-        kind: 'plan',
-        title: 'Plani i AI',
-        rows: [
-          { label: 'Rezultati', text: 'Nxënësi njeh qelizën dhe ndarjen e saj.' },
-          { label: 'Hyrja', text: 'Video 5 minuta për qelizën.' },
-          { label: 'Zhvillimi', text: 'Organelet; mitoza dhe mejoza.', wrong: true },
-          { label: 'Punë praktike', text: 'Çdo nxënës me mikroskop.' },
-          { label: 'Detyrë shtëpie', text: 'Skicë e qelizës.' },
-        ],
+        kind: 'chat',
+        title: 'Biseda',
+        question: 'Shkruaj një njoftim për klientët për festat.',
+        answer: 'Të nderuar klientë, me rastin e festave të fundvitit, ju urojmë gëzim dhe mbarësi! Ju njoftojmë se zyrat tona do të jenë të mbyllura nga 24 dhjetori deri më 1 janar. Faleminderit për besimin tuaj gjatë gjithë vitit dhe ju presim me kënaqësi në vitin e ri!',
+        highlight: 'nga 24 dhjetori deri më 1 janar',
+        note: 'Datat ishin të shpikura dhe për porositë nuk thoshte asgjë.',
       },
     },
   },
@@ -56,14 +55,16 @@ export const METHOD_STEPS: MethodStep[] = [
     text: 'Shpjegimi i thjeshtë i asaj që ndodh, me një figurë.',
     icon: 'bulb',
     preview: {
-      title: 'AI shkruan planin më të zakonshëm, jo planin tuaj.',
-      text: 'AI parashikon tekstin më të mundshëm. Programin tuaj nuk e di, prandaj sjell atë që zakonisht vjen bashkë me qelizën.',
+      title: 'Katër gjëra që i duhen çdo kolegu të ri.',
+      text: 'Kur i mungon një fakt, AI shkruan atë që ka më shumë gjasa të vijë. Një rresht i shkurtër i lë boshllëqe kudo, dhe AI i mbush të gjitha.',
       card: {
-        kind: 'routes',
-        title: 'Figura 2 · E njëjta kërkesë, dy rrugë',
-        routes: [
-          { from: '«Bëj një plan për qelizën, klasa 10.»', to: 'plani më i zakonshëm', good: false },
-          { from: '+ rezultati, programi dhe klasa juaj', to: 'plani juaj', good: true },
+        kind: 'layers',
+        title: 'Figura 2 · Çdo pjesë mbyll një boshllëk',
+        rows: [
+          { label: 'Kontekst', text: 'E di për kë shkruan. Datat i shpik ende, sepse nuk ia keni dhënë.' },
+          { label: 'Detyrë', text: 'Ka faktet e sakta. Por është e gjatë dhe me ton kartoline.' },
+          { label: 'Format', text: 'Gjatësia dhe toni janë ato që duhen.' },
+          { label: 'Shembull', text: 'Tingëllon si kompania e Elirës, sepse pa si shkruan ajo.' },
         ],
       },
     },
@@ -73,17 +74,18 @@ export const METHOD_STEPS: MethodStep[] = [
     text: 'Një prompt dhe një përgjigje e plotë, të shpjeguara rresht pas rreshti.',
     icon: 'screen',
     preview: {
-      title: 'I njëjti plan, me tri gjërat e mësuesit.',
-      text: 'Rezultati, programi dhe klasa. Shënimet tregojnë çfarë bën secila pjesë e prompt-it.',
+      title: 'Një email i vështirë, me të katër pjesët.',
+      text: 'Një dyqan i mërzitur shkruan se dërgesa e së martës erdhi me dy ditë vonesë. Elira e shkruan prompt-in me të katër pjesët që në fillim.',
       card: {
         kind: 'prompt',
         title: 'Prompt-i, me shënime',
         lines: [
-          { marker: 1, text: 'Jap biologji në klasën 10B. Kam 28 nxënës dhe në laborator 2 mikroskopë.' },
-          { text: 'Bëj një skelet plani për një orë mësimi për temën «Struktura e qelizës».' },
-          { marker: 2, text: 'Rezultatet e të nxënit: nxënësi përshkruan funksionin e organeleve…' },
-          { marker: 3, text: 'Tema që vijon është ndarja e qelizës, mos e përfshi.' },
+          'Punoj në shërbimin e klientëve të një kompanie shpërndarjeje në Durrës. Një dyqan që porosit çdo javë na shkruan se dërgesa e së martës erdhi me dy ditë vonesë.',
+          'Shkruaj një përgjigje që e kupton shqetësimin e tyre dhe u thotë qartë çfarë ndryshon.',
+          'Deri në 100 fjalë, ton i qetë dhe i sjellshëm, pa premtime që nuk i kam përmendur.',
+          'Ja si u përgjigjemi zakonisht: «Faleminderit që na shkruat. E kemi parë çfarë ndodhi me porosinë tuaj. […]»',
         ],
+        legend: '1 Konteksti · 2 Detyra · 3 Formati · 4 Shembulli',
       },
     },
   },
@@ -92,17 +94,17 @@ export const METHOD_STEPS: MethodStep[] = [
     text: 'E njëjta gjë, me punën tuaj.',
     icon: 'pen',
     preview: {
-      title: 'Skeleti për orën tuaj të radhës.',
-      text: 'Tani me orën tuaj. Ju duhen dhjetë minuta dhe programi i lëndës.',
+      title: 'Nga një rresht në një prompt të plotë.',
+      text: 'Tani me një detyrë tuajën. Ju duhen dhjetë minuta.',
       card: {
         kind: 'steps',
-        title: 'Me orën tuaj',
+        title: 'Me detyrën tuaj',
         time: '10 minuta',
         steps: [
-          'Zgjidhni një orë që do ta jepni këtë javë.',
-          'Shkruani rezultatin me një folje që shihet.',
-          'Kopjoni rreshtat e temës nga programi.',
-          'Plotësoni kllapat dhe dërgojeni te AI.',
+          'Zgjidhni një detyrë të zakonshme nga puna juaj.',
+          'Shkruajeni në një rresht dhe shikoni përgjigjen.',
+          'Rishkruajeni me kontekst, detyrë, format dhe një shembull.',
+          'Krahasoni dy përgjigjet dhe mbani prompt-in më të mirë.',
         ],
       },
     },
@@ -113,16 +115,16 @@ export const METHOD_STEPS: MethodStep[] = [
     icon: 'shield',
     key: true,
     preview: {
-      title: 'Katër pyetje para se të hyni në klasë.',
-      text: 'Çdo skelet duhet kontrolluar, sado i mirë të duket. Këto katër pyetje nxjerrin problemet që nuk duken në leximin e parë.',
+      title: 'Çfarë mori AI nga shembulli.',
+      text: 'Me një prompt të mirë, gabimet janë më të pakta dhe më të vështira për t’u parë. Këto katër pyetje i bëni për çdo përgjigje.',
       card: {
         kind: 'checklist',
-        title: 'Para se ta përdorni planin',
+        title: 'Para se ta përdorni përgjigjen',
         items: [
-          { text: 'Rezultati i të nxënit: a shihet?', done: true },
-          { text: 'Programi: a qëndron brenda temës?', done: true },
-          { text: 'Klasa: a bëhet me nxënësit dhe mjetet tuaja?', done: false },
-          { text: 'Pyetjet: a kontrollojnë rezultatin?', done: false },
+          { text: 'A erdhën data, emra ose shifra nga shembulli?', done: true },
+          { text: 'A i ndoqi të gjitha udhëzimet?', done: true },
+          { text: 'A shtoi fakte që nuk ia dhatë?', done: false },
+          { text: 'A mungon diçka që e prisnit?', done: false },
         ],
       },
     },
@@ -136,9 +138,9 @@ export const METHOD_STEPS: MethodStep[] = [
       text: 'Një rregull për t’u kujtuar, prompt-i për ta kopjuar dhe karta për ta pasur pranë.',
       card: {
         kind: 'takeaways',
-        rule: { label: 'Rregulli', text: 'Nisni nga rezultati i të nxënit. Krahasoni me programin.' },
+        rule: { label: 'Rregulli', text: 'Shkruajeni si për një koleg të ri.' },
         cards: [
-          { icon: 'copy', text: 'Skelet për një orë mësimi' },
+          { icon: 'copy', text: 'Përgjigje për një email të vështirë' },
           { icon: 'shield', text: 'Karta: katër pyetje' },
         ],
       },

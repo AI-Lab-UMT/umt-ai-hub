@@ -171,7 +171,8 @@ sky #00ACFD inside.
    "Për organizatat", three checks and "Shikoni ofertën" with the arrow.
    Gap 28px (18px on phones); about 340px per card at 1440px.
 7. **Method (interactive, 2026-12-15):** white section, `Method.astro` and `MethodCard.astro`,
-   content in `src/data/method-preview.ts`. The head has two columns on one baseline: eyebrow
+   content in `src/data/method-preview.ts` (the example is Bazat e AI unit 03, "Prompt-i i
+   mirë", since the home page speaks to every program). The head has two columns on one baseline: eyebrow
    and H2 (kept to two lines) on the left, the intro and the principles with middle dots
    ("Ju vendosni" in sky-text) on the right, never higher than the heading.
    - **Steps:** the six sections of a tutorial unit on a thin line: icon (22px) in a 48px
@@ -181,9 +182,9 @@ sky #00ACFD inside.
    - **Wide screens:** the steps are tabs over one pale panel (radius 26px). They open on click,
      focus, hover (after 90ms) and arrow keys; nothing plays by itself. The panel keeps the
      height of its tallest preview: label, title and text on the left, a small white card on the
-     right (a plan with a wrong row in the soft red of AI për Mësuesit, two routes in soft red
-     and soft green, an annotated prompt, numbered steps, a checklist, a navy rule card), and
-     under a hairline the link to the unit.
+     right (a short chat with the invented dates in the soft red of AI për Mësuesit, the four
+     parts of a prompt, an annotated prompt with a legend, numbered steps, a checklist, a navy
+     rule card), and under a hairline the source of the example and the link to the unit.
    - **900px and below:** an accordion; each preview opens under its step, one at a time, step 01
      open at first. The tapped step keeps its place on the screen.
    - **Without JavaScript:** a plain list and the preview of step 01.

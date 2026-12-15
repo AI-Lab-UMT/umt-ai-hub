@@ -11,6 +11,8 @@ interface Props {
 }
 
 const { card } = Astro.props;
+// The chat answer around its highlighted part.
+const [before, after] = card.kind === 'chat' ? card.answer.split(card.highlight) : [];
 ---
 {card.kind === 'takeaways' ? (
   <div class="takeaways">
@@ -31,35 +33,30 @@ const { card } = Astro.props;
       {card.kind === 'steps' && <span class="time"><Icon name="clock" size={15} strokeWidth={2} />{card.time}</span>}
     </div>
 
-    {card.kind === 'plan' && (
-      <dl class="plan">
-        {card.rows.map((r) => (
-          <div class:list={{ wrong: r.wrong }}>
-            <dt>{r.label}</dt>
-            <dd>{r.text}{r.wrong && <Icon name="alert" size={17} strokeWidth={2} />}</dd>
-          </div>
-        ))}
-      </dl>
+    {card.kind === 'chat' && (
+      <div class="chat">
+        <p class="ask"><span class="visually-hidden">Pyetja: </span>{card.question}</p>
+        <p class="answer"><span class="visually-hidden">AI: </span>{before}<mark>{card.highlight}</mark>{after}</p>
+        <p class="small">{card.note}</p>
+      </div>
     )}
 
-    {card.kind === 'routes' && (
-      <ul class="routes">
-        {card.routes.map((r) => (
-          <li class={r.good ? 'good' : 'bad'}>
-            <span>{r.from}</span>
-            <Icon name="arrow" size={18} strokeWidth={2} />
-            <b>{r.to}</b>
-          </li>
+    {card.kind === 'layers' && (
+      <ol class="layers">
+        {card.rows.map((r, i) => (
+          <li><span class="n" aria-hidden="true">{i + 1}</span><b>{r.label}</b><span class="text">{r.text}</span></li>
         ))}
-      </ul>
+      </ol>
     )}
 
     {card.kind === 'prompt' && (
-      <ul class="prompt">
-        {card.lines.map((l) => (
-          <li>{l.marker ? <span class="marker">{l.marker}</span> : <span></span>}<span>{l.text}</span></li>
-        ))}
-      </ul>
+      <>
+        <ol class="prompt">
+          {card.lines.map((l, i) => <li><span class="marker" aria-hidden="true">{i + 1}</span><span>{l}</span></li>)}
+        </ol>
+        {/* Each number stays on the line of its name. */}
+        <p class="small legend">{card.legend.replace(/(\d) /g, '$1\u00a0')}</p>
+      </>
     )}
 
     {card.kind === 'steps' && (
@@ -79,31 +76,31 @@ const { card } = Astro.props;
 )}
 
 <style>
-  ul, ol, dl { list-style: none; margin: 0; padding: 0; }
+  ul, ol { list-style: none; margin: 0; padding: 0; }
   .mcard { padding: 20px 22px; border-radius: 18px; background: var(--color-white); box-shadow: 0 1px 2px rgba(11, 17, 60, .05), 0 12px 28px rgba(11, 17, 60, .08); }
   .mhead { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-bottom: 12px; border-bottom: 1px solid #EDF0F5; }
   .mtitle { font-family: var(--font-heading); font-weight: 700; font-size: 14.5px; color: var(--color-navy); }
   .time { display: inline-flex; align-items: center; gap: 6px; font-size: 13.5px; color: var(--color-label); white-space: nowrap; }
 
-  .plan { padding-top: 6px; }
-  .plan > div { display: grid; grid-template-columns: 116px minmax(0, 1fr); gap: 12px; padding: 9px 10px; border-radius: 10px; font-size: 14.5px; line-height: 1.45; }
-  dt { font-family: var(--font-heading); font-weight: 700; font-size: 13.5px; color: var(--color-label); }
-  dd { margin: 0; display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; color: var(--color-navy); }
-  .plan .wrong { background: var(--program-mesuesit-surface); }
-  .wrong dt, .wrong dd :global(svg) { color: #8A3F2D; }
-  .wrong dd :global(svg) { flex-shrink: 0; margin-top: 1px; }
+  .chat { display: flex; flex-direction: column; gap: 12px; padding-top: 16px; }
+  .chat p { margin: 0; }
+  .ask, .answer { padding: 11px 15px; font-size: 14.5px; line-height: 1.55; color: var(--color-navy); }
+  .ask { align-self: flex-end; max-width: 86%; border-radius: 16px 16px 4px 16px; background: #E6ECF3; }
+  .answer { align-self: flex-start; max-width: 94%; border: 1.5px solid var(--color-sky); border-radius: 16px 16px 16px 4px; }
+  mark { padding: 1px 4px; border-radius: 4px; background: var(--program-mesuesit-surface); color: #8A3F2D; font-weight: 600; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+  .small { margin: 0; font-size: 13.5px; line-height: 1.5; color: var(--color-label); }
 
-  .routes { display: flex; flex-direction: column; gap: 12px; padding-top: 16px; }
-  .routes li { display: grid; grid-template-columns: minmax(0, 1fr) 18px minmax(0, 150px); align-items: center; gap: 12px; padding: 18px 16px; border-radius: 14px; font-size: 14.5px; line-height: 1.45; color: var(--color-navy); }
-  .routes b { font-family: var(--font-heading); font-weight: 700; font-size: 15px; line-height: 1.3; }
-  .bad { background: var(--program-mesuesit-surface); }
-  .bad b, .bad :global(svg) { color: #8A3F2D; }
-  .good { background: var(--program-zyra-surface); }
-  .good b, .good :global(svg) { color: #1F5A4F; }
+  .layers { display: flex; flex-direction: column; padding-top: 4px; }
+  .layers li { display: grid; grid-template-columns: 24px 78px minmax(0, 1fr); gap: 12px; padding: 12px 0; font-size: 14.5px; line-height: 24px; color: var(--color-text); }
+  .layers li + li { border-top: 1px solid #EDF0F5; }
+  .layers li:last-child { padding-bottom: 2px; }
+  .layers b { font-family: var(--font-heading); font-weight: 700; font-size: 15px; color: var(--color-navy); }
 
   .prompt { display: flex; flex-direction: column; gap: 10px; padding-top: 14px; }
   .prompt li { display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 12px; font-family: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace; font-size: 13.5px; line-height: 1.6; color: #24304F; }
   .marker { display: flex; align-items: center; justify-content: center; width: 22px; height: 22px; border-radius: var(--radius-pill); background: var(--color-sky-soft); font-family: var(--font-heading); font-weight: 800; font-size: 12px; color: #0B4F7A; }
+
+  .legend { margin-top: 14px; padding-top: 12px; border-top: 1px solid #EDF0F5; }
 
   .todo, .checks { display: flex; flex-direction: column; padding-top: 4px; }
   .todo li, .checks li { display: flex; align-items: flex-start; gap: 12px; padding: 11px 0; font-size: 15px; line-height: 1.45; color: var(--color-navy); }
@@ -123,9 +120,9 @@ const { card } = Astro.props;
 
   @media (max-width: 640px) {
     .mcard { padding: 16px; }
-    .plan > div { grid-template-columns: minmax(0, 1fr); gap: 1px; padding: 7px 10px; }
-    .routes li { grid-template-columns: 18px minmax(0, 1fr); gap: 8px; padding: 14px; }
-    .routes li > span { grid-column: 1 / -1; }
+    .ask, .answer { max-width: 100%; }
+    .layers li { grid-template-columns: 24px minmax(0, 1fr); row-gap: 2px; }
+    .layers .text { grid-column: 2; }
     .minis { grid-template-columns: minmax(0, 1fr); gap: 10px; }
     .rule { padding: 20px; }
     .rule p { font-size: 19px; }

@@ -125,7 +125,7 @@ Update this file at the end of every work session: move finished tasks, add new 
       photos from about 16 MB to 0.7 MB, the faint U shapes removed except in the footer, lighter
       organizations FAQ and closing band, 44px touch targets in the units (2026-12-15)
 - [x] The AI Hub mark in the headers and as the tab icon, lighter program cards on the home page,
-      and an interactive Metoda with previews from AI për Mësuesit unit 01 (2026-12-15)
+      and an interactive Metoda with previews from Bazat e AI unit 03 (2026-12-15)
 
 ## Open questions
 - Subdomain approval and DNS records from UMT IT (`ai.umt.edu.al`)
