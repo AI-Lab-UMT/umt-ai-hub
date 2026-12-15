@@ -33,26 +33,16 @@ const { label, prompt } = Astro.props;
 </div>
 
 <script>
-  document.querySelectorAll<HTMLElement>('[data-cp]').forEach((box) => {
-    const btn = box.querySelector<HTMLButtonElement>('[data-cp-copy]')!;
-    const label = box.querySelector('[data-cp-label]')!;
-    let timer: number | undefined;
-    btn.addEventListener('click', async () => {
-      const text = box.querySelector<HTMLElement>('[data-cp-text]')!.innerText;
-      try {
-        await navigator.clipboard.writeText(text);
-        label.textContent = 'U kopjua';
-      } catch {
-        label.textContent = 'Kopjojeni me dorë';
-      }
-      btn.classList.add('done');
-      window.clearTimeout(timer);
-      timer = window.setTimeout(() => {
-        label.textContent = 'Kopjoni';
-        btn.classList.remove('done');
-      }, 1800);
-    });
-  });
+  import { bindCopy } from '../../scripts/copy-prompt';
+
+  document.querySelectorAll<HTMLElement>('[data-cp]').forEach((box) =>
+    bindCopy({
+      button: box.querySelector<HTMLButtonElement>('[data-cp-copy]')!,
+      label: box.querySelector('[data-cp-label]')!,
+      text: () => box.querySelector<HTMLElement>('[data-cp-text]')!.innerText,
+      duration: 1800,
+    }),
+  );
 </script>
 
 <style>

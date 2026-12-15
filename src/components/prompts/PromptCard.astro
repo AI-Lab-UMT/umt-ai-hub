@@ -1,0 +1,118 @@
+---
+/**
+ * One core prompt on the prompts page (the card's id is the prompt's id): title and unit, when
+ * to use it, the prompt on a light warm ground with its [fields] as chips, what to check, and
+ * the actions. With JavaScript the prompt is cut to six lines with a fade and "Shiko të plotë"
+ * opens it; without JavaScript it is shown in full. The page's script (PromptsPage) lights the
+ * card when the reader arrives at its address.
+ */
+import Icon from '../Icon.astro';
+import CopyButton from './CopyButton.astro';
+import FieldText from './FieldText.astro';
+import { url } from '../../lib/url';
+import type { CorePrompt } from '../../lib/prompts';
+
+interface Props {
+  program: string;
+  prompt: CorePrompt;
+}
+
+const { program, prompt: p } = Astro.props;
+const titleId = `${p.id}-titulli`;
+const textId = `${p.id}-teksti`;
+---
+<article class="card" id={p.id} data-prompt-card aria-labelledby={titleId}>
+  <header class="top">
+    <h3 id={titleId}>{p.title}</h3>
+    <span class="unit">Njësia {p.unitNumber}</span>
+  </header>
+  <p class="when">{p.when}</p>
+  <div class="box" id={textId} data-prompt-box>
+    <pre><FieldText text={p.prompt} /></pre>
+  </div>
+  <p class="check"><Icon name="shield" size={18} strokeWidth={1.9} /><span><b>Kontrolloni:</b> {p.check}</span></p>
+  <footer class="foot">
+    <CopyButton prompt={p.prompt} describedby={titleId} />
+    <button type="button" class="btn-secondary more" aria-expanded="false" aria-controls={textId} aria-describedby={titleId} data-prompt-more>Shiko të plotë</button>
+    <a class="learn" href={url(`/materiale/${program}/${p.unit}/`)}>Mësoni si, te njësia {p.unitNumber} <span aria-hidden="true">→</span></a>
+  </footer>
+</article>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-prompt-card]').forEach((card) => {
+    const box = card.querySelector<HTMLElement>('[data-prompt-box]')!;
+    const more = card.querySelector<HTMLButtonElement>('[data-prompt-more]')!;
+    more.addEventListener('click', () => {
+      const open = box.classList.toggle('open');
+      more.setAttribute('aria-expanded', String(open));
+      more.textContent = open ? 'Mbylle' : 'Shiko të plotë';
+      // Closing a long prompt must not leave the reader below its card.
+      if (!open && card.getBoundingClientRect().top < 0) card.scrollIntoView({ block: 'start' });
+    });
+    // A prompt that fits needs neither the fade nor the button.
+    const measure = () => {
+      if (box.classList.contains('open') || box.clientHeight === 0) return;
+      const cut = box.scrollHeight > box.clientHeight + 2;
+      box.classList.toggle('fits', !cut);
+      more.hidden = !cut;
+    };
+    new ResizeObserver(measure).observe(box);
+  });
+</script>
+
+<style>
+  .card {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    min-width: 0;
+    padding: 24px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-card);
+    background: var(--color-white);
+    scroll-margin-top: 96px;
+  }
+  .top { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; }
+  h3 { font-size: 20px; line-height: 1.25; letter-spacing: -0.015em; }
+  .unit { flex-shrink: 0; font-size: 13.5px; color: var(--color-meta); }
+  .when { margin: -4px 0 0; font-size: 15px; line-height: 1.5; color: var(--color-meta); }
+
+  .box { position: relative; padding: 16px 18px; border: 1px solid #EFE6D2; border-radius: 14px; background: #FFFDF7; }
+  pre { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; font-family: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace; font-size: 14px; line-height: 24px; color: #24304F; }
+  /* Six lines and the top padding, with a fade; JavaScript only. */
+  :global(.js) .box:not(:global(.open)) { max-height: 162px; overflow: hidden; }
+  :global(.js) .box:not(:global(.open)):not(:global(.fits))::after {
+    content: '';
+    position: absolute;
+    inset: auto 0 0;
+    height: 56px;
+    border-radius: 0 0 13px 13px;
+    background: linear-gradient(rgba(255, 253, 247, 0), #FFFDF7 85%);
+  }
+
+  .check { display: flex; align-items: flex-start; gap: 9px; margin: 2px 0 0; font-size: 15px; line-height: 1.5; color: var(--color-text); }
+  .check :global(svg) { flex-shrink: 0; margin-top: 2px; color: #2F7A6C; }
+  .check b { color: var(--color-navy); }
+
+  .foot { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: auto; padding-top: 6px; }
+  .more { cursor: pointer; padding-inline: 16px; }
+  .more[hidden], :global(html:not(.js)) .more { display: none; }
+  .learn { display: inline-flex; align-items: center; gap: 4px; min-height: 44px; margin-left: auto; font-family: var(--font-heading); font-weight: 600; font-size: 13.5px; color: var(--color-sky-text); text-decoration: none; }
+  .learn:hover { text-decoration: underline; text-underline-offset: 4px; }
+  .learn:focus-visible { outline: 3px solid var(--color-sky); outline-offset: 2px; border-radius: 8px; }
+
+  /* Arriving at #id: a ring that fades (still under reduced motion). */
+  :global(html:not(.js)) .card:target { box-shadow: 0 0 0 3px var(--color-sky); }
+  .card:global(.lit) { animation: lit 2.4s var(--ease-out); }
+  @keyframes lit {
+    0%, 55% { box-shadow: 0 0 0 3px var(--color-sky), 0 20px 40px rgba(11, 17, 60, .12); }
+    100% { box-shadow: 0 0 0 3px transparent, 0 20px 40px transparent; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .card:global(.lit) { animation: none; box-shadow: 0 0 0 3px var(--color-sky); }
+  }
+  @media (max-width: 640px) {
+    .card { padding: 20px 18px; }
+    .learn { margin-left: 0; flex-basis: 100%; }
+  }
+</style>

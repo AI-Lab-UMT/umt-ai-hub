@@ -1,0 +1,262 @@
+---
+/**
+ * "Prompt-et kryesore" of a program: /materiale/<program>/prompte/. One page for every program;
+ * the tasks, the example and the lead come from src/data/materials.ts, the prompts from the
+ * units where they are marked (src/lib/prompts.ts).
+ * Hero with three steps and the parts of a good prompt, the task filter that sticks to the top
+ * of the window, one section of cards per task, and links to every unit with a page.
+ * With JavaScript the filter hides the other sections; without it the chips are links to them.
+ * Spec: docs/design-system.md (Components: Learning materials, core prompts).
+ */
+import { getCollection, getEntry } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Icon from '../Icon.astro';
+import FieldText from './FieldText.astro';
+import PromptCard from './PromptCard.astro';
+import { url } from '../../lib/url';
+import { getCoreGroups } from '../../lib/prompts';
+import { MATERIALS } from '../../data/materials';
+
+interface Props {
+  program: string;
+}
+
+const { program } = Astro.props;
+const plan = MATERIALS[program];
+const entry = await getEntry('programs', program);
+if (!plan || !entry) throw new Error(`Prompts page: unknown program "${program}".`);
+const { name, color } = entry.data;
+
+const groups = getCoreGroups(program);
+const anatomy = plan.promptAnatomy;
+if (groups.length === 0 || !anatomy) throw new Error(`Prompts page: "${program}" needs core prompts in its units and a promptAnatomy in src/data/materials.ts.`);
+const count = groups.reduce((n, g) => n + g.prompts.length, 0);
+
+const written = new Set((await getCollection('units')).filter((u) => u.data.program === program).map((u) => u.data.slug));
+const units = plan.units.filter((u) => written.has(u.slug));
+
+const title = 'Prompt-et kryesore';
+const lead = `${count} prompt-e për punën e përditshme${plan.promptsContext ?? ''}. Kopjojeni, plotësoni pjesët me ngjyrë dhe kontrolloni përgjigjen para se ta përdorni.`;
+
+// Label pills and borders of the parts: existing tints of the site and the program's colours.
+const TONES = {
+  sky: { bg: '#D7EDF9', text: '#0B4F7A', line: '#00ACFD' },
+  accent: { bg: color.surface, text: color.secondaryText, line: color.accent },
+  navy: { bg: '#E3E6F0', text: '#0B113C', line: '#0B113C' },
+  green: { bg: '#D5EAE4', text: '#2E4A44', line: '#2F7A6C' },
+  indigo: { bg: '#E0E1F5', text: '#3B3E66', line: '#5457A6' },
+} as const;
+---
+<BaseLayout title={`${title} | ${name}`} description={lead} chrome="materials" programHref={url(`/programet/${program}/`)}>
+  <div
+    class="prompts"
+    data-prompts-page
+    style={`--surface: ${color.surface}; --pale: ${color.pale}; --accent: ${color.accent}; --field-bg: ${color.surface}; --field-text: ${color.secondaryText}`}
+  >
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div class="intro">
+          <a class="back" href={url(`/materiale/${program}/`)}><span aria-hidden="true">←</span> {name} · Materialet</a>
+          <span class="eyebrow">Prompt-e · {name}</span>
+          <h1>{title}</h1>
+          <p class="lead">{lead}</p>
+          <ol class="steps">
+            <li><span class="n" aria-hidden="true">1</span><span>Kopjoni prompt-in.</span></li>
+            <li><span class="n" aria-hidden="true">2</span><span><FieldText text="Plotësoni [pjesët me ngjyrë] me të dhënat tuaja, pa emra." /></span></li>
+            <li><span class="n" aria-hidden="true">3</span><span>Kontrolloni përgjigjen. Çdo prompt ju tregon çfarë.</span></li>
+          </ol>
+        </div>
+
+        <section class="anatomy" aria-labelledby="ndertimi">
+          <header>
+            <h2 id="ndertimi">Si ndërtohet një prompt i mirë</h2>
+            <span class="source">{anatomy.source}</span>
+          </header>
+          <dl>
+            {anatomy.parts.map((part) => (
+              <div class="part" style={`--tone-bg: ${TONES[part.tone].bg}; --tone-text: ${TONES[part.tone].text}; --tone-line: ${TONES[part.tone].line}`}>
+                <dt><span>{part.label}</span></dt>
+                <dd><FieldText text={part.text} /></dd>
+              </div>
+            ))}
+          </dl>
+          <p class="order">Të gjithë prompt-et më poshtë ndjekin këtë rend. Kur shkruani një tuajin, nisni nga këto pjesë.</p>
+        </section>
+      </div>
+    </section>
+
+    <div class="list" id="prompt-et">
+      <nav class="bar" aria-labelledby="dua-te" data-prompts-bar>
+        <div class="wrap bar-row" data-bar-row>
+          <span class="bar-label" id="dua-te">Dua të…</span>
+          <a class="chip" href="#prompt-et" data-filter="" aria-current="true">Të gjitha <span class="chip-n">{count}</span></a>
+          {groups.map(({ task, prompts }) => (
+            <a class="chip" href={`#detyra-${task.id}`} data-filter={task.id}>
+              <Icon name={task.icon} size={17} strokeWidth={1.9} />{task.name} <span class="chip-n">{prompts.length}</span>
+            </a>
+          ))}
+        </div>
+      </nav>
+
+      <div class="wrap sections">
+        {groups.map(({ task, prompts }) => (
+          <section class="task" id={`detyra-${task.id}`} data-task={task.id} aria-labelledby={`detyra-${task.id}-titulli`}>
+            <header class="task-head">
+              <span class="tile"><Icon name={task.icon} size={22} strokeWidth={1.8} /></span>
+              <div>
+                <h2 id={`detyra-${task.id}-titulli`}>{task.name} <span class="count">· {prompts.length}</span></h2>
+                <p>{task.line}</p>
+              </div>
+            </header>
+            <div class="cards">
+              {prompts.map((p) => <PromptCard program={program} prompt={p} />)}
+            </div>
+          </section>
+        ))}
+      </div>
+    </div>
+
+    <section class="more">
+      <div class="wrap more-grid">
+        <div class="more-text">
+          <span class="eyebrow">Më shumë në njësi</span>
+          <h2>Prompt-e për raste më të veçanta.</h2>
+          <p>Çdo njësi ka edhe prompt-e të tjera, me shpjegimin se kur ndihmojnë dhe ku gabojnë.</p>
+        </div>
+        <ul>
+          {units.map((u) => (
+            <li><a href={url(`/materiale/${program}/${u.slug}/`)}><span class="num">{u.number}</span><span>{u.title}</span></a></li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  </div>
+</BaseLayout>
+
+<script>
+  const root = document.querySelector<HTMLElement>('[data-prompts-page]')!;
+  const bar = root.querySelector<HTMLElement>('[data-prompts-bar]')!;
+  const row = root.querySelector<HTMLElement>('[data-bar-row]')!;
+  const chips = Array.from(root.querySelectorAll<HTMLAnchorElement>('[data-filter]'));
+  const tasks = Array.from(root.querySelectorAll<HTMLElement>('[data-task]'));
+
+  const show = (task: string) => {
+    tasks.forEach((section) => (section.hidden = task !== '' && section.dataset.task !== task));
+    chips.forEach((chip) => {
+      const active = chip.dataset.filter === task;
+      if (active) {
+        chip.setAttribute('aria-current', 'true');
+        // Bring the chip into the row on narrow screens, without moving the page.
+        row.scrollLeft = chip.offsetLeft - (row.clientWidth - chip.offsetWidth) / 2;
+      } else chip.removeAttribute('aria-current');
+    });
+  };
+
+  chips.forEach((chip) =>
+    chip.addEventListener('click', (event) => {
+      if (event.metaKey || event.ctrlKey || event.shiftKey) return;
+      event.preventDefault();
+      show(chip.dataset.filter!);
+      // Filtered from further down: start again at the first card, under the bar.
+      const list = bar.parentElement!;
+      if (list.getBoundingClientRect().top < 0) list.scrollIntoView({ block: 'start', behavior: 'instant' });
+    }),
+  );
+
+  // Arriving at a prompt's address: show its card and light it for a moment.
+  let timer: number | undefined;
+  const arrive = () => {
+    const card = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    if (!card?.matches('[data-prompt-card]')) return;
+    if (card.closest<HTMLElement>('[data-task]')!.hidden) show('');
+    card.scrollIntoView({ block: 'start', behavior: 'instant' });
+    root.querySelectorAll('.lit').forEach((other) => other.classList.remove('lit'));
+    void card.offsetWidth; // restart the highlight
+    card.classList.add('lit');
+    window.clearTimeout(timer);
+    timer = window.setTimeout(() => card.classList.remove('lit'), 2400);
+  };
+  window.addEventListener('hashchange', arrive);
+  arrive();
+</script>
+
+<style>
+  .wrap { max-width: 1360px; margin: 0 auto; padding-inline: var(--gutter); }
+
+  /* Hero: white into the program's pale tint, which the prompts sit on. */
+  .hero { background: linear-gradient(var(--color-white) 40%, var(--pale)); }
+  .hero-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; gap: 64px; padding-top: 36px; padding-bottom: 64px; }
+  .intro { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; }
+  .back { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-family: var(--font-heading); font-weight: 600; font-size: 14.5px; color: var(--color-navy); text-decoration: none; }
+  .back:hover { color: var(--color-sky-text); }
+  .back:focus-visible { outline: 3px solid var(--color-sky); outline-offset: 2px; border-radius: 8px; }
+  h1 { font-size: clamp(38px, 4.6vw, 60px); line-height: 1.04; letter-spacing: -0.04em; }
+  .lead { margin: 0; max-width: 560px; font-size: var(--text-body-lg); line-height: 1.6; color: var(--color-text); }
+  .steps { list-style: none; margin: 10px 0 0; padding: 0; display: flex; flex-direction: column; gap: 12px; }
+  .steps li { display: flex; align-items: flex-start; gap: 12px; font-size: 16px; line-height: 28px; color: var(--color-navy); }
+  .n { flex-shrink: 0; display: flex; align-items: center; justify-content: center; width: 28px; height: 28px; border-radius: var(--radius-pill); background: var(--color-navy); color: var(--color-white); font-family: var(--font-heading); font-weight: 700; font-size: 13.5px; }
+
+  .anatomy { padding: 28px; border: 1px solid var(--color-border); border-radius: var(--radius-card); background: var(--color-white); box-shadow: var(--shadow-card); }
+  .anatomy header { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 16px; }
+  .anatomy h2 { font-size: 20px; line-height: 1.25; letter-spacing: -0.015em; }
+  .source { font-size: 13.5px; color: var(--color-meta); }
+  dl { margin: 20px 0 0; display: flex; flex-direction: column; gap: 16px; }
+  .part { display: grid; grid-template-columns: 104px minmax(0, 1fr); gap: 14px; }
+  dt span { display: inline-block; padding: 4px 11px; border-radius: var(--radius-pill); background: var(--tone-bg); color: var(--tone-text); font-family: var(--font-heading); font-weight: 700; font-size: 13px; }
+  dd { margin: 0; padding: 1px 0 1px 14px; border-left: 3px solid var(--tone-line); font-size: 15px; line-height: 1.65; color: var(--color-navy); }
+  .order { margin: 20px 0 0; padding-top: 16px; border-top: 1px solid var(--color-border); font-size: 14.5px; line-height: 1.55; color: var(--color-text-secondary); }
+
+  /* The filter: one row that sticks to the top of the window and scrolls sideways if needed. */
+  .list { background: var(--pale); }
+  .bar { position: sticky; top: 0; z-index: 20; background: var(--pale); border-bottom: 1px solid var(--color-border); }
+  .bar-row { position: relative; display: flex; align-items: center; gap: 8px; padding-block: 12px; overflow-x: auto; scrollbar-width: none; }
+  .bar-row::-webkit-scrollbar { display: none; }
+  .bar-label { flex-shrink: 0; margin-right: 6px; font-family: var(--font-heading); font-weight: 700; font-size: 16px; color: var(--color-navy); }
+  .chip { flex-shrink: 0; display: inline-flex; align-items: center; gap: 7px; min-height: 44px; padding: 8px 14px; border: 1.5px solid var(--color-chip-border); border-radius: var(--radius-pill); background: var(--color-white); font-family: var(--font-heading); font-weight: 600; font-size: 14.5px; color: var(--color-navy); text-decoration: none; white-space: nowrap; }
+  .chip:hover { border-color: var(--color-navy); color: var(--color-navy); }
+  .chip:focus-visible { outline: 3px solid var(--color-sky); outline-offset: 2px; }
+  .chip-n { font-weight: 500; color: var(--color-meta); }
+  .chip[aria-current] { background: var(--color-navy); border-color: var(--color-navy); color: var(--color-white); }
+  .chip[aria-current] .chip-n { color: var(--color-on-navy); }
+
+  .sections { display: flex; flex-direction: column; gap: 72px; padding-top: 48px; padding-bottom: 96px; }
+  .task { display: flex; flex-direction: column; gap: 24px; scroll-margin-top: 100px; }
+  .task[hidden] { display: none; }
+  .task-head { display: flex; align-items: center; gap: 16px; }
+  .tile { flex-shrink: 0; display: flex; align-items: center; justify-content: center; width: 52px; height: 52px; border-radius: 14px; background: var(--surface); color: var(--field-text); }
+  .task-head h2 { font-size: 28px; line-height: 1.2; letter-spacing: -0.025em; }
+  .count { color: var(--color-meta); font-weight: 600; }
+  .task-head p { margin: 4px 0 0; font-size: 16px; line-height: 1.5; color: var(--color-text); }
+  .cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+
+  .more { background: var(--color-white); }
+  .more-grid { display: grid; grid-template-columns: minmax(0, 380px) minmax(0, 1fr); gap: 40px 72px; padding-block: 88px; }
+  .more-text { display: flex; flex-direction: column; gap: 14px; }
+  .more-text h2 { font-size: clamp(28px, 3vw, 38px); line-height: 1.12; letter-spacing: -0.03em; }
+  .more-text p { margin: 0; font-size: 16.5px; line-height: 1.6; color: var(--color-text); }
+  .more ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-content: start; gap: 0 28px; }
+  .more li { display: flex; border-bottom: 1px solid var(--color-border); }
+  .more li a { display: flex; align-items: baseline; gap: 12px; width: 100%; min-height: 44px; padding: 13px 0; font-size: 15.5px; line-height: 1.4; color: var(--color-navy); text-decoration: none; }
+  .more li a:hover { color: var(--color-sky-text); }
+  .more li a:focus-visible { outline: 3px solid var(--color-sky); outline-offset: 2px; border-radius: 8px; }
+  .num { flex-shrink: 0; min-width: 22px; font-family: var(--font-heading); font-weight: 800; color: var(--accent); }
+
+  @media (max-width: 1100px) {
+    .hero-grid { gap: 40px; }
+    .part { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+    .more-grid { grid-template-columns: minmax(0, 1fr); }
+  }
+  @media (max-width: 860px) {
+    .hero-grid, .cards { grid-template-columns: minmax(0, 1fr); }
+    .more ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 640px) {
+    .hero-grid { padding-top: 20px; padding-bottom: 44px; }
+    .anatomy { padding: 22px 18px; }
+    .sections { gap: 56px; padding-top: 36px; padding-bottom: 72px; }
+    .task-head { align-items: flex-start; }
+    .task-head h2 { font-size: 24px; }
+    .more-grid { padding-block: 64px; }
+    .more ul { grid-template-columns: minmax(0, 1fr); }
+  }
+</style>
