@@ -1,29 +1,31 @@
 ---
 /**
- * Home page method section: the sections of a tutorial unit as a horizontal timeline.
- * Spec: docs/design-system.md (Components: Method timeline). The timeline adapts to the
- * number of steps. Step names follow the unit spine in docs/curriculum/shablloni-i-njesise.md.
- * The key step (Kontrolloni) has a filled navy circle and its tag right under the title.
- * Under the steps, a quiet link to a sample unit.
+ * Home page method section: the six sections of a tutorial unit, each with a preview taken from
+ * a real unit. Steps and previews: src/data/method-preview.ts.
+ * Spec: docs/design-system.md (Components: Method).
+ *
+ * With JavaScript, on wide screens the steps are tabs in a row (click, focus, hover and arrow
+ * keys) over one shared panel; a sky line fills up to the active step. Nothing plays by itself.
+ * At 900px and below they are a vertical accordion: the script moves each preview under its
+ * step and one is open at a time.
+ * Without JavaScript the steps are a plain list and the panel shows step 01.
  */
+import Icon from '../Icon.astro';
+import MethodCard from './MethodCard.astro';
 import { url } from '../../lib/url';
+import { METHOD_STEPS, PREVIEW_UNIT } from '../../data/method-preview';
 
-const steps = [
-  { title: 'Situata', text: 'Një detyrë e vërtetë pune, ku AI ndihmon ose gabon.', icon: 'briefcase' },
-  { title: 'Pse ndodh', text: 'Shpjegimi i thjeshtë i asaj që ndodh, me një figurë.', icon: 'bulb' },
-  { title: 'Shembull i plotë', text: 'Një prompt dhe një përgjigje e plotë, të shpjeguara rresht pas rreshti.', icon: 'screen' },
-  { title: 'Provojeni', text: 'E njëjta gjë, me punën tuaj.', icon: 'pencil' },
-  { title: 'Kontrolloni', text: 'Gjeni çfarë nuk shkon, para se ta përdorni.', icon: 'shield', key: true },
-  { title: 'Merrni me vete', text: 'Rregulli, prompt-et dhe karta që ju duhen të nesërmen.', icon: 'bookmark' },
-];
-
+const last = METHOD_STEPS.length - 1;
+/** Splits a text so that words with a hyphen (prompt-it, AI-t) can stay on one line. */
+const words = (text: string) => text.split(/(\p{L}+-\p{L}+)/u).map((part, i) => ({ part, keep: i % 2 === 1 }));
+const nn = (i: number) => String(i + 1).padStart(2, '0');
 ---
 <section id="metoda" class="method">
   <div class="container inner">
     <header class="head">
       <div class="title">
         <span class="eyebrow">Metoda</span>
-        <h2>Çdo njësi, e njëjta strukturë.</h2>
+        <h2>Çdo njësi, e&nbsp;njëjta strukturë.</h2>
       </div>
       <div class="intro">
         <p>Çdo njësi është një tutorial i shkurtër që mund ta lexoni vetë. Në trajnim, e provoni me ndihmën e trajnerit.</p>
@@ -31,65 +33,137 @@ const steps = [
       </div>
     </header>
 
-    <ol class="steps" style={`--n: ${steps.length}`}>
-      {steps.map((step, index) => (
-        <li class:list={['step', { key: step.key }]}>
-          <span class="icon">
-            <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
-              {step.icon === 'briefcase' && (
-                <Fragment>
-                  <rect x="3" y="7" width="18" height="13" rx="2" />
-                  <path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />
-                  <path d="M3 13h18" />
-                </Fragment>
-              )}
-              {step.icon === 'bulb' && (
-                <Fragment>
-                  <path d="M9 18h6" />
-                  <path d="M10 21h4" />
-                  <path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z" />
-                </Fragment>
-              )}
-              {step.icon === 'screen' && (
-                <Fragment>
-                  <rect x="3" y="4" width="18" height="12" rx="2" />
-                  <path d="M10.5 8.2v3.6l3-1.8z" />
-                  <path d="M8 20h8" />
-                  <path d="M12 16v4" />
-                </Fragment>
-              )}
-              {step.icon === 'pencil' && (
-                <Fragment>
-                  <path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16z" />
-                  <path d="M13.5 6.5l4 4" />
-                </Fragment>
-              )}
-              {step.icon === 'shield' && (
-                <Fragment>
-                  <path d="M9 11l2.5 2.5L16 9" />
-                  <path d="M12 3l7 3v5c0 4.5-3 8.2-7 10-4-1.8-7-5.5-7-10V6z" />
-                </Fragment>
-              )}
-              {step.icon === 'bookmark' && (
-                <path d="M7 3h10a1 1 0 0 1 1 1v17l-6-4-6 4V4a1 1 0 0 1 1-1z" />
-              )}
-            </svg>
-          </span>
-          <span class="step-text">
-            <span class="number">{String(index + 1).padStart(2, '0')}</span>
-            <span class="step-title">{step.title}</span>
-            {step.key && <span class="tag">Hapi më i rëndësishëm</span>}
-            <span class="step-desc">{step.text}</span>
-          </span>
-        </li>
-      ))}
-    </ol>
+    <div class="explorer" data-method style={`--n: ${METHOD_STEPS.length}; --last: ${last}; --at: 0`}>
+      <div class="steps" role="list" data-method-steps>
+        <span class="line" role="presentation"><span></span></span>
+        {METHOD_STEPS.map((step, i) => (
+          <div class:list={['step', { active: i === 0, final: i === last }]} role="listitem" id={`hapi-${nn(i)}`} data-method-step>
+            <span class="icon"><Icon name={step.icon} size={22} /></span>
+            <span class="step-text">
+              <span class="number">{nn(i)}</span>
+              <span class="step-title" id={`hapi-${nn(i)}-titulli`}>{step.title}</span>
+              {step.key && <span class="tag" id={`hapi-${nn(i)}-shenja`}>Hapi më i rëndësishëm</span>}
+              <span class="step-desc" id={`hapi-${nn(i)}-teksti`}>{words(step.text).map((w) => (w.keep ? <span class="keep">{w.part}</span> : w.part))}</span>
+            </span>
+            <span class="chev" aria-hidden="true"></span>
+          </div>
+        ))}
+      </div>
 
-    <p class="example">
-      <a class="link-underline" href={url('/materiale/ai-per-mesuesit/plani-i-ores-mesimore/')}>Shikoni një njësi shembull <span aria-hidden="true">→</span></a>
-    </p>
+      <div class="preview">
+        <div class="panes" data-method-panes>
+          {METHOD_STEPS.map((step, i) => (
+            <div class:list={['pane', { active: i === 0 }]} id={`pamja-${nn(i)}`} data-method-pane>
+              <div class="pane-text">
+                <span class="from">{PREVIEW_UNIT.label} · Hapi {nn(i)}</span>
+                <h3>{step.preview.title}</h3>
+                <p>{words(step.preview.text).map((w) => (w.keep ? <span class="keep">{w.part}</span> : w.part))}</p>
+              </div>
+              <MethodCard card={step.preview.card} />
+            </div>
+          ))}
+        </div>
+        <div class="foot">
+          <p>Shikoni si duket çdo hap në një njësi të vërtetë.</p>
+          <a class="link-underline" href={url(PREVIEW_UNIT.href)}>Hapni njësinë 01 <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+    </div>
   </div>
 </section>
+
+<script>
+  const root = document.querySelector<HTMLElement>('[data-method]');
+  if (root) {
+    const list = root.querySelector<HTMLElement>('[data-method-steps]')!;
+    const box = root.querySelector<HTMLElement>('[data-method-panes]')!;
+    const steps = Array.from(root.querySelectorAll<HTMLElement>('[data-method-step]'));
+    const panes = Array.from(root.querySelectorAll<HTMLElement>('[data-method-pane]'));
+    const narrow = window.matchMedia('(max-width: 900px)');
+    const canHover = window.matchMedia('(hover: hover)');
+    let active = 0; // -1: every step closed (accordion only)
+
+    const render = () => {
+      root.style.setProperty('--at', String(Math.max(active, 0)));
+      steps.forEach((step, i) => {
+        step.classList.toggle('active', i === active);
+        step.classList.toggle('past', i < active);
+        if (narrow.matches) step.setAttribute('aria-expanded', String(i === active));
+        else {
+          step.setAttribute('aria-selected', String(i === active));
+          step.tabIndex = i === active ? 0 : -1;
+        }
+      });
+      panes.forEach((pane, i) => pane.classList.toggle('active', i === active));
+    };
+
+    // Tabs on wide screens, an accordion on narrow ones: roles and the place of the previews.
+    const setMode = () => {
+      const accordion = narrow.matches;
+      if (active < 0 && !accordion) active = 0;
+      list.setAttribute('role', accordion ? 'group' : 'tablist');
+      list.setAttribute('aria-label', 'Metoda');
+      steps.forEach((step, i) => {
+        const tag = step.querySelector('.tag');
+        const title = step.querySelector('.step-title')!;
+        step.setAttribute('role', accordion ? 'button' : 'tab');
+        step.setAttribute('aria-controls', panes[i].id);
+        step.setAttribute('aria-labelledby', tag ? `${title.id} ${tag.id}` : title.id);
+        step.setAttribute('aria-describedby', step.querySelector('.step-desc')!.id);
+        step.removeAttribute(accordion ? 'aria-selected' : 'aria-expanded');
+        if (accordion) step.tabIndex = 0;
+        panes[i].setAttribute('role', accordion ? 'region' : 'tabpanel');
+        panes[i].setAttribute('aria-labelledby', title.id);
+        if (accordion) step.after(panes[i]);
+        else box.append(panes[i]);
+      });
+      root.classList.add('ready');
+      render();
+    };
+
+    const show = (i: number) => {
+      if (i === active) return;
+      active = i;
+      render();
+    };
+
+    // Accordion: what was tapped stays where it is, even when a preview above it closes.
+    const toggle = (i: number) => {
+      const before = steps[i].getBoundingClientRect().top;
+      active = i === active ? -1 : i;
+      render();
+      window.scrollBy({ top: steps[i].getBoundingClientRect().top - before, behavior: 'instant' });
+    };
+
+    let hover: number | undefined;
+    steps.forEach((step, i) => {
+      step.addEventListener('click', () => (narrow.matches ? toggle(i) : show(i)));
+      step.addEventListener('focus', () => !narrow.matches && show(i));
+      // A short wait, so a pointer on its way to the panel doesn't open the steps it crosses.
+      step.addEventListener('pointerenter', (e) => {
+        if (narrow.matches || !canHover.matches || e.pointerType !== 'mouse') return;
+        hover = window.setTimeout(() => show(i), 90);
+      });
+      step.addEventListener('pointerleave', () => window.clearTimeout(hover));
+      step.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          if (narrow.matches) toggle(i);
+          else show(i);
+          return;
+        }
+        if (narrow.matches) return;
+        const n = steps.length;
+        const to = { ArrowRight: (i + 1) % n, ArrowLeft: (i - 1 + n) % n, Home: 0, End: n - 1 }[e.key];
+        if (to === undefined) return;
+        e.preventDefault();
+        steps[to].focus();
+      });
+    });
+    narrow.addEventListener('change', setMode);
+    setMode();
+  }
+</script>
 
 <style>
   /* White, so it stands apart from the pale program grid above it. */
@@ -97,68 +171,43 @@ const steps = [
   .inner {
     display: flex;
     flex-direction: column;
-    gap: 64px;
+    gap: 56px;
     padding-block: var(--section-y);
   }
 
+  /* Two columns on one baseline. The heading keeps to two lines, so it is the taller one. */
   .head {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    align-items: flex-end;
-    gap: 28px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 480px);
+    align-items: end;
+    gap: 28px 64px;
   }
-  .title {
-    display: flex;
-    flex-direction: column;
-    gap: 14px;
-    max-width: 620px;
-  }
-  h2 {
-    font-size: var(--text-h2);
-    line-height: 1.08;
-    letter-spacing: -0.03em;
-  }
-  .intro {
-    display: flex;
-    flex-direction: column;
-    gap: 16px;
-    max-width: 440px;
-  }
-  .intro p {
-    margin: 0;
-    font-size: 17px;
-    line-height: 1.6;
-    color: var(--color-text);
-  }
-  .principles {
-    margin: 0;
-    font-family: var(--font-heading);
-    font-weight: 600;
-    font-size: 15px;
-    color: var(--color-navy);
-  }
+  .title { display: flex; flex-direction: column; gap: 14px; max-width: 480px; }
+  h2 { font-size: var(--text-h2); line-height: 1.08; letter-spacing: -0.03em; text-wrap: balance; }
+  .intro { display: flex; flex-direction: column; gap: 12px; }
+  .intro p { margin: 0; font-size: 17px; line-height: 1.6; color: var(--color-text); }
+  .intro .principles { font-family: var(--font-heading); font-weight: 600; font-size: 15px; color: var(--color-navy); }
   .principles span[aria-hidden] { margin: 0 4px; color: var(--color-meta); }
   .principles .key { color: var(--color-sky-text); }
 
-  /* Timeline: horizontal on wide screens */
-  .steps {
-    position: relative;
-    display: grid;
-    grid-template-columns: repeat(var(--n), minmax(0, 1fr));
-    gap: 20px;
-    margin: 0;
-    padding: 0;
-    list-style: none;
-  }
-  .steps::before {
-    content: '';
+  /* Steps: a row on one line. No column gap, so the line ends exactly at the icon centres. */
+  .explorer { display: flex; flex-direction: column; gap: 36px; }
+  .steps { position: relative; display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); }
+  .line {
     position: absolute;
     left: calc(100% / (2 * var(--n)));
     right: calc(100% / (2 * var(--n)));
-    top: 24px;
-    height: 1.5px;
+    top: 31px;
+    height: 2px;
     background: var(--color-border-strong);
+  }
+  .line span {
+    position: absolute;
+    inset: 0;
+    background: var(--color-sky);
+    transform: scaleX(calc(var(--at) / var(--last)));
+    transform-origin: left center;
+    transition: transform .45s var(--ease-out);
   }
   .step {
     position: relative;
@@ -166,8 +215,13 @@ const steps = [
     flex-direction: column;
     align-items: center;
     gap: 14px;
+    padding: 8px 10px 12px;
+    border-radius: 18px;
     text-align: center;
   }
+  .ready .step { cursor: pointer; -webkit-tap-highlight-color: transparent; }
+  .keep { white-space: nowrap; }
+  .step:focus-visible { outline: 3px solid var(--color-sky); outline-offset: 2px; }
   .icon {
     display: flex;
     align-items: center;
@@ -178,78 +232,80 @@ const steps = [
     border-radius: var(--radius-pill);
     background: var(--color-white);
     color: var(--color-navy);
+    transition: background-color .3s, border-color .3s, color .3s, box-shadow .3s;
   }
-  .step.key .icon {
-    background: var(--color-navy);
-    border-color: var(--color-navy);
-    color: var(--color-white);
-  }
-  .step-text {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 8px;
-  }
-  .number {
-    font-family: var(--font-heading);
-    font-weight: 700;
-    font-size: 12.5px;
-    color: var(--color-meta);
-  }
-  .step-title {
-    font-family: var(--font-heading);
-    font-weight: 700;
-    font-size: 17px;
-    line-height: 1.2;
-    color: var(--color-navy);
-  }
-  .step-desc {
-    font-size: 14.5px;
-    line-height: 1.5;
-    color: var(--color-text-secondary);
-  }
-  .tag {
-    padding: 3px 9px;
-    border-radius: var(--radius-pill);
-    background: var(--color-sky-soft);
-    font-family: var(--font-heading);
-    font-weight: 700;
-    font-size: 12px;
-    white-space: nowrap;
-    color: #0B4F7A;
+  .ready .step:hover .icon { border-color: var(--color-sky); }
+  .past .icon { border-color: var(--color-sky-soft-border); background: var(--color-sky-soft); }
+  .active .icon, .ready .active:hover .icon { border-color: var(--color-navy); background: var(--color-navy); color: var(--color-white); box-shadow: 0 0 0 6px var(--color-sky-soft); }
+  .step-text { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+  .number { font-family: var(--font-heading); font-weight: 700; font-size: 12.5px; color: var(--color-meta); }
+  .step-title { font-family: var(--font-heading); font-weight: 700; font-size: 17px; line-height: 1.2; color: var(--color-navy); }
+  .step-desc { font-size: 14.5px; line-height: 1.5; color: var(--color-text-secondary); }
+  .tag { padding: 3px 9px; border-radius: var(--radius-pill); background: var(--color-sky-soft); font-family: var(--font-heading); font-weight: 700; font-size: 12px; white-space: nowrap; color: #0B4F7A; }
+  .chev { display: none; }
+
+  /* Preview panel */
+  .preview { padding: 40px 44px 20px; border-radius: 26px; background: var(--color-surface-pale); }
+  .pane { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr); align-items: center; gap: 56px; }
+  .pane:not(.active) { display: none; }
+  /* All previews share one cell, so the panel keeps its height when the step changes. */
+  .ready .panes { display: grid; }
+  .ready .panes > .pane { display: grid; grid-area: 1 / 1; transition: opacity .3s var(--ease-out); }
+  .ready .panes > .pane:not(.active) { visibility: hidden; opacity: 0; transition: none; }
+  .pane-text { display: flex; flex-direction: column; gap: 14px; }
+  .from { font-family: var(--font-heading); font-weight: 600; font-size: 13.5px; color: var(--color-sky-text); }
+  h3 { font-size: clamp(23px, 2.2vw, 29px); line-height: 1.2; letter-spacing: -0.02em; text-wrap: balance; }
+  .pane-text p { margin: 0; max-width: 460px; font-size: 16.5px; line-height: 1.65; color: var(--color-text); text-wrap: pretty; }
+  .foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 2px 24px; margin-top: 32px; padding-top: 12px; border-top: 1px solid var(--color-border); }
+  .foot p { margin: 0; font-size: 14.5px; line-height: 1.5; color: var(--color-label); }
+  .foot a { display: inline-block; padding: 11px 0; font-size: 15.5px; }
+
+  @media (max-width: 1100px) {
+    .preview { padding: 32px 32px 16px; }
+    .pane { gap: 36px; }
+    .step { padding-inline: 6px; }
   }
 
-  .example {
-    margin: -24px 0 0;
-    text-align: center;
-  }
-  .example a { display: inline-block; padding: 11px 0; font-size: 15.5px; }
-
-  /* Smaller screens: vertical timeline */
+  /* Narrow screens: a vertical list; with JavaScript, each preview opens under its step. */
   @media (max-width: 900px) {
-    .steps {
-      grid-template-columns: minmax(0, 1fr);
-      gap: 22px;
-    }
-    .steps::before {
+    .inner { gap: 36px; }
+    .head { grid-template-columns: minmax(0, 1fr); }
+    .title { max-width: none; }
+    .intro { max-width: 560px; }
+    .explorer { gap: 20px; }
+    .steps { display: flex; flex-direction: column; }
+    .line { display: none; }
+    .step { flex-direction: row; align-items: flex-start; gap: 16px; padding: 10px 0; text-align: left; }
+    .icon { position: relative; z-index: 1; flex-shrink: 0; }
+    .step-text { flex: 1; align-items: flex-start; gap: 4px; padding-top: 2px; }
+    /* The line runs from icon to icon and pauses where a preview is open. */
+    .step:not(.final)::after {
+      content: '';
+      position: absolute;
       left: 23px;
-      right: auto;
-      top: 24px;
-      bottom: 24px;
-      width: 1.5px;
-      height: auto;
+      top: 58px;
+      bottom: -10px;
+      width: 2px;
+      background: var(--color-border-strong);
     }
-    .step {
-      flex-direction: row;
-      align-items: flex-start;
-      gap: 18px;
-      text-align: left;
-    }
-    .icon { flex-shrink: 0; }
-    .step-text {
-      align-items: flex-start;
-      gap: 4px;
-      padding-top: 2px;
-    }
+    .step.past::after { background: var(--color-sky); }
+    .ready .step.active::after { display: none; }
+    .ready .chev { display: block; flex-shrink: 0; width: 9px; height: 9px; margin: 19px 6px 0 0; border-right: 2px solid var(--color-navy); border-bottom: 2px solid var(--color-navy); transform: rotate(45deg); transition: transform .25s var(--ease-out); }
+    .ready .active .chev { margin-top: 23px; transform: rotate(-135deg); }
+
+    .pane { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+    .ready .steps > .pane { margin: 6px 0 16px; padding: 22px; border-radius: 22px; background: var(--color-surface-pale); }
+    .ready .preview { padding: 0; background: none; }
+    .preview { padding: 22px 22px 12px; }
+    .foot { margin-top: 20px; }
+    .ready .foot { margin-top: 0; }
+  }
+  @media (max-width: 480px) {
+    .ready .steps > .pane { padding: 20px 16px 16px; }
+    .pane-text { gap: 10px; }
+    .pane-text p { font-size: 16px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .line span, .icon, .ready .panes > .pane, .ready .chev { transition: none; }
   }
 </style>

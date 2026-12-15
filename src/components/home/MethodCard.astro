@@ -1,0 +1,133 @@
+---
+/**
+ * The small card on the right of a Metoda preview: a short version of what that step looks like
+ * in the unit (the content and its kinds are in src/data/method-preview.ts). Not interactive.
+ */
+import Icon from '../Icon.astro';
+import type { MethodCard } from '../../data/method-preview';
+
+interface Props {
+  card: MethodCard;
+}
+
+const { card } = Astro.props;
+---
+{card.kind === 'takeaways' ? (
+  <div class="takeaways">
+    <div class="rule">
+      <span class="rule-label">{card.rule.label}</span>
+      <p>{card.rule.text}</p>
+    </div>
+    <ul class="minis">
+      {card.cards.map((c) => (
+        <li><span class="mini-icon"><Icon name={c.icon} size={18} strokeWidth={1.9} /></span>{c.text}</li>
+      ))}
+    </ul>
+  </div>
+) : (
+  <div class="mcard">
+    <div class="mhead">
+      <span class="mtitle">{card.title}</span>
+      {card.kind === 'steps' && <span class="time"><Icon name="clock" size={15} strokeWidth={2} />{card.time}</span>}
+    </div>
+
+    {card.kind === 'plan' && (
+      <dl class="plan">
+        {card.rows.map((r) => (
+          <div class:list={{ wrong: r.wrong }}>
+            <dt>{r.label}</dt>
+            <dd>{r.text}{r.wrong && <Icon name="alert" size={17} strokeWidth={2} />}</dd>
+          </div>
+        ))}
+      </dl>
+    )}
+
+    {card.kind === 'routes' && (
+      <ul class="routes">
+        {card.routes.map((r) => (
+          <li class={r.good ? 'good' : 'bad'}>
+            <span>{r.from}</span>
+            <Icon name="arrow" size={18} strokeWidth={2} />
+            <b>{r.to}</b>
+          </li>
+        ))}
+      </ul>
+    )}
+
+    {card.kind === 'prompt' && (
+      <ul class="prompt">
+        {card.lines.map((l) => (
+          <li>{l.marker ? <span class="marker">{l.marker}</span> : <span></span>}<span>{l.text}</span></li>
+        ))}
+      </ul>
+    )}
+
+    {card.kind === 'steps' && (
+      <ol class="todo">
+        {card.steps.map((s, i) => <li><span class="n" aria-hidden="true">{i + 1}</span><span>{s}</span></li>)}
+      </ol>
+    )}
+
+    {card.kind === 'checklist' && (
+      <ul class="checks">
+        {card.items.map((c) => (
+          <li class:list={{ done: c.done }}><span class="box" aria-hidden="true">{c.done && <Icon name="check" size={14} strokeWidth={3} />}</span><span>{c.text}</span></li>
+        ))}
+      </ul>
+    )}
+  </div>
+)}
+
+<style>
+  ul, ol, dl { list-style: none; margin: 0; padding: 0; }
+  .mcard { padding: 20px 22px; border-radius: 18px; background: var(--color-white); box-shadow: 0 1px 2px rgba(11, 17, 60, .05), 0 12px 28px rgba(11, 17, 60, .08); }
+  .mhead { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-bottom: 12px; border-bottom: 1px solid #EDF0F5; }
+  .mtitle { font-family: var(--font-heading); font-weight: 700; font-size: 14.5px; color: var(--color-navy); }
+  .time { display: inline-flex; align-items: center; gap: 6px; font-size: 13.5px; color: var(--color-label); white-space: nowrap; }
+
+  .plan { padding-top: 6px; }
+  .plan > div { display: grid; grid-template-columns: 116px minmax(0, 1fr); gap: 12px; padding: 9px 10px; border-radius: 10px; font-size: 14.5px; line-height: 1.45; }
+  dt { font-family: var(--font-heading); font-weight: 700; font-size: 13.5px; color: var(--color-label); }
+  dd { margin: 0; display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; color: var(--color-navy); }
+  .plan .wrong { background: var(--program-mesuesit-surface); }
+  .wrong dt, .wrong dd :global(svg) { color: #8A3F2D; }
+  .wrong dd :global(svg) { flex-shrink: 0; margin-top: 1px; }
+
+  .routes { display: flex; flex-direction: column; gap: 12px; padding-top: 16px; }
+  .routes li { display: grid; grid-template-columns: minmax(0, 1fr) 18px minmax(0, 150px); align-items: center; gap: 12px; padding: 18px 16px; border-radius: 14px; font-size: 14.5px; line-height: 1.45; color: var(--color-navy); }
+  .routes b { font-family: var(--font-heading); font-weight: 700; font-size: 15px; line-height: 1.3; }
+  .bad { background: var(--program-mesuesit-surface); }
+  .bad b, .bad :global(svg) { color: #8A3F2D; }
+  .good { background: var(--program-zyra-surface); }
+  .good b, .good :global(svg) { color: #1F5A4F; }
+
+  .prompt { display: flex; flex-direction: column; gap: 10px; padding-top: 14px; }
+  .prompt li { display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 12px; font-family: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace; font-size: 13.5px; line-height: 1.6; color: #24304F; }
+  .marker { display: flex; align-items: center; justify-content: center; width: 22px; height: 22px; border-radius: var(--radius-pill); background: var(--color-sky-soft); font-family: var(--font-heading); font-weight: 800; font-size: 12px; color: #0B4F7A; }
+
+  .todo, .checks { display: flex; flex-direction: column; padding-top: 4px; }
+  .todo li, .checks li { display: flex; align-items: flex-start; gap: 12px; padding: 11px 0; font-size: 15px; line-height: 1.45; color: var(--color-navy); }
+  .todo li + li, .checks li + li { border-top: 1px solid #EDF0F5; }
+  .todo li:last-child, .checks li:last-child { padding-bottom: 2px; }
+  .n { flex-shrink: 0; display: flex; align-items: center; justify-content: center; width: 24px; height: 24px; border-radius: var(--radius-pill); background: var(--color-sky-soft); font-family: var(--font-heading); font-weight: 800; font-size: 12.5px; color: #0B4F7A; }
+  .box { flex-shrink: 0; display: flex; align-items: center; justify-content: center; width: 22px; height: 22px; border: 1.5px solid #9AA6BF; border-radius: 6px; }
+  .done .box { border-color: #2F7A6C; background: #2F7A6C; color: var(--color-white); }
+
+  .takeaways { display: flex; flex-direction: column; gap: 12px; }
+  .rule { display: flex; flex-direction: column; gap: 10px; padding: 24px; border-radius: 18px; background: var(--color-navy); }
+  .rule-label { font-family: var(--font-heading); font-weight: 700; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--color-brass); }
+  .rule p { margin: 0; font-family: var(--font-heading); font-weight: 800; font-size: 21px; line-height: 1.3; letter-spacing: -0.015em; color: var(--color-white); text-wrap: balance; }
+  .minis { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .minis li { display: flex; align-items: center; gap: 12px; padding: 14px; border-radius: 16px; background: var(--color-white); box-shadow: 0 1px 2px rgba(11, 17, 60, .05), 0 8px 20px rgba(11, 17, 60, .06); font-family: var(--font-heading); font-weight: 700; font-size: 14px; line-height: 1.3; color: var(--color-navy); }
+  .mini-icon { flex-shrink: 0; display: flex; align-items: center; justify-content: center; width: 38px; height: 38px; border-radius: 11px; background: var(--motif-sky); color: var(--color-sky-text); }
+
+  @media (max-width: 640px) {
+    .mcard { padding: 16px; }
+    .plan > div { grid-template-columns: minmax(0, 1fr); gap: 1px; padding: 7px 10px; }
+    .routes li { grid-template-columns: 18px minmax(0, 1fr); gap: 8px; padding: 14px; }
+    .routes li > span { grid-column: 1 / -1; }
+    .minis { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+    .rule { padding: 20px; }
+    .rule p { font-size: 19px; }
+  }
+</style>
