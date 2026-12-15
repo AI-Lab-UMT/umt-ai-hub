@@ -12,18 +12,6 @@
   transform: none;
 }
 
-/* Drawn U-bar motif: the stroke draws itself on reveal. */
-.js [data-reveal] .draw path {
-  stroke-dasharray: 1600;
-  stroke-dashoffset: 1600;
-  transition: stroke-dashoffset 1.8s var(--ease-out);
-}
-.js [data-reveal].in .draw path,
-.js [data-reveal] .in .draw path {
-  stroke-dashoffset: 0;
-}
-
 @media (prefers-reduced-motion: reduce) {
   .js [data-reveal] .rv { opacity: 1; transform: none; }
-  .js [data-reveal] .draw path { stroke-dashoffset: 0; }
 }

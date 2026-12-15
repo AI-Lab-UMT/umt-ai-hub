@@ -93,7 +93,6 @@ const vars = `--p-surface: ${colors.surface}; --p-accent: ${colors.accent}; --p-
       </nav>
 
       <header class="uhead">
-        <svg class="uhead-motif" aria-hidden="true" viewBox="0 0 400 500"><path d="M60 500V60H340V500" /><path class="in-u" d="M150 230V450H250V230" /></svg>
         <div class="uhead-top">
           <span class="eyebrow">Njësia {unit.number} · {stageName}</span>
           {unit.key && <span class="key-tag">Hapi më i rëndësishëm</span>}
@@ -253,8 +252,6 @@ const vars = `--p-surface: ${colors.surface}; --p-accent: ${colors.accent}; --p-
   .crumbs a { color: var(--color-text-secondary); }
   .uhead { position: relative; overflow: hidden; display: flex; flex-direction: column; gap: 22px; padding: 36px 36px 30px; border-radius: 26px; background: var(--p-surface); }
   .uhead > *:not(svg) { position: relative; }
-  .uhead-motif { position: absolute; right: -40px; top: -70px; width: 300px; height: 380px; fill: none; stroke: color-mix(in srgb, var(--p-surface) 88%, var(--p-accent)); stroke-width: 56; pointer-events: none; }
-  .uhead-motif .in-u { stroke-width: 40; }
   .uhead-top { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
   .uhead-top .eyebrow { color: #0B4F7A; }
   /* The key unit (key: true in materials.ts), like its badge on the overview. */
@@ -320,7 +317,6 @@ const vars = `--p-surface: ${colors.surface}; --p-accent: ${colors.accent}; --p-
     .side-toggle::after { content: '+'; font-size: 18px; }
     .side-box[open] .side-toggle::after { content: '–'; }
     .uhead { padding: 26px 22px; }
-    .uhead-motif { display: none; }
     .uhead-meta { grid-template-columns: minmax(0, 1fr); }
     .idea-line { font-size: 19px; }
     .pn { grid-template-columns: minmax(0, 1fr); }

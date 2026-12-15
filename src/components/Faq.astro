@@ -1,12 +1,9 @@
 ---
 /**
- * "Pyetje të shpeshta": one rounded panel in the page's pale tint, like the "Si zhvillohet"
- * panel. Left: eyebrow, heading and a navy contact card (pinned while the list scrolls on
- * wide screens). Right: the questions (FaqList.astro). A large, light drawing (the UMT U with a question mark) sits
- * cropped in the panel's lower-left corner and draws itself once on reveal.
- *
- * Used on the organizations page; program pages have their own (program/Faq.astro). Colours come from --p-pale and
- * --p-accent when the page sets them, otherwise pale sky and the Bazat accent.
+ * "Pyetje të shpeshta" on the organizations page, on white, in the same style as on the program
+ * pages (program/Faq.astro): heading and contact card on the left (pinned while the list
+ * scrolls on wide screens), the questions (FaqList.astro) on the right. The contact card is
+ * pale sky with a large "?" cut by its corner. On small screens it moves below the questions.
  */
 import FaqList from './FaqList.astro';
 import Icon from './Icon.astro';
@@ -24,156 +21,79 @@ const { items, heading = 'Para se të nisni.', cta } = Astro.props;
 ---
 <section class="faq" data-reveal>
   <div class="container inner">
-    <div class="panel">
-      <div class="deco" aria-hidden="true">
-        <svg class="mark draw" viewBox="0 0 120 96">
-          <path class="u" d="M14 94V8H106V94" />
-          <path class="q" d="M48 38C48 29 54 24 61 24C68 24 74 29 74 36C74 44 66 46 61 51V58" />
-          <path class="dot" d="M61 70V72" />
-        </svg>
-      </div>
-
-      <div class="intro rv">
+    <div class="intro rv">
+      <header>
         <span class="eyebrow">Pyetje të shpeshta</span>
         <h2>{heading}</h2>
+      </header>
 
-        <div class="ask">
-          <span class="ask-title">Keni një pyetje tjetër?</span>
-          <a class="ask-mail" href={`mailto:${site.email}`}>
-            <Icon name="mail" size={18} strokeWidth={1.8} />
-            {site.email}
-          </a>
-          <a class="ask-cta" href={cta.href}>{cta.label} <span class="arrow" aria-hidden="true">→</span></a>
-        </div>
+      <div class="ask">
+        <span class="mark" aria-hidden="true">?</span>
+        <b class="ask-title">Keni një pyetje tjetër?</b>
+        <a class="mail" href={`mailto:${site.email}`}><Icon name="mail" size={18} strokeWidth={1.8} />{site.email}</a>
+        <a class="btn-primary" href={cta.href}>{cta.label} <span class="arrow" aria-hidden="true">→</span></a>
       </div>
-
-      <div class="questions"><FaqList items={items} /></div>
     </div>
+
+    <div class="questions"><FaqList items={items} outlined /></div>
   </div>
 </section>
 
 <style>
   .faq { background: var(--color-white); }
-  .inner { padding-bottom: var(--section-y); }
-  .panel {
-    position: relative;
+  .inner {
     display: grid;
-    grid-template-columns: minmax(0, 360px) minmax(0, 1fr);
-    gap: 64px;
+    grid-template-columns: minmax(0, 380px) minmax(0, 1fr);
     align-items: start;
-    padding: 64px 56px;
-    border-radius: var(--radius-band);
-    background: var(--p-pale, #EEF7FC);
+    gap: 64px;
+    padding-bottom: var(--section-y);
   }
-
-  /* Drawing layer: clips the drawing to the panel's rounded corner. The panel itself does
-     not clip, so the contact card can stay sticky. */
-  .deco {
-    position: absolute;
-    inset: 0;
-    overflow: hidden;
-    border-radius: inherit;
-    pointer-events: none;
-  }
-  .mark {
-    position: absolute;
-    left: -36px;
-    bottom: -100px;
-    width: 300px;
-    height: auto;
-    fill: none;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-  }
-  .mark .u {
-    stroke: color-mix(in srgb, var(--p-accent, #0096DB) 12%, var(--p-pale, #EEF7FC));
-    stroke-width: 10;
-    stroke-linecap: butt;
-    stroke-linejoin: miter;
-  }
-  .mark .q, .mark .dot { stroke: color-mix(in srgb, var(--p-accent, #0096DB) 24%, var(--p-pale, #EEF7FC)); stroke-width: 7; }
-  /* Own dash length, so the short strokes draw over the whole reveal, not only at its end. */
-  :global(.js) [data-reveal] .mark:global(.draw) path {
-    stroke-dasharray: 320;
-    stroke-dashoffset: 320;
-    transition: stroke-dashoffset 1.4s var(--ease-out) .3s;
-  }
-  :global(.js) [data-reveal]:global(.in) .mark:global(.draw) path { stroke-dashoffset: 0; }
-
-  /* Left column */
-  .intro {
-    position: sticky;
-    top: 96px;
-    display: flex;
-    flex-direction: column;
-    gap: 16px;
-  }
+  .intro { position: sticky; top: 96px; display: flex; flex-direction: column; gap: 28px; }
+  header { display: flex; flex-direction: column; gap: 14px; }
   h2 { font-size: clamp(30px, 3.4vw, 42px); line-height: 1.1; letter-spacing: -0.03em; }
 
   .ask {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
     display: flex;
     flex-direction: column;
     align-items: flex-start;
     gap: 12px;
-    margin-top: 16px;
-    padding: 26px;
-    border-radius: var(--radius-card-sm);
-    background: var(--color-navy);
+    padding: 28px;
+    border-radius: 24px;
+    background: #EEF7FC;
   }
-  .ask-title { font-family: var(--font-heading); font-weight: 800; font-size: 19px; color: var(--color-white); }
-  .ask-mail {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    min-height: 44px;
-    font-size: 15.5px;
-    color: var(--color-on-navy);
-    overflow-wrap: anywhere;
-  }
-  .ask-mail:hover { color: var(--color-white); }
-  .ask-mail :global(svg) { flex-shrink: 0; color: var(--color-on-navy-label); }
-  /* Light button on navy (same as .btn-light in OrgCta). */
-  .ask-cta {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    min-height: 48px;
-    margin-top: 4px;
-    padding: 12px 20px;
-    border-radius: 12px;
-    background: var(--color-white);
-    color: var(--color-navy);
+  .mark {
+    position: absolute;
+    right: -14px;
+    bottom: -22px;
+    z-index: -1;
     font-family: var(--font-heading);
-    font-weight: 700;
-    font-size: 15.5px;
-    text-decoration: none;
+    font-weight: 800;
+    font-size: 232px;
+    line-height: 1;
+    color: var(--color-sky-soft);
+    user-select: none;
+    pointer-events: none;
   }
-  .ask-cta:hover { color: var(--color-navy); }
-  .ask-cta .arrow { display: inline-block; transition: transform .25s var(--ease-out); }
-  .ask-cta:hover .arrow { transform: translateX(4px); }
-  .ask a:focus-visible { outline: 3px solid var(--color-sky); outline-offset: 3px; }
-
-  /* Right column: the questions (FaqList.astro) */
+  .ask-title { font-family: var(--font-heading); font-weight: 800; font-size: 20px; line-height: 1.3; color: var(--color-navy); }
+  .mail { display: inline-flex; align-items: center; gap: 9px; min-height: 44px; font-size: 16px; color: var(--color-navy); overflow-wrap: anywhere; }
+  .mail :global(svg) { flex-shrink: 0; }
+  .mail:focus-visible { outline: 3px solid var(--color-sky); outline-offset: 2px; border-radius: 8px; }
   .questions { min-width: 0; }
 
   @media (max-width: 1100px) {
-    .panel { grid-template-columns: minmax(0, 300px) minmax(0, 1fr); gap: 40px; padding: 56px 40px; }
+    .inner { grid-template-columns: minmax(0, 320px) minmax(0, 1fr); gap: 40px; }
   }
   @media (max-width: 900px) {
     /* One column, and the contact card moves below the questions. */
-    .panel { display: flex; flex-direction: column; gap: 16px; padding: 40px 28px; }
+    .inner { display: flex; flex-direction: column; align-items: stretch; gap: 24px; }
     .intro { display: contents; }
-    .questions { width: 100%; margin-top: 16px; order: 1; }
-    .ask { order: 2; margin-top: 16px; align-self: stretch; }
-    .deco { display: none; }
+    .questions { order: 1; }
+    .ask { order: 2; }
   }
   @media (max-width: 640px) {
-    .panel { padding: 32px 16px 20px; }
-    .eyebrow, h2 { padding-inline: 4px; }
-    .ask { padding: 22px; }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .ask-cta .arrow { transition: none; }
-    :global(.js) [data-reveal] .mark:global(.draw) path { stroke-dashoffset: 0; transition: none; }
+    .ask { padding: 24px 22px; }
   }
 </style>

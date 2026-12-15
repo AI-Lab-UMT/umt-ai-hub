@@ -72,7 +72,6 @@ const TONES = { ai: '#9FD4F2', check: '#D3B160', data: '#E8B8A6', decision: '#0B
   <div class="overview" data-progress-program={program} style={`--p-surface: ${d.color.surface}; --p-accent: ${d.color.accent}; --p-pale: ${d.color.pale}`}>
 
     <section class="head">
-      <svg class="motif" aria-hidden="true" viewBox="0 0 400 600"><path d="M60 600V60H340V600" /><path class="in-u" d="M150 230V450H250V230" /></svg>
       <div class="wrap head-inner">
         <div class="head-text">
           <nav class="crumbs" aria-label="Navigimi"><a href={url('/materiale/')}>Materialet</a><span aria-hidden="true">/</span><span aria-current="page">{d.name}</span></nav>
@@ -130,7 +129,6 @@ const TONES = { ai: '#9FD4F2', check: '#D3B160', data: '#E8B8A6', decision: '#0B
           </ul>
         </div>
         <div class="example rv" style="transition-delay: .12s">
-          <svg class="motif-small" aria-hidden="true" viewBox="0 0 400 500"><path d="M60 500V60H340V500" /></svg>
           <span class="eyebrow">Rasti që na shoqëron</span>
           <div class="person">
             <span class="avatar" aria-hidden="true">{plan.example.name.charAt(0)}</span>
@@ -313,8 +311,6 @@ const TONES = { ai: '#9FD4F2', check: '#D3B160', data: '#E8B8A6', decision: '#0B
 
   /* Header */
   .head { position: relative; overflow: hidden; background: var(--p-surface); }
-  .motif { position: absolute; right: 60px; top: -80px; width: 380px; height: 560px; fill: none; stroke: color-mix(in srgb, var(--p-surface) 88%, var(--p-accent)); stroke-width: 56; pointer-events: none; }
-  .motif .in-u { stroke-width: 40; }
   .head-inner { position: relative; display: flex; flex-wrap: wrap; align-items: flex-end; gap: 56px; padding-top: 34px; padding-bottom: 56px; }
   .head-text { flex: 1 1 560px; display: flex; flex-direction: column; gap: 18px; }
   .crumbs { display: flex; gap: 8px; font-size: 14px; color: #2F4766; }
@@ -366,7 +362,6 @@ const TONES = { ai: '#9FD4F2', check: '#D3B160', data: '#E8B8A6', decision: '#0B
   .make-text b { font-family: var(--font-heading); font-size: 15px; color: var(--color-navy); }
 
   .example { position: relative; overflow: hidden; display: flex; flex-direction: column; gap: 16px; padding: 28px; border-radius: var(--radius-card); background: #FBF7EE; }
-  .motif-small { position: absolute; right: -70px; bottom: -150px; width: 260px; height: 330px; fill: none; stroke: #F3EBD8; stroke-width: 56; pointer-events: none; }
   .example > *:not(svg) { position: relative; }
   .example .eyebrow { color: #8A6A1F; }
   .person { display: flex; align-items: center; gap: 14px; }
@@ -494,7 +489,6 @@ const TONES = { ai: '#9FD4F2', check: '#D3B160', data: '#E8B8A6', decision: '#0B
   @media (max-width: 900px) {
     .intro-grid { grid-template-columns: minmax(0, 1fr); padding-top: 48px; }
     .progress { flex: 1 1 100%; }
-    .motif { display: none; }
   }
   @media (max-width: 640px) {
     .wrap { padding-inline: 20px; }
