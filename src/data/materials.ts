@@ -76,7 +76,8 @@ export interface ProgramMaterials {
   /** Heading of the overview's unit map. */
   mapHeading?: string;
   makes: { title: string; text: string; icon: IconName; tone: 'ai' | 'check' | 'data' | 'decision' }[];
-  example: { name: string; role: string; text: string };
+  /** The running example; `people` is how many invented people it follows. */
+  example: { name: string; role: string; people: number; text: string };
   units: PlannedUnit[];
   /** The overview's resources section; not shown when empty. */
   resources?: Resource[];
@@ -106,6 +107,7 @@ export const MATERIALS: Record<string, ProgramMaterials> = {
     example: {
       name: 'Elira',
       role: 'Specialiste në administratë',
+      people: 1,
       text: 'Elira punon në zyrën e një kompanie shpërndarjeje në Durrës. Në çdo njësi ndjekim një detyrë të saj, nga një email i vështirë te raporti i muajit.',
     },
     units: [
@@ -155,6 +157,7 @@ export const MATERIALS: Record<string, ProgramMaterials> = {
     example: {
       name: 'Mësuesi',
       role: 'Mësues biologjie në gjimnaz',
+      people: 1,
       text: 'Mësuesi jep biologji në klasat 10 dhe 11 në një gjimnaz në Elbasan dhe është kujdestar i klasës 10B. Në çdo njësi ndjekim një detyrë të tij, nga plani i një ore mësimi te rubrika e projektit të fundvitit.',
     },
     units: [
@@ -224,6 +227,7 @@ export const MATERIALS: Record<string, ProgramMaterials> = {
     example: {
       name: 'Zyra',
       role: 'Tre kolegë në një organizatë me rreth 150 punonjës',
+      people: 3,
       text: 'Ndjekim tre kolegë në zyrat e një organizate me rreth 150 punonjës në Tiranë: specialisten e burimeve njerëzore, financierin dhe koordinatoren. Në çdo njësi, një detyrë e njërit prej tyre tregon idenë, dhe te «Në rolin tuaj» shihni si duket e njëjta gjë te dy të tjerët.',
     },
     units: [

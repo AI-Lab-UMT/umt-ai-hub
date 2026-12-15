@@ -135,7 +135,7 @@ const TONES = { ai: '#9FD4F2', check: '#D3B160', data: '#E8B8A6', decision: '#0B
             <span><b>{plan.example.name}</b><span>{plan.example.role}</span></span>
           </div>
           <p>{plan.example.text}</p>
-          <span class="fiction">Personazh i trilluar. Detyrat janë reale.</span>
+          <span class="fiction">{plan.example.people > 1 ? 'Personazhe të trilluar' : 'Personazh i trilluar'}. Detyrat janë reale.</span>
         </div>
       </div>
     </section>
