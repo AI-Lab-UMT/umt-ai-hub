@@ -3,82 +3,55 @@
  * Step-by-step guide to Gemini Notebook for units 05–08 of AI për Mësuesit:
  * /materiale/ai-per-mesuesit/gemini-notebook/.
  * Built like the sample-document page of Bazat e AI (rregullorja-shembull.astro): BaseLayout,
- * the materials chrome and existing tokens only. The steps are a click-through demo
- * (NotebookDemo): a simplified drawing of the tool, one part per unit; units 06 to 08 link to
- * their part with #kuize, #prezantime, #nivele. Button names follow the Albanian interface, as
- * in the units; check them again whenever the tool changes.
+ * the materials chrome and existing tokens only. The steps are plain text, one part per unit;
+ * units 06 to 08 link to their part with #kuize, #prezantime, #nivele. The tool itself is shown
+ * live in the training, so the page has no drawing of it. Button names follow the Albanian
+ * interface, as in the units; check them again whenever the tool changes.
  */
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import { url } from '../../../lib/url';
-import NotebookDemo from '../../../components/unit/NotebookDemo.astro';
 
 const title = 'Gemini Notebook, hap pas hapi';
 const note =
   'Hapat e Gemini Notebook për njësitë 05 deri 08 të AI për Mësuesit.';
 
 const parts = [
-  { id: 'notebook', label: 'Njësia 05', title: 'Notebook-u' },
-  { id: 'kuize', label: 'Njësia 06', title: 'Kuiz dhe kartela' },
-  { id: 'prezantime', label: 'Njësia 07', title: 'Prezantim dhe hartë' },
-  { id: 'nivele', label: 'Njësia 08', title: 'Tri nivele' },
+  { id: 'notebook', label: 'Njësia 05', title: 'Notebook-u i kapitullit', href: '/materiale/ai-per-mesuesit/notebook-per-kapitullin/#provojeni' },
+  { id: 'kuize', label: 'Njësia 06', title: 'Kuiz dhe kartela', href: '/materiale/ai-per-mesuesit/kuize-dhe-kartela/#provojeni' },
+  { id: 'prezantime', label: 'Njësia 07', title: 'Prezantim dhe hartë', href: '/materiale/ai-per-mesuesit/prezantime-video-harta/#provojeni' },
+  { id: 'nivele', label: 'Njësia 08', title: 'Tri nivele', href: '/materiale/ai-per-mesuesit/nje-mesim-tri-nivele/#provojeni' },
 ];
 
 const steps = [
-  { part: 'notebook', target: 'create', do: 'Klikoni «Krijo një bllok shënimesh».', see: 'Hapet një notebook bosh. Burimet janë majtas, biseda në mes dhe «Studio» djathtas.' },
-  { part: 'notebook', target: 'upload', do: 'Klikoni «Shto burime» dhe ngarkoni kapitullin në PDF dhe shënimet tuaja.', see: 'Dy burimet shfaqen majtas. Pas pak sekondash, notebook-u shkruan një përmbledhje të shkurtër.' },
-  { part: 'notebook', target: 'rename', do: 'Klikoni titullin lart dhe shkruani lëndën, klasën dhe kapitullin.', see: 'Notebook-u quhet tani «Biologji 10 · Qeliza». Kështu e gjeni shpejt në njësitë 06 deri 08.' },
-  { part: 'notebook', target: 'menu', do: 'Klikoni ⋮ lart djathtas dhe zgjidhni «Konfiguro bisedën».', see: 'Hapet dritarja me tri stile bisede.' },
-  { part: 'notebook', target: 'custom', do: 'Zgjidhni «I personalizuar».', see: 'Hapet fusha e udhëzimeve. Aty ngjitni udhëzimet e njësisë 05, si në pamje.' },
-  { part: 'notebook', target: 'save', do: 'Shtypni «Ruaj».', see: 'Dritarja mbyllet. Udhëzimet vlejnë tani për çdo pyetje në këtë notebook.' },
-  { part: 'notebook', target: 'settings', do: 'Klikoni ⚙ dhe hapni «Gjuha dalëse».', see: 'Shfaqet lista e gjuhëve.' },
-  { part: 'notebook', target: 'lang', do: 'Zgjidhni shqipen.', see: 'Përgjigjet dhe materialet e «Studio»-s vijnë tani në shqip.' },
-  { part: 'notebook', target: 'ask', typed: 'Ku ndodhet ADN-ja e qelizës?', do: 'Bëni një pyetje që e bëjnë nxënësit tuaj dhe dërgojeni me →.', see: 'Çdo fjali e përgjigjes ka një numër. Numri është citimi.' },
-  { part: 'notebook', target: 'cite', do: 'Klikoni numrin pas fjalisë së parë.', see: 'Hapet fragmenti i kapitullit, me pjesën e cituar të theksuar. Lexojeni para se t’i besoni fjalisë.' },
-  { part: 'notebook', target: 'offtopic', typed: 'Sa kushton një mikroskop shkollor?', do: 'Bëni një pyetje që e dini që teksti nuk e ka.', see: '«Nuk e gjej te teksti.» Udhëzimet e bëjnë punën e tyre. Nëse notebook-u përgjigjet gjithsesi, kontrolloni udhëzimet.' },
-  { part: 'kuize', target: 'quiz-chat', typed: 'Bëj një kuiz me 5 pyetje për klasën 10, vetëm nga ky kapitull…', do: 'Ngjitni në bisedë modelin e kuizit nga njësia 06 dhe dërgojeni.', see: 'Pyetjet vijnë në bisedë, me çelësin dhe shpjegimet në fund. Këtu i lexoni dhe i rregulloni para klasës.' },
-  { part: 'kuize', target: 'cards-opt', do: 'Te «Studio», klikoni ✎ pranë «Kartat e memories».', see: 'Hapen opsionet e kartelave, me fushën «Cila duhet të jetë tema?».' },
-  { part: 'kuize', target: 'cards-make', do: 'Te «Cila duhet të jetë tema?» shkruani klasën dhe temat, pastaj klikoni «Gjenero tani».', see: 'Kartelat shfaqen te «Studio», me termin para dhe përkufizimin pas. Lexojini të gjitha me tekstin pranë.' },
-  { part: 'kuize', target: 'quiz', do: 'Klikoni «Pyetësor».', see: 'Një kuiz për përsëritje shfaqet te «Studio». Zgjidheni vetë para se t’ua jepni nxënësve.' },
-  { part: 'prezantime', target: 'video', do: 'Nëse doni video, klikoni të parën «Përmbledhja e videos».', see: 'Videoja po krijohet. Zgjat disa minuta, ndonjëherë më shumë se gjysmë ore, prandaj vazhdoni me hapat e tjerë.' },
-  { part: 'prezantime', target: 'slides-opt', do: 'Klikoni ✎ pranë «Prezantim me diapozitiva».', see: 'Hapet fusha e përshkrimit. Aty ngjitni modelin e njësisë 07, me orën, klasën dhe rezultatet e të nxënit.' },
-  { part: 'prezantime', target: 'slides-make', do: 'Klikoni «Gjenero tani».', see: 'Prezantimi shfaqet te «Studio» pas pak minutash. Shikojeni slajd për slajd me tekstin pranë.' },
-  { part: 'prezantime', target: 'map', do: 'Klikoni «Harta mendore».', see: 'Kapitulli shfaqet si pemë me degë. Klikoni një degë dhe notebook-u e shpjegon në bisedë, me citim.' },
-  { part: 'nivele', target: 'upload-sheet', do: 'Klikoni «Shto burime» dhe shtoni fletën tuaj të punës.', see: 'Fleta shfaqet majtas, pranë kapitullit.' },
-  { part: 'nivele', target: 'levels', typed: 'Ja fleta ime e punës për osmozën, klasa 10…', do: 'Ngjitni në bisedë modelin e njësisë 08 dhe dërgojeni.', see: 'Tri nivelet dhe çelësi, me citim te kapitulli. Kopjoni nivelin bazë dhe lexojeni me tekstin pranë.' },
+  { part: 'notebook', do: 'Klikoni «Krijo një bllok shënimesh».', see: 'Hapet një notebook bosh. Burimet janë majtas, biseda në mes dhe «Studio» djathtas.' },
+  { part: 'notebook', do: 'Klikoni «Shto burime» dhe ngarkoni kapitullin në PDF dhe shënimet tuaja.', see: 'Dy burimet shfaqen majtas. Pas pak sekondash, notebook-u shkruan një përmbledhje të shkurtër.' },
+  { part: 'notebook', do: 'Klikoni titullin lart dhe shkruani lëndën, klasën dhe kapitullin.', see: 'Notebook-u quhet tani «Biologji 10 · Qeliza». Kështu e gjeni shpejt në njësitë 06 deri 08.' },
+  { part: 'notebook', do: 'Klikoni ⋮ lart djathtas dhe zgjidhni «Konfiguro bisedën».', see: 'Hapet dritarja me tri stile bisede.' },
+  { part: 'notebook', do: 'Zgjidhni «I personalizuar».', see: 'Hapet fusha e udhëzimeve. Aty ngjitni udhëzimet e njësisë 05.' },
+  { part: 'notebook', do: 'Shtypni «Ruaj».', see: 'Dritarja mbyllet. Udhëzimet vlejnë tani për çdo pyetje në këtë notebook.' },
+  { part: 'notebook', do: 'Klikoni ⚙ dhe hapni «Gjuha dalëse».', see: 'Shfaqet lista e gjuhëve.' },
+  { part: 'notebook', do: 'Zgjidhni shqipen.', see: 'Përgjigjet dhe materialet e «Studio»-s vijnë tani në shqip.' },
+  { part: 'notebook', typed: 'Ku ndodhet ADN-ja e qelizës?', do: 'Bëni një pyetje që e bëjnë nxënësit tuaj dhe dërgojeni me →.', see: 'Çdo fjali e përgjigjes ka një numër. Numri është citimi.' },
+  { part: 'notebook', do: 'Klikoni numrin pas fjalisë së parë.', see: 'Hapet fragmenti i kapitullit, me pjesën e cituar të theksuar. Lexojeni para se t’i besoni fjalisë.' },
+  { part: 'notebook', typed: 'Sa kushton një mikroskop shkollor?', do: 'Bëni një pyetje që e dini që teksti nuk e ka.', see: '«Nuk e gjej te teksti.» Udhëzimet e bëjnë punën e tyre. Nëse notebook-u përgjigjet gjithsesi, kontrolloni udhëzimet.' },
+  { part: 'kuize', typed: 'Bëj një kuiz me 5 pyetje për klasën 10, vetëm nga ky kapitull…', do: 'Ngjitni në bisedë modelin e kuizit nga njësia 06 dhe dërgojeni.', see: 'Pyetjet vijnë në bisedë, me çelësin dhe shpjegimet në fund. Këtu i lexoni dhe i rregulloni para klasës.' },
+  { part: 'kuize', do: 'Te «Studio», klikoni ✎ pranë «Kartat e memories».', see: 'Hapen opsionet e kartelave, me fushën «Cila duhet të jetë tema?».' },
+  { part: 'kuize', do: 'Te «Cila duhet të jetë tema?» shkruani klasën dhe temat, pastaj klikoni «Gjenero tani».', see: 'Kartelat shfaqen te «Studio», me termin para dhe përkufizimin pas. Lexojini të gjitha me tekstin pranë.' },
+  { part: 'kuize', do: 'Klikoni «Pyetësor».', see: 'Një kuiz për përsëritje shfaqet te «Studio». Zgjidheni vetë para se t’ua jepni nxënësve.' },
+  { part: 'prezantime', do: 'Nëse doni video, klikoni të parën «Përmbledhja e videos».', see: 'Videoja po krijohet. Zgjat disa minuta, ndonjëherë më shumë se gjysmë ore, prandaj vazhdoni me hapat e tjerë.' },
+  { part: 'prezantime', do: 'Klikoni ✎ pranë «Prezantim me diapozitiva».', see: 'Hapet fusha e përshkrimit. Aty ngjitni modelin e njësisë 07, me orën, klasën dhe rezultatet e të nxënit.' },
+  { part: 'prezantime', do: 'Klikoni «Gjenero tani».', see: 'Prezantimi shfaqet te «Studio» pas pak minutash. Shikojeni slajd për slajd me tekstin pranë.' },
+  { part: 'prezantime', do: 'Klikoni «Harta mendore».', see: 'Kapitulli shfaqet si pemë me degë. Klikoni një degë dhe notebook-u e shpjegon në bisedë, me citim.' },
+  { part: 'nivele', do: 'Klikoni «Shto burime» dhe shtoni fletën tuaj të punës.', see: 'Fleta shfaqet majtas, pranë kapitullit.' },
+  { part: 'nivele', typed: 'Ja fleta ime e punës për osmozën, klasa 10…', do: 'Ngjitni në bisedë modelin e njësisë 08 dhe dërgojeni.', see: 'Tri nivelet dhe çelësi, me citim te kapitulli. Kopjoni nivelin bazë dhe lexojeni me tekstin pranë.' },
 ] as const;
 
-const content = {
-  homeEmpty: 'Ende nuk keni asnjë bllok shënimesh.',
-  oldTitle: 'Bllok shënimesh pa titull',
-  newTitle: 'Biologji 10 · Qeliza',
-  sources: { chapter: 'Kapitulli 3 · Qeliza.pdf', notes: 'Shënimet e mia për orët', sheet: 'Fleta e punës · Osmoza' },
-  summary: 'Kapitulli përshkruan qelizën, pjesët e saj dhe si kalojnë lëndët nëpër membranë.',
-  ask: { q: 'Ku ndodhet ADN-ja e qelizës?', a: ['ADN-ja e qelizës ndodhet kryesisht në bërthamë.', 'Mitokondritë kanë edhe një sasi të vogël ADN-je të tyre.'], cites: [3, 2] },
-  passage: { ref: 'f. 34', text: 'Pjesa më e madhe e ADN-së së qelizës ndodhet në bërthamë.' },
-  offtopic: { q: 'Sa kushton një mikroskop shkollor?', a: ['Nuk e gjej te teksti.'] },
-  quizChat: { q: 'Bëj një kuiz me 5 pyetje për klasën 10…', a: ['1. Ku ndodhet pjesa më e madhe e ADN-së? a) në mitokondri b) në bërthamë c) në membranë', '2. …', 'Çelësi: 1 b), sepse… [3]'] },
-  levels: { q: 'Ja fleta ime e punës për osmozën…', a: ['Bazë: fjalor me termat, një shembull i zgjidhur…', 'Standard: fleta siç është.', 'Sfidë: osmoza në një situatë të re…', 'Çelësi për të tria nivelet [5]'] },
-  instructions: 'Përgjigju gjithmonë në shqip.\nPërdor vetëm burimet e këtij notebook-u…\nVendos citim pas çdo fjalie…',
-  cardsBrief: 'Klasa 10. Qeliza, organelet, membrana.',
-  slidesBrief: '8 slajde për orën «Membrana qelizore», klasa 10…',
-  outputs: { cards: 'Kartat e memories · 12 kartela', quiz: 'Pyetësor · 10 pyetje', video: 'Përmbledhja e videos · po krijohet…', slides: 'Prezantim · Membrana qelizore', map: 'Harta mendore · Qeliza' },
-};
 const units = [
   { n: '05', title: 'Notebook-u', href: '/materiale/ai-per-mesuesit/notebook-per-kapitullin/' },
   { n: '06', title: 'Kuize dhe kartela', href: '/materiale/ai-per-mesuesit/kuize-dhe-kartela/' },
   { n: '07', title: 'Prezantime', href: '/materiale/ai-per-mesuesit/prezantime-video-harta/' },
   { n: '08', title: 'Tri nivele', href: '/materiale/ai-per-mesuesit/nje-mesim-tri-nivele/' },
 ];
-const end = {
-  units: [
-    { label: 'Njësia 05', title: 'Notebook-u i kapitullit', text: 'Krijoni notebook-un, ngjitni udhëzimet dhe bëni pyetjen që teksti nuk e ka.', href: url('/materiale/ai-per-mesuesit/notebook-per-kapitullin/#provojeni') },
-    { label: 'Njësia 06', title: 'Kuiz dhe kartela', text: 'Bëni kuizin në bisedë dhe zgjidheni vetë pa çelës. Kartelat i bëni te «Studio».', href: url('/materiale/ai-per-mesuesit/kuize-dhe-kartela/#provojeni') },
-    { label: 'Njësia 07', title: 'Prezantim dhe hartë', text: 'Nisni videon, krijoni prezantimin për një orë dhe kontrolloni çdo etiketë me faqen pranë.', href: url('/materiale/ai-per-mesuesit/prezantime-video-harta/#provojeni') },
-    { label: 'Njësia 08', title: 'Tri nivele', text: 'Shtoni fletën tuaj të punës dhe lexoni nivelin bazë me tekstin pranë.', href: url('/materiale/ai-per-mesuesit/nje-mesim-tri-nivele/#provojeni') },
-  ],
-};
-const done = 'Kaq ishte. Nga fillimi, ose zgjidhni një njësi lart.';
-
 const problems = [
   { q: 'Përgjigjet vijnë në anglisht.', a: 'Kontrolloni «Gjuha dalëse» te ⚙ dhe fjalinë e parë të udhëzimeve: «Përgjigju gjithmonë në shqip.»' },
   { q: 'Me llogarinë e shkollës nuk e gjej Gemini Notebook.', a: 'Administratori i Google Workspace for Education mund ta ketë fikur. Kërkojini ta aktivizojë, ose përdorni llogarinë personale vetëm me tekstin e botuar dhe shënimet tuaja.' },
@@ -117,11 +90,22 @@ const links = [
       </ul>
     </section>
 
-    <section class="part" id="demo">
-      <h2>Provojeni këtu, pa llogari</h2>
-      <p class="part-intro">Pamja më poshtë është e thjeshtuar dhe nuk dërgon asgjë askund. Klikoni butonin që ndriçon dhe shikoni çfarë ndodh. Me «Bëjeni për mua» kaloni hapin pa klikuar. Pas hapave të çdo njësie, butoni ju çon te «Provojeni» i asaj njësie.</p>
-      <div class="wide"><NotebookDemo parts={parts} steps={[...steps]} content={content} done={done} end={end} /></div>
-    </section>
+    {parts.map((p) => (
+      <section class="part" id={p.id}>
+        <span class="eyebrow">{p.label}</span>
+        <h2>{p.title}</h2>
+        <ol class="steps">
+          {steps.filter((x) => x.part === p.id).map((x) => (
+            <li>
+              <p class="do">{x.do}</p>
+              {'typed' in x && <p class="typed">Për shembull: «{x.typed}»</p>}
+              <p class="see">{x.see}</p>
+            </li>
+          ))}
+        </ol>
+        <a class="link-underline next" href={url(p.href)}>Hapni «Provojeni» të njësisë {p.label.slice(-2)} →</a>
+      </section>
+    ))}
 
     <section class="part" id="probleme">
       <h2>Kur diçka nuk shkon</h2>
@@ -163,11 +147,18 @@ const links = [
   .intro ul { margin: 0; padding-left: 22px; display: flex; flex-direction: column; gap: 6px; }
 
 
-  /* The demo steps out of the reading column, so the drawing has room. */
-  .wide { width: min(1120px, calc(100vw - 48px)); margin-left: 50%; transform: translateX(-50%); }
   .part { display: flex; flex-direction: column; gap: 12px; scroll-margin-top: 96px; }
   .part-intro { margin: 0; max-width: 680px; font-size: 16.5px; line-height: 1.65; color: var(--color-text); }
+  .part .eyebrow + h2 { margin-top: -6px; }
 
+  .steps { margin: 4px 0 0; padding-left: 26px; display: flex; flex-direction: column; gap: 14px; }
+  .steps li { padding-left: 4px; }
+  .steps li::marker { font-family: var(--font-heading); font-weight: 700; color: var(--color-sky-text); }
+  .steps p { margin: 0; font-size: 16.5px; line-height: 1.65; }
+  .do { font-weight: 600; color: var(--color-navy); }
+  .typed { color: var(--color-text-secondary); }
+  .see { color: var(--color-text); }
+  .next { align-self: flex-start; display: inline-block; padding-block: 10px; font-size: 16px; }
 
   .problems { margin: 4px 0 0; display: flex; flex-direction: column; gap: 14px; }
   .problems div { padding: 16px 20px; border: 1px solid var(--color-border); border-radius: var(--radius-card-sm); background: var(--color-white); }
