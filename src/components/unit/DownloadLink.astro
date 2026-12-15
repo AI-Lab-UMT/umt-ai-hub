@@ -1,0 +1,20 @@
+---
+/**
+ * A file to download, as the site's secondary button with a download icon.
+ *   <DownloadLink href="/materiale/profesionet-e-zyres/dosja-e-ushtrimeve.zip">Shkarkoni …</DownloadLink>
+ * `href` is a site path; it goes through url(). The file is not prefetched on hover.
+ */
+import Icon from '../Icon.astro';
+import { url } from '../../lib/url';
+
+interface Props {
+  href: string;
+}
+
+const { href } = Astro.props;
+---
+<p class="download"><a class="btn-secondary" href={url(href)} download data-astro-prefetch="false"><Icon name="download" size={18} strokeWidth={2} /><span><slot /></span></a></p>
+
+<style>
+  .download { margin: 0; }
+</style>

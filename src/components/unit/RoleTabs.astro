@@ -1,0 +1,103 @@
+---
+/**
+ * "Në rolin tuaj": the unit's idea in other roles, one tab each. Every tab has a small visual on
+ * the left (a slot: pamja-1, pamja-2, …) and, on the right, the situation and a prompt to copy.
+ *   <RoleTabs
+ *     label="Në rolin tuaj"
+ *     roles={[{ label: 'Burime njerëzore', situation: '...', prompt: '...' }, ...]}
+ *   >
+ *     <RoleVisual slot="pamja-1" title="..."><MailSnippets items={[...]} /></RoleVisual>
+ *     ...
+ *   </RoleTabs>
+ * These prompts are examples, not core prompts (those go in PromptList).
+ * Tabs follow the usual keyboard pattern: arrow keys, Home and End. Without JavaScript every
+ * role shows, one after the other, each under its name.
+ */
+import CopyPrompt from './CopyPrompt.astro';
+import { stableId } from '../../lib/uid';
+
+interface Props {
+  /** Name of the group of tabs for screen readers. */
+  label: string;
+  roles: { label: string; situation: string; prompt: string }[];
+}
+
+const { label, roles } = Astro.props;
+const id = stableId('rolet', roles);
+const visuals = await Promise.all(roles.map((_, i) => Astro.slots.render(`pamja-${i + 1}`)));
+visuals.forEach((v, i) => {
+  if (!v) throw new Error(`RoleTabs: the role "${roles[i].label}" has no visual (slot "pamja-${i + 1}").`);
+});
+---
+<div class="rt" data-rt>
+  <div class="bar" role="tablist" aria-label={label} data-rt-bar hidden>
+    {roles.map((r, i) => (
+      <button type="button" role="tab" id={`${id}-skeda-${i + 1}`} aria-controls={`${id}-${i + 1}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1} data-rt-tab>{r.label}</button>
+    ))}
+  </div>
+  {roles.map((r, i) => (
+    <section class="panel" id={`${id}-${i + 1}`} aria-label={r.label} data-rt-panel>
+      <h4 data-rt-heading>{r.label}</h4>
+      <div class="visual"><Fragment set:html={visuals[i]} /></div>
+      <div class="work">
+        <p>{r.situation}</p>
+        <CopyPrompt label="Prompt-i" prompt={r.prompt} />
+      </div>
+    </section>
+  ))}
+</div>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-rt]').forEach((root) => {
+    const tabs = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-rt-tab]'));
+    const panels = Array.from(root.querySelectorAll<HTMLElement>('[data-rt-panel]'));
+    const show = (active: number) => {
+      tabs.forEach((t, i) => {
+        t.setAttribute('aria-selected', String(i === active));
+        t.tabIndex = i === active ? 0 : -1;
+      });
+      panels.forEach((p, i) => (p.hidden = i !== active));
+    };
+    tabs.forEach((tab, i) => {
+      tab.addEventListener('click', () => show(i));
+      tab.addEventListener('keydown', (e) => {
+        const n = tabs.length;
+        const to = { ArrowRight: (i + 1) % n, ArrowLeft: (i - 1 + n) % n, Home: 0, End: n - 1 }[e.key];
+        if (to === undefined) return;
+        e.preventDefault();
+        show(to);
+        tabs[to].focus();
+      });
+    });
+    panels.forEach((p, i) => {
+      p.setAttribute('role', 'tabpanel');
+      p.removeAttribute('aria-label');
+      p.setAttribute('aria-labelledby', tabs[i].id);
+    });
+    root.querySelectorAll<HTMLElement>('[data-rt-heading]').forEach((h) => (h.hidden = true));
+    root.querySelector<HTMLElement>('[data-rt-bar]')!.hidden = false;
+    show(0);
+  });
+</script>
+
+<style>
+  .rt { overflow: hidden; border: 1px solid var(--color-border); border-radius: 22px; background: var(--color-white); }
+  .bar { display: flex; gap: 4px; padding: 10px 10px 0; border-bottom: 1px solid var(--color-border); background: var(--color-surface-pale); }
+  .bar[hidden], .panel[hidden], h4[hidden] { display: none; }
+  .bar button { cursor: pointer; min-height: 46px; padding: 10px 18px; border: 0; border-radius: 12px 12px 0 0; background: transparent; font-family: var(--font-heading); font-weight: 700; font-size: 14.5px; line-height: 1.2; color: var(--color-text); transition: background-color .2s; }
+  .bar button:hover { background: rgba(255, 255, 255, .6); }
+  .bar button[aria-selected='true'] { background: var(--color-white); box-shadow: inset 0 -2px 0 var(--color-sky); color: var(--color-navy); }
+  .bar button:focus-visible { outline: 3px solid var(--color-sky); outline-offset: -3px; }
+  .panel { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 24px; padding: 24px; }
+  .panel + .panel { border-top: 1px solid var(--color-border); }
+  h4 { grid-column: 1 / -1; font-size: 18px; line-height: 1.25; }
+  .visual, .work { min-width: 0; }
+  .work { display: flex; flex-direction: column; gap: 14px; }
+  .work > p { margin: 0; font-size: 16px; line-height: 1.65; color: var(--color-text); }
+  @media (max-width: 760px) {
+    .bar { padding: 8px 8px 0; gap: 2px; }
+    .bar button { flex: 1 1 auto; padding: 10px 8px; font-size: 13.5px; }
+    .panel { grid-template-columns: minmax(0, 1fr); padding: 18px 16px; gap: 20px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .bar button { transition: none; } }
+</style>

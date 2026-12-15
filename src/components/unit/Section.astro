@@ -20,13 +20,15 @@ if (index === -1) {
   throw new Error(`<Section id="${id}">: no section with this id in the unit's frontmatter (sections: ${sections.map((s) => s.id).join(', ') || 'none'}).`);
 }
 const key = id === 'kontrolloni';
+// Words with a hyphen (prompt-e, AI-t) stay on one line.
+const words = title.split(/(\p{L}+-\p{L}+[.,?]?)/u);
 ---
 <section class="sec" id={id} data-section={index} data-reveal>
   <div class="sec-head">
     <span class="sec-label">{index + 1} · {sections[index].label}</span>
     {key && <span class="sec-key">Hapi më i rëndësishëm</span>}
   </div>
-  <h2>{title}</h2>
+  <h2>{words.map((w, i) => (i % 2 === 1 ? <span class="keep">{w}</span> : w))}</h2>
   <div class="sec-body t-prose">
     <slot />
   </div>
@@ -38,6 +40,7 @@ const key = id === 'kontrolloni';
   .sec-label { font-family: var(--font-heading); font-weight: 700; font-size: 13px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--color-sky-text); }
   .sec-key { padding: 3px 10px; border-radius: var(--radius-pill); background: var(--color-sky-soft); color: #0B4F7A; font-family: var(--font-heading); font-weight: 700; font-size: 12px; }
   h2 { max-width: 760px; font-size: clamp(27px, 2.8vw, 34px); line-height: 1.15; letter-spacing: -0.025em; }
+  .keep { white-space: nowrap; }
   .sec-body { display: grid; grid-template-columns: var(--t-cols); column-gap: var(--t-gap); row-gap: 24px; align-items: start; margin-top: 10px; }
   /* Everything sits in the reading column, except rows and wide figures (class t-wide). */
   .sec-body > :global(:not(.t-wide)) { grid-column: 1; min-width: 0; }

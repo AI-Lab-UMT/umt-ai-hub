@@ -1,0 +1,110 @@
+---
+/**
+ * The same documents turned into a table twice, with a switch between the two results: for
+ * example the short prompt and the prompt with rules. Under the first table, the source of every
+ * marked mistake (inline SVGs); under the second, an optional list such as the AI's own notes.
+ *   <DocToTable
+ *     states={[
+ *       { label: 'Prompt-i i shkurtër', columns: [...], rows: [...] },
+ *       { label: 'Me katër rregullat', columns: [...], rows: [...],
+ *         note: { title: 'Lista e AI në fund', items: [{ ref: 'fatura-07', text: 'nuk ka …' }] } },
+ *     ]}
+ *     sources={[{ svg: burimi, marker: 1, text: '...' }, ...]}
+ *   />
+ * Columns and cells are those of DataTable (cell states: bad, missing, fixed); a `marker` in the
+ * first table is explained by the source with the same number.
+ * The switch is two buttons (aria-pressed). Without JavaScript both results show, one after the
+ * other, each under its label.
+ */
+import DataTable, { type Cell, type Column } from './DataTable.astro';
+import Drawing from './Drawing.astro';
+
+interface State {
+  label: string;
+  columns: Column[];
+  rows: (string | Cell)[][];
+  note?: { title: string; items: { ref: string; text: string }[] };
+}
+
+interface Props {
+  states: [State, State];
+  sources: { svg: string; marker: number; text: string }[];
+}
+
+const { states, sources } = Astro.props;
+const markers = states[0].rows.flat().flatMap((c) => (typeof c !== 'string' && c.marker ? [c.marker] : []));
+for (const m of markers) {
+  if (!sources.some((s) => s.marker === m)) throw new Error(`DocToTable: marker ${m} has no source.`);
+}
+---
+<div class="dt" data-dt>
+  <div class="seg" data-dt-switch hidden>
+    {states.map((s, i) => <button type="button" aria-pressed={i === 0 ? 'true' : 'false'} data-dt-btn>{s.label}</button>)}
+  </div>
+  {states.map((s, i) => (
+    <div class="state" data-dt-state>
+      <p class="state-label" data-dt-label>{s.label}</p>
+      <DataTable label={s.label} columns={s.columns} rows={s.rows} />
+      {i === 0 && sources.length > 0 && (
+        <ul class="sources">
+          {sources.map((src) => (
+            <li>
+              <Drawing svg={src.svg} />
+              <p><span class="marker">{src.marker}</span><span>{src.text}</span></p>
+            </li>
+          ))}
+        </ul>
+      )}
+      {s.note && (
+        <div class="note">
+          <span class="note-title">{s.note.title}</span>
+          <ul>{s.note.items.map((n) => <li><b>{n.ref}</b> {n.text}</li>)}</ul>
+        </div>
+      )}
+    </div>
+  ))}
+</div>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-dt]').forEach((root) => {
+    const buttons = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-dt-btn]'));
+    const states = Array.from(root.querySelectorAll<HTMLElement>('[data-dt-state]'));
+    const show = (active: number) => {
+      buttons.forEach((b, i) => b.setAttribute('aria-pressed', String(i === active)));
+      states.forEach((s, i) => (s.hidden = i !== active));
+    };
+    buttons.forEach((b, i) => b.addEventListener('click', () => show(i)));
+    root.querySelectorAll<HTMLElement>('[data-dt-label]').forEach((l) => (l.hidden = true));
+    root.querySelector<HTMLElement>('[data-dt-switch]')!.hidden = false;
+    root.classList.add('ready');
+    show(0);
+  });
+</script>
+
+<style>
+  .dt { display: flex; flex-direction: column; gap: 18px; padding: 22px; border: 1px solid var(--color-border); border-radius: 22px; background: var(--color-surface-pale); }
+  .seg { align-self: flex-start; display: inline-flex; gap: 4px; padding: 4px; border: 1px solid var(--color-border-strong); border-radius: 12px; background: var(--color-white); }
+  .seg[hidden], .state[hidden], .state-label[hidden] { display: none; }
+  .seg button { cursor: pointer; min-height: 44px; padding: 8px 16px; border: 0; border-radius: 9px; background: transparent; font-family: var(--font-heading); font-weight: 700; font-size: 14px; line-height: 1.25; color: var(--color-text); transition: background-color .2s, color .2s; }
+  .seg button:hover { background: var(--color-surface-pale); }
+  .seg button[aria-pressed='true'] { background: var(--color-navy); color: var(--color-white); }
+  .seg button:focus-visible { outline: 3px solid var(--color-sky); outline-offset: 2px; }
+  .state { display: flex; flex-direction: column; gap: 18px; min-width: 0; }
+  .dt:not(.ready) .state + .state { margin-top: 10px; }
+  .state-label { margin: 0 0 -6px; font-family: var(--font-heading); font-weight: 700; font-size: 16px; color: var(--color-navy); }
+  .sources { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  .sources li { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+  .sources p { margin: 0; display: flex; align-items: flex-start; gap: 10px; font-size: 14.5px; line-height: 1.55; color: var(--color-text); }
+  .marker { flex-shrink: 0; display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; border-radius: var(--radius-pill); background: #9A4A36; font-family: var(--font-heading); font-weight: 700; font-size: 12px; color: var(--color-white); }
+  .note { display: flex; flex-direction: column; gap: 8px; padding: 14px 18px; border: 1px solid #9FD4F2; border-radius: 14px; background: var(--color-white); }
+  .note-title { font-family: var(--font-heading); font-weight: 700; font-size: 11.5px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--color-sky-text); }
+  .note ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; font-size: 14.5px; line-height: 1.55; color: #24365A; }
+  .note b { font-family: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace; font-weight: 600; font-size: 14px; color: var(--color-navy); }
+  @media (max-width: 760px) {
+    .dt { padding: 14px; gap: 14px; }
+    .seg { align-self: stretch; }
+    .seg button { flex: 1; padding-inline: 8px; font-size: 13.5px; }
+    .sources { grid-template-columns: minmax(0, 1fr); }
+  }
+  @media (prefers-reduced-motion: reduce) { .seg button { transition: none; } }
+</style>

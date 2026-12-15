@@ -23,7 +23,15 @@
  * Without JavaScript every sentence is shown revealed (type and explanation), with no buttons.
  * Screen readers: the state is in aria-pressed; after the reveal each sentence is described
  * by its result, and the summary is read from a live region.
+ *
+ * Table mode: when the AI output is a table, pass `table` instead; the reader finds the wrong
+ * cells, and each one is explained as soon as it is found (ErrorTable.astro):
+ *   <ErrorHunt table={{ lead: '...', task: '...', columns: [{ label: 'Totali', kind: 'number', pick: true }],
+ *     rows: [['fatura-01', { text: '139.000', error: 'totali' }]],
+ *     errors: [{ id: 'totali', title: 'Totali te fatura-02.', why: '...' }] }} />
  */
+import ErrorTable, { type ErrorTableProps } from './ErrorTable.astro';
+
 interface Note {
   id: string;
   text: string;
@@ -43,7 +51,8 @@ interface Sentence {
   found?: string;
 }
 
-interface Props {
+interface TextProps {
+  table?: undefined;
   reportTitle: string;
   notesTitle: string;
   /** Small line under the notes title. */
@@ -52,7 +61,12 @@ interface Props {
   sentences: Sentence[];
 }
 
-const { reportTitle, notesTitle, notesCaption, notes, sentences } = Astro.props;
+type Props = TextProps | { table: ErrorTableProps };
+
+const { table } = Astro.props;
+const { reportTitle, notesTitle, notesCaption, notes, sentences }: TextProps = Astro.props.table
+  ? { reportTitle: '', notesTitle: '', notes: [], sentences: [] }
+  : (Astro.props as TextProps);
 const noteIds = new Set(notes.map((n) => n.id));
 const notesOf = (s: Sentence) => (s.note === undefined ? [] : Array.isArray(s.note) ? s.note : [s.note]);
 for (const s of sentences) {
@@ -61,6 +75,7 @@ for (const s of sentences) {
 const errorNotes = new Set(sentences.filter((s) => s.error).flatMap(notesOf));
 const toFind = sentences.filter((s) => s.error && !s.found).length;
 ---
+{table ? <ErrorTable {...table} /> : (
 <div class="eh" data-eh data-total={toFind}>
   <div class="eh-panels">
     <div class="eh-report">
@@ -109,6 +124,7 @@ const toFind = sentences.filter((s) => s.error && !s.found).length;
     <button type="button" class="btn" data-reset hidden>Provoni sërish</button>
   </div>
 </div>
+)}
 
 <script>
   document.querySelectorAll<HTMLElement>('[data-eh]').forEach((root) => {

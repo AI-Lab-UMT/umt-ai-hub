@@ -1,0 +1,180 @@
+---
+/**
+ * The table mode of ErrorHunt (use it through <ErrorHunt table={...} />): find the cells of an AI
+ * table that are wrong. Cells in the columns with `pick: true` become buttons.
+ *   a wrong cell    turns terracotta at once, and its explanation shows under the table
+ *   a correct cell  "Kjo ishte e saktë."
+ *   "Shikoni gabimet" shows the errors not found yet ("Ju shpëtoi."); "Provoni sërish" resets.
+ * Two cells can belong to the same error (an invented VAT and the total that follows from it):
+ * give them the same `error` id; finding either one counts once.
+ * Without JavaScript the errors are marked and every explanation shows.
+ */
+import DataTable, { type Column } from './DataTable.astro';
+
+export interface ErrorTableProps {
+  /** One sentence before the task, then the task itself (bold, only with JavaScript). */
+  lead: string;
+  task: string;
+  columns: (Column & { pick?: boolean })[];
+  rows: (string | { text: string; error: string })[][];
+  errors: { id: string; title: string; why: string }[];
+}
+
+type Props = ErrorTableProps;
+
+const { lead, task, columns, rows, errors } = Astro.props;
+const ids = new Set(errors.map((e) => e.id));
+const used = new Set(rows.flat().flatMap((c) => (typeof c === 'string' ? [] : [c.error])));
+for (const id of used) if (!ids.has(id)) throw new Error(`ErrorHunt table: no error "${id}".`);
+for (const id of ids) if (!used.has(id)) throw new Error(`ErrorHunt table: the error "${id}" is in no cell.`);
+const cells = rows.map((r) =>
+  r.map((c, i) => {
+    const pick = columns[i]?.pick ?? false;
+    if (typeof c === 'string') return pick ? { text: c, pick } : c;
+    if (!pick) throw new Error(`ErrorHunt table: "${c.text}" is an error in a column without pick.`);
+    return { text: c.text, pick, error: c.error, state: 'bad' as const };
+  }),
+);
+---
+<div class="et" data-et data-total={errors.length}>
+  <div class="et-head">
+    <p>{lead} <b data-et-task hidden>{task}</b></p>
+    <span class="count" data-et-count aria-live="polite" hidden></span>
+  </div>
+  <DataTable label={lead} columns={columns} rows={cells} />
+  <p class="correct" data-et-correct aria-live="polite"></p>
+  <ul class="whys" aria-live="polite">
+    {errors.map((e) => (
+      <li data-et-why={e.id}>
+        <span class="mark" data-et-mark aria-hidden="true">!</span>
+        <span><b>{e.title}</b> <span class="missed" data-et-missed hidden>Ju shpëtoi. </span>{e.why}</span>
+      </li>
+    ))}
+  </ul>
+  <div class="et-foot" data-et-foot hidden>
+    <button type="button" class="btn-primary" data-et-reveal>Shikoni gabimet</button>
+    <button type="button" class="btn-secondary" data-et-reset hidden>Provoni sërish</button>
+  </div>
+</div>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-et]').forEach((root) => {
+    const total = Number(root.dataset.total);
+    const get = <T extends HTMLElement>(name: string) => root.querySelector<T>(`[data-et-${name}]`)!;
+    const count = get('count');
+    const correct = get('correct');
+    const reveal = get<HTMLButtonElement>('reveal');
+    const reset = get<HTMLButtonElement>('reset');
+    const whys = Array.from(root.querySelectorAll<HTMLElement>('[data-et-why]'));
+    const found = new Set<string>();
+
+    // With JavaScript: each cell that can be picked becomes a button.
+    const picks = Array.from(root.querySelectorAll<HTMLElement>('[data-pick]')).map((cell) => {
+      const button = document.createElement('button');
+      button.type = 'button';
+      Array.from(cell.attributes).forEach((a) => button.setAttribute(a.name, a.value));
+      button.append(...Array.from(cell.childNodes));
+      cell.replaceWith(button);
+      return { button, value: button.querySelector<HTMLElement>('.value')!, error: button.dataset.error };
+    });
+
+    const markError = (id: string, missed: boolean) => {
+      picks.filter((p) => p.error === id).forEach((p) => {
+        p.value.classList.add('bad');
+        p.button.setAttribute('aria-pressed', 'true');
+      });
+      const why = whys.find((w) => w.dataset.etWhy === id)!;
+      why.querySelector('[data-et-mark]')!.textContent = missed ? '!' : '✓';
+      why.querySelector<HTMLElement>('[data-et-missed]')!.hidden = !missed;
+      why.hidden = false;
+    };
+    const finish = () => {
+      root.classList.add('finished');
+      reveal.hidden = true;
+      reset.hidden = false;
+    };
+    const tell = (value?: string) => {
+      correct.replaceChildren();
+      if (!value) return;
+      const b = document.createElement('b');
+      b.textContent = value;
+      correct.append(b, ' Kjo ishte e saktë.');
+    };
+    const render = () => (count.textContent = `Gjetur: ${found.size} nga ${total}`);
+    const start = () => {
+      found.clear();
+      root.classList.remove('finished');
+      whys.forEach((w) => (w.hidden = true));
+      picks.forEach((p) => {
+        p.value.classList.remove('bad');
+        p.button.classList.remove('tried');
+        p.button.setAttribute('aria-pressed', 'false');
+      });
+      reveal.hidden = false;
+      reset.hidden = true;
+      tell();
+      render();
+    };
+
+    picks.forEach((p) =>
+      p.button.addEventListener('click', () => {
+        if (root.classList.contains('finished')) return;
+        if (!p.error) {
+          p.button.classList.add('tried');
+          return tell(p.value.textContent!);
+        }
+        tell();
+        if (found.has(p.error)) return;
+        found.add(p.error);
+        markError(p.error, false);
+        render();
+        if (found.size === total) finish();
+      }),
+    );
+    reveal.addEventListener('click', () => {
+      tell();
+      whys.forEach((w) => !found.has(w.dataset.etWhy!) && markError(w.dataset.etWhy!, true));
+      finish();
+      reset.focus();
+    });
+    reset.addEventListener('click', () => {
+      start();
+      picks[0].button.focus();
+    });
+
+    get('task').hidden = false;
+    count.hidden = false;
+    get('foot').hidden = false;
+    root.classList.add('ready');
+    start();
+  });
+</script>
+
+<style>
+  .et { display: flex; flex-direction: column; gap: 16px; padding: 22px; border: 1px solid var(--color-border); border-radius: 22px; background: var(--color-white); }
+  .et-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px; }
+  .et-head p { margin: 0; flex: 1 1 320px; font-size: 15.5px; line-height: 1.55; color: var(--color-text); }
+  .et-head b { color: var(--color-navy); }
+  .count { padding: 6px 12px; border-radius: var(--radius-pill); background: #EEF0F6; font-family: var(--font-heading); font-weight: 700; font-size: 12.5px; white-space: nowrap; color: var(--color-label); }
+  .et [hidden] { display: none; }
+
+  /* Cells as buttons: the whole cell is the target, the value carries the look. */
+  .et :global(td:has(> button)) { padding: 0 4px; }
+  .et :global(td > button) { cursor: pointer; display: inline-flex; align-items: center; min-height: 44px; padding: 0 4px; border: 0; background: transparent; font: inherit; color: inherit; }
+  .et :global(td > button .value) { padding: 4px 8px; border-radius: 6px; }
+  .et.ready:not(.finished) :global(td > button:hover .value:not(.bad)) { background: #EEF7FC; box-shadow: inset 0 0 0 1.5px var(--color-sky-text); }
+  .et :global(td > button:focus-visible) { outline: 3px solid var(--color-sky); outline-offset: -3px; border-radius: 10px; }
+  .et :global(td > button.tried .value) { background: #FFFDF7; box-shadow: inset 0 0 0 1.5px var(--color-brass); }
+  .et.finished :global(td > button) { cursor: default; }
+
+  .correct { margin: 0; padding: 10px 16px; border-radius: 12px; border: 1px solid var(--color-brass); background: #FFFDF7; font-size: 14.5px; line-height: 1.55; color: #4A4535; }
+  .correct:empty { display: none; }
+  .correct :global(b) { font-family: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace; font-size: 13.5px; }
+  .whys { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+  .whys:not(:has(> li:not([hidden]))) { display: none; }
+  .whys li { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 12px; padding: 12px 16px; border-radius: 12px; background: #F6E7E2; font-size: 14.5px; line-height: 1.55; color: #4A2E26; }
+  .mark { display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; border-radius: var(--radius-pill); background: #9A4A36; font-weight: 700; font-size: 12px; color: var(--color-white); }
+  .missed { font-weight: 600; color: #8A3F2D; }
+  .et-foot { display: flex; flex-wrap: wrap; gap: 12px; }
+  @media (max-width: 760px) { .et { padding: 16px 14px; } }
+</style>

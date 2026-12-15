@@ -1,0 +1,108 @@
+---
+/**
+ * A small data table in a white card, used inside DocToTable, RoleTabs and ErrorHunt. Wide tables
+ * scroll sideways inside the card, never the page.
+ *   <DataTable
+ *     label="Tabela"
+ *     columns={[{ label: 'Skedari', kind: 'file' }, { label: 'Totali', kind: 'number' }]}
+ *     rows={[['fatura-01', '83.400'], ['fatura-07', { text: 'MUNGON', state: 'missing' }]]}
+ *   />
+ * Column kinds: text (default), code (numbers and dates in prompt type), number (code, aligned
+ * right), file (code in sky-text, the row's header).
+ * Cell states: bad (terracotta, with an optional numbered `marker`), missing (amber, dashed) and
+ * fixed (green). `sub` adds a small line after the value, `tag` a small grey pill, and `blank`
+ * shows the text as a note about an empty cell.
+ */
+export interface Column {
+  label: string;
+  kind?: 'text' | 'code' | 'number' | 'file';
+}
+
+export interface Cell {
+  text: string;
+  state?: 'bad' | 'missing' | 'fixed';
+  marker?: number;
+  sub?: string;
+  tag?: string;
+  blank?: boolean;
+  /** ErrorHunt only: the cell can be picked; `error` is the id of the error it shows. */
+  pick?: boolean;
+  error?: string;
+}
+
+interface Props {
+  columns: Column[];
+  rows: (string | Cell)[][];
+  /** Name of the table for screen readers. */
+  label: string;
+  compact?: boolean;
+}
+
+const { columns, rows, label, compact = false } = Astro.props;
+rows.forEach((r, i) => {
+  if (r.length !== columns.length) throw new Error(`DataTable "${label}": row ${i + 1} has ${r.length} cells, ${columns.length} expected.`);
+});
+const cells = rows.map((r) => r.map((c): Cell => (typeof c === 'string' ? { text: c } : c)));
+---
+<div class:list={['table-card', { compact }]}>
+  <div class="scroll" data-scroll-x role="group" aria-label={label}>
+    <table>
+      <thead>
+        <tr>{columns.map((c) => <th scope="col" class={c.kind}>{c.label}</th>)}</tr>
+      </thead>
+      <tbody>
+        {cells.map((row) => (
+          <tr>
+            {row.map((cell, i) => {
+              const kind = columns[i].kind;
+              const Tag = kind === 'file' ? 'th' : 'td';
+              return (
+                <Tag class:list={[kind, { blank: cell.blank }]} scope={kind === 'file' ? 'row' : undefined}>
+                  <span class="cell" data-pick={cell.pick ? '' : undefined} data-error={cell.error}>
+                    <span class:list={['value', cell.state]}>{cell.text}</span>
+                    {cell.sub && <span class="sub">{cell.sub}</span>}
+                    {cell.tag && <span class="tag">{cell.tag}</span>}
+                    {cell.marker && <span class="marker">{cell.marker}</span>}
+                  </span>
+                </Tag>
+              );
+            })}
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<script>
+  import '../../scripts/scroll-x';
+</script>
+
+<style>
+  .table-card { min-width: 0; padding: 6px 6px 2px; border: 1px solid var(--color-border); border-radius: 16px; background: var(--color-white); }
+  .scroll { overflow-x: auto; border-radius: 10px; }
+  .scroll:focus-visible { outline: 3px solid var(--color-sky); outline-offset: 2px; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; line-height: 1.4; color: #24304F; }
+  th, td { text-align: left; white-space: nowrap; }
+  thead th { padding: 10px 12px; border-bottom: 1px solid var(--color-border); font-weight: 600; font-size: 12px; color: var(--color-meta); }
+  tbody th, td { padding: 8px 12px; border-bottom: 1px solid #EDF0F5; font-weight: 400; }
+  tbody tr:last-child > * { border-bottom: 0; }
+  tbody .code, tbody .number, tbody .file { font-family: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace; font-size: 13px; }
+  tbody .file { color: var(--color-sky-text); }
+  .number { text-align: right; }
+  .blank { color: #9A6312; }
+  .cell { display: inline-flex; align-items: center; gap: 8px; }
+  .number .marker { order: -1; }
+  .value { border-radius: 6px; }
+  .value.bad { padding: 2px 6px; background: #F6E7E2; box-shadow: inset 0 0 0 1.5px #9A4A36; font-weight: 600; color: var(--color-navy); }
+  .value.fixed { padding: 2px 6px; background: #E6F3EF; box-shadow: inset 0 0 0 1.5px #2F7A6C; font-weight: 600; color: var(--color-navy); }
+  .value.missing { padding: 1px 8px; border: 1.5px dashed #E0A040; background: #FFF6E8; font-weight: 600; font-size: 12px; color: #9A6312; }
+  .sub { font-family: var(--font-body); font-size: 11.5px; color: var(--color-meta); }
+  .tag { padding: 1px 7px; border-radius: var(--radius-pill); background: #EEF0F6; font-family: var(--font-heading); font-weight: 700; font-size: 11px; color: var(--color-label); }
+  .marker { flex-shrink: 0; display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; border-radius: var(--radius-pill); background: #9A4A36; font-family: var(--font-heading); font-weight: 700; font-size: 12px; color: var(--color-white); }
+  .compact table { font-size: 13px; }
+  @media (max-width: 480px) {
+    table { font-size: 13.5px; }
+    thead th, tbody th, td { padding-inline: 8px; }
+  }
+</style>

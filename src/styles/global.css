@@ -117,6 +117,12 @@ a:hover { color: var(--color-navy); }
 }
 .skip-link:focus { top: 16px; color: var(--color-white); }
 
+/* A table or drawing that continues to the right (src/scripts/scroll-x.ts). */
+[data-scroll-x][data-more] {
+  -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 44px), transparent);
+  mask-image: linear-gradient(to right, #000 calc(100% - 44px), transparent);
+}
+
 .visually-hidden {
   position: absolute;
   width: 1px;
