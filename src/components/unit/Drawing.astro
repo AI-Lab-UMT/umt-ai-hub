@@ -1,0 +1,31 @@
+---
+/**
+ * A hand-made SVG figure, rendered inline so its text uses the site fonts. Import it as text:
+ *   import fig1 from '../../../assets/units/<program>/<unit>/fig1.svg?raw';
+ *   <Drawing svg={fig1} wide />
+ * The SVG brings its own role="img" and aria-label (or aria-hidden when it only decorates).
+ * `wide` is for drawings about 980px wide with small text: on phones they keep a readable size
+ * and scroll sideways inside their own frame (the page never does).
+ */
+interface Props {
+  svg: string;
+  wide?: boolean;
+}
+
+const { svg, wide = false } = Astro.props;
+---
+<div class:list={['drawing', { wide }]} data-scroll-x={wide ? '' : undefined} set:html={svg} />
+
+<script>
+  import '../../scripts/scroll-x';
+</script>
+
+<style>
+  .drawing { min-width: 0; }
+  .drawing :global(svg) { display: block; width: 100%; height: auto; }
+  .wide { overflow-x: auto; border-radius: 22px; }
+  .wide:focus-visible { outline: 3px solid var(--color-sky); outline-offset: 2px; }
+  @media (max-width: 760px) {
+    .wide :global(svg) { width: 720px; max-width: none; }
+  }
+</style>

@@ -1,0 +1,38 @@
+---
+/**
+ * Three actions or ideas side by side on a pale panel: each card has a small drawing (inline
+ * SVG, imported with ?raw), a coloured dot with a title, and one line.
+ *   <Triad items={[{ svg: lexon, tone: 'green', title: 'Lexon', text: '...' }, ...]} />
+ * Tones: green (reliable), amber (a guess), terracotta (wrong). One column on phones.
+ */
+import Drawing from './Drawing.astro';
+
+interface Props {
+  items: { svg: string; tone: 'green' | 'amber' | 'terracotta'; title: string; text: string }[];
+}
+
+const { items } = Astro.props;
+---
+<ul class="triad">
+  {items.map((item) => (
+    <li>
+      <Drawing svg={item.svg} />
+      <b><span class:list={['dot', item.tone]} aria-hidden="true"></span>{item.title}</b>
+      <p>{item.text}</p>
+    </li>
+  ))}
+</ul>
+
+<style>
+  .triad { list-style: none; margin: 0; padding: 20px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; border-radius: 22px; background: var(--color-surface-pale); }
+  li { display: flex; flex-direction: column; gap: 10px; padding: 18px 18px 20px; border: 1px solid var(--color-border); border-radius: 16px; background: var(--color-white); }
+  b { display: flex; align-items: center; gap: 10px; font-family: var(--font-heading); font-weight: 800; font-size: 19px; line-height: 1.25; color: var(--color-navy); }
+  .dot { flex-shrink: 0; width: 10px; height: 10px; border-radius: var(--radius-pill); }
+  .green { background: #2F7A6C; }
+  .amber { background: #E0A040; }
+  .terracotta { background: #9A4A36; }
+  p { margin: 0; font-size: 15px; line-height: 1.55; color: var(--color-text); }
+  @media (max-width: 760px) {
+    .triad { grid-template-columns: minmax(0, 1fr); padding: 14px; gap: 12px; }
+  }
+</style>

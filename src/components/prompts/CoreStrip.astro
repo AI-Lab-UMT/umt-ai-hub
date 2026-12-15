@@ -16,14 +16,15 @@ interface Props {
 const { program } = Astro.props;
 const { color } = (await getEntry('programs', program))!.data;
 const core = getCorePrompts(program);
-const featured = core.filter((p) => p.featured);
+// The featured prompts; while a program has fewer than three, the other core prompts join them.
+const featured = [...core.filter((p) => p.featured), ...core.filter((p) => !p.featured)].slice(0, 3);
 ---
 <section class="strip" style={`--pale: ${color.pale}`} aria-labelledby="prompt-et-kryesore">
   <div class="inner">
     <header>
       <div>
         <h2 id="prompt-et-kryesore">Prompt-et kryesore</h2>
-        <p>Tri për të filluar. Kopjojini dhe plotësoni pjesët me ngjyrë.</p>
+        <p>{featured.length === 3 && 'Tri për të filluar. '}Kopjojini dhe plotësoni pjesët me ngjyrë.</p>
       </div>
       <a class="link-underline all" href={promptsHref(program)}>Të {core.length} prompt-et <span aria-hidden="true">→</span></a>
     </header>

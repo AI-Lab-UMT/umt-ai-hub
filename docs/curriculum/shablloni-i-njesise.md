@@ -90,6 +90,15 @@ In `src/components/unit/`; the look is in `docs/design-system.md`.
   (see "Core prompts" in [prompt-per-njesine.md](prompt-per-njesine.md)).
 - `PromptList`: ready prompts as quiet rows; "Shikoni dhe kopjoni" opens the full prompt.
 - `Summary`: the three summary lines from the frontmatter.
+- `Drawing`: a hand-made SVG from `src/assets/units/<program>/<unit>/`, imported with `?raw` and
+  rendered inline; `wide` when its text is small, so it stays readable on phones.
+- `Triad`: three ideas side by side, each with a small drawing, a title and one line.
+- `DocToTable`: the same documents as a table twice (without and with rules), with a switch and
+  the source of every mistake. `DataTable` is the plain table it is made of.
+- `RoleTabs`: "Në rolin tuaj", one tab per role with a visual (`RoleVisual`, `MailSnippets`), the
+  situation and a prompt. Every unit of the office program has one.
+- `DownloadLink`: a button for a file, for example an exercise folder.
+- `ErrorHunt` also takes a `table`, when the AI output to check is a table.
 - Reused: `CompareColumns` (two columns; a struck column and bold verbs for "doesn't show /
   shows"), `ErrorHunt`, `ChecklistCard`, `RuleCard` without text and prompt, `Callout`.
 

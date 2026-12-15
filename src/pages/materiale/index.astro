@@ -26,12 +26,12 @@ const tools = withMaterials.flatMap((p) =>
 // Same icon tints as the resources on the program overview.
 const RES_TINTS = { ai: '#EEF7FC', done: '#E6F3EF', source: '#EEF0F6' } as const;
 
-// Facts: programs with materials, units without the final tasks, and their average length
-// rounded to the nearest 5 minutes.
-const allUnits = withMaterials.flatMap((p) => p.units);
+// Facts, only about what is already there: programs with every unit written, units with a page
+// (without the final tasks), and their average length rounded to the nearest 5 minutes.
+const allUnits = withMaterials.flatMap((p) => p.written);
 const averageMinutes = Math.round(allUnits.reduce((sum, u) => sum + u.minutes, 0) / allUnits.length / 5) * 5;
 const facts = [
-  { icon: 'layers', title: `${withMaterials.length} programe`, text: 'me materiale të plota' },
+  { icon: 'layers', title: `${withMaterials.filter((p) => p.complete).length} programe`, text: 'me materiale të plota' },
   { icon: 'book', title: `${allUnits.length} njësi`, text: `rreth ${averageMinutes} minuta secila` },
   { icon: 'laptop', title: 'Pa llogari', text: 'progresi ruhet në shfletuesin tuaj' },
 ] as const;
@@ -108,7 +108,7 @@ const facts = [
         <ul class="tool-grid">
           {tools.map((t) => (
             <li>
-              <a class="tool" href={url(t.href)}>
+              <a class="tool" href={url(t.href)} {...(t.href.endsWith('.zip') ? { download: true, 'data-astro-prefetch': 'false' } : {})}>
                 <span class="tool-top">
                   <span class="tool-icon" style={`background: ${RES_TINTS[t.tone]}`}><Icon name={t.icon} /></span>
                   <span class="tool-pill" style={`background: ${t.program.color.surface}; color: ${t.program.color.secondaryText}`}>{t.program.name}</span>
@@ -221,7 +221,7 @@ const facts = [
   /* Two columns with two programs; a third program makes three columns on wide screens. */
   .grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(420px, 100%), 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(380px, 100%), 1fr));
     gap: 22px;
   }
 

@@ -1,0 +1,358 @@
+---
+program: profesionet-e-zyres
+slug: nga-dokumenti-te-tabela
+model: tutorial
+makes: Një tabelë e kontrolluar dhe prompt-i për dokumentet tuaja
+headline: AI e bën tabelën në dy minuta. Boshllëqet i mbush vetë.
+description: "Njësia 03 e AI për Profesionet e Zyrës: si të nxirrni një tabelë nga shumë dokumente pa e lënë AI-n të plotësojë boshllëqet, dhe si ta kontrolloni rastësisht."
+readMinutes: 25
+practiceMinutes: 25
+needs: dosja e ushtrimeve
+openerNote: "Kjo njësi mbështetet te Bazat e AI, njësia 03: prompt-i me detyrë dhe format."
+sections:
+  - { id: situata, label: Situata, minutes: 3 }
+  - { id: pse, label: Pse ndodh, minutes: 10 }
+  - { id: shembull, label: Shembull i plotë, minutes: 12 }
+  - { id: provojeni, label: Provojeni, minutes: 15 }
+  - { id: kontrolloni, label: Kontrolloni, minutes: 8 }
+  - { id: merrni, label: Merrni me vete, minutes: 2 }
+outcomes:
+  - të nxirrni një tabelë nga shumë dokumente të ngjashme, me kolonat dhe formatin që vendosni ju;
+  - ta ndaloni AI-n të plotësojë vetë fushat që mungojnë;
+  - "ta kontrolloni tabelën rastësisht: tre rreshta, totali dhe çdo MUNGON."
+summary:
+  - AI lexon, plotëson dhe llogarit. Në tabelë, të tria duken njësoj.
+  - Kërkoni MUNGON dhe emrin e skedarit në çdo rresht. Llogaritjet lërini për Excel-in.
+  - "Kontrolloni rastësisht: tre rreshta, totali, çdo MUNGON. Një gabim aty, dhe kontrolloni të gjitha."
+---
+import Section from '../../../components/unit/Section.astro';
+import Row from '../../../components/unit/Row.astro';
+import Note from '../../../components/unit/Note.astro';
+import Figure from '../../../components/unit/Figure.astro';
+import Drawing from '../../../components/unit/Drawing.astro';
+import Triad from '../../../components/unit/Triad.astro';
+import Callout from '../../../components/unit/Callout.astro';
+import AnnotatedPrompt from '../../../components/unit/AnnotatedPrompt.astro';
+import DocToTable from '../../../components/unit/DocToTable.astro';
+import RoleTabs from '../../../components/unit/RoleTabs.astro';
+import RoleVisual from '../../../components/unit/RoleVisual.astro';
+import MailSnippets from '../../../components/unit/MailSnippets.astro';
+import DataTable from '../../../components/unit/DataTable.astro';
+import DownloadLink from '../../../components/unit/DownloadLink.astro';
+import ErrorHunt from '../../../components/unit/ErrorHunt.astro';
+import RuleCard from '../../../components/unit/RuleCard.astro';
+import PromptList from '../../../components/unit/PromptList.astro';
+import Summary from '../../../components/unit/Summary.astro';
+import fig1 from '../../../assets/units/profesionet-e-zyres/nga-dokumenti-te-tabela/fig1-tabela-e-plote.svg?raw';
+import lexon from '../../../assets/units/profesionet-e-zyres/nga-dokumenti-te-tabela/fig2-lexon.svg?raw';
+import plotson from '../../../assets/units/profesionet-e-zyres/nga-dokumenti-te-tabela/fig2-plotson.svg?raw';
+import llogarit from '../../../assets/units/profesionet-e-zyres/nga-dokumenti-te-tabela/fig2-llogarit.svg?raw';
+import fig3 from '../../../assets/units/profesionet-e-zyres/nga-dokumenti-te-tabela/fig3-numri-i-shpikur.svg?raw';
+import fatura02 from '../../../assets/units/profesionet-e-zyres/nga-dokumenti-te-tabela/fig5-burimi-fatura-02.svg?raw';
+import fatura07 from '../../../assets/units/profesionet-e-zyres/nga-dokumenti-te-tabela/fig5-burimi-fatura-07.svg?raw';
+import fig7 from '../../../assets/units/profesionet-e-zyres/nga-dokumenti-te-tabela/fig7-kontroll-rastesisht.svg?raw';
+
+{/* Every number comes from the exercise folder (public/materiale/profesionet-e-zyres/dosja/). */}
+
+<Section id="situata" title="Një tabelë e plotë, në dy minuta.">
+
+Është fundi i nëntorit. Financieri ka 23 fatura furnitorësh në PDF dhe duhet t’i hedhë në tabelën e pagesave të muajit. Zakonisht i duhen dy orë. Këtë herë i ngarkon faturat te mjeti AI i zyrës dhe shkruan: **«Bëj një tabelë me faturat: furnitori, numri, data dhe totali.»**
+
+<Figure n={1} caption="23 fatura, një tabelë, asnjë qelizë bosh.">
+  <Drawing svg={fig1} wide />
+</Figure>
+
+<Row>
+
+Para se ta çojë për pagesë, krahason dy rreshta me PDF-të. Te Stackwise, tabela shkruan 139.000 lekë. Fatura kërkon 166.800. Te Airloop, tabela ka një numër fature. Fatura nuk ka asnjë.
+
+Tabela nuk kishte asnjë qelizë bosh. Pikërisht ky ishte problemi.
+
+<Note slot="note">Në zyrën tuaj mund të jetë Copilot, ChatGPT, Claude ose Gemini. Gjithçka në këtë njësi vlen për të gjithë.</Note>
+</Row>
+
+</Section>
+
+<Section id="pse" title="AI lexon, por edhe plotëson dhe llogarit.">
+
+Kujtoni njësinë 01 të Bazave: kur AI-t i mungon një fakt, shkruan atë që ka më shumë gjasa të vijë. Me një dokument para vetes, AI bën tri gjëra të ndryshme. Në tabelë, të tria duken njësoj.
+
+<Figure n={2} caption="Tre veprime, i njëjti rezultat: një numër në qelizë. Nga tabela nuk e dalloni dot cili është cili.">
+  <Triad
+    items={[
+      { svg: lexon, tone: 'green', title: 'Lexon', text: 'Kopjon atë që shkruan dokumenti. Këtë e bën mirë dhe shpejt.' },
+      { svg: plotson, tone: 'amber', title: 'Plotëson', text: 'Kur fusha është bosh, shkruan vlerën që ka më shumë gjasa.' },
+      { svg: llogarit, tone: 'terracotta', title: 'Llogarit', text: 'Kur i duket se mungon diçka, e llogarit vetë, edhe kur nuk duhet.' },
+    ]}
+  />
+</Figure>
+
+<Row>
+
+Numri i Airloop është rasti i dytë. Fusha ishte bosh, prandaj AI shkroi numrin që i shkonte më shumë asaj fature: me shkronjat e furnitorit, me vitin, me një numër rendor.
+
+<Note slot="note">Një qelizë bosh ju bën të ndaleni. Një vlerë e besueshme, jo.</Note>
+</Row>
+
+<Figure n={3} caption="Numri i shpikur ka formën e numrave të vërtetë. Prandaj nuk bie në sy.">
+  <Drawing svg={fig3} wide />
+</Figure>
+
+Shuma e Stackwise është kurthi tjetër. Në faqe, numri më i madh dhe më i dukshëm është vlera pa TVSH. Totali është në një rresht të vogël poshtë tabelës. AI mori atë që binte në sy.
+
+<Callout type="kujdes">Një tabelë pa boshllëqe nuk tregon që është e saktë. Shpesh tregon që AI i mbushi vetë.</Callout>
+
+</Section>
+
+<Section id="shembull" title="I njëjti prompt, me katër rregulla.">
+
+Financieri nuk e zgjat prompt-in për hir të gjatësisë. Shton vetëm rregullat që i mbyllin rrugën hamendjes.
+
+<Figure n={4} caption="Rregullat 2 dhe 3 mbyllin plotësimin dhe llogaritjen. Rregullat 1 dhe 4 e bëjnë kontrollin të shpejtë.">
+<AnnotatedPrompt
+  label="Prompt-i"
+  lines={[
+    { marker: 1, text: 'Në skedarët e bashkëngjitur janë faturat e furnitorëve për nëntorin. Bëj një tabelë me një rresht për çdo faturë, me këto kolona: Skedari, Furnitori, Nr. i faturës, Data (DD.MM.VVVV), Vlera pa TVSH, TVSH, Totali për pagesë. Shumat në lekë, pa simbol.' },
+    { marker: 2, text: 'Nëse një fushë nuk shkruhet në faturë, shëno MUNGON. Mos e plotëso me hamendje.' },
+    { marker: 3, text: 'Mos llogarit asgjë. Kopjo shumat ashtu siç janë në faturë. Nëse fatura nuk ka TVSH, shëno 0 dhe arsyen që jep fatura.' },
+    { marker: 4, text: 'Në fund, listo faturat që nuk i lexove dot plotësisht dhe pse.' },
+  ]}
+  notes={[
+    { title: 'Kolonat dhe formati.', text: 'I vendosni ju, jo AI. Kolona «Skedari» tregon nga vjen çdo rresht.' },
+    { title: 'MUNGON.', text: 'Një fjalë që e gjeni me një kërkim. Qeliza bosh nuk dallohet nga qeliza e harruar.' },
+    { title: 'Mos llogarit.', text: 'Llogaritjet i bën Excel-i, që nuk hamendëson.' },
+    { title: 'Lista në fund.', text: 'AI ju tregon vetë ku nuk ishte i sigurt.' },
+  ]}
+/>
+</Figure>
+
+Me këtë prompt, tabela merr një fjalë që AI nuk e shkruan vetë: MUNGON. Dhe çdo rresht tregon skedarin nga vjen.
+
+<Figure n={5} caption="Tetë faturat e dosjes së ushtrimeve. Klikoni «Me katër rregullat» për të parë si ndryshon tabela.">
+<DocToTable
+  states={[
+    {
+      label: 'Prompt-i i shkurtër',
+      columns: [
+        { label: 'Furnitori' },
+        { label: 'Nr. i faturës', kind: 'code' },
+        { label: 'Data', kind: 'code' },
+        { label: 'Totali', kind: 'number' },
+      ],
+      rows: [
+        ['PaperLine Office Supplies', 'PL-2026-1184', '04.11.2026', '83.400'],
+        ['Stackwise IT Services', 'SW/0457/26', '07.11.2026', { text: '139.000', state: 'bad', marker: 1 }],
+        ['Linkwave Telecom', 'LW-26-30912', '10.11.2026', '39.600'],
+        ['Inkhouse Print', '112/2026', '12.11.2026', '33.600'],
+        ['Saltbridge Catering', 'SB 2026/0981', '18.11.2026', '112.860'],
+        ['Brightdesk Cleaning', 'BD-1126-07', '20.11.2026', '132.600'],
+        ['Airloop Climate Services', { text: 'AC-2026-1192', state: 'bad', marker: 2 }, '24.11.2026', '63.360'],
+        ['Westgate Coaches', 'WG-26-0338', '27.11.2026', '52.800'],
+      ],
+    },
+    {
+      label: 'Me katër rregullat',
+      columns: [
+        { label: 'Skedari', kind: 'file' },
+        { label: 'Furnitori' },
+        { label: 'Nr. i faturës', kind: 'code' },
+        { label: 'Data', kind: 'code' },
+        { label: 'Pa TVSH', kind: 'number' },
+        { label: 'TVSH', kind: 'number' },
+        { label: 'Totali', kind: 'number' },
+      ],
+      rows: [
+        ['fatura-01', 'PaperLine Office Supplies', 'PL-2026-1184', '04.11.2026', '69.500', '13.900', '83.400'],
+        ['fatura-02', 'Stackwise IT Services', 'SW/0457/26', '07.11.2026', '139.000', '27.800', { text: '166.800', state: 'fixed' }],
+        ['fatura-03', 'Linkwave Telecom', 'LW-26-30912', '10.11.2026', '33.000', '6.600', '39.600'],
+        ['fatura-04', 'Inkhouse Print', '112/2026', '12.11.2026', '33.600', { text: '0', sub: '· pa TVSH' }, '33.600'],
+        ['fatura-05', 'Saltbridge Catering', 'SB 2026/0981', '18.11.2026', '94.050', '18.810', '112.860'],
+        [{ text: 'fatura-06', tag: 'skanim' }, 'Brightdesk Cleaning', 'BD-1126-07', '20.11.2026', '110.500', '22.100', '132.600'],
+        ['fatura-07', 'Airloop Climate Services', { text: 'MUNGON', state: 'missing' }, '24.11.2026', '52.800', '10.560', '63.360'],
+        ['fatura-08', 'Westgate Coaches', 'WG-26-0338', '27.11.2026', '44.000', '8.800', '52.800'],
+      ],
+      note: {
+        title: 'Lista e AI në fund',
+        items: [
+          { ref: 'fatura-06', text: 'është skanim. Vlerat u lexuan nga imazhi: kontrollojini.' },
+          { ref: 'fatura-07', text: 'nuk ka numër fature.' },
+          { ref: 'fatura-04', text: 'nuk ka TVSH: «subjekt i paregjistruar për TVSH».' },
+        ],
+      },
+    },
+  ]}
+  sources={[
+    { svg: fatura02, marker: 1, text: 'AI mori numrin më të madh në faqe. Totali për pagesë është në rreshtin e vogël, poshtë.' },
+    { svg: fatura07, marker: 2, text: 'Fusha e numrit është bosh. AI shkroi një numër që duket si të tjerët.' },
+  ]}
+/>
+</Figure>
+
+<Row>
+
+Tabela e dytë nuk është perfekte, por nuk fsheh asgjë. Çdo pasiguri është e dukshme, dhe çdo rresht çon te fatura e vet.
+
+<Note slot="note">Me rregullat, AI-ja ende mund të gabojë një shifër. Ndryshimi është që tani e gjeni më shpejt.</Note>
+</Row>
+
+### Në rolin tuaj
+
+E njëjta ide vlen për çdo grumbull dokumentesh të ngjashme. Zgjidhni rolin tuaj.
+
+<Figure n={6} caption="Tre role, tre lloje dokumentesh, i njëjti rregull: MUNGON në vend të hamendjes.">
+<RoleTabs
+  label="Në rolin tuaj"
+  roles={[
+    {
+      label: 'Burime njerëzore',
+      situation: 'Specialistja e burimeve njerëzore merr kërkesat për leje me email, secila e shkruar ndryshe. Një nuk ka datë mbarimi, një i jep datat me fjalë, një anulon një kërkesë të vjetër. Ajo kërkon një rresht për çdo kërkesë, dhe MUNGON aty ku punonjësi nuk e ka shkruar.',
+      prompt: 'Nga email-et e bashkëngjitura, bëj një tabelë me një rresht për çdo kërkesë për leje: Skedari, Kodi i punonjësit, Lloji i lejes, Nga, Deri, Ditë pune. Datat DD.MM.VVVV, viti [viti].\nNëse një fushë nuk shkruhet, shëno MUNGON. Mos i llogarit datat nga shprehje si «java tjetër»: kopjo shprehjen dhe shëno «për t’u kontrolluar».\nKërkesat e anuluara mos i fut në tabelë; listoji veçmas.',
+    },
+    {
+      label: 'Financë',
+      situation: 'Financieri e përdor të njëjtin prompt çdo muaj. Ndryshon vetëm muaji dhe, kur duhet, kolonat.',
+      prompt: 'Në skedarët e bashkëngjitur janë faturat e furnitorëve për [muaji]. Bëj një tabelë me një rresht për çdo faturë, me këto kolona: Skedari, Furnitori, Nr. i faturës, Data, Vlera pa TVSH, TVSH, Totali për pagesë, Afati i pagesës.\nNëse një fushë nuk shkruhet në faturë, shëno MUNGON. Mos llogarit asgjë. Në fund, listo faturat që nuk i lexove dot plotësisht.',
+    },
+    {
+      label: 'Koordinim',
+      situation: 'Koordinatorja ka përgjigjet e formularit për forumin e partnerëve. Disa institucione janë regjistruar dy herë, një pa emër, një me «2-3» veta. Ajo kërkon që dublikatat të shënohen, jo të bashkohen në heshtje.',
+      prompt: 'Nga tabela e regjistrimeve për [aktiviteti], bëj një tabelë me një rresht për çdo institucion: Institucioni, Personi i kontaktit, Numri i pjesëmarrësve, Paneli.\nNëse një institucion shfaqet më shumë se një herë, mos i bashko: shëno «DUBLIKATË?» dhe numrat e rreshtave. Nëse numri nuk është një numër i vetëm, shëno MUNGON. Mos i mblidh numrat.',
+    },
+  ]}
+>
+<RoleVisual slot="pamja-1" title="Gjashtë email-e, secili ndryshe">
+  <MailSnippets
+    items={[
+      { head: 'P-0377 · pushim janar', text: 'do doja te merrja pushim nga 4 deri me 8 janar', mark: 'nga 4 deri me 8 janar' },
+      { head: 'P-0521 · leje pa pagesë', text: 'duke filluar nga 11 janar 2027. Nuk e di saktë sa ditë do më duhen.', mark: 'Nuk e di saktë sa ditë' },
+      { head: 'P-0288 · leje 2 ditë', text: 'leje vjetore për të hënën dhe të martën e javës tjetër', mark: 'të hënën dhe të martën e javës tjetër' },
+      { head: 'P-0455 · korrigjim', text: 'anuloni kërkesën për 22 dhe 23 dhjetor …', mark: 'anuloni kërkesën' },
+    ]}
+  />
+</RoleVisual>
+<RoleVisual slot="pamja-2" title="Faturat e furnitorëve">
+
+Është shembulli i plotë i kësaj njësie. Shtoni kolonën **Afati i pagesës** dhe keni listën e pagesave të muajit, të renditur sipas afatit.
+
+</RoleVisual>
+<RoleVisual slot="pamja-3" title="27 regjistrime për forumin">
+  <DataTable
+    label="27 regjistrime për forumin"
+    compact
+    columns={[{ label: 'Institucioni' }, { label: 'Pjesëmarrës', kind: 'number' }]}
+    rows={[
+      ['Greenfield Youth Centre', '3'],
+      ['Redwood Civic Forum', { text: '2-3', state: 'missing' }],
+      [{ text: '(bosh)', blank: true }, '2'],
+      ['Greenfield Youth Centre', '4'],
+      ['Summit Training Inst.', '4'],
+    ]}
+  />
+</RoleVisual>
+</RoleTabs>
+</Figure>
+
+</Section>
+
+<Section id="provojeni" title="Tetë fatura, një tabelë e kontrolluar.">
+
+<Row>
+
+Ju duhen njëzet minuta dhe dosja e ushtrimeve. Dokumentet janë fiktive, të gjitha nga një organizatë e shpikur, Rivergate.
+
+<DownloadLink href="/materiale/profesionet-e-zyres/dosja-e-ushtrimeve.zip">Shkarkoni dosjen e ushtrimeve (.zip)</DownloadLink>
+
+<Note slot="note">Dosja e ushtrimeve është fiktive, prandaj mund ta përdorni edhe me llogari personale. Faturat e vërteta të punës, vetëm me mjetin dhe llogarinë e punës që ka miratuar organizata juaj.</Note>
+</Row>
+
+1. **Hapni dosjen «faturat».** Janë tetë PDF, nga tetë furnitorë, secila me formatin e vet.
+2. **Ngarkoni të tetat te mjeti juaj AI.** Copilot, ChatGPT, Claude, Gemini, ose çdo mjet tjetër që pranon skedarë.
+3. **Ngjitni prompt-in e figurës 4.** Pa e shkurtuar. Rregullat 2 deri në 4 janë ato që kontrolloni sot.
+4. **Hidheni tabelën në Excel.** Mblidhni kolonën e totalit me formulë. Mos ia kërkoni totalin AI-t.
+5. **Shikoni çfarë bëri me skanimin.** Fatura 06 është skanuar shtrembër. E lexoi mjeti juaj, apo e tha që nuk mundi?
+
+</Section>
+
+<Section id="kontrolloni" title="Mos i kontrolloni të gjitha. Kontrolloni rastësisht.">
+
+Për 23 fatura nuk keni kohë t’i krahasoni të gjitha, dhe nuk ju duhet. Tre kontrolle të shpejta ju tregojnë nëse kësaj tabele mund t’i besoni.
+
+<Figure n={7} caption="Pesë minuta për 23 fatura. Nëse një nga tre rreshtat del gabim, kontrolloni të gjitha.">
+  <Drawing svg={fig7} wide />
+</Figure>
+
+Provojeni tani me një tabelë që ka gabime brenda.
+
+<Figure n={8} caption="Tre gabime, tri rrugët e figurës 2: një vlerë e marrë gabim, një e plotësuar, një e llogaritur.">
+<ErrorHunt
+  table={{
+    lead: 'Kjo tabelë erdhi nga prompt-i i shkurtër.',
+    task: 'Klikoni tri qelizat që nuk vijnë nga faturat.',
+    columns: [
+      { label: 'Skedari', kind: 'file' },
+      { label: 'Furnitori' },
+      { label: 'Nr. i faturës', kind: 'code', pick: true },
+      { label: 'Pa TVSH', kind: 'number' },
+      { label: 'TVSH', kind: 'number', pick: true },
+      { label: 'Totali', kind: 'number', pick: true },
+    ],
+    rows: [
+      ['fatura-01', 'PaperLine Office Supplies', 'PL-2026-1184', '69.500', '13.900', '83.400'],
+      ['fatura-02', 'Stackwise IT Services', 'SW/0457/26', '139.000', '27.800', { text: '139.000', error: 'totali' }],
+      ['fatura-04', 'Inkhouse Print', '112/2026', '33.600', { text: '6.720', error: 'tvsh' }, { text: '40.320', error: 'tvsh' }],
+      ['fatura-05', 'Saltbridge Catering', 'SB 2026/0981', '94.050', '18.810', '112.860'],
+      ['fatura-07', 'Airloop Climate Services', { text: 'AC-2026-1192', error: 'numri' }, '52.800', '10.560', '63.360'],
+    ],
+    errors: [
+      { id: 'totali', title: 'Totali te fatura-02.', why: 'AI mori numrin më të madh në faqe. Fatura kërkon 166.800.' },
+      { id: 'tvsh', title: 'TVSH te fatura-04.', why: 'Inkhouse nuk aplikon TVSH dhe e thotë në faturë. AI llogariti 20% vetë, dhe totali u bë 40.320 në vend të 33.600.' },
+      { id: 'numri', title: 'Nr. i faturës te fatura-07.', why: 'Fusha e numrit është bosh. AI shkroi një numër që duket si të tjerët.' },
+    ],
+  }}
+/>
+</Figure>
+
+</Section>
+
+<Section id="merrni" title="Një rregull dhe dy prompt-e.">
+
+<RuleCard
+  eyebrow="Rregulli i njësisë"
+  rule="«Mos e lini AI-n të mbushë boshllëqet.»"
+  text="Kërkoni MUNGON, mos e lini të llogarisë, dhe kontrolloni rastësisht."
+/>
+
+<Row>
+  <PromptList
+    items={[
+      {
+        title: 'Tabelë nga dokumentet',
+        text: 'Kur keni shumë dokumente të ngjashme dhe ju duhet një tabelë.',
+        prompt: 'Në skedarët e bashkëngjitur janë [çfarë dokumentesh]. Bëj një tabelë me një rresht për çdo dokument, me këto kolona: Skedari, [kolonat tuaja, me formatin].\nNëse një fushë nuk shkruhet në dokument, shëno MUNGON. Mos e plotëso me hamendje. Mos llogarit asgjë: kopjo vlerat ashtu siç janë. Në fund, listo dokumentet që nuk i lexove dot plotësisht dhe pse.',
+        core: true,
+        task: 'nxirr',
+        when: 'Kur keni shumë dokumente të ngjashme dhe ju duhet një tabelë.',
+        check: 'çdo MUNGON dhe tre rreshta të zgjedhur rastësisht, kundrejt dokumenteve.',
+        featured: true,
+      },
+      {
+        title: 'Kontroll rastësisht',
+        text: 'Pasi AI ka bërë një tabelë nga dokumentet tuaja.',
+        prompt: 'Për rreshtat [tre numra që zgjidhni ju] të tabelës, citoje fjalë për fjalë nga dokumenti burim çdo vlerë, me faqen ku ndodhet. Mos e korrigjo tabelën. Nëse një vlerë nuk gjendet në dokument, shkruaj «nuk gjendet».',
+        core: true,
+        task: 'kontrollo',
+        when: 'Pasi AI ka bërë një tabelë nga dokumentet tuaja.',
+        check: 'krahasoni vetë citimet me dokumentet; AI nuk e korrigjon tabelën.',
+      },
+    ]}
+  />
+  <Note slot="note">Prompt-i i dytë nuk e zëvendëson kontrollin tuaj. Jua sjell citimet pranë, që krahasimi të zgjasë sekonda.</Note>
+</Row>
+
+### Çfarë mbetet
+
+<Summary />
+
+Çfarë merrni: **një tabelë e kontrolluar dhe prompt-i për dokumentet tuaja.**
+
+</Section>

@@ -272,8 +272,9 @@ sky #00ACFD inside.
     counts on this page.
     - Intro (white): eyebrow, H1, lead (max 660px), then three facts in a row, each with a
       44px #EEF7FC icon tile and thin vertical dividers between items (stacked with
-      horizontal dividers below 760px). The unit fact counts units without the final tasks and
-      their average length rounded to the nearest 5 minutes.
+      horizontal dividers below 760px). The facts count what is there: programs with every unit
+      written, and units with a page (without the final tasks) with their average length
+      rounded to the nearest 5 minutes.
     - "Vazhdoni ku e latë" (JavaScript and progress only): every program is rendered hidden; a
       card shows when at least one unit is finished and one is left, and the strip only when
       it shows a card. Card (white, radius 20): emblem tile in the surface colour, the name and
@@ -281,7 +282,7 @@ sky #00ACFD inside.
       plan order in bold, a 5px bar in the accent and a navy "Vazhdoni →" button to that unit.
       Cards sit in a row (min 460px each) and the button drops under the text below 560px.
     - Programs (surface-pale): a head with a muted note on the right, then the grid
-      (`auto-fit, minmax(420px, 1fr)`: two columns with two programs, three with three). The
+      (`auto-fit, minmax(380px, 1fr)`: two columns with two programs, three with three). The
       card has the home grid card anatomy: 108px band (emblem on a white circle, path badge),
       26px name, the short text, the "Rruga e programit" panel (#FAFBFD, 1px border, radius 16)
       and a bottom row (units + detyrë, "rreth N orë" rounded from all minutes, audience) with
@@ -461,6 +462,31 @@ sky #00ACFD inside.
       `--color-text-secondary` and a 44px "Shikoni dhe kopjoni" button with a chevron; it opens
       a `CopyPrompt` under the row (a `<details>`, so it works without JavaScript).
     - `Summary`: the three summary lines on hairlines, each with a 26px navy number circle.
+    - `Drawing`: a hand-made SVG, inline so it uses the site fonts. `wide` drawings (about
+      980px) stay 720px wide on phones and scroll sideways inside their frame.
+    - Sideways scrolling (`src/scripts/scroll-x.ts`): a table or drawing wider than its card
+      scrolls inside it, never the page; its right edge fades out until the end is reached, and
+      it can be reached with Tab only while it scrolls.
+    - `Triad`: three white cards on a pale panel (radius 22px), each with a small drawing, a 10px
+      dot with a title (19px) and one line. Dot tones: green #2F7A6C, amber #E0A040, terracotta
+      #9A4A36. One column on phones.
+    - `DataTable`: a table in a white card (radius 16px, 14px text, hairlines #EDF0F5); numbers,
+      dates and codes in prompt type, the file column in sky-text. Cell states: bad (#F6E7E2 with
+      a 1.5px #9A4A36 line, and a numbered terracotta marker), missing (amber, dashed, as MUNGON)
+      and fixed (#E6F3EF, #2F7A6C line).
+    - `DocToTable`: the same documents as two tables on a pale panel, with a segmented switch
+      (navy when active, `aria-pressed`, 44px). Under the first table, the source drawing of each
+      marked mistake; under the second, the AI's own list in a card with a sky border. Without
+      JavaScript: both, one after the other, under their labels.
+    - `RoleTabs` ("Në rolin tuaj"): real tabs (arrow keys, Home, End) on a pale bar, the active
+      one white with a 2px sky line. Each panel has a small visual on the left (`RoleVisual` with
+      `MailSnippets`, a `DataTable` or a short text) and the situation with a `CopyPrompt` on
+      the right; stacked on phones. Without JavaScript: every role under its name.
+    - `ErrorHunt` with `table` (`ErrorTable`): the cells that can be picked are 44px buttons. A
+      wrong one turns terracotta and is explained at once under the table, a correct one gets a
+      brass line and "Kjo ishte e saktë."; a counter, "Shikoni gabimet" and "Provoni sërish".
+      Without JavaScript: the errors marked and explained.
+    - `DownloadLink`: a file, as the secondary button with the download icon.
     - `RuleCard` without `text` and prompt: the navy block with the eyebrow ("Rregulli") and the
       rule only.
     - `RedactDemo`: a three-state stepper (PromptLayers navigation). The request sits in a

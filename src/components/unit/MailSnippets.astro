@@ -1,0 +1,28 @@
+---
+/**
+ * Short pieces of emails, each with a small head and the part that matters marked in amber.
+ *   <MailSnippets items={[{ head: 'P-0377 · pushim janar', text: '... nga 4 deri me 8 janar', mark: 'nga 4 deri me 8 janar' }]} />
+ */
+interface Props {
+  items: { head: string; text: string; mark: string }[];
+}
+
+const { items } = Astro.props;
+const parts = items.map((m) => {
+  const [before, after] = m.text.split(m.mark);
+  if (after === undefined) throw new Error(`MailSnippets: "${m.mark}" is not in the text of "${m.head}".`);
+  return { ...m, before, after };
+});
+---
+<ul class="mails">
+  {parts.map((m) => (
+    <li><span class="mail-head">{m.head}</span><span>{m.before}<mark>{m.mark}</mark>{m.after}</span></li>
+  ))}
+</ul>
+
+<style>
+  .mails { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+  li { display: flex; flex-direction: column; gap: 2px; padding: 10px 14px; border-radius: 12px; background: var(--color-surface-pale); font-size: 13.5px; line-height: 1.55; color: var(--color-text); }
+  .mail-head { font-family: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace; font-size: 12px; color: var(--color-label); }
+  mark { padding: 0 2px; border-bottom: 1.5px dashed #E0A040; background: #FFF6E8; color: var(--color-navy); }
+</style>

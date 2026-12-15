@@ -245,7 +245,7 @@ const TONES = { ai: '#9FD4F2', check: '#D3B160', data: '#E8B8A6', decision: '#0B
             const delay = i ? `transition-delay: .${i}s` : undefined;
             const icon = <span class="res-icon" style={`background: ${RES_TINTS[r.tone]}`}><Icon name={r.icon} /></span>;
             return r.href ? (
-              <a class="res res-link rv" style={delay} href={url(r.href)}>
+              <a class="res res-link rv" style={delay} href={url(r.href)} {...(r.href.endsWith('.zip') ? { download: true, 'data-astro-prefetch': 'false' } : {})}>
                 {icon}
                 <b>{r.title}</b>
                 <span>{r.text}</span>
@@ -300,7 +300,7 @@ const TONES = { ai: '#9FD4F2', check: '#D3B160', data: '#E8B8A6', decision: '#0B
       root.querySelector('[data-progress-next-num]')!.textContent = '✓';
       root.querySelector('[data-progress-next-label]')!.textContent = 'Njësitë e tjera';
       root.querySelector('[data-progress-next-title]')!.textContent = 'Po përgatiten';
-      root.querySelector('[data-progress-go-label]')!.textContent = `Rihapni njësinë ${cards[0].querySelector('.unit-num')!.textContent}`;
+      root.querySelector('[data-progress-go-label]')!.textContent = `Rihapni njësinë ${cards.find((c) => c.tagName === 'A')!.querySelector('.unit-num')!.textContent}`;
     }
   }
 </script>
