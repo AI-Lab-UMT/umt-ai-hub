@@ -99,7 +99,8 @@ const interest = interestHref(d.name);
   .bar .btn-primary { min-height: 40px; padding: 9px 16px; white-space: nowrap; }
 
   /* Header */
-  .hero { background: var(--color-white); color: var(--color-navy); padding-bottom: 8px; }
+  /* The space under the facts bar is here, so the next section doesn't cut its shadow. */
+  .hero { background: var(--color-white); color: var(--color-navy); padding-bottom: 56px; }
   .content {
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1.02fr);

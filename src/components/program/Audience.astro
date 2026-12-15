@@ -1,14 +1,13 @@
 ---
 /**
  * "Për kë është": heading on the left, text on the right, then four full-width tiles
- * (who, an icon and one line on where AI helps them) and the entry note.
+ * (who, an icon and one line on where AI helps them) and the path strip (PathStrip.astro).
  * Motion: a thin line in the program colour draws across the top of each tile on
  * reveal; tiles lift slightly on hover. Tiles are not links.
- * Programs that require Bazat e AI get the entry note automatically, with a link.
  */
 import type { CollectionEntry } from 'astro:content';
 import Icon from '../Icon.astro';
-import { url } from '../../lib/url';
+import PathStrip from './PathStrip.astro';
 
 interface Props {
   program: CollectionEntry<'programs'>;
@@ -38,17 +37,7 @@ const a = program.data.page.audience;
       ))}
     </ul>
 
-    {program.data.requiresBasics ? (
-      <p class="note rv">
-        <Icon name="arrow" size={20} strokeWidth={1.9} class="note-icon" />
-        <span>Nisni me <a href={url('/programet/bazat-e-ai/')}>Bazat e AI</a>. Nëse i keni ndjekur, kaloni direkt te ky program.</span>
-      </p>
-    ) : a.note && (
-      <p class="note rv">
-        <Icon name="arrow" size={20} strokeWidth={1.9} class="note-icon" />
-        <span>{a.note}</span>
-      </p>
-    )}
+    <PathStrip program={program} />
   </div>
 </section>
 
@@ -58,7 +47,7 @@ const a = program.data.page.audience;
     display: flex;
     flex-direction: column;
     gap: 40px;
-    padding-top: 96px;
+    padding-top: 48px;
     padding-bottom: 104px;
   }
   .head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 28px; }
@@ -136,21 +125,8 @@ const a = program.data.page.audience;
     .tile:hover .tile-icon { background: color-mix(in srgb, var(--p-accent) 18%, white); }
   }
 
-  .note {
-    margin: 0;
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    padding: 14px 18px;
-    border-radius: 14px;
-    background: var(--p-pale);
-    font-size: 15.5px;
-    color: var(--color-text);
-  }
-  .note :global(.note-icon) { flex-shrink: 0; color: var(--p-accent); }
-
   @media (max-width: 1179px) {
-    .inner { padding-top: 72px; padding-bottom: 88px; }
+    .inner { padding-top: 24px; padding-bottom: 88px; }
   }
   @media (max-width: 1000px) {
     .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
