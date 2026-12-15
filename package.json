@@ -1,5 +1,5 @@
 {
-  "name": "starlight-tmp",
+  "name": "umt-ai-hub",
   "type": "module",
   "version": "0.0.1",
   "scripts": {
@@ -11,10 +11,12 @@
     "astro": "astro"
   },
   "dependencies": {
-    "@astrojs/starlight": "^0.43.2",
+    "@astrojs/mdx": "^8.1.6",
+    "@astrojs/sitemap": "^3.7.6",
     "@fontsource-variable/inter": "^5.3.0",
     "@fontsource-variable/plus-jakarta-sans": "^5.3.0",
     "astro": "^7.3.6",
+    "satteri": "^0.11.7",
     "sharp": "^0.35.3"
   },
   "engines": {

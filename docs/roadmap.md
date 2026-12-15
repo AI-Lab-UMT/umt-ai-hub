@@ -54,8 +54,6 @@ Update this file at the end of every work session: move finished tasks, add new 
 - [ ] Final task page ("Detyra përfundimtare"), next after units 01 to 06
 - [ ] Glossary page (`/materiale/fjalorth/`) from `docs/curriculum/fjalorth-ai.md`
 - [ ] After-training page ("Pas trajnimit"): three small tasks over two weeks
-- [ ] Remove the old Starlight placeholder pages (`src/content/docs/`) and, if nothing else
-      uses it, the Starlight integration
 - [ ] Add the Microsoft Forms links in `src/lib/site.ts` once the forms exist
 - [ ] Raise touch targets of exercise tick boxes and copy buttons to 44px (shared components, both programs).
 - [ ] AI për Mësuesit units 02 to 12 and the final task as tutorial units, by the teaching
