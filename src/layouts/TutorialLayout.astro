@@ -6,14 +6,18 @@
  * - A thin reading-progress line that sticks to the top of the window.
  * - Main: the opener (eyebrow, title, the headline as a dek, reading and practice time, what
  *   you need, "Në fund të njësisë do të dini:" with three outcomes, an optional margin note),
- *   the sections (src/components/unit/Section.astro), and the end (finish button, prev/next).
+ *   the sections (src/components/unit/Section.astro), the link card to the unit's core prompt
+ *   (units that have one; opening it marks the unit finished), and the end (finish button,
+ *   prev/next).
  * The reading column is about 680px with a 240px column for margin notes (Row + Note); on
  * smaller screens the notes fall under their paragraph. No right rail.
  * Progress is per browser, like the legacy layout (src/scripts/progress.ts).
  */
 import BaseLayout from './BaseLayout.astro';
 import Icon from '../components/Icon.astro';
+import UnitPromptCard from '../components/prompts/UnitPromptCard.astro';
 import { url } from '../lib/url';
+import { getPrompts, type CorePrompt } from '../lib/prompts';
 import { getStages } from '../lib/stages';
 import { MATERIALS, type PlannedUnit } from '../data/materials';
 import '../styles/motion.css';
@@ -44,6 +48,7 @@ const next = plan.units[index + 1];
 const regularCount = plan.units.filter((u) => !u.final).length;
 const unitHref = (slug: string) => url(`/materiale/${program}/${slug}/`);
 const overviewHref = url(`/materiale/${program}/`);
+const corePrompt = getPrompts(program).find((p): p is CorePrompt => p.core && p.unit === unit.slug);
 const isWritten = (slug: string) => written.includes(slug);
 ---
 <BaseLayout
@@ -100,6 +105,8 @@ const isWritten = (slug: string) => written.includes(slug);
         <slot />
       </div>
 
+      {corePrompt && <UnitPromptCard program={program} prompt={corePrompt} />}
+
       <footer class="end">
         <div class="finish" data-finish>
           <button class="finish-btn" type="button" aria-pressed="false" data-finish-btn>E përfundova këtë njësi</button>
@@ -144,6 +151,15 @@ const isWritten = (slug: string) => written.includes(slug);
       render();
     });
     render();
+
+    // Opening the card of the unit's core prompt also marks the unit finished.
+    const promptCard = page.querySelector<HTMLAnchorElement>('[data-end-prompt]');
+    const finish = () => {
+      setUnitFinished(program, slug, true);
+      render();
+    };
+    promptCard?.addEventListener('click', finish);
+    promptCard?.addEventListener('auxclick', (e) => e.button === 1 && finish());
 
     // The section list folds on small screens.
     const side = page.querySelector<HTMLDetailsElement>('[data-side]');

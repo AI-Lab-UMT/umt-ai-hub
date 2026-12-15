@@ -4,7 +4,7 @@
  * Header with progress, what you make, the running example, the idea map (programs that have
  * one), the unit map (one band per stage,
  * unit rows, the final task as a navy band),
- * how to read the visuals, and resources. Progress is per browser (src/scripts/progress.ts).
+ * how to read the visuals, the core prompts, and the other resources. Progress is per browser (src/scripts/progress.ts).
  * Design: canvas board "Materialet · Bazat e AI (përmbledhja)".
  */
 import { getCollection, getEntry } from 'astro:content';
@@ -12,8 +12,10 @@ import BaseLayout from '../../../layouts/BaseLayout.astro';
 import Emblem from '../../../components/Emblem.astro';
 import Icon from '../../../components/Icon.astro';
 import FinalBand from '../../../components/materials/FinalBand.astro';
+import CoreStrip from '../../../components/prompts/CoreStrip.astro';
 import IdeaMap from '../../../components/materials/IdeaMap.astro';
 import { url } from '../../../lib/url';
+import { getCorePrompts } from '../../../lib/prompts';
 import { getStages } from '../../../lib/stages';
 import { MATERIALS } from '../../../data/materials';
 import '../../../styles/motion.css';
@@ -38,6 +40,9 @@ const total = plan.units.length;
 // first planned unit as "Së shpejti", without links.
 const first = plan.units.find((u) => written.has(u.slug));
 const firstPlanned = plan.units[0];
+// The core prompts have a strip of their own, so their resource isn't repeated as a tile here.
+const hasCore = getCorePrompts(program).length > 0;
+const resources = (plan.resources ?? []).filter((r) => !(hasCore && r.href === `/materiale/${program}/prompte/`));
 const RES_TINTS = { ai: '#EEF7FC', done: '#E6F3EF', source: '#EEF0F6' } as const;
 
 // Unit map: one band per stage. The final task is a navy band of its own: in place of its
@@ -233,10 +238,12 @@ const TONES = { ai: '#9FD4F2', check: '#D3B160', data: '#E8B8A6', decision: '#0B
       </div>
     </section>
 
-    {plan.resources && plan.resources.length > 0 && (
+    {hasCore && <CoreStrip program={program} />}
+
+    {resources.length > 0 && (
       <section class="resources" data-reveal>
         <div class="wrap res-grid">
-          {plan.resources.map((r, i) => {
+          {resources.map((r, i) => {
             const delay = i ? `transition-delay: .${i}s` : undefined;
             const icon = <span class="res-icon" style={`background: ${RES_TINTS[r.tone]}`}><Icon name={r.icon} /></span>;
             return r.href ? (

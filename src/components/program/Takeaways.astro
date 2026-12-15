@@ -1,10 +1,13 @@
 ---
 /**
  * "Çfarë përfitoni": heading on the left, four tilted objects on a dotted "desk".
+ * Programs with core prompts have a line with their number and a link to the prompts page.
  * Objects settle into their tilt on reveal and straighten on hover.
  */
 import type { CollectionEntry } from 'astro:content';
 import TakeawayObject from './TakeawayObject.astro';
+import { getCorePrompts } from '../../lib/prompts';
+import { promptsHref } from '../../lib/prompt-links';
 
 interface Props {
   program: CollectionEntry<'programs'>;
@@ -12,6 +15,7 @@ interface Props {
 
 const { program } = Astro.props;
 const t = program.data.page.takeaways;
+const core = getCorePrompts(program.id).length;
 const TILTS = [-3, 2.5, 2, -2.5];
 ---
 <section class="takeaways" data-reveal>
@@ -20,6 +24,12 @@ const TILTS = [-3, 2.5, 2, -2.5];
       <span class="eyebrow">Çfarë përfitoni</span>
       <h2>{t.heading}</h2>
       <p>{t.text}</p>
+      {core > 0 && (
+        <div class="core">
+          <span>{core} prompt-e kryesore, gati për t’i kopjuar</span>
+          <a class="link-underline" href={promptsHref(program.id)}>Shikojini <span aria-hidden="true">→</span></a>
+        </div>
+      )}
     </div>
     <div class="desk">
       <ul class="objects">
@@ -50,6 +60,9 @@ const TILTS = [-3, 2.5, 2, -2.5];
   .intro { flex: 0 1 380px; display: flex; flex-direction: column; gap: 18px; }
   h2 { font-size: clamp(30px, 3.4vw, 42px); line-height: 1.1; letter-spacing: -0.03em; }
   .intro p { margin: 0; font-size: 17px; line-height: 1.6; color: var(--color-text); }
+
+  .core { display: flex; flex-wrap: wrap; align-items: center; gap: 0 14px; padding-top: 8px; border-top: 1px solid var(--color-border); font-size: 16px; line-height: 1.5; color: var(--color-navy); }
+  .core a { display: inline-block; padding: 10px 0; }
 
   .desk {
     position: relative;

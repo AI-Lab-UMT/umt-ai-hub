@@ -1,10 +1,13 @@
 ---
 /**
- * Header for the learning materials: logo, "Materialet" context and two links
- * (all programs, and this program's page). Lighter than the site header, so the
+ * Header for the learning materials: logo, "Materialet" context and the links: all programs,
+ * the core prompts (programs that have them; the program comes from the page's address) and
+ * this program's page. Lighter than the site header, so the
  * materials feel like a workspace rather than the offer.
  */
 import { url } from '../../lib/url';
+import { getCorePrompts } from '../../lib/prompts';
+import { programOfPath, promptsHref } from '../../lib/prompt-links';
 
 interface Props {
   /** Link back to the program's own page, when inside a program's materials. */
@@ -12,6 +15,9 @@ interface Props {
 }
 
 const { programHref } = Astro.props;
+const program = programOfPath(Astro.url.pathname);
+const promptsLink = program && getCorePrompts(program).length > 0 ? promptsHref(program) : undefined;
+const onPrompts = /\/prompte\/?$/.test(Astro.url.pathname);
 ---
 <header class="mheader">
   <div class="inner">
@@ -20,9 +26,10 @@ const { programHref } = Astro.props;
       <span class="divider" aria-hidden="true"></span>
       <span class="wordmark">AI Hub</span>
     </a>
-    <a class="pill" href={url('/materiale/')}>Materialet</a>
+    <a class:list={['pill', { 'yields': promptsLink }]} href={url('/materiale/')}>Materialet</a>
     <nav class="links" aria-label="Lidhje">
       <a class="plain" href={url('/#programet')}>Programet</a>
+      {promptsLink && <a class="prompts" href={promptsLink} aria-current={onPrompts ? 'page' : undefined}>Prompt-et</a>}
       {programHref && <a class="outline" href={programHref}>Faqja e programit</a>}
     </nav>
   </div>
@@ -55,14 +62,19 @@ const { programHref } = Astro.props;
   .pill:hover { background: var(--color-sky-soft); color: #0B4F7A; }
   .links { margin-left: auto; display: flex; align-items: center; gap: 22px; font-family: var(--font-heading); font-weight: 600; font-size: 14.5px; }
   .links a { color: var(--color-navy); text-decoration: none; }
-  .plain:hover { color: var(--color-sky-text); }
+  .prompts { display: inline-flex; align-items: center; min-height: 44px; white-space: nowrap; }
+  .prompts[aria-current] { text-decoration: underline; text-decoration-color: var(--color-sky); text-decoration-thickness: 2px; text-underline-offset: 7px; }
+  .prompts:focus-visible { outline: 3px solid var(--color-sky); outline-offset: 2px; border-radius: 8px; }
+  .prompts:hover, .plain:hover { color: var(--color-sky-text); }
   .outline { border: 1.5px solid var(--color-border); border-radius: 10px; padding: 9px 14px; white-space: nowrap; }
   .outline:hover { border-color: var(--color-sky); }
 
   @media (max-width: 640px) {
     .inner { padding: 12px 20px; }
     .brand img { height: 28px; }
-    .divider, .wordmark, .plain { display: none; }
+    /* Inside a program the "Prompt-et" link takes the pill's place. */
+    .divider, .wordmark, .plain, .yields { display: none; }
+    .links { gap: 14px; }
   }
   @media (max-width: 360px) {
     .pill { display: none; }
