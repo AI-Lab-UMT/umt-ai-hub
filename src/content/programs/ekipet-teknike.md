@@ -26,7 +26,7 @@ profileChip: "Jam zhvillues"
 page:
   eyebrow: "Program · Për ekipet teknike"
   photoAlt: "Zhvillues duke punuar në kod gjatë një trajnimi"
-  photoPosition: "100% 50%"
+  photoPosition: "50% 35%"
   outcomes:
     - "Përgjigje me citime"
     - "Leje dhe regjistrim"
