@@ -208,6 +208,58 @@ export const MATERIALS: Record<string, ProgramMaterials> = {
       ],
     },
   },
+  'profesionet-e-zyres': {
+    program: 'profesionet-e-zyres',
+    lead: 'Nëntë njësi dhe një detyrë përfundimtare, në dy ditë. Çdo njësi niset nga një detyrë e zakonshme e zyrës dhe përfundon me diçka që e përdorni të nesërmen.',
+    needs: 'Laptop, llogaria e punës në Microsoft 365 dhe dosja e ushtrimeve',
+    unitNeeds: 'Laptop, Copilot ose një mjet tjetër AI, dhe dosja e ushtrimeve',
+    makesHeading: 'Detyra që i bëni më shpejt, të kontrolluara.',
+    mapHeading: 'Nga detyra e përsëritur, te koha e kursyer.',
+    makes: [
+      { title: 'Harta e javës suaj', text: 'Ku shkon koha dhe tri detyrat që i nisni me AI', icon: 'map', tone: 'ai' },
+      { title: 'Prompt-e për zyrën', text: 'Tabela, përgjigje, shkresa, procesverbale dhe raporte', icon: 'pen', tone: 'check' },
+      { title: 'Rregullat e zyrës për AI', text: 'Çfarë ndani, çfarë jo, dhe çfarë vendos vetëm një person', icon: 'lock', tone: 'data' },
+      { title: 'Një detyrë e matur', text: 'Një detyrë e vërtetë, me kohën para dhe pas', icon: 'chart', tone: 'decision' },
+    ],
+    example: {
+      name: 'Zyra',
+      role: 'Tre kolegë në një organizatë me rreth 150 punonjës',
+      text: 'Ndjekim tre kolegë në zyrat e një organizate me rreth 150 punonjës në Tiranë: specialisten e burimeve njerëzore, financierin dhe koordinatoren. Në çdo njësi, një detyrë e njërit prej tyre tregon idenë, dhe te «Në rolin tuaj» shihni si duket e njëjta gjë te dy të tjerët.',
+    },
+    units: [
+      { number: '01', slug: 'ku-shkon-java-juaj', title: 'Ku shkon java juaj', idea: 'Sa kohë merr çdo detyrë, dhe cilat ia vlen t’i nisni me AI.', stage: 'hartezoni', minutes: 50 },
+      { number: '02', slug: 'hapat-e-nje-detyre', title: 'Hapat e një detyre', idea: 'Një detyrë e përsëritur, e ndarë në hapa, me vendin ku ndihmon AI.', stage: 'hartezoni', minutes: 50 },
+      { number: '03', slug: 'nga-dokumenti-te-tabela', title: 'Nga dokumenti te tabela', idea: 'Dhjetëra dokumente në një tabelë, pa boshllëqe të mbushura.', stage: 'perdorni', minutes: 50 },
+      { number: '04', slug: 'pyetjet-qe-perseriten', title: 'Pyetjet që përsëriten', idea: 'Përgjigje për kolegët nga procedurat tuaja, me burim dhe me versionin e duhur.', stage: 'perdorni', minutes: 50 },
+      { number: '05', slug: 'shkresa-dhe-email-zyrtare', title: 'Shkresa dhe email-e zyrtare', idea: 'Toni i organizatës, pa referenca të shpikura.', stage: 'perdorni', minutes: 50 },
+      { number: '06', slug: 'nga-mbledhja-te-detyrat', title: 'Nga mbledhja te detyrat', idea: 'Procesverbal me vendime, përgjegjës dhe afate që u thanë vërtet.', stage: 'perdorni', minutes: 50 },
+      { number: '07', slug: 'raporti-qe-perseritet', title: 'Raporti që përsëritet', idea: 'Numrat i llogarit tabela, komentin e shkruan AI.', stage: 'perdorni', minutes: 50 },
+      { number: '08', slug: 'kontrolli-kundrejt-rregullave', title: 'Kontrolli kundrejt rregullave', idea: 'Çdo rregull me citim nga dokumenti, ose «nuk gjendet».', stage: 'kontrolloni', minutes: 50, key: true },
+      { number: '09', slug: 'te-dhenat-dhe-vendimet', title: 'Të dhënat dhe vendimet për njerëz', idea: 'Çfarë nuk hyn kurrë në AI, dhe çfarë nuk vendos kurrë AI.', stage: 'kontrolloni', minutes: 50 },
+      { number: '★', slug: 'detyra-perfundimtare', title: 'Detyra përfundimtare', idea: 'Një detyrë e vërtetë e punës suaj, e matur para dhe pas.', stage: 'matni', minutes: 90, final: true },
+    ],
+    resources: [
+      { icon: 'download', tone: 'source', title: 'Dosja e ushtrimeve', text: 'Të gjitha dokumentet në këtë dosje janë fiktive.', href: '/materiale/profesionet-e-zyres/dosja-e-ushtrimeve.zip' },
+      { icon: 'copy', tone: 'ai', title: 'Prompt-et kryesore', text: 'Prompt-et për punën e përditshme, sipas detyrës, gati për t’i kopjuar.', href: '/materiale/profesionet-e-zyres/prompte/' },
+    ],
+    promptTasks: [
+      { id: 'hartezo', name: 'Hartëzo', icon: 'map', line: 'Ku shkon java juaj dhe cilat detyra ia vlen t’i nisni me AI.' },
+      { id: 'nxirr', name: 'Nxirr', icon: 'layers', line: 'Dhjetëra dokumente në një tabelë, pa boshllëqe të mbushura.' },
+      { id: 'pergjigju', name: 'Përgjigju', icon: 'chat', line: 'Përgjigje për kolegët nga procedurat tuaja, me burim dhe me versionin e duhur.' },
+      { id: 'shkruaj', name: 'Shkruaj', icon: 'pen', line: 'Shkresa, procesverbale dhe email-e zyrtare.' },
+      { id: 'raporto', name: 'Raporto', icon: 'chart', line: 'Numrat i llogarit tabela, komentin e shkruan AI.' },
+      { id: 'kontrollo', name: 'Kontrollo', icon: 'shield', line: 'Para se t’i besoni një përgjigjeje ose ta ndani.' },
+    ],
+    promptAnatomy: {
+      source: 'Shembull nga njësia 03',
+      parts: [
+        { label: 'Konteksti', tone: 'sky', text: 'Në skedarët e bashkëngjitur janë [çfarë dokumentesh].' },
+        { label: 'Detyra', tone: 'accent', text: 'Bëj një tabelë me një rresht për çdo dokument,' },
+        { label: 'Formati', tone: 'navy', text: 'me këto kolona: Skedari, [kolonat tuaja, me formatin].' },
+        { label: 'Kufijtë', tone: 'indigo', text: 'Nëse një fushë nuk shkruhet në dokument, shëno MUNGON. Mos e plotëso me hamendje. Mos llogarit asgjë: kopjo vlerat ashtu siç janë.' },
+      ],
+    },
+  },
 };
 
 /** The seven steps of the legacy unit model (Bazat e AI until it migrates to the tutorial model). */

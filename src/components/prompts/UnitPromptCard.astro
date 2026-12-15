@@ -22,7 +22,7 @@ const others = getCorePrompts(program).length - 1;
   <span class="tile"><Icon name="copy" size={22} strokeWidth={1.8} /></span>
   <span class="text">
     <b>Prompt-i i kësaj njësie, gati për punë</b>
-    <span>{prompt.title}, me {others} prompt-e të tjera për punën e përditshme</span>
+    <span>{prompt.title}, me {others} {others === 1 ? 'prompt tjetër' : 'prompt-e të tjera'} për punën e përditshme</span>
   </span>
   <span class="go" aria-hidden="true"><Icon name="arrow" size={20} strokeWidth={2} /></span>
 </a>

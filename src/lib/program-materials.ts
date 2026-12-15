@@ -40,6 +40,9 @@ export interface MaterialsSummary {
   units: PlannedUnit[];
   final?: PlannedUnit;
   groups: PathGroup[];
+  /** Units with a page, final task not counted, and whether every unit of the plan has one. */
+  written: PlannedUnit[];
+  complete: boolean;
   /** Every unit, final task included, rounded to the nearest hour. */
   hours: number;
   /** Every unit in plan order, final task included. */
@@ -90,6 +93,8 @@ export async function materialsIndex(): Promise<{ withMaterials: MaterialsSummar
         entry,
         units: plan.filter((u) => !u.final),
         final: plan.find((u) => u.final),
+        written: plan.filter((u) => !u.final && written.has(`${id}/${u.slug}`)),
+        complete: plan.every((u) => written.has(`${id}/${u.slug}`)),
         groups,
         hours: Math.round(minutes / 60),
         steps,
