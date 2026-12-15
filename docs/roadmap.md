@@ -62,8 +62,8 @@ Update this file at the end of every work session: move finished tasks, add new 
       assistant, modelled on unit 01
       (`docs/curriculum/programs/ai-per-mesuesit.md`, `CONTRIBUTING.md`)
 - [ ] AI për Profesionet e Zyrës, pilot scope (`docs/curriculum/programs/profesionet-e-zyres.md`):
-      the exercise folder, the `RoleTabs`, `WeekMap` and `DocToTable` components, and unit 03 as
-      the reference unit; then units 01, 02 and 04 to 09
+      the `RoleTabs`, `WeekMap` and `DocToTable` components, and unit 03 as the reference unit;
+      then units 01, 02 and 04 to 09
 - [ ] Language pass on AI për Mësuesit unit 02
 - [ ] Language pass on AI për Mësuesit unit 03
 - [ ] Language pass on AI për Mësuesit unit 04
@@ -135,6 +135,8 @@ Update this file at the end of every work session: move finished tasks, add new 
       and an interactive Metoda with previews from Bazat e AI unit 03 (2026-12-15)
 - [x] Office program set to its pilot scope: program document, the name AI për Profesionet e
       Zyrës, Bazat + 2 days, and a new program page text (2026-12-15)
+- [x] Office program exercise folder: 23 fictional documents of Rivergate sh.p.k. and a readme, as
+      one zip (2026-12-15)
 
 ## Open questions
 - Subdomain approval and DNS records from UMT IT (`ai.umt.edu.al`)

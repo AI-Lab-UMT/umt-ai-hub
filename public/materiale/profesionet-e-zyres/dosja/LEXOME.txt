@@ -1,0 +1,21 @@
+DOSJA E USHTRIMEVE · AI për Profesionet e Zyrës
+Universiteti Metropolitan Tirana · UMT AI Hub
+
+Të gjitha dokumentet në këtë dosje janë fiktive. Organizata «Rivergate sh.p.k.», furnitorët, partnerët dhe personat nuk ekzistojnë. Numrat NIPT, adresat, telefonat dhe email-et janë të shpikura. Mos i përdorni si të vërteta.
+
+Këtë dosje mund ta ngarkoni në çdo mjet AI, edhe me llogari personale, sepse nuk ka të dhëna të vërteta. Dokumentet e punës suaj i përdorni vetëm me llogarinë e punës.
+
+Organizata: Rivergate sh.p.k., shoqëri shërbimesh dhe projektesh me rreth 150 punonjës në Tiranë.
+
+PËRMBAJTJA
+faturat/fatura-01.pdf deri fatura-08.pdf   tetë fatura furnitorësh, nëntor 2026            njësitë 03, 08
+kerkesat-per-leje/kerkesa-leje-01 deri 06  gjashtë kërkesa për leje, si email               njësia 03
+regjistrimet-aktiviteti.xlsx               regjistrimet për Forumin vjetor të partnerëve     njësia 03
+rregullorja-e-personelit.pdf               rregullorja e brendshme e personelit, v3          njësitë 04, 08, 09
+procedura-e-rimbursimit-v1.pdf             procedura e rimbursimit, versioni 1 (2024)        njësia 04
+procedura-e-rimbursimit-v2.pdf             procedura e rimbursimit, versioni 2 (2026)        njësia 04
+shenimet-e-mbledhjes.txt                   shënimet e një mbledhjeje 45-minutëshe            njësia 06
+shpenzimet-tremujori.xlsx                  shpenzimet kundrejt buxhetit, korrik deri shtator njësia 07
+kontrata-sherbimi.pdf                      kontratë shërbimi IT me një furnitor              njësia 08
+rregullat-e-blerjeve.pdf                   rregullat e blerjeve dhe të kontratave            njësia 08
+lista-e-pjesemarresve.xlsx                 lista e pjesëmarrësve në një trajnim              njësia 09
