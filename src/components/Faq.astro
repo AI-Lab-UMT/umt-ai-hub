@@ -2,16 +2,13 @@
 /**
  * "Pyetje të shpeshta": one rounded panel in the page's pale tint, like the "Si zhvillohet"
  * panel. Left: eyebrow, heading and a navy contact card (pinned while the list scrolls on
- * wide screens). Right: each question is a white card with an icon, its number and a +/–
- * toggle; the open card gets a soft shadow and an accent bar beside the answer.
- * The first answer is open. A large, light drawing (the UMT U with a question mark) sits
+ * wide screens). Right: the questions (FaqList.astro). A large, light drawing (the UMT U with a question mark) sits
  * cropped in the panel's lower-left corner and draws itself once on reveal.
  *
- * Native <details>/<summary>, so it works without JavaScript. Where the browser supports
- * ::details-content and interpolate-size, opening and closing are animated.
- * Used on program pages and the organizations page. Colours come from --p-pale and
+ * Used on the organizations page; program pages have their own (program/Faq.astro). Colours come from --p-pale and
  * --p-accent when the page sets them, otherwise pale sky and the Bazat accent.
  */
+import FaqList from './FaqList.astro';
 import Icon from './Icon.astro';
 import { site } from '../lib/site';
 import type { IconName } from '../lib/icons';
@@ -50,21 +47,7 @@ const { items, heading = 'Para se të nisni.', cta } = Astro.props;
         </div>
       </div>
 
-      <div class="list rv">
-        {items.map((item, i) => (
-          <details open={i === 0}>
-            <summary>
-              <span class="icon"><Icon name={item.icon ?? 'chat'} size={20} /></span>
-              <span class="q">
-                <span class="num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
-                <span class="q-text">{item.q}</span>
-              </span>
-              <span class="toggle" aria-hidden="true"></span>
-            </summary>
-            <div class="answer"><p>{item.a}</p></div>
-          </details>
-        ))}
-      </div>
+      <div class="questions"><FaqList items={items} /></div>
     </div>
   </div>
 </section>
@@ -170,91 +153,8 @@ const { items, heading = 'Para se të nisni.', cta } = Astro.props;
   .ask-cta:hover .arrow { transform: translateX(4px); }
   .ask a:focus-visible { outline: 3px solid var(--color-sky); outline-offset: 3px; }
 
-  /* Right column: one white card per question */
-  .list { position: relative; display: flex; flex-direction: column; gap: 12px; }
-  details {
-    border-radius: var(--radius-card-sm);
-    background: var(--color-white);
-    transition: box-shadow .3s var(--ease-out);
-  }
-  details[open] { box-shadow: var(--shadow-card); }
-  summary {
-    list-style: none;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    gap: 16px;
-    min-height: 44px;
-    padding: 18px 20px;
-    border-radius: var(--radius-card-sm);
-  }
-  summary::-webkit-details-marker { display: none; }
-  summary:focus-visible { outline: 3px solid var(--color-sky); outline-offset: 0; }
-  .icon {
-    flex-shrink: 0;
-    width: 44px;
-    height: 44px;
-    border-radius: var(--radius-pill);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: var(--p-pale, #EEF7FC);
-    color: var(--color-navy);
-  }
-  .q { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
-  .num { font-family: var(--font-heading); font-weight: 700; font-size: 12.5px; color: var(--color-meta); }
-  .q-text { font-family: var(--font-heading); font-weight: 700; font-size: 17.5px; line-height: 1.35; color: var(--color-navy); }
-
-  /* +/– toggle: two bars; the vertical one folds away when the card is open. */
-  .toggle {
-    position: relative;
-    flex-shrink: 0;
-    width: 34px;
-    height: 34px;
-    border-radius: var(--radius-pill);
-    background: var(--p-pale, #EEF7FC);
-    color: var(--color-sky-text);
-    transition: background-color .25s var(--ease-out);
-  }
-  .toggle::before,
-  .toggle::after {
-    content: '';
-    position: absolute;
-    left: 50%;
-    top: 50%;
-    width: 14px;
-    height: 2px;
-    margin: -1px 0 0 -7px;
-    border-radius: 2px;
-    background: currentColor;
-    transition: transform .25s var(--ease-out);
-  }
-  .toggle::after { transform: rotate(90deg); }
-  details[open] .toggle::after { transform: rotate(90deg) scaleX(0); }
-  summary:hover .toggle { background: color-mix(in srgb, var(--p-accent, #0096DB) 16%, white); }
-
-  /* Answer, aligned with the question text, with a thin accent bar beside it. */
-  .answer { padding: 0 24px 22px 64px; }
-  .answer p {
-    margin: 0;
-    max-width: 640px;
-    padding-left: 13px;
-    border-left: 3px solid var(--p-accent, #0096DB);
-    font-size: 16px;
-    line-height: 1.6;
-    color: var(--color-text);
-  }
-
-  /* Smooth open and close where the browser can animate to height: auto. */
-  @supports (interpolate-size: allow-keywords) and selector(::details-content) {
-    .list { interpolate-size: allow-keywords; }
-    details::details-content {
-      block-size: 0;
-      overflow: hidden;
-      transition: block-size .35s var(--ease-out), content-visibility .35s allow-discrete;
-    }
-    details[open]::details-content { block-size: auto; }
-  }
+  /* Right column: the questions (FaqList.astro) */
+  .questions { min-width: 0; }
 
   @media (max-width: 1100px) {
     .panel { grid-template-columns: minmax(0, 300px) minmax(0, 1fr); gap: 40px; padding: 56px 40px; }
@@ -263,22 +163,17 @@ const { items, heading = 'Para se të nisni.', cta } = Astro.props;
     /* One column, and the contact card moves below the questions. */
     .panel { display: flex; flex-direction: column; gap: 16px; padding: 40px 28px; }
     .intro { display: contents; }
-    .list { width: 100%; margin-top: 16px; order: 1; }
+    .questions { width: 100%; margin-top: 16px; order: 1; }
     .ask { order: 2; margin-top: 16px; align-self: stretch; }
     .deco { display: none; }
   }
   @media (max-width: 640px) {
     .panel { padding: 32px 16px 20px; }
     .eyebrow, h2 { padding-inline: 4px; }
-    summary { gap: 12px; padding: 16px; }
-    .icon { width: 40px; height: 40px; }
-    .q-text { font-size: 16.5px; }
-    .answer { padding: 0 16px 18px; }
     .ask { padding: 22px; }
   }
   @media (prefers-reduced-motion: reduce) {
-    details, .toggle, .toggle::before, .toggle::after, .ask-cta .arrow { transition: none; }
-    details::details-content { transition: none; }
+    .ask-cta .arrow { transition: none; }
     :global(.js) [data-reveal] .mark:global(.draw) path { stroke-dashoffset: 0; transition: none; }
   }
 </style>
