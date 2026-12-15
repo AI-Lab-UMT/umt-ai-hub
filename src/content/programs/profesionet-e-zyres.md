@@ -26,7 +26,7 @@ profileChip: "Punoj në zyrë"
 page:
   eyebrow: "Program · Për profesionet e zyrës"
   photoAlt: "Profesionistë zyre duke punuar së bashku mbi një proces"
-  photoPosition: "100% 50%"
+  photoPosition: "50% 35%"
   outcomes:
     - "Më pak punë manuale"
     - "Ju miratoni rezultatin"
