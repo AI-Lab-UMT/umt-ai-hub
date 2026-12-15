@@ -74,6 +74,8 @@ const programs = defineCollection({
     page: z.object({
       eyebrow: z.string(),
       photoAlt: z.string(),
+      /** CSS object-position of the header photo. The photos have empty space on their left. */
+      photoPosition: z.string().default('74% 50%'),
       outcomes: z.array(z.string()).length(3),
       ticket: z.object({ duration: z.string(), certificate: z.string() }),
       audience: z.object({

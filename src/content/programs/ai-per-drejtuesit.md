@@ -26,6 +26,7 @@ profileChip: "Drejtoj një organizatë"
 page:
   eyebrow: "Program · Për drejtuesit"
   photoAlt: "Drejtues në një diskutim rreth tavolinës"
+  photoPosition: "100% 50%"
   outcomes:
     - "Ku ia vlen AI"
     - "Rreziqet nën kontroll"

@@ -1,0 +1,139 @@
+---
+/**
+ * "Në një vështrim": the four facts of a program, the next group and the main action, in a
+ * white card under the page header.
+ */
+import type { CollectionEntry } from 'astro:content';
+import Icon from '../Icon.astro';
+import { url } from '../../lib/url';
+import { interestHref } from '../../lib/site';
+import { MATERIALS } from '../../data/materials';
+
+interface Props {
+  program: CollectionEntry<'programs'>;
+}
+
+const { program } = Astro.props;
+const d = program.data;
+const p = d.page;
+const FORMAT_LABEL = { 'in-person': 'Ballë për ballë' } as const;
+const facts = [
+  { icon: 'clock', label: 'Kohëzgjatja', value: p.ticket.duration },
+  { icon: 'pin', label: 'Formati', value: FORMAT_LABEL[d.format] },
+  { icon: 'users', label: 'Grupi', value: d.groupSize },
+  { icon: 'award', label: 'Certifikata', value: p.ticket.certificate },
+] as const;
+const interest = interestHref(d.name);
+const cohort = d.nextCohort.charAt(0).toLowerCase() + d.nextCohort.slice(1);
+const hasMaterials = program.id in MATERIALS;
+---
+  <div class="container ticket-wrap">
+    <aside class:list={['ticket', { 'has-materials': hasMaterials }]} aria-label="Në një vështrim">
+      <dl class="facts">
+        {facts.map((fact) => (
+          <div class="fact">
+            <dt><Icon name={fact.icon} size={15} strokeWidth={2} />{fact.label}</dt>
+            <dd>{fact.value}</dd>
+          </div>
+        ))}
+      </dl>
+      <ul class="status">
+        <li><span class="pulse" aria-hidden="true"></span>Grupi i radhës: {cohort}</li>
+        <li><span class="dot" aria-hidden="true"></span>Çmimi: sipas kërkesës</li>
+      </ul>
+      <div class="actions">
+        <a class="btn-primary ticket-cta" href={interest}>Shprehni interesin <span class="arrow" aria-hidden="true">→</span></a>
+        <ul class="ticket-links">
+          <li><a class="link-underline ticket-link" href={url('/organizatat/')}>Për organizatën tuaj</a></li>
+          {hasMaterials && (
+            <li><a class="link-underline ticket-link" href={url(`/materiale/${program.id}/`)}>Shikoni materialet</a></li>
+          )}
+        </ul>
+      </div>
+    </aside>
+  </div>
+
+<style>
+  /* "Në një vështrim" bar: wide and short, half over the header, half below. */
+  .ticket {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    align-items: center;
+    gap: 32px;
+    padding: 20px 24px;
+    border-radius: var(--radius-card);
+    background: var(--color-white);
+    color: var(--color-navy);
+    box-shadow: 0 2px 4px rgba(11, 17, 60, .05), 0 28px 56px rgba(11, 17, 60, .14);
+  }
+  .facts {
+    margin: 0;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  /* With the second text link the actions column is wider, so the facts size to their
+     content instead of four equal columns; short values give room to longer ones. */
+  .has-materials .facts { grid-template-columns: repeat(4, auto); }
+  .fact {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 4px 20px;
+    border-left: 1px solid var(--color-border);
+  }
+  .fact:first-child { border-left: 0; padding-left: 4px; }
+  .fact dt { display: flex; align-items: center; gap: 6px; font-size: 12.5px; color: var(--color-label); }
+  .fact dd { margin: 0; font-family: var(--font-heading); font-weight: 700; font-size: 16px; line-height: 1.3; }
+  .status {
+    list-style: none;
+    margin: 0;
+    padding: 4px 0 4px 28px;
+    border-left: 1px solid var(--color-border);
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-size: 14px;
+    color: var(--color-text-secondary);
+    white-space: nowrap;
+  }
+  .status li { display: flex; align-items: center; gap: 10px; }
+  .pulse, .dot { flex-shrink: 0; width: 8px; height: 8px; border-radius: var(--radius-pill); }
+  .dot { background: var(--color-border-strong); }
+  .pulse {
+    background: var(--color-brass);
+    animation: pulse 2.4s ease-in-out infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(211, 177, 96, .5); }
+    50% { box-shadow: 0 0 0 6px rgba(211, 177, 96, 0); }
+  }
+  .actions { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+  .ticket-cta { justify-content: center; min-height: 48px; padding-inline: 22px; font-size: 16px; border-radius: 12px; white-space: nowrap; }
+  /* Text links under the button, side by side with a middle dot between them.
+     On cards too narrow for one line they stack (container query below). */
+  .ticket-links {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 14px 10px;
+  }
+  .ticket-links li { display: flex; align-items: center; gap: 10px; }
+  .ticket-links li + li::before { content: '·'; color: var(--color-meta); font-weight: 700; }
+  /* 44px touch target without changing the layout: padding grows the hit area,
+     the negative margin keeps the line where it was. */
+  .ticket-link { display: inline-block; padding-block: 12px; margin-block: -12px; font-size: 14.5px; white-space: nowrap; }
+  /* Too narrow for both links on one line: stack them, without the dot. */
+  .ticket { container: ticket / inline-size; }
+  @container ticket (max-width: 290px) {
+    .ticket-links { flex-direction: column; align-items: center; }
+    .ticket-links li + li::before { display: none; }
+  }
+
+  @media (max-width: 1179px) {
+    .ticket { grid-template-columns: minmax(0, 1fr); gap: 20px; max-width: 720px; }
+    .status { border-left: 0; padding-left: 4px; }
+  }
+</style>
