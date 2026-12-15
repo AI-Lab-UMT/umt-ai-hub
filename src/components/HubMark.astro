@@ -1,0 +1,19 @@
+---
+/**
+ * The AI Hub mark, "U e dyfishtë": a small sky U inside a larger navy one.
+ * `inverse` is for navy backgrounds (white and sky). In the header it always follows the UMT
+ * logo and the thin divider, never alone. The tab and app icons (public/favicon.svg and the two
+ * PNG files made from it) draw the inverse mark on a navy square.
+ * Use and don'ts: docs/design-system.md (The AI Hub mark).
+ */
+interface Props {
+  size?: number;
+  inverse?: boolean;
+  class?: string;
+}
+
+const { size = 26, inverse = false, class: className } = Astro.props;
+const outer = inverse ? '#FFFFFF' : '#0B113C';
+const inner = inverse ? '#00ACFD' : '#0096DB';
+---
+<svg class={className} width={size} height={size} viewBox="0 0 64 64" fill="none" aria-hidden="true"><path d="M12 12v22a20 20 0 0 0 40 0V12" stroke={outer} stroke-width="6.5" /><path d="M25 12v21a7 7 0 0 0 14 0V12" stroke={inner} stroke-width="6.5" /></svg>
