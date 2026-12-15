@@ -10,7 +10,7 @@ export type ProgramId = 'bazat-e-ai' | 'ai-per-mesuesit' | 'profesionet-e-zyres'
 export const BLOCK_LABELS: Record<ProgramId, { label: string; duration: string }> = {
   'bazat-e-ai': { label: 'Bazat e AI', duration: '1 ditë' },
   'ai-per-mesuesit': { label: 'AI për Mësuesit', duration: '2 ditë' },
-  'profesionet-e-zyres': { label: 'Profesionet e Zyrës', duration: '3 ditë + ndjekje' },
+  'profesionet-e-zyres': { label: 'Profesionet e Zyrës', duration: '2 ditë' },
   'ekipet-teknike': { label: 'Ekipet Teknike', duration: '5 ditë + projekt' },
   'ai-per-drejtuesit': { label: 'AI për Drejtuesit', duration: '1–2 ditë' },
 };

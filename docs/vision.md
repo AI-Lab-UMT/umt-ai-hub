@@ -27,14 +27,16 @@ Bazat e AI.
 |---|---|---|---|---|---|
 | Bazat e AI | Everyone | 1 day, 7 hours | Up to 25 | Participation | In preparation |
 | AI për Mësuesit | Teachers, school leaders | Basics + 2 days | Up to 25 | Participation or competence | In preparation |
-| Agjentë AI për Profesionet e Zyrës | Office professionals | Basics + 3 days + follow-up session after 2 weeks | Up to 20 | Participation or competence | On request |
+| AI për Profesionet e Zyrës | Office professionals | Basics + 2 days | Up to 20 | Participation or competence | On request |
 | Agjentë AI për Ekipet Teknike | Developers, QA, IT | 5 days + 2 to 3 week project | Up to 16 | Competence | On request |
 | AI për Drejtuesit | Leaders | 1 to 2 days | 10 to 15 | Participation | On request |
 
 Expected outcomes:
 - Bazat e AI: understanding how models work and fail, verifying answers, knowing what data never to upload.
 - AI për Mësuesit: a teaching unit redesigned with AI and a classroom AI policy.
-- Profesionet e Zyrës: one real work process automated in a test environment, with human approval.
+- AI për Profesionet e Zyrës: recurring office tasks done faster with AI and checked, with the
+  time of one real task measured before and after. The automation units, and the name "Agjentë",
+  come later as an advanced module.
 - Ekipet Teknike: a document assistant over the organization's own documents, with citations, permissions and human approval.
 - AI për Drejtuesit: a 90-day AI plan for the participant's organization.
 

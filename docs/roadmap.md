@@ -61,6 +61,9 @@ Update this file at the end of every work session: move finished tasks, add new 
 - [ ] AI për Mësuesit units 02 to 12 and the final task as tutorial units, by the teaching
       assistant, modelled on unit 01
       (`docs/curriculum/programs/ai-per-mesuesit.md`, `CONTRIBUTING.md`)
+- [ ] AI për Profesionet e Zyrës, pilot scope (`docs/curriculum/programs/profesionet-e-zyres.md`):
+      the exercise folder, the `RoleTabs`, `WeekMap` and `DocToTable` components, and unit 03 as
+      the reference unit; then units 01, 02 and 04 to 09
 - [ ] Language pass on AI për Mësuesit unit 02
 - [ ] Language pass on AI për Mësuesit unit 03
 - [ ] Language pass on AI për Mësuesit unit 04
@@ -73,6 +76,10 @@ Update this file at the end of every work session: move finished tasks, add new 
 - [ ] Language pass on AI për Mësuesit unit 11
 - [ ] Language pass on AI për Mësuesit unit 12
 - [ ] Language pass on AI për Mësuesit the final task
+
+## Later (phase 2 of the office program)
+- [ ] AI për Profesionet e Zyrës: the automation units (a saved assistant, automation with an
+      approval step) as an advanced module, and the name "Agjentë" with them
 
 ## Done (phases 1 and 2)
 - [x] Tokens, fonts, header, footer
@@ -126,6 +133,8 @@ Update this file at the end of every work session: move finished tasks, add new 
       organizations FAQ and closing band, 44px touch targets in the units (2026-12-15)
 - [x] The AI Hub mark in the headers and as the tab icon, lighter program cards on the home page,
       and an interactive Metoda with previews from Bazat e AI unit 03 (2026-12-15)
+- [x] Office program set to its pilot scope: program document, the name AI për Profesionet e
+      Zyrës, Bazat + 2 days, and a new program page text (2026-12-15)
 
 ## Open questions
 - Subdomain approval and DNS records from UMT IT (`ai.umt.edu.al`)
