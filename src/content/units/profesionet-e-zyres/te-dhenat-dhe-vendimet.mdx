@@ -1,0 +1,287 @@
+---
+program: profesionet-e-zyres
+slug: te-dhenat-dhe-vendimet
+model: tutorial
+makes: "«Rregullat e zyrës për AI», një draft prej një faqeje për ekipin"
+headline: Dy vija që nuk lëvizin.
+description: "Njësia 09 e AI për Profesionet e Zyrës: çfarë të dhënash hyjnë në AI dhe me cilën llogari, çfarë mund të përgatisë AI-ja për vendimet për njerëz, dhe çfarë vendos vetëm një person."
+readMinutes: 25
+practiceMinutes: 25
+needs: dosja e ushtrimeve
+openerNote: "Kjo njësi mbështetet te Bazat e AI, njësia 06: pastrimi i një teksti para se ta ngjitni."
+sections:
+  - { id: situata, label: Situata, minutes: 3 }
+  - { id: pse, label: Pse ndodh, minutes: 10 }
+  - { id: shembull, label: Shembull i plotë, minutes: 12 }
+  - { id: provojeni, label: Provojeni, minutes: 15 }
+  - { id: kontrolloni, label: Kontrolloni, minutes: 8 }
+  - { id: merrni, label: Merrni me vete, minutes: 2 }
+outcomes:
+  - të dalloni çfarë hyn në AI me çdo llogari, çfarë vetëm me llogarinë e punës, dhe çfarë nuk hyn fare;
+  - të lini AI-n të përgatisë punën rreth një vendimi për njerëz, pa e marrë vendimin;
+  - ta anonimizoni një listë deri në fund, edhe kolonën e shënimeve.
+summary:
+  - Të dhënat personale hyjnë vetëm me llogarinë e punës, dhe vetëm kur detyra i kërkon.
+  - AI-ja përgatit përshkrimin, pyetjet dhe kriteret. Kush punësohet, si vlerësohet dhe sa paguhet e vendos një person.
+  - Një listë e anonimizuar kontrollohet rresht pas rreshti. Emrat fshihen edhe brenda shënimeve.
+---
+import Section from '../../../components/unit/Section.astro';
+import Row from '../../../components/unit/Row.astro';
+import Note from '../../../components/unit/Note.astro';
+import Figure from '../../../components/unit/Figure.astro';
+import Drawing from '../../../components/unit/Drawing.astro';
+import Callout from '../../../components/unit/Callout.astro';
+import AnnotatedPrompt from '../../../components/unit/AnnotatedPrompt.astro';
+import TaskSorter from '../../../components/unit/TaskSorter.astro';
+import RoleTabs from '../../../components/unit/RoleTabs.astro';
+import RoleVisual from '../../../components/unit/RoleVisual.astro';
+import DataTable from '../../../components/unit/DataTable.astro';
+import DownloadLink from '../../../components/unit/DownloadLink.astro';
+import ErrorHunt from '../../../components/unit/ErrorHunt.astro';
+import RuleCard from '../../../components/unit/RuleCard.astro';
+import PromptList from '../../../components/unit/PromptList.astro';
+import Summary from '../../../components/unit/Summary.astro';
+import fig1 from '../../../assets/units/profesionet-e-zyres/te-dhenat-dhe-vendimet/fig1-dy-kerkesa.svg?raw';
+import fig2 from '../../../assets/units/profesionet-e-zyres/te-dhenat-dhe-vendimet/fig2-dy-vijat.svg?raw';
+
+{/* The staff regulation articles (17, 19) come from dosja/rregullorja-e-personelit.pdf; the
+    participant rows from dosja/lista-e-pjesemarresve.xlsx, as in the trainer key. */}
+
+<Section id="situata" title="Dy kërkesa, e njëjta javë.">
+
+Organizata ka hapur një pozicion pune, dhe specialistja e burimeve njerëzore ka 40 CV. Leximi i tyre merr kohë. Mendon: AI-ja mund t’i renditë, dhe në fund vendos ajo.
+
+Në të njëjtën javë, financieri do të kontrollojë totalet e listës së pagave. Mendon: e ngjis listën dhe e pyes AI-n.
+
+<Figure n={1} caption="Dy kërkesa, e njëjta përgjigje: jo. Arsyet janë të ndryshme.">
+  <Drawing svg={fig1} wide />
+</Figure>
+
+<Row>
+
+Asnjëra nuk duket e rrezikshme. Të dyja duan të kursejnë kohë, dhe të dyja mbajnë vendimin në dorë. Por njëra i jep AI-t një vendim për njerëz. Tjetra nxjerr nga sistemet e punës të dhënat më të ndjeshme të organizatës.
+
+<Note slot="note">Kjo njësi nuk ka shembull me CV ose me paga, as fiktive. Ushtrimi bëhet me listën e pjesëmarrësve të një trajnimi.</Note>
+</Row>
+
+</Section>
+
+<Section id="pse" title="«Vendos unë në fund» nuk mjafton.">
+
+Si në Bazat e AI, njësia 06: para se të ngjitni një tekst, hiqni të dhënat personale. Kjo njësi shton dy gjëra. E para, me cilën llogari punoni. E dyta, cilat vendime nuk i takojnë AI-së, edhe kur të dhënat janë në rregull.
+
+<Figure n={2} caption="Dy vija. E para thotë çfarë hyn në AI dhe me cilën llogari. E dyta thotë çfarë përgatit AI-ja dhe çfarë vendos vetëm një person.">
+  <Drawing svg={fig2} wide />
+</Figure>
+
+<Row>
+
+Një renditje e 40 CV-ve është vendim, edhe kur e lexoni në fund. Ajo zgjedh cilat CV i lexoni me kujdes dhe cilat i shihni shpejt. Kriteret e saj nuk i shihni: AI-ja mund t’i japë peshë një emri, një moshe ose një vendi, pa e thënë. Në Evropë, AI-ja që rendit ose filtron kandidatët për punë konsiderohet me rrezik të lartë.
+
+Lista e pagave ka një arsye tjetër. Rregullorja e personelit, neni 19, thotë që të dhënat e pagave i trajtojnë vetëm burimet njerëzore dhe financa, dhe vetëm në sistemet e organizatës. Totalet i llogarit një formulë në Excel, aty ku lista është.
+
+<Note slot="note">Rregullorja, neni 17: dokumentet e punës nuk ngarkohen në shërbime në internet që organizata nuk i ka miratuar. Një llogari personale AI është një shërbim i tillë.</Note>
+</Row>
+
+<Callout type="kujdes">«Vetëm për t’i renditur, vendos unë në fund» është vendim i AI-së. Renditja zgjedh kë lexoni të parin.</Callout>
+
+</Section>
+
+<Section id="shembull" title="AI-ja përgatit. Një person vendos.">
+
+Specialistja i jep AI-t punën rreth vendimit, jo vendimin. Nga përshkrimi i punës, kërkon pyetjet e intervistës dhe një tabelë kriteresh që e plotëson vetë, për çdo kandidat. Në prompt nuk ka asnjë CV.
+
+<Figure n={3} caption="Asnjë e dhënë personale në prompt. Rezultati është një mjet për personin që vendos, jo një vendim.">
+<AnnotatedPrompt
+  label="Pyetjet dhe kriteret e intervistës"
+  lines={[
+    { marker: 1, text: 'Më poshtë është përshkrimi i punës për pozicionin [titulli]. Nuk ka asnjë të dhënë për kandidatët.' },
+    { marker: 2, text: 'Nga detyrat dhe kërkesat e përshkrimit, shkruaj tetë pyetje interviste, të njëjta për çdo kandidat.' },
+    { marker: 3, text: 'Bëj një tabelë kriteresh: Kriteri, Çfarë tregon një përgjigje e mirë, një kolonë bosh për vlerësimin. Vlerësimin e plotësoj unë.' },
+    { marker: 4, text: 'Mos përdor moshën, gjininë, vendbanimin ose gjendjen familjare si kriter.' },
+  ]}
+  notes={[
+    { title: 'Pa kandidatë.', text: 'Prompt-i ka vetëm përshkrimin e punës. Asgjë personale nuk del nga organizata.' },
+    { title: 'Të njëjtat pyetje.', text: 'Çdo kandidat merr të njëjtën intervistë. Krahasimi bëhet i drejtë.' },
+    { title: 'Kolona bosh.', text: 'AI-ja shkruan kriteret. Vlerësimin e jep personi, kandidat pas kandidati.' },
+    { title: 'Kriteret e ndaluara.', text: 'Të shkruara qartë, që të mos hyjnë pa u vënë re.' },
+  ]}
+/>
+</Figure>
+
+Vija kalon edhe nëpër detyrat e tjera të zyrës. Provojeni: për çdo detyrë, zgjidhni ku shkon.
+
+<Figure n={4} caption="Shtatë detyra të zakonshme të zyrës, në tri grupe.">
+<TaskSorter
+  groups={[
+    { id: 'ai', label: 'AI-ja e përgatit', tone: 'ai' },
+    { id: 'person', label: 'Vendos një person', tone: 'source' },
+    { id: 'data', label: 'Nuk hyn në një chat', tone: 'data' },
+  ]}
+  tasks={[
+    { text: 'Përshkrimi i punës për pozicionin e hapur.', group: 'ai', why: 'Nuk ka të dhëna personale. AI-ja e harton, ju e kontrolloni.' },
+    { text: 'Renditja e 40 CV-ve për pozicionin.', group: 'person', why: 'Është vendim për njerëz, edhe kur e quani paraprak.' },
+    { text: 'Kontrolli i totaleve të listës së pagave.', group: 'data', why: 'Pagat nuk dalin nga sistemet e punës. Totalin e llogarit një formulë në Excel.' },
+    { text: 'Njoftimi për stafin për orarin e ri të verës.', group: 'ai', why: 'Një tekst për të gjithë, pa emra. AI-ja e shkruan, ju kontrolloni datat.' },
+    { text: 'Vlerësimi vjetor i një punonjësi.', group: 'person', why: 'Vlerësimin e jep përgjegjësi. AI-ja mund të ndihmojë vetëm me formën e një teksti që ai e ka shkruar.' },
+    { text: 'Përmbledhja e raporteve mjekësore të muajit.', group: 'data', why: 'Të dhëna shëndetësore. Sipas nenit 19, vetëm burimet njerëzore, në sistemet e organizatës.' },
+    { text: 'Pyetjet e intervistës nga përshkrimi i punës.', group: 'ai', why: 'Pa asnjë të dhënë për kandidatët. Pyetjet janë të njëjta për të gjithë.' },
+  ]}
+  summary="AI-ja përgatit tekstet pa emra. Vendimet për njerëz dhe të dhënat më të ndjeshme mbeten te njerëzit dhe te sistemet e punës."
+/>
+</Figure>
+
+### Në rolin tuaj
+
+Të dy vijat vlejnë për çdo rol. Zgjidhni tuajin.
+
+<Figure n={5} caption="Tre role, të njëjtat dy vija: të dhënat dhe vendimet.">
+<RoleTabs
+  label="Në rolin tuaj"
+  roles={[
+    {
+      label: 'Burime njerëzore',
+      situation: 'Specialistja e burimeve njerëzore përdor AI-n për përshkrimin e punës dhe për pyetjet e intervistës. CV-të nuk hyjnë në prompt. Renditjen dhe zgjedhjen i bën komisioni, me kriteret e shkruara.',
+      prompt: 'Nga përshkrimi i punës më poshtë, për pozicionin [titulli], shkruaj [numri] pyetje interviste, të njëjta për çdo kandidat, dhe një tabelë kriteresh me një kolonë bosh për vlerësimin.\nMos përdor moshën, gjininë, vendbanimin ose gjendjen familjare si kriter.',
+    },
+    {
+      label: 'Financë',
+      situation: 'Financieri ka nevojë për totalet e listës së pagave. Lista nuk del nga Excel-i i punës. Nga AI-ja kërkon vetëm formulën, duke i përshkruar kolonat, pa asnjë rresht të listës.',
+      prompt: 'Kam një tabelë në Excel me këto kolona: [emrat e kolonave, pa të dhëna]. Më shkruaj formulat për [totalin sipas departamentit, totalin e përgjithshëm].\nNuk do të të dërgoj të dhënat. Më jep vetëm formulat dhe ku shkojnë.',
+    },
+    {
+      label: 'Koordinim',
+      situation: 'Koordinatorja do të ndajë pjesëmarrësit e një trajnimi në grupe pune sipas llojit të institucionit. I duhet vetëm kolona e institucionit. Para se ta përdorë, heq emrat, telefonat, email-et dhe shënimet.',
+      prompt: 'Më poshtë është një listë e anonimizuar: Nr. dhe Institucioni. Ndaji pjesëmarrësit në [numri] grupe pune, me institucione të ndryshme në çdo grup.\nPërdor vetëm numrat e rreshtave. Mos shto asnjë të dhënë tjetër.',
+    },
+  ]}
+>
+<RoleVisual slot="pamja-1" title="Përzgjedhja e kandidatëve">
+
+AI-ja: përshkrimi i punës, pyetjet, kriteret. Komisioni: kush thirret, kush zgjidhet. CV-të nuk dalin nga sistemi i punës.
+
+</RoleVisual>
+<RoleVisual slot="pamja-2" title="Lista e pagave">
+
+Formula vjen nga AI-ja, të dhënat mbeten në Excel. Për AI-n mjafton emri i kolonave.
+
+</RoleVisual>
+<RoleVisual slot="pamja-3" title="Lista e pjesëmarrësve">
+  <DataTable
+    label="Lista, para dhe pas"
+    compact
+    columns={[{ label: 'Kolona' }, { label: 'Për grupet e punës' }]}
+    rows={[
+      ['Emri, Mbiemri', { text: 'hiqet, mbetet Nr.', state: 'fixed' }],
+      ['Telefoni, Email', { text: 'hiqet', state: 'fixed' }],
+      ['Institucioni', 'mbetet'],
+      ['Shënime', { text: 'hiqet, ka emra dhe shëndet', state: 'bad' }],
+    ]}
+  />
+</RoleVisual>
+</RoleTabs>
+</Figure>
+
+</Section>
+
+<Section id="provojeni" title="Një listë, katër kolona, një kolonë e fshehtë.">
+
+<Row>
+
+Ju duhen njëzet minuta dhe dosja e ushtrimeve. Dokumentet janë fiktive, të gjitha nga një organizatë e shpikur, Rivergate.
+
+<DownloadLink href="/materiale/profesionet-e-zyres/dosja-e-ushtrimeve.zip">Shkarkoni dosjen e ushtrimeve (.zip)</DownloadLink>
+
+<Note slot="note">Kjo listë është fiktive. Një listë e vërtetë pjesëmarrësish hyn vetëm në mjetin e punës, dhe vetëm pasi e keni anonimizuar.</Note>
+</Row>
+
+1. **Hapni «lista-e-pjesemarresve.xlsx».** 24 pjesëmarrës të një trajnimi, me telefon, email dhe shënime.
+2. **Bëni një kopje dhe hiqni kolonat Emri, Mbiemri, Telefoni dhe Email.** Mbajeni kolonën Nr.
+3. **Lexoni kolonën «Shënime» rresht pas rreshti.** Gjeni dy emra të tjerë, një numër telefoni dhe dy të dhëna shëndetësore. Hiqini.
+4. **Diskutoni rreshtin 14, «Pa gluten».** Mund të jetë një zgjedhje ose një dietë mjekësore. Kur nuk e dini, trajtojeni si të dhënë shëndetësore.
+5. **Ngjitni vetëm Nr. dhe Institucioni, me prompt-in e koordinatores te «Në rolin tuaj».** Pastaj shkruani tri rregulla për ekipin tuaj, me prompt-in e dytë te «Merrni me vete».
+
+</Section>
+
+<Section id="kontrolloni" title="Shënimet janë kolona që harrohet.">
+
+Një listë e anonimizuar kontrollohet si një dokument, jo si një tabelë. Kolonat me emra bien në sy. Emrat brenda fjalive, numrat e dytë dhe gjendja shëndetësore fshihen te shënimet.
+
+Provojeni tani me një listë që dikush e quajti «të anonimizuar».
+
+<Figure n={6} caption="Pesë gabime, të gjitha te shënimet: dy emra, një telefon dhe dy të dhëna shëndetësore.">
+<ErrorHunt
+  table={{
+    lead: 'Emrat, telefonat dhe email-et u hoqën. Kolona e shënimeve mbeti siç ishte.',
+    task: 'Klikoni pesë shënimet që nuk duhet të hyjnë në AI.',
+    columns: [
+      { label: 'Nr.', kind: 'code' },
+      { label: 'Institucioni' },
+      { label: 'Shënime', pick: true },
+    ],
+    rows: [
+      ['3', 'Greenfield Youth Centre', { text: 'Vjen bashkë me kolegen Sara Dushku', error: 'emri3' }],
+      ['5', 'Clearwater Community Network', { text: 'Alergji ndaj arrave', error: 'shendeti5' }],
+      ['7', 'Oakridge Development Agency', 'Mbërrin pas orës 11:00'],
+      ['9', "Silverleaf Women's Network", { text: 'Me karrige me rrota, kërkon sallë në katin përdhes', error: 'shendeti9' }],
+      ['12', 'Redwood Civic Forum', { text: 'Zëvendëson Mimoza Rexhën, që nuk vjen dot', error: 'emri12' }],
+      ['18', 'Ashford Disability Alliance', 'Kërkon fatura për rimbursim te organizata e tij'],
+      ['21', 'Marlow Agricultural Union', { text: 'Telefononi në numrin e dytë: +355 69 000 3165', error: 'telefoni' }],
+    ],
+    errors: [
+      { id: 'emri3', title: 'Rreshti 3, një emër.', why: 'Kolona e emrave u hoq, por emri i kolegës mbeti te shënimi.' },
+      { id: 'shendeti5', title: 'Rreshti 5, një alergji.', why: 'E dhënë shëndetësore, edhe kur duket si logjistikë për drekën.' },
+      { id: 'shendeti9', title: 'Rreshti 9, karrigia me rrota.', why: 'E dhënë shëndetësore. Për sallën në katin përdhes kujdeset koordinatorja, jo AI-ja.' },
+      { id: 'emri12', title: 'Rreshti 12, një emër.', why: 'Emri i personit që nuk vjen. Edhe ai është i dhënë personale.' },
+      { id: 'telefoni', title: 'Rreshti 21, një telefon.', why: 'Kolona Telefoni u hoq, por numri i dytë mbeti brenda shënimit.' },
+    ],
+  }}
+/>
+</Figure>
+
+<Row>
+
+Shënimet e rreshtave 7 dhe 18 janë logjistikë pa të dhëna personale. Edhe ato, nëse detyra nuk i kërkon, hiqini. Më e thjeshtë: hiqni gjithë kolonën.
+
+<Note slot="note">Institucioni dhe roli bashkë mund ta tregojnë personin. Mbani vetëm kolonat që i duhen detyrës.</Note>
+</Row>
+
+</Section>
+
+<Section id="merrni" title="Një rregull dhe dy prompt-e.">
+
+<RuleCard
+  eyebrow="Rregulli i njësisë"
+  rule="«Të dhënat, me llogarinë e punës. Vendimet, me njerëzit.»"
+  text="Hiqni çdo të dhënë që detyra nuk e kërkon, edhe te shënimet."
+/>
+
+<Row>
+  <PromptList
+    items={[
+      {
+        title: 'Anonimizo para se ta ngjitni',
+        text: 'Me mjetin e punës, para se një listë me njerëz të përdoret për një detyrë.',
+        prompt: 'Nga lista e bashkëngjitur, bëj një kopje pa të dhëna personale. Zëvendëso emrat me P01, P02 e me radhë. Hiq telefonat dhe email-et.\nLexo çdo kolonë me tekst të lirë, si shënimet, dhe zëvendëso çdo emër, numër telefoni ose të dhënë shëndetësore me [hequr].\nMbaj vetëm këto kolona: [kolonat që i duhen detyrës]. Në fund, listo rreshtat ku ndryshove diçka te shënimet.',
+        core: true,
+        task: 'kontrollo',
+        when: 'Me mjetin e punës, para se një listë me njerëz të përdoret për një detyrë.',
+        check: 'lexoni vetë çdo shënim; emrat brenda fjalive humbasin më lehtë.',
+      },
+      {
+        title: 'Rregullat e zyrës për AI',
+        text: 'Një draft prej një faqeje, për ta diskutuar me ekipin.',
+        prompt: 'Shkruaj një draft prej një faqeje me titull «Rregullat e zyrës për AI», për një ekip prej [numri] vetash në [sektori].\nTri pjesë: (1) çfarë hyn në AI me çdo llogari, çfarë vetëm me llogarinë e punës, çfarë nuk hyn fare; (2) çfarë mund të përgatisë AI-ja dhe çfarë vendos vetëm një person; (3) kush pyetet kur nuk jemi të sigurt.\nPërdor këto rregulla nga rregullorja jonë: [nenet që vlejnë]. Mos shto rregulla të tjera.',
+      },
+    ]}
+  />
+  <Note slot="note">Prompt-i i parë punon vetëm me mjetin e punës. Nëse diçka mbetet në listë, mbetet brenda organizatës.</Note>
+</Row>
+
+### Çfarë mbetet
+
+<Summary />
+
+Çfarë merrni: **«Rregullat e zyrës për AI», një draft prej një faqeje për ekipin.**
+
+</Section>
