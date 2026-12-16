@@ -28,7 +28,7 @@ const { program } = Astro.props;
 const d = program.entry.data;
 const blocks = program.groups.filter((g) => g.units.length > 0);
 const total = program.steps.length;
-const plan = JSON.stringify(program.steps.map((s) => ({ slug: s.slug, next: s.next })));
+const plan = JSON.stringify(program.steps.map((s) => ({ slug: s.slug, written: s.written, next: s.next })));
 const countLabel = (g: (typeof blocks)[number]) =>
   g.hasFinal ? (g.regular > 0 ? `${g.regular} + ★` : '★') : String(g.regular);
 ---
@@ -298,17 +298,17 @@ const countLabel = (g: (typeof blocks)[number]) =>
 </style>
 
 <script>
-  import { finishedUnits } from '../../scripts/progress';
+  import { finishedUnits, nextStep } from '../../scripts/progress';
 
   // Progress on each card's path: only when at least one unit of the program is finished.
   document.querySelectorAll<HTMLElement>('[data-path-program]').forEach((card) => {
     const done = finishedUnits(card.dataset.pathProgram!);
-    const plan: { slug: string; next: string }[] = JSON.parse(card.dataset.plan || '[]');
+    const plan: { slug: string; written: boolean; next: string }[] = JSON.parse(card.dataset.plan || '[]');
     const count = plan.filter((step) => done.has(step.slug)).length;
     if (count === 0) return;
     card.querySelectorAll<HTMLElement>('[data-block]').forEach((block) => block.classList.toggle('on', done.has(block.dataset.block!)));
     card.querySelector('[data-path-done]')!.textContent = String(count);
-    card.querySelector('[data-path-next]')!.textContent = plan.find((step) => !done.has(step.slug))?.next ?? '';
+    card.querySelector('[data-path-next]')!.textContent = nextStep(plan, done)?.next ?? '';
     card.querySelector<HTMLElement>('[data-path-status]')!.hidden = false;
     card.querySelector('[data-go-label]')!.textContent = 'Vazhdoni';
   });

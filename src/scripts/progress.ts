@@ -37,3 +37,8 @@ export function setUnitFinished(program: string, slug: string, finished: boolean
   data[program] = [...list];
   save(data);
 }
+
+/** The unit to suggest next: the first one in plan order that has a page and isn't finished. */
+export function nextStep<T extends { slug: string; written: boolean }>(steps: T[], done: Set<string>): T | undefined {
+  return steps.find((step) => step.written && !done.has(step.slug));
+}

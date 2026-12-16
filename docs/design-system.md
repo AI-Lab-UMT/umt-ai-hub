@@ -279,7 +279,9 @@ sky #00ACFD inside.
       card shows when at least one unit is finished and one is left, and the strip only when
       it shows a card. Card (white, radius 20): emblem tile in the surface colour, the name and
       "<done> nga <total>" (final task included) in muted text, the first unfinished unit in
-      plan order in bold, a 5px bar in the accent and a navy "Vazhdoni →" button to that unit.
+      plan order that has a page in bold ("Përmbledhja e materialeve", with a link to the
+      overview, when every written unit is finished and others are still to come), a 5px bar in
+      the accent and a navy "Vazhdoni →" button to that unit.
       Cards sit in a row (min 460px each) and the button drops under the text below 560px.
     - Programs (surface-pale): a head with a muted note on the right, then the grid
       (`auto-fit, minmax(380px, 1fr)`: two columns with two programs, three with three). The

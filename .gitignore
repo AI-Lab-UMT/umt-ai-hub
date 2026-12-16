@@ -26,3 +26,6 @@ pnpm-debug.log*
 *.log
 .DS_Store
 *:Zone.Identifier
+
+# trainer keys and generators, never in this public repository
+private/
