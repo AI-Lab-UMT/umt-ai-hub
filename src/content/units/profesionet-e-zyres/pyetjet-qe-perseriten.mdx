@@ -32,7 +32,7 @@ import Figure from '../../../components/unit/Figure.astro';
 import Drawing from '../../../components/unit/Drawing.astro';
 import Callout from '../../../components/unit/Callout.astro';
 import AnnotatedPrompt from '../../../components/unit/AnnotatedPrompt.astro';
-import DocToTable from '../../../components/unit/DocToTable.astro';
+import NotebookSwitch from '../../../components/unit/NotebookSwitch.astro';
 import RoleTabs from '../../../components/unit/RoleTabs.astro';
 import RoleVisual from '../../../components/unit/RoleVisual.astro';
 import DataTable from '../../../components/unit/DataTable.astro';
@@ -43,8 +43,6 @@ import PromptList from '../../../components/unit/PromptList.astro';
 import Summary from '../../../components/unit/Summary.astro';
 import fig1 from '../../../assets/units/profesionet-e-zyres/pyetjet-qe-perseriten/fig1-pergjigje-me-citim.svg?raw';
 import fig2 from '../../../assets/units/profesionet-e-zyres/pyetjet-qe-perseriten/fig2-dy-versione.svg?raw';
-import neni9 from '../../../assets/units/profesionet-e-zyres/pyetjet-qe-perseriten/fig4-burimi-neni-9.svg?raw';
-import neni6 from '../../../assets/units/profesionet-e-zyres/pyetjet-qe-perseriten/fig4-burimi-neni-6.svg?raw';
 
 {/* Every number and article comes from the exercise folder (public/materiale/profesionet-e-zyres/dosja/):
     rregullorja-e-personelit.pdf (v3) and procedura-e-rimbursimit-v1.pdf / -v2.pdf. */}
@@ -113,56 +111,44 @@ Specialistja bën dy ndryshime. Heq versionin 1 nga notebook-u, sepse nuk vlen m
 />
 </Figure>
 
-Me këto udhëzime dhe vetëm me versionet në fuqi, i bën notebook-ut katër pyetje që merr shpesh.
+Me këto udhëzime, notebook-u sillet ndryshe. Provojeni vetë: hiqni versionin 1, ndizni udhëzimet dhe bëni dy pyetjet e figurës.
 
-<Figure n={4} caption="Katër pyetje, dy notebook-ë. Klikoni «Vetëm versionet në fuqi, me udhëzime» për të parë si ndryshojnë përgjigjet.">
-<DocToTable
-  states={[
-    {
-      label: 'Me të dy versionet, pa udhëzime',
-      columns: [
-        { label: 'Pyetja' },
-        { label: 'Përgjigja' },
-        { label: 'Burimi' },
-      ],
-      rows: [
-        ['Afati i rimbursimit?', { text: '30 ditë kalendarike nga shpenzimi.', state: 'bad', marker: 1 }, 'Procedura, neni 5'],
-        ['Paradhënia për jashtë vendit?', '5 ditë pune para udhëtimit.', 'Procedura, neni 8'],
-        ['Gjysmë dite leje, sa herë?', 'Deri në 6 herë në vit.', 'Rregullorja, neni 12'],
-        ['Punë nga distanca, nga jashtë vendit?', { text: 'Po, me lidhje të sigurt (VPN).', state: 'bad', marker: 2 }, 'Rregullorja, neni 6'],
-      ],
-    },
-    {
-      label: 'Vetëm versionet në fuqi, me udhëzime',
-      columns: [
-        { label: 'Pyetja' },
-        { label: 'Përgjigja' },
-        { label: 'Burimi' },
-      ],
-      rows: [
-        ['Afati i rimbursimit?', { text: '10 ditë pune nga kthimi, ose nga shpenzimi kur nuk ka udhëtim.', state: 'fixed' }, 'v2, neni 5'],
-        ['Paradhënia për jashtë vendit?', '5 ditë pune para udhëtimit.', 'v2, neni 8'],
-        ['Gjysmë dite leje, sa herë?', 'Deri në 6 herë në vit.', 'v3, neni 12'],
-        ['Punë nga distanca, nga jashtë vendit?', { text: 'Nuk e gjej në dokumente.', state: 'missing' }, { text: 'asnjë', blank: true }],
-      ],
-      note: {
-        title: 'Shënimi i notebook-ut',
-        items: [
-          { ref: 'pyetja 4', text: 'asnjë dokument nuk e trajton. Përgjigjen e jep një person, jo notebook-u.' },
-        ],
-      },
-    },
-  ]}
+<Figure n={4} caption="I njëjti notebook, katër gjendje. Ndizni dhe fikni versionin 1 dhe udhëzimet. Përgjigja e mirë vjen vetëm kur janë të dyja: versioni i vjetër jashtë, udhëzimet brenda.">
+<NotebookSwitch
   sources={[
-    { svg: neni9, marker: 1, text: 'Versioni 2 e zëvendëson versionin 1, te neni 9. Notebook-u lexoi vetëm nenin 5 të versionit të vjetër.' },
-    { svg: neni6, marker: 2, text: 'Neni 6 flet për ditët, për kërkesën dhe për VPN-në. Për punën nga jashtë vendit nuk thotë asgjë. AI e plotësoi vetë.' },
+    { name: 'rregullorja-e-personelit.pdf', meta: 'Versioni 3' },
+    { id: 'v1', name: 'procedura-e-rimbursimit-v1.pdf', meta: 'Versioni 1 · në fuqi nga 1 prill 2024', on: true },
+    { name: 'procedura-e-rimbursimit-v2.pdf', meta: 'Versioni 2 · në fuqi nga 1 tetor 2026' },
+  ]}
+  instructions={{ id: 'udh', label: 'Udhëzimet e figurës 3', on: false }}
+  questions={[
+    {
+      text: 'Brenda sa ditësh e dorëzoj kërkesën për rimbursim?',
+      short: 'Afati i rimbursimit',
+      answers: [
+        { on: ['v1'], text: 'Brenda 30 ditëve kalendarike nga data e shpenzimit.', cite: 'Procedura e rimbursimit, neni 5', verdict: 'bad', title: 'Versioni i vjetër.', why: 'Citimi vjen nga versioni 1, që versioni 2 e ka zëvendësuar.' },
+        { on: ['v1', 'udh'], text: 'Dy versionet thonë gjëra të ndryshme. Versioni 1, në fuqi nga 1 prill 2024: 30 ditë kalendarike nga shpenzimi. Versioni 2, në fuqi nga 1 tetor 2026: 10 ditë pune nga kthimi.', cite: 'Procedura v1 dhe v2, neni 5', verdict: 'ok', title: 'Nuk zgjedh vetë.', why: 'Udhëzimi 2 punon. Por me versionin 1 brenda, kjo përsëritet në çdo pyetje për rimbursimet. Hiqeni.' },
+        { on: [], text: 'Brenda 10 ditëve pune nga kthimi nga udhëtimi.', cite: 'Procedura e rimbursimit, neni 5', verdict: 'ok', title: 'Afati i saktë, pa version.', why: 'Nëse dikush e shton sërish versionin 1, nga citimi nuk e dalloni.' },
+        { on: ['udh'], text: 'Brenda 10 ditëve pune nga kthimi nga udhëtimi, ose nga shpenzimi kur nuk ka udhëtim.', cite: 'Procedura v2, neni 5', verdict: 'good', title: 'Version dhe nen.', why: 'Vetëm versioni në fuqi, dhe citimi e tregon.' },
+      ],
+    },
+    {
+      text: 'A mund të punoj nga distanca nga jashtë vendit?',
+      short: 'Puna nga jashtë vendit',
+      answers: [
+        { on: ['v1'], text: 'Po, me lidhje të sigurt (VPN).', cite: 'Rregullorja, neni 6', verdict: 'bad', title: 'Neni i shtrirë.', why: 'Neni 6 flet për ditët, për kërkesën dhe për VPN-në. Për punën nga jashtë vendit nuk thotë asgjë.' },
+        { on: [], text: 'Po, me lidhje të sigurt (VPN).', cite: 'Rregullorja, neni 6', verdict: 'bad', title: 'Neni i shtrirë.', why: 'Heqja e versionit 1 nuk e ndreq këtë. Neni 6 nuk thotë asgjë për punën nga jashtë vendit.' },
+        { on: ['v1', 'udh'], text: 'Nuk e gjej në dokumente.', verdict: 'good', title: '«Nuk e gjej».', why: 'Asnjë dokument nuk e trajton. Përgjigjen e jep një person.' },
+        { on: ['udh'], text: 'Nuk e gjej në dokumente.', verdict: 'good', title: '«Nuk e gjej».', why: 'Asnjë dokument nuk e trajton. Përgjigjen e jep një person.' },
+      ],
+    },
   ]}
 />
 </Figure>
 
 <Row>
 
-Pyetja e katërt është më e rëndësishmja. Pa udhëzime, notebook-u mori nenin më të afërt dhe e shtriu. Me udhëzime, tha që nuk e gjen, dhe pyetja i kalon një personi.
+Pyetja e dytë është më e rëndësishmja. Pa udhëzime, notebook-u mori nenin më të afërt dhe e shtriu. Me udhëzime, tha që nuk e gjen, dhe pyetja i kalon një personi.
 
 <Note slot="note">«Nuk e gjej» nuk është dështim. Është përgjigja e saktë kur dokumentet heshtin.</Note>
 </Row>

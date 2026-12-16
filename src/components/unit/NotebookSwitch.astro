@@ -1,0 +1,202 @@
+---
+/**
+ * Interactive notebook: the reader switches sources and instructions on and off, picks a
+ * question, and sees how the answer, its citation and a short verdict change.
+ *   <NotebookSwitch
+ *     sources={[
+ *       { name: 'rregullorja-e-personelit.pdf', meta: 'Versioni 3' },                 // always in
+ *       { id: 'v1', name: 'procedura-e-rimbursimit-v1.pdf', meta: '...', on: true },  // a switch
+ *     ]}
+ *     instructions={{ id: 'udh', label: 'Udhëzimet e figurës 3', on: false }}
+ *     questions={[{ text: '...', short: 'Afati', answers: [{ on: ['v1'], text: '...', cite: '...', verdict: 'bad', title: '...', why: '...' }] }]}
+ *   />
+ * A source with an `id` gets a switch; without one it stays in the notebook. `on` in an answer
+ * lists the switches that are on for that answer (empty list: all off). Every combination of
+ * switches needs an answer for every question.
+ * verdict: 'bad' (terracotta), 'ok' (amber), 'good' (green).
+ * Without JavaScript: every answer is listed under its question, with the switch state in words.
+ */
+type Verdict = 'bad' | 'ok' | 'good';
+interface Source { id?: string; name: string; meta?: string; on?: boolean }
+interface Answer { on: string[]; text: string; cite?: string; verdict: Verdict; title: string; why: string }
+interface Props {
+  sources: Source[];
+  instructions?: { id: string; label: string; on?: boolean };
+  questions: { text: string; short?: string; answers: Answer[] }[];
+  label?: string;
+}
+const { sources, instructions, questions, label = 'Notebook-u' } = Astro.props;
+
+const switches = [
+  ...sources.filter((s) => s.id).map((s) => ({ id: s.id!, on: !!s.on, name: s.name })),
+  ...(instructions ? [{ id: instructions.id, on: !!instructions.on, name: instructions.label }] : []),
+];
+const keyOf = (on: string[]) => switches.filter((s) => on.includes(s.id)).map((s) => s.id).join('+');
+const startKey = keyOf(switches.filter((s) => s.on).map((s) => s.id));
+const describe = (on: string[]) =>
+  switches.map((s) => `${s.name}: ${on.includes(s.id) ? 'po' : 'jo'}`).join(' · ');
+const verdictWord: Record<Verdict, string> = { bad: 'Gabim', ok: 'Pjesërisht', good: 'Saktë' };
+const uid = `nbs-${Math.random().toString(36).slice(2, 8)}`;
+---
+<figure class="nbs" data-nbs>
+  <div class="nbs-grid">
+    <div class="nbs-side">
+      <span class="nbs-title">Burimet e notebook-ut</span>
+      <ul class="nbs-sources">
+        {sources.map((s) => (
+          <li class="nbs-src" data-src={s.id} data-on={s.id ? String(!!s.on) : 'true'}>
+            <span class="nbs-doc" aria-hidden="true"></span>
+            <span class="nbs-name">
+              <span class="nbs-file">{s.name}</span>
+              {s.meta && <span class="nbs-meta">{s.meta}</span>}
+            </span>
+            {s.id && (
+              <label class="nbs-switch">
+                <input type="checkbox" role="switch" data-switch={s.id} checked={s.on} />
+                <span class="nbs-track" aria-hidden="true"></span>
+                <span class="sr">{s.name} në notebook</span>
+              </label>
+            )}
+          </li>
+        ))}
+      </ul>
+      {instructions && (
+        <div class="nbs-src nbs-instr" data-src={instructions.id} data-on={String(!!instructions.on)}>
+          <span class="nbs-name">
+            <span class="nbs-instr-label">{instructions.label}</span>
+            <span class="nbs-meta">nen, version, «nuk e gjej»</span>
+          </span>
+          <label class="nbs-switch">
+            <input type="checkbox" role="switch" data-switch={instructions.id} checked={instructions.on} />
+            <span class="nbs-track" aria-hidden="true"></span>
+            <span class="sr">{instructions.label}</span>
+          </label>
+        </div>
+      )}
+    </div>
+
+    <div class="nbs-chat">
+      <span class="nbs-title">{label}: biseda</span>
+      <div class="nbs-qs" role="radiogroup" aria-label="Pyetja">
+        <span class="nbs-qlabel" aria-hidden="true">Pyetni:</span>
+        {questions.map((q, qi) => (
+          <label class="nbs-q">
+            <input type="radio" name={uid} value={qi} data-q={qi} checked={qi === 0} />
+            <span>{q.short ?? q.text}</span>
+          </label>
+        ))}
+      </div>
+      <div class="nbs-answers" aria-live="polite">
+        {questions.map((q, qi) => (
+          <section class="nbs-qblock" data-qblock={qi}>
+            <p class="nbs-bubble">{q.text}</p>
+            {q.answers.map((a) => (
+              <div class={`nbs-answer v-${a.verdict}`} data-key={`${qi}:${keyOf(a.on)}`} data-start={keyOf(a.on) === startKey ? '' : undefined}>
+                <p class="nbs-state">{describe(a.on)}</p>
+                <div class="nbs-card">
+                  <p class="nbs-text">{a.text}</p>
+                  {a.cite ? <span class="nbs-cite">{a.cite}</span> : <span class="nbs-cite none">pa citim</span>}
+                </div>
+                <p class="nbs-verdict"><span class="nbs-pill">{verdictWord[a.verdict]}</span> <b>{a.title}</b> {a.why}</p>
+              </div>
+            ))}
+          </section>
+        ))}
+      </div>
+    </div>
+  </div>
+</figure>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-nbs]').forEach((root) => {
+    const toggles = Array.from(root.querySelectorAll<HTMLInputElement>('[data-switch]'));
+    const radios = Array.from(root.querySelectorAll<HTMLInputElement>('[data-q]'));
+    const blocks = Array.from(root.querySelectorAll<HTMLElement>('[data-qblock]'));
+    const answers = Array.from(root.querySelectorAll<HTMLElement>('[data-key]'));
+    const rows = Array.from(root.querySelectorAll<HTMLElement>('[data-src]'));
+
+    const render = () => {
+      const on = toggles.filter((t) => t.checked).map((t) => t.dataset.switch!);
+      const q = radios.find((r) => r.checked)?.value ?? '0';
+      const key = `${q}:${on.join('+')}`;
+      rows.forEach((r) => { if (r.dataset.src) r.dataset.on = String(on.includes(r.dataset.src)); });
+      blocks.forEach((b) => b.classList.toggle('current', b.dataset.qblock === q));
+      answers.forEach((a) => a.classList.toggle('current', a.dataset.key === key));
+    };
+    [...toggles, ...radios].forEach((el) => el.addEventListener('change', render));
+    root.classList.add('ready');
+    render();
+  });
+</script>
+
+<style>
+  .nbs { margin: 0; padding: 22px; border-radius: 24px; background: var(--color-surface-pale); }
+  .nbs-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 22px; align-items: start; }
+  .nbs-side, .nbs-chat { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+  .nbs-title { font-family: var(--font-heading); font-weight: 700; font-size: 11.5px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--color-label); }
+
+  /* Sources: file rows as in figure 1, each with a switch. */
+  .nbs-sources { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+  .nbs-src { display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--color-border-strong); background: var(--color-white); transition: opacity .25s var(--ease-out), border-color .25s; }
+  .nbs-src[data-on='false'] { opacity: .5; border-style: dashed; }
+  .nbs-src[data-on='false'] .nbs-file { text-decoration: line-through; }
+  .nbs-doc { flex: none; width: 14px; height: 18px; border-radius: 3px; background: #3a6ea5; }
+  .nbs-name { display: flex; flex-direction: column; gap: 2px; min-width: 0; flex: 1; }
+  .nbs-file { font-family: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace; font-size: 12.5px; color: var(--color-navy); overflow-wrap: anywhere; }
+  .nbs-meta { font-size: 12px; color: var(--color-meta); }
+  .nbs-instr { margin-top: 6px; border-color: var(--color-navy); }
+  .nbs-instr[data-on='false'] { border-color: var(--color-border-strong); }
+  .nbs-instr-label { font-family: var(--font-heading); font-weight: 700; font-size: 14px; color: var(--color-navy); }
+
+  .nbs-switch { position: relative; flex: none; display: inline-flex; cursor: pointer; }
+  .nbs-switch input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
+  .nbs-track { width: 40px; height: 24px; border-radius: 99px; background: var(--color-border-strong); position: relative; transition: background .2s; }
+  .nbs-track::after { content: ''; position: absolute; top: 3px; left: 3px; width: 18px; height: 18px; border-radius: 50%; background: var(--color-white); box-shadow: 0 1px 2px rgba(11, 17, 60, .25); transition: transform .2s var(--ease-out); }
+  .nbs-switch input:checked + .nbs-track { background: var(--color-navy); }
+  .nbs-switch input:checked + .nbs-track::after { transform: translateX(16px); }
+  .nbs-switch input:focus-visible + .nbs-track { outline: 3px solid var(--color-sky); outline-offset: 2px; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+  /* Questions: pills; the chosen one in navy. */
+  .nbs-qs { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+  .nbs-qlabel { font-size: 13px; color: var(--color-meta); }
+  .nbs-q { position: relative; cursor: pointer; }
+  .nbs-q input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+  .nbs-q > span { display: inline-block; padding: 8px 14px; border-radius: var(--radius-pill); border: 1px solid var(--color-chip-border); background: var(--color-white); font-family: var(--font-heading); font-weight: 600; font-size: 13.5px; color: var(--color-navy); }
+  .nbs-q input:checked + span { background: var(--color-navy); border-color: var(--color-navy); color: var(--color-white); }
+  .nbs-q input:focus-visible + span { outline: 3px solid var(--color-sky); outline-offset: 2px; }
+  .nbs:not(.ready) .nbs-qs { display: none; }
+
+  .nbs-answers { display: flex; flex-direction: column; gap: 14px; }
+  .nbs-qblock { display: flex; flex-direction: column; gap: 10px; }
+  .nbs-bubble { align-self: flex-end; max-width: 90%; margin: 0; padding: 10px 16px; border-radius: 16px 16px 4px 16px; background: var(--color-navy); color: var(--color-white); font-size: 14.5px; line-height: 1.5; }
+  .nbs-answer { display: flex; flex-direction: column; gap: 8px; }
+  .nbs-state { margin: 0; font-size: 12px; color: var(--color-meta); }
+  .nbs-card { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; padding: 14px 16px; border-radius: 16px 16px 16px 4px; border: 1px solid var(--color-border-strong); background: var(--color-white); }
+  .nbs-text { margin: 0; font-size: 15.5px; line-height: 1.55; color: var(--color-navy); font-weight: 600; }
+  .nbs-cite { padding: 3px 10px; border-radius: var(--radius-pill); background: var(--color-highlight); color: var(--color-navy); font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 12px; }
+  .nbs-cite.none { background: var(--color-surface-pale); color: var(--color-meta); border: 1px dashed var(--color-border-strong); }
+  .nbs-verdict { margin: 0; font-size: 14.5px; line-height: 1.55; color: var(--color-text); }
+  .nbs-verdict b { color: var(--color-navy); }
+  .nbs-pill { display: inline-block; margin-right: 4px; padding: 2px 10px; border-radius: var(--radius-pill); font-family: var(--font-heading); font-weight: 700; font-size: 12px; color: var(--color-white); }
+  .v-bad .nbs-pill { background: #9A4A36; }
+  .v-ok .nbs-pill { background: #9A6312; }
+  .v-good .nbs-pill { background: #2F7A6C; }
+  .v-bad .nbs-card { border-color: #9A4A36; }
+  .v-good .nbs-card { border-color: #2F7A6C; }
+
+  /* With JavaScript: one question, one answer at a time. */
+  .nbs.ready .nbs-state { display: none; }
+  .nbs.ready .nbs-qblock:not(.current), .nbs.ready .nbs-answer:not(.current) { display: none; }
+  .nbs.ready .nbs-answer.current { animation: nbs-in .3s var(--ease-out); }
+  @keyframes nbs-in { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+
+  @media (max-width: 760px) {
+    .nbs { padding: 16px; }
+    .nbs-grid { grid-template-columns: minmax(0, 1fr); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .nbs-src, .nbs-track, .nbs-track::after { transition: none; }
+    .nbs.ready .nbs-answer.current { animation: none; }
+  }
+</style>
