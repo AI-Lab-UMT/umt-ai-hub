@@ -1,0 +1,304 @@
+---
+program: profesionet-e-zyres
+slug: nga-mbledhja-te-detyrat
+model: tutorial
+makes: Një procesverbal, një tabelë detyrash dhe një email për ndjekjen
+headline: Tabela është e pastër. Një afat nuk u tha kurrë.
+description: "Njësia 06 e AI për Profesionet e Zyrës: nga shënimet e një mbledhjeje te procesverbali, tabela e detyrave dhe email-i për ndjekjen, me përgjegjës dhe afate që u thanë vërtet."
+readMinutes: 25
+practiceMinutes: 25
+needs: dosja e ushtrimeve
+openerNote: "Kjo njësi mbështetet te Bazat e AI, njësia 02: kontrolli i shënimeve të një mbledhjeje."
+sections:
+  - { id: situata, label: Situata, minutes: 3 }
+  - { id: pse, label: Pse ndodh, minutes: 10 }
+  - { id: shembull, label: Shembull i plotë, minutes: 12 }
+  - { id: provojeni, label: Provojeni, minutes: 15 }
+  - { id: kontrolloni, label: Kontrolloni, minutes: 8 }
+  - { id: merrni, label: Merrni me vete, minutes: 2 }
+outcomes:
+  - të bëni nga shënimet një procesverbal me vendime, çështje pa vendim dhe detyra;
+  - të mbani në tabelë vetëm përgjegjësit dhe afatet që u thanë, dhe «e papërcaktuar» për të tjerat;
+  - të përgatitni email-in për ndjekjen pa shtuar asgjë që nuk u vendos.
+summary:
+  - Një tabelë e plotë nuk do të thotë një mbledhje e plotë. AI i mbush qelizat bosh.
+  - Afati që nuk u tha shkruhet «e papërcaktuar». Çështja pa vendim shkon te «Pa vendim».
+  - Kontrolloni çdo rresht me pikën e shënimeve. Kushtet si «përveç» dhe «nëse» mbeten siç janë.
+---
+import Section from '../../../components/unit/Section.astro';
+import Row from '../../../components/unit/Row.astro';
+import Note from '../../../components/unit/Note.astro';
+import Figure from '../../../components/unit/Figure.astro';
+import Drawing from '../../../components/unit/Drawing.astro';
+import Callout from '../../../components/unit/Callout.astro';
+import SourceMatch from '../../../components/unit/SourceMatch.astro';
+import AnnotatedPrompt from '../../../components/unit/AnnotatedPrompt.astro';
+import DataTable from '../../../components/unit/DataTable.astro';
+import RoleTabs from '../../../components/unit/RoleTabs.astro';
+import RoleVisual from '../../../components/unit/RoleVisual.astro';
+import DownloadLink from '../../../components/unit/DownloadLink.astro';
+import ErrorHunt from '../../../components/unit/ErrorHunt.astro';
+import RuleCard from '../../../components/unit/RuleCard.astro';
+import PromptList from '../../../components/unit/PromptList.astro';
+import Summary from '../../../components/unit/Summary.astro';
+import fig1 from '../../../assets/units/profesionet-e-zyres/nga-mbledhja-te-detyrat/fig1-shenimet-dhe-tabela.svg?raw';
+
+{/* Every date, number and task comes from public/materiale/profesionet-e-zyres/dosja/shenimet-e-mbledhjes.txt. */}
+
+<Section id="situata" title="Një mbledhje, një tabelë e pastër.">
+
+Më 1 dhjetor, drejtori ekzekutiv mblodhi për 45 minuta koordinatoren, financierin, specialisten e burimeve njerëzore dhe përgjegjësin e IT për forumin vjetor të partnerëve. Koordinatorja mbajti shënime, të shkurtra dhe të papastruara.
+
+Pas mbledhjes, ia jep shënimet AI-t: **«Bëj procesverbalin dhe një tabelë me detyrat, përgjegjësit dhe afatet.»**
+
+<Figure n={1} caption="Tetë pika shënimesh, një tabelë pa asnjë qelizë bosh. Dy qelizat e shënuara nuk vijnë nga mbledhja.">
+  <Drawing svg={fig1} wide />
+</Figure>
+
+<Row>
+
+Tabela duket gati për t’u dërguar. Por askush nuk tha një afat për buxhetin. Dhe salla nuk u vendos: drejtori tha që vendosin kur të vijnë ofertat e hoteleve.
+
+Kush e merr këtë tabelë, e merr si vendim të mbledhjes.
+
+<Note slot="note">Në zyrën tuaj mund të jetë Copilot, ChatGPT, Claude ose Gemini. Gjithçka në këtë njësi vlen për të gjithë.</Note>
+</Row>
+
+</Section>
+
+<Section id="pse" title="Një tabelë do çdo qelizë plot.">
+
+Si në Bazat e AI, njësia 02: AI e shkurton tekstin dhe i humbet fjalët e vogla, si «përveç» dhe «nëse». Me një tabelë, ndodh edhe diçka tjetër. Kolona «Afati» kërkon një datë në çdo rresht, dhe AI e plotëson me një datë që duket e arsyeshme. Një çështje e hapur bëhet detyrë, sepse tabela ka vend vetëm për detyra.
+
+Klikoni çdo rresht të tabelës dhe shikoni nga cila pikë e shënimeve vjen.
+
+<Figure n={2} caption="Çdo rresht i tabelës, pranë pikës së shënimeve. Afati i buxhetit nuk ka pikë. Salla ka pikë, por ajo thotë të kundërtën.">
+<SourceMatch
+  answerTitle="Tabela e AI, rresht pas rreshti"
+  documentTitle="Shënimet e mbledhjes"
+  sentences={[
+    { text: 'Forumi: 28 janar 2027, rreth 120 të ftuar, jo më shumë se 130.', passage: 'data' },
+    { text: 'Salla me qira në hotel. Përgjegjës: financieri.', passage: 'salla' },
+    { text: 'Regjistrimi mbyllet më 20 janar.', passage: 'regjistrimi' },
+    { text: 'Buxheti i aktivitetit. Përgjegjës: financieri.', passage: 'buxheti' },
+    { text: 'Afati i buxhetit: 10 dhjetor.' },
+  ]}
+  document={[
+    { kind: 'heading', text: '1. Data dhe numri' },
+    { kind: 'passage', id: 'data', ref: 'Pika 1', text: 'forumi më 28 janar 2027, gjithë ditën · rreth 120 të ftuar · drejtori: mos kalojmë 130 veta gjithsej' },
+    { kind: 'heading', text: '2. Salla' },
+    { kind: 'passage', id: 'salla', ref: 'Pika 2: «NUK u vendos»', text: 'financieri kërkon ofertat nga dy hotele · NUK u vendos. vendosim kur të vijnë ofertat' },
+    { kind: 'heading', text: '4. Regjistrimi' },
+    { kind: 'passage', id: 'regjistrimi', ref: 'Pika 4', text: 'regjistrimi mbyllet 20 janar' },
+    { kind: 'heading', text: '5. Buxheti' },
+    { kind: 'passage', id: 'buxheti', ref: 'Pika 5', text: 'financieri përgatit buxhetin e aktivitetit (salla, katering, materiale, transport)' },
+    { kind: 'text', text: 'nëse buxheti kalon 600 mijë lekë duhet miratimi i bordit' },
+  ]}
+  missing="nuk u tha në mbledhje"
+  more
+/>
+</Figure>
+
+<Row>
+
+Afati i shpikur nuk është i padëmshëm. Nëse buxheti kalon 600 mijë lekë, duhet miratimi i bordit. Me një afat që askush nuk e vendosi, financieri planifikon punën e tij dhe mbledhjen e bordit mbi një datë që nuk ekziston.
+
+<Note slot="note">Afati i ftesave, 15 dhjetor, u tha vërtet. Por vlen për ftesat, jo për listën e të ftuarve. Edhe ky dallim humbet lehtë në një tabelë.</Note>
+</Row>
+
+<Callout type="kujdes">Afati që nuk u tha shkruhet «e papërcaktuar». Jo një datë që duket e arsyeshme.</Callout>
+
+</Section>
+
+<Section id="shembull" title="Tri pjesë, një tabelë, asnjë datë e shtuar.">
+
+Koordinatorja e bën sërish, me një prompt që i jep vend edhe asaj që nuk u vendos.
+
+<Figure n={3} caption="Pjesa «Pa vendim» është ajo që mungonte. Me të, salla nuk ka pse të bëhet detyrë.">
+<AnnotatedPrompt
+  label="Procesverbali nga shënimet"
+  lines={[
+    { marker: 1, text: 'Nga shënimet e mëposhtme, bëj procesverbalin në tri pjesë: Vendime, Pa vendim, Detyra.' },
+    { marker: 2, text: 'Te «Vendime» shkruaj vetëm atë që u vendos. Çdo gjë që pret oferta, mendim ose miratim shkon te «Pa vendim».' },
+    { marker: 3, text: 'Për detyrat, bëj një tabelë: Detyra, Përgjegjësi, Afati, Pika e shënimeve. Nëse afati nuk u tha, shkruaj «e papërcaktuar».' },
+    { marker: 4, text: 'Mbaji kushtet ashtu siç janë në shënime: «përveç», «nëse», «jo më shumë se».' },
+  ]}
+  notes={[
+    { title: 'Tri pjesë.', text: 'Procesverbali ka vend për çdo gjë që u tha, edhe për atë që mbeti e hapur.' },
+    { title: 'Pa vendim.', text: 'Salla dhe transporti i partnerëve shkojnë këtu, jo te detyrat.' },
+    { title: '«E papërcaktuar».', text: 'Një qelizë e ndershme. Ju tregon çfarë duhet pyetur në mbledhjen tjetër.' },
+    { title: 'Kushtet.', text: 'Ftesat dalin deri më 15 dhjetor, përveç partnerëve ndërkombëtarë. Pa «përveç», detyra është tjetër.' },
+  ]}
+/>
+</Figure>
+
+Ky është rezultati. Afatet që u thanë janë aty. Të tjerat thonë «e papërcaktuar».
+
+<Figure n={4} caption="Procesverbali i ri: detyrat me afatin e thënë ose «e papërcaktuar», dhe dy çështje pa vendim.">
+<DataTable
+  label="Detyrat"
+  columns={[{ label: 'Detyra' }, { label: 'Përgjegjësi' }, { label: 'Afati', kind: 'code' }, { label: 'Pika' }]}
+  rows={[
+    ['Ftesat, përveç partnerëve ndërkombëtarë', 'koordinatorja', { text: '15 dhjetor', state: 'fixed' }, '3'],
+    ['Letrat personale për partnerët ndërkombëtarë', 'drejtori', { text: 'e papërcaktuar', state: 'missing' }, '3'],
+    ['Lista e të ftuarve dhe teksti i ftesës', 'koordinatorja', { text: 'e papërcaktuar', state: 'missing' }, '3'],
+    ['Buxheti i aktivitetit', 'financieri', { text: 'e papërcaktuar', state: 'missing', sub: 'mbi 600 mijë lekë: miratim i bordit' }, '5'],
+    ['Ofertat e dy hoteleve dhe të paktën 2 oferta kateringu', 'financieri', { text: 'e papërcaktuar', state: 'missing' }, '2, 6'],
+    ['Kontrolli ku ruhen përgjigjet e regjistrimit', 'përgjegjësi i IT', { text: 'e papërcaktuar', state: 'missing' }, '4'],
+    ['Formulari i pëlqimit për fotot', 'specialistja e BNJ', { text: '10 janar', state: 'fixed' }, '8'],
+  ]}
+/>
+<DataTable
+  label="Pa vendim"
+  compact
+  columns={[{ label: 'Pa vendim' }, { label: 'Çfarë pret' }]}
+  rows={[
+    ['Salla', 'ofertat e dy hoteleve'],
+    ['Transporti i partnerëve nga rrethet', 'drejtori do ta mendojë, varet nga buxheti'],
+  ]}
+/>
+</Figure>
+
+<Row>
+
+Tabela ka më shumë «e papërcaktuar» se data. Kjo nuk është mangësi e procesverbalit. Është pasqyra e saktë e mbledhjes, dhe lista e pyetjeve për mbledhjen tjetër, më 15 dhjetor.
+
+<Note slot="note">Email-i për ndjekjen bëhet nga kjo tabelë, jo nga shënimet. Kështu nuk kthehet asnjë afat i shpikur.</Note>
+</Row>
+
+### Në rolin tuaj
+
+Çdo mbledhje me detyra ka të njëjtin rrezik. Zgjidhni rolin tuaj.
+
+<Figure n={5} caption="Tre mbledhje, i njëjti rregull: afati i thënë, ose «e papërcaktuar».">
+<RoleTabs
+  label="Në rolin tuaj"
+  roles={[
+    {
+      label: 'Burime njerëzore',
+      situation: 'Specialistja e burimeve njerëzore mban shënimet e mbledhjes për planin e trajnimeve. Disa trajnime u miratuan, disa presin buxhetin. Ajo do që ato që presin të mos dalin si të vendosura.',
+      prompt: 'Nga shënimet e mbledhjes për [planin e trajnimeve], bëj procesverbalin në tri pjesë: Vendime, Pa vendim, Detyra.\nPër detyrat: Detyra, Përgjegjësi, Afati. Nëse afati nuk u tha, shkruaj «e papërcaktuar». Çdo trajnim që pret miratim shkon te «Pa vendim».',
+    },
+    {
+      label: 'Financë',
+      situation: 'Financieri del nga mbledhja për buxhetin e tremujorit me disa shifra të diskutuara dhe disa të miratuara. Në procesverbal, një shifër e diskutuar nuk duhet të duket e miratuar.',
+      prompt: 'Nga shënimet e mbledhjes për [buxhetin e tremujorit], ndaj shifrat në dy lista: të miratuara dhe të diskutuara pa vendim. Për secilën, shëno pikën e shënimeve.\nMos shto shifra që nuk janë në shënime. Për detyrat, nëse afati nuk u tha, shkruaj «e papërcaktuar».',
+    },
+    {
+      label: 'Koordinim',
+      situation: 'Koordinatorja drejton mbledhjen e projektit me partnerët. Partnerët marrin procesverbalin dhe e lexojnë si marrëveshje. Ajo kontrollon që çdo detyrë e partnerëve të jetë thënë në mbledhje.',
+      prompt: 'Nga shënimet e mbledhjes së projektit [emri], bëj tabelën e detyrave: Detyra, Partneri përgjegjës, Afati, Pika e shënimeve.\nShëno vetëm detyrat që një partner i pranoi në mbledhje. Nëse afati nuk u tha, shkruaj «e papërcaktuar».',
+    },
+  ]}
+>
+<RoleVisual slot="pamja-1" title="Plani i trajnimeve">
+
+Një trajnim i miratuar shkon te «Vendime». Një trajnim që pret buxhetin shkon te «Pa vendim», edhe kur të gjithë u duk se ishin dakord.
+
+</RoleVisual>
+<RoleVisual slot="pamja-2" title="Buxheti i tremujorit">
+
+Një shifër e thënë në mbledhje nuk është shifër e miratuar. Në procesverbal, të dyja kanë vendin e vet.
+
+</RoleVisual>
+<RoleVisual slot="pamja-3" title="Mbledhja e projektit">
+
+Një partner që «do ta shohë» nuk ka marrë një detyrë. Në tabelë, ai rresht nuk ka përgjegjës.
+
+</RoleVisual>
+</RoleTabs>
+</Figure>
+
+</Section>
+
+<Section id="provojeni" title="Tetë pika, tri pjesë, një email.">
+
+<Row>
+
+Ju duhen njëzet minuta dhe dosja e ushtrimeve. Dokumentet janë fiktive, të gjitha nga një organizatë e shpikur, Rivergate.
+
+<DownloadLink href="/materiale/profesionet-e-zyres/dosja-e-ushtrimeve.zip">Shkarkoni dosjen e ushtrimeve (.zip)</DownloadLink>
+
+<Note slot="note">Dosja e ushtrimeve është fiktive, prandaj mund ta përdorni edhe me llogari personale. Shënimet e mbledhjeve të vërteta, vetëm me mjetin dhe llogarinë e punës që ka miratuar organizata juaj.</Note>
+</Row>
+
+1. **Hapni «shenimet-e-mbledhjes.txt».** Lexojini një herë. Janë tetë pika.
+2. **Ngjitni prompt-in e figurës 3 dhe shënimet pas tij.** Në Copilot Chat, ose në çdo mjet tjetër AI.
+3. **Kontrolloni dy rreshta.** Buxheti duhet të ketë «e papërcaktuar». Salla duhet të jetë te «Pa vendim».
+4. **Kërkoni email-in për ndjekjen.** Me prompt-in e dytë te «Merrni me vete». Kontrolloni që «përveç partnerëve ndërkombëtarë» është aty.
+5. **Provojeni me një mbledhje tuajën.** Pa emra të jashtëm dhe pa të dhëna personale. Për një mbledhje të regjistruar në Teams, Copilot në Teams e bën përmbledhjen kur licenca e lejon. Kontrolli i afateve mbetet i njëjtë.
+
+</Section>
+
+<Section id="kontrolloni" title="Çdo rresht me pikën e vet.">
+
+Kontrolli zgjat sa leximi i tabelës. Për çdo rresht, gjeni pikën e shënimeve. Pastaj pyesni dy gjëra: a u tha ky përgjegjës, dhe a u tha ky afat?
+
+Provojeni tani me një tabelë që ka tri gabime.
+
+<Figure n={6} caption="Tre gabime: një afat i shtuar, një «përveç» i humbur dhe një çështje pa vendim që u bë detyrë.">
+<ErrorHunt
+  table={{
+    lead: 'Kjo tabelë erdhi nga shënimet e mbledhjes, me prompt-in e parë.',
+    task: 'Klikoni tri qelizat që nuk përputhen me shënimet.',
+    columns: [
+      { label: 'Detyra', pick: true },
+      { label: 'Përgjegjësi' },
+      { label: 'Afati', kind: 'code', pick: true },
+    ],
+    rows: [
+      [{ text: 'Ftesat për të gjithë të ftuarit', error: 'perjashtimi' }, 'koordinatorja', '15 dhjetor'],
+      ['Formulari i pëlqimit për fotot', 'specialistja e BNJ', '10 janar'],
+      ['Buxheti i aktivitetit', 'financieri', { text: '10 dhjetor', error: 'afati' }],
+      [{ text: 'Rezervimi i sallës në hotel', error: 'salla' }, 'financieri', 'e papërcaktuar'],
+      ['Kontrolli ku ruhen përgjigjet e regjistrimit', 'përgjegjësi i IT', 'e papërcaktuar'],
+    ],
+    errors: [
+      { id: 'perjashtimi', title: 'Ftesat.', why: 'Shënimet thonë «përveç partnerëve ndërkombëtarë»: ata i fton drejtori vetë, me letër personale.' },
+      { id: 'afati', title: 'Afati i buxhetit.', why: 'Pika 5 thotë kush e përgatit buxhetin, jo deri kur. Afati është «e papërcaktuar».' },
+      { id: 'salla', title: 'Salla.', why: 'Pika 2: «NUK u vendos». Vendosin kur të vijnë ofertat. Detyra është të kërkohen ofertat, jo të rezervohet salla.' },
+    ],
+  }}
+/>
+</Figure>
+
+</Section>
+
+<Section id="merrni" title="Një rregull dhe dy prompt-e.">
+
+<RuleCard
+  eyebrow="Rregulli i njësisë"
+  rule="«Asnjë afat që nuk u tha.»"
+  text="Afati i thënë, ose «e papërcaktuar». Ndani vendimet nga ato pa vendim dhe mbani kushtet."
+/>
+
+<Row>
+  <PromptList
+    items={[
+      {
+        title: 'Procesverbal me vendime dhe detyra',
+        text: 'Pas çdo mbledhjeje me detyra, nga shënimet tuaja.',
+        prompt: 'Nga shënimet e mëposhtme, bëj procesverbalin në tri pjesë: Vendime, Pa vendim, Detyra.\nTe «Vendime» shkruaj vetëm atë që u vendos. Çdo gjë që pret oferta, mendim ose miratim shkon te «Pa vendim».\nPër detyrat, bëj një tabelë: Detyra, Përgjegjësi, Afati, Pika e shënimeve. Nëse afati nuk u tha, shkruaj «e papërcaktuar».\nMbaji kushtet ashtu siç janë në shënime: «përveç», «nëse», «jo më shumë se».\n\n[shënimet e mbledhjes]',
+        core: true,
+        task: 'shkruaj',
+        when: 'Pas çdo mbledhjeje me detyra, nga shënimet tuaja.',
+        check: 'çdo përgjegjës dhe çdo afat ka një pikë në shënime; çështjet e hapura janë te «Pa vendim».',
+        featured: true,
+      },
+      {
+        title: 'Email për ndjekjen, nga tabela',
+        text: 'Pasi e keni kontrolluar tabelën e detyrave.',
+        prompt: 'Nga tabela e detyrave më poshtë, shkruaj një email të shkurtër për pjesëmarrësit e mbledhjes [emri i mbledhjes, data].\nPër çdo person, detyrat e tij dhe afati ashtu siç është në tabelë, edhe kur është «e papërcaktuar». Në fund, çështjet pa vendim dhe data e mbledhjes tjetër.\nMos shto detyra, afate ose vendime që nuk janë në tabelë.\n\n[tabela e kontrolluar]',
+      },
+    ]}
+  />
+  <Note slot="note">Email-i bëhet nga tabela e kontrolluar, jo nga shënimet. Kontrolli bëhet një herë.</Note>
+</Row>
+
+### Çfarë mbetet
+
+<Summary />
+
+Çfarë merrni: **një procesverbal, një tabelë detyrash dhe një email për ndjekjen.**
+
+</Section>
