@@ -1,0 +1,165 @@
+---
+/**
+ * Interactive figure: an AI comment beside the spreadsheet it was written from. Each number
+ * (or claim) in the comment is a button; selecting it lights the cell it comes from, with the
+ * cell's address and formula, and a short verdict. A claim with no cell says so.
+ *   <NumberTrace
+ *     textTitle="Komenti i AI" sheetTitle="shpenzimet-tremujori.xlsx"
+ *     columns={[{ letter: 'A', label: 'Kategoria' }, { letter: 'F', label: 'Totali T3' }]}
+ *     rows={[{ n: 15, cells: ['Totali', { id: 'F15', text: '3.808.944', formula: '=SUM(F5:F14)' }], total: true }]}
+ *     segments={[{ text: 'Shpenzimet ishin ' }, { text: '3.808.944 lekë', cell: 'F15', verdict: 'good', note: '...' },
+ *                { text: 'për shkak të ...', verdict: 'bad', note: 'Asnjë qelizë.' }]}
+ *   />
+ * A segment with `verdict` is a button (a span with role="button", so it wraps with the text); `cell` names the cell it points to (none: no cell).
+ * verdict: good (green), bad (terracotta). The first traced segment is selected at start.
+ * Without JavaScript every traced segment is listed under the sheet with its cell and note.
+ */
+type Verdict = 'good' | 'bad';
+interface CellSpec { id: string; text: string; formula?: string }
+interface Props {
+  textTitle: string;
+  sheetTitle: string;
+  columns: { letter: string; label: string; num?: boolean }[];
+  rows: { n: number; cells: (string | CellSpec)[]; total?: boolean }[];
+  segments: { text: string; cell?: string; verdict?: Verdict; note?: string }[];
+  missing?: string;
+}
+const { textTitle, sheetTitle, columns, rows, segments, missing = 'nuk vjen nga asnjë qelizë' } = Astro.props;
+
+const cells = new Map<string, CellSpec & { row: string }>();
+rows.forEach((r) => r.cells.forEach((c) => {
+  if (typeof c !== 'string') cells.set(c.id, { ...c, row: String(r.cells[0]) });
+}));
+for (const s of segments) {
+  if (s.cell && !cells.has(s.cell)) throw new Error(`NumberTrace: no cell "${s.cell}"`);
+}
+const traced = segments.map((s, i) => ({ ...s, i })).filter((s) => s.verdict);
+const first = traced[0]?.i;
+const where = (s: { cell?: string }) => {
+  if (!s.cell) return missing;
+  const c = cells.get(s.cell)!;
+  return `${s.cell}${c.formula ? ` · ${c.formula}` : ''} · ${c.row}`;
+};
+const word: Record<Verdict, string> = { good: 'Nga tabela', bad: 'Kujdes' };
+---
+<figure class="nt" data-nt>
+  <div class="nt-grid">
+    <div class="nt-text">
+      <span class="nt-title">{textTitle}</span>
+      <p class="nt-para">
+        {segments.map((s, i) => s.verdict
+          ? <span role="button" tabindex="0" class={`nt-seg v-${s.verdict}`} data-seg={i} data-cell={s.cell ?? ''} aria-pressed={i === first ? 'true' : 'false'}>{s.text}</span>
+          : <span>{s.text}</span>)}
+      </p>
+      <div class="nt-info" aria-live="polite">
+        {traced.map((s) => (
+          <div class={`nt-detail v-${s.verdict}`} data-detail={s.i}>
+            <p class="nt-where"><span class="nt-pill">{word[s.verdict!]}</span> <span class="nt-quote">{s.text}</span> <span class="nt-addr">{where(s)}</span></p>
+            {s.note && <p class="nt-note">{s.note}</p>}
+          </div>
+        ))}
+      </div>
+    </div>
+
+    <div class="nt-sheet">
+      <span class="nt-title">{sheetTitle}</span>
+      <div class="nt-scroll">
+        <table>
+          <thead>
+            <tr><th class="nt-corner"></th>{columns.map((c) => <th class="nt-letter">{c.letter}</th>)}</tr>
+            <tr><th class="nt-rown"></th>{columns.map((c) => <th class={c.num ? 'num' : ''}>{c.label}</th>)}</tr>
+          </thead>
+          <tbody>
+            {rows.map((r) => (
+              <tr class={r.total ? 'total' : ''}>
+                <th class="nt-rown">{r.n}</th>
+                {r.cells.map((c, ci) => typeof c === 'string'
+                  ? <td class={columns[ci]?.num ? 'num' : ''}>{c}</td>
+                  : <td class="num" data-cellid={c.id}>{c.text}</td>)}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</figure>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-nt]').forEach((root) => {
+    const segs = Array.from(root.querySelectorAll<HTMLElement>('[data-seg]'));
+    const details = Array.from(root.querySelectorAll<HTMLElement>('[data-detail]'));
+    const tds = Array.from(root.querySelectorAll<HTMLElement>('[data-cellid]'));
+    const select = (btn: HTMLElement) => {
+      segs.forEach((s) => s.setAttribute('aria-pressed', String(s === btn)));
+      details.forEach((d) => d.classList.toggle('current', d.dataset.detail === btn.dataset.seg));
+      tds.forEach((td) => {
+        const on = td.dataset.cellid === btn.dataset.cell;
+        td.classList.toggle('lit', on);
+        td.classList.toggle('lit-bad', on && btn.classList.contains('v-bad'));
+      });
+      root.classList.toggle('no-cell', !btn.dataset.cell);
+    };
+    segs.forEach((s) => {
+      s.addEventListener('click', () => select(s));
+      s.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); select(s); }
+      });
+    });
+    root.classList.add('ready');
+    if (segs[0]) select(segs[0]);
+  });
+</script>
+
+<style>
+  .nt { margin: 0; padding: 22px; border-radius: 24px; background: var(--color-surface-pale); }
+  .nt-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 22px; align-items: start; }
+  .nt-text, .nt-sheet { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+  .nt-title { font-family: var(--font-heading); font-weight: 700; font-size: 11.5px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--color-sky-text); }
+  .nt-sheet .nt-title { color: var(--color-label); text-transform: none; letter-spacing: 0; font-family: ui-monospace, Menlo, Consolas, monospace; font-weight: 400; font-size: 12.5px; }
+
+  /* The AI comment: sky frame, numbers as buttons. */
+  .nt-para { margin: 0; padding: 16px 18px; border-radius: 16px; border: 1.5px solid var(--color-sky); background: var(--color-white); font-size: 16px; line-height: 1.85; color: #2E3555; }
+  .nt-seg { display: inline; line-height: inherit; -webkit-box-decoration-break: clone; box-decoration-break: clone; font: inherit; color: var(--color-navy); font-weight: 650; padding: 1px 5px; margin: 0 1px; border-radius: 6px; cursor: pointer; border: 0; background: transparent; box-shadow: inset 0 -2px 0 var(--color-sky-soft-border); }
+  .nt-seg:hover { background: var(--color-sky-soft); }
+  .nt-seg[aria-pressed='true'].v-good { background: #E6F3EF; box-shadow: inset 0 0 0 1.5px #2F7A6C; }
+  .nt-seg[aria-pressed='true'].v-bad { background: #FBEDEA; box-shadow: inset 0 0 0 1.5px #9A4A36; }
+  .nt-seg:focus-visible { outline: 3px solid var(--color-sky); outline-offset: 2px; }
+
+  .nt-info { display: flex; flex-direction: column; gap: 12px; }
+  .nt-detail { display: flex; flex-direction: column; gap: 4px; }
+  .nt-where, .nt-note { margin: 0; font-size: 14.5px; line-height: 1.55; color: var(--color-text); }
+  .nt-quote { font-weight: 700; color: var(--color-navy); }
+  .nt-addr { display: inline-block; margin-top: 4px; padding: 2px 8px; border-radius: 6px; background: var(--color-white); border: 1px solid var(--color-border-strong); font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 12.5px; color: var(--color-navy); }
+  .v-bad .nt-addr { border-style: dashed; border-color: #9A4A36; }
+  .nt-pill { display: inline-block; padding: 2px 10px; border-radius: var(--radius-pill); font-family: var(--font-heading); font-weight: 700; font-size: 12px; color: var(--color-white); }
+  .v-good .nt-pill { background: #2F7A6C; }
+  .v-bad .nt-pill { background: #9A4A36; }
+  .nt.ready .nt-detail:not(.current) { display: none; }
+  .nt.ready .nt-quote { display: none; }
+
+  /* The sheet: a spreadsheet look, letters and row numbers in grey. */
+  .nt-scroll { overflow-x: auto; border-radius: 12px; border: 1px solid var(--color-border-strong); background: var(--color-white); transition: opacity .25s; }
+  .nt.no-cell .nt-scroll { opacity: .45; }
+  table { border-collapse: collapse; width: 100%; font-size: 13px; }
+  th, td { padding: 7px 10px; border: 1px solid #EDF0F5; text-align: left; white-space: nowrap; }
+  thead th { font-weight: 600; color: var(--color-meta); background: #FAFBFD; font-size: 12px; }
+  .nt-letter, .nt-rown, .nt-corner { text-align: center; font-family: ui-monospace, Menlo, Consolas, monospace; font-weight: 400; color: #8A93B0; background: #F4F7FB; font-size: 11px; }
+  .nt-rown { width: 28px; }
+  tbody td:first-of-type, thead tr:last-child th:nth-child(2) { white-space: normal; min-width: 96px; }
+  td { color: var(--color-navy); }
+  .num { text-align: right; font-family: ui-monospace, Menlo, Consolas, monospace; }
+  tr.total td { font-weight: 700; background: #FAFBFD; }
+  td.lit { background: #E6F3EF; box-shadow: inset 0 0 0 2px #2F7A6C; }
+  td.lit-bad { background: #FBEDEA; box-shadow: inset 0 0 0 2px #9A4A36; }
+
+  @media (max-width: 860px) {
+    .nt { padding: 16px; }
+    th, td { padding: 5px 5px; font-size: 11.5px; }
+    thead tr:last-child th { white-space: normal; }
+    .nt-rown, .nt-corner { width: 20px; padding-inline: 3px; }
+    tbody td:first-of-type, thead tr:last-child th:nth-child(2) { min-width: 70px; }
+    .nt-grid { grid-template-columns: minmax(0, 1fr); }
+  }
+  @media (prefers-reduced-motion: reduce) { .nt-scroll { transition: none; } }
+</style>

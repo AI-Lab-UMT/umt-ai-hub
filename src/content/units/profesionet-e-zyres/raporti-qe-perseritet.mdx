@@ -1,0 +1,283 @@
+---
+program: profesionet-e-zyres
+slug: raporti-qe-perseritet
+model: tutorial
+makes: Një model raporti, tabela me formula dhe prompt-i për komentin
+headline: Numrat i llogarit tabela. Fjalët, AI-ja.
+description: "Njësia 07 e AI për Profesionet e Zyrës: raporti që përsëritet çdo muaj ose tremujor, ku tabela llogarit numrat, AI shkruan komentin, dhe çdo numër i komentit gjendet në një qelizë."
+readMinutes: 25
+practiceMinutes: 25
+needs: dosja e ushtrimeve
+openerNote: "Kjo njësi mbështetet te Bazat e AI: totalet dhe përqindjet i llogarit tabela, jo AI-ja."
+sections:
+  - { id: situata, label: Situata, minutes: 3 }
+  - { id: pse, label: Pse ndodh, minutes: 10 }
+  - { id: shembull, label: Shembull i plotë, minutes: 12 }
+  - { id: provojeni, label: Provojeni, minutes: 15 }
+  - { id: kontrolloni, label: Kontrolloni, minutes: 8 }
+  - { id: merrni, label: Merrni me vete, minutes: 2 }
+outcomes:
+  - "të ndani punën e raportit: tabela llogarit, AI shkruan komentin;"
+  - ta gjeni çdo numër të komentit në një qelizë të tabelës;
+  - të mos e lini AI-n të shpjegojë pse ndryshoi një shifër.
+summary:
+  - Numrat i llogarit tabela, me formula. AI-ja i merr ashtu siç janë.
+  - Çdo numër i komentit ka një qelizë. Kërkojeni qelizën pranë numrit.
+  - Arsyeja e një ndryshimi vjen nga ju. AI-ja e shpik, dhe duket e besueshme.
+---
+import Section from '../../../components/unit/Section.astro';
+import Row from '../../../components/unit/Row.astro';
+import Note from '../../../components/unit/Note.astro';
+import Figure from '../../../components/unit/Figure.astro';
+import Drawing from '../../../components/unit/Drawing.astro';
+import Callout from '../../../components/unit/Callout.astro';
+import NumberTrace from '../../../components/unit/NumberTrace.astro';
+import AnnotatedPrompt from '../../../components/unit/AnnotatedPrompt.astro';
+import RoleTabs from '../../../components/unit/RoleTabs.astro';
+import RoleVisual from '../../../components/unit/RoleVisual.astro';
+import DownloadLink from '../../../components/unit/DownloadLink.astro';
+import ErrorHunt from '../../../components/unit/ErrorHunt.astro';
+import RuleCard from '../../../components/unit/RuleCard.astro';
+import PromptList from '../../../components/unit/PromptList.astro';
+import Summary from '../../../components/unit/Summary.astro';
+import fig1 from '../../../assets/units/profesionet-e-zyres/raporti-qe-perseritet/fig1-tabela-dhe-komenti.svg?raw';
+import fig4 from '../../../assets/units/profesionet-e-zyres/raporti-qe-perseritet/fig4-grafiku-dhe-komenti.svg?raw';
+
+{/* Every number comes from public/materiale/profesionet-e-zyres/dosja/shpenzimet-tremujori.xlsx (sheet T3 2026),
+    rows 6, 12, 13, 14 and 15. */}
+
+<Section id="situata" title="Një koment i qartë për raportin e tremujorit.">
+
+Çdo tremujor, financieri përgatit raportin e shpenzimeve operative për drejtorin. Tabela është gati: dhjetë kategori, buxheti, tre muajt, totalet dhe ndryshimet, të gjitha me formula. Mbetet komenti, një paragraf që e lexon drejtori para tabelës.
+
+Ai ia jep tabelën AI-t: **«Shkruaj një koment të shkurtër për raportin e tremujorit të tretë.»**
+
+<Figure n={1} caption="Tabela me formula dhe komenti i AI. Komenti ka numra, një arsye dhe një ton të sigurt.">
+  <Drawing svg={fig1} wide />
+</Figure>
+
+<Row>
+
+Totali është i saktë. Por shpenzimet nuk u rritën 12%: u rritën 8,0%. Dhe asnjë dokument nuk thotë që çmimet e furnitorëve u rritën.
+
+Drejtori lexon komentin, jo tabelën.
+
+<Note slot="note">Në zyrën tuaj mund të jetë Copilot, ChatGPT, Claude ose Gemini. Gjithçka në këtë njësi vlen për të gjithë.</Note>
+</Row>
+
+</Section>
+
+<Section id="pse" title="AI-ja lexon numrat. Nuk di cili numër është totali.">
+
+Për AI-n, tabela është një tekst me shumë numra. 12% është në tabelë, por te Shërbimet IT. AI-ja e mori nga rreshti i gabuar dhe e shkroi si ndryshim të totalit. Arsyen nuk e gjeti askund, prandaj e shkroi vetë: një arsye e zakonshme për një rritje shpenzimesh.
+
+Klikoni çdo numër të komentit dhe shikoni nga cila qelizë vjen.
+
+<Figure n={2} caption="Çdo numër i komentit, me qelizën e vet. 12% vjen nga rreshti i IT. Arsyeja nuk vjen nga asnjë qelizë.">
+<NumberTrace
+  textTitle="Komenti i AI"
+  sheetTitle="shpenzimet-tremujori.xlsx · T3 2026"
+  columns={[
+    { letter: 'A', label: 'Kategoria' },
+    { letter: 'F', label: 'Totali T3', num: true },
+    { letter: 'G', label: 'Diferenca', num: true },
+    { letter: 'J', label: 'Ndryshimi', num: true },
+  ]}
+  rows={[
+    { n: 6, cells: ['Energjia dhe uji', '365.000', '35.000', '17,0%'] },
+    { n: 13, cells: ['Aktivitetet me partnerët', '580.084', { id: 'G13', text: '130.084', formula: '=F13-B13' }, '41,5%'] },
+    { n: 14, cells: ['Shërbimet IT', '420.000', '20.000', { id: 'J14', text: '12,0%', formula: '=F14/I14-1' }] },
+    { n: 15, total: true, cells: ['Totali', { id: 'F15', text: '3.808.944', formula: '=SUM(F5:F14)' }, '163.944', { id: 'J15', text: '8,0%', formula: '=F15/I15-1' }] },
+  ]}
+  segments={[
+    { text: 'Shpenzimet operative të tremujorit të tretë arritën ' },
+    { text: '3.808.944 lekë', cell: 'F15', verdict: 'good', note: 'Totali i tremujorit, i llogaritur nga tabela.' },
+    { text: ', ' },
+    { text: '12% më shumë se në tremujorin e dytë', cell: 'J14', verdict: 'bad', note: '12,0% është ndryshimi i Shërbimeve IT. Ndryshimi i totalit është 8,0%, te qeliza J15.' },
+    { text: '. ' },
+    { text: 'Rritja vjen kryesisht nga çmimet më të larta të furnitorëve.', verdict: 'bad', note: 'Asnjë qelizë dhe asnjë dokument i dosjes nuk e thotë këtë. AI-ja e shtoi.' },
+    { text: ' Aktivitetet me partnerët e kaluan buxhetin me ' },
+    { text: '130.084 lekë', cell: 'G13', verdict: 'good', note: 'Diferenca nga buxheti te aktivitetet me partnerët.' },
+    { text: '.' },
+  ]}
+/>
+</Figure>
+
+<Row>
+
+Numri i gabuar duket po aq i saktë sa të tjerët. Ka edhe qelizë, vetëm se në një rresht tjetër. Arsyeja e shpikur është më e rrezikshmja: drejtori mund të vendosë të negociojë me furnitorët për një problem që nuk ekziston.
+
+<Note slot="note">Edhe kur AI-ja llogarit vetë nga numrat e tabelës, rezultati duhet kontrolluar. Një formulë jo. Si në Bazat e AI: totalet dhe përqindjet, në tabelë.</Note>
+</Row>
+
+<Callout type="kujdes">AI-ja nuk e di pse ndryshoi një shifër. Kur shkruan një arsye, e shpik.</Callout>
+
+</Section>
+
+<Section id="shembull" title="Tabela llogarit, AI-ja shkruan, ju jepni arsyen.">
+
+Financieri e ndan punën në tri. Totalet dhe përqindjet janë në tabelë, me formula. AI-ja shkruan komentin vetëm me ato numra, dhe shënon qelizën pranë secilit. Arsyet i shkruan ai.
+
+<Figure n={3} caption="Udhëzimi 3 e bën kontrollin të shpejtë. Udhëzimi 4 i lë vend arsyes, pa e shpikur.">
+<AnnotatedPrompt
+  label="Komenti për raportin"
+  lines={[
+    { marker: 1, text: 'Më poshtë është tabela e shpenzimeve të tremujorit, me totalet dhe ndryshimet të llogaritura.' },
+    { marker: 2, text: 'Shkruaj një koment prej katër deri në pesë fjalish për raportin. Përdor vetëm numrat e tabelës, ashtu siç janë. Mos llogarit asgjë vetë.' },
+    { marker: 3, text: 'Pas çdo numri, shëno qelizën në kllapa, për shembull (F15).' },
+    { marker: 4, text: 'Mos shkruaj arsye për ndryshimet. Aty ku duhet një arsye, shkruaj [arsyeja].' },
+  ]}
+  notes={[
+    { title: 'Tabela e plotë.', text: 'Me totalin dhe ndryshimet brenda, AI-ja nuk ka pse të llogarisë.' },
+    { title: 'Pa llogaritje.', text: 'Një përqindje e llogaritur nga AI-ja është një përqindje për ta kontrolluar.' },
+    { title: 'Qeliza.', text: 'Me qelizën pranë, kontrolli zgjat sekonda: e hapni dhe e shikoni.' },
+    { title: '[arsyeja]', text: 'Vendi bosh tregon ku duhet njohja juaj për punën.' },
+  ]}
+/>
+</Figure>
+
+Ky është komenti i ri. Grafiku është bërë në Excel, nga kolona J.
+
+<Figure n={4} caption="Majtas, ndryshimet më të mëdha nga tremujori i dytë: 12% i takon IT-së, totali është 8,0%. Djathtas, numrat e komentit të ri, secili me qelizën e vet.">
+  <Drawing svg={fig4} wide />
+</Figure>
+
+<Row>
+
+Komenti i ri ka më pak fjali dhe një vend bosh. Financieri e plotëson me atë që di nga puna, ose e pyet kolegun që e di. Arsyeja nuk është në tabelë, prandaj nuk vjen nga AI-ja.
+
+<Note slot="note">Te aktivitetet me partnerët, rritja është 41,5% dhe 130.084 lekë mbi buxhet. Asnjë dokument i dosjes nuk thotë pse.</Note>
+</Row>
+
+### Në rolin tuaj
+
+Çdo raport që përsëritet ka një tabelë dhe një koment. Zgjidhni rolin tuaj.
+
+<Figure n={5} caption="Tre raporte, i njëjti rregull: numrat nga tabela, arsyet nga ju.">
+<RoleTabs
+  label="Në rolin tuaj"
+  roles={[
+    {
+      label: 'Burime njerëzore',
+      situation: 'Specialistja e burimeve njerëzore përgatit çdo muaj raportin e mungesave dhe të trajnimeve. Numrat i ka në një tabelë. Komenti i saj nuk duhet të japë arsye për mungesat e askujt.',
+      prompt: 'Më poshtë është tabela e [mungesave dhe trajnimeve] e muajit [muaji], me totalet e llogaritura. Shkruaj një koment prej tri deri në katër fjalish.\nPërdor vetëm numrat e tabelës dhe shëno qelizën pas secilit. Mos shkruaj arsye dhe mos përmend persona. Aty ku duhet një shpjegim, shkruaj [shpjegimi].',
+    },
+    {
+      label: 'Financë',
+      situation: 'Financieri përgatit raportin e shpenzimeve kundrejt buxhetit. Tabela ka formula për totalin, diferencën dhe ndryshimin. Ai kërkon qelizën pranë çdo numri, që ta kontrollojë komentin në një minutë.',
+      prompt: 'Më poshtë është tabela e shpenzimeve të [periudha] kundrejt buxhetit, me totalet dhe ndryshimet të llogaritura. Shkruaj një koment prej katër deri në pesë fjalish.\nPërdor vetëm numrat e tabelës dhe shëno qelizën pas secilit. Mos llogarit asgjë. Për çdo arsye, shkruaj [arsyeja].',
+    },
+    {
+      label: 'Koordinim',
+      situation: 'Koordinatorja raporton çdo tremujor ecurinë e projektit te donatori. Tabela ka aktivitetet, objektivat dhe sa u arritën. Komenti duhet të thotë sa, jo pse, derisa ajo të shtojë arsyet.',
+      prompt: 'Më poshtë është tabela e ecurisë së projektit [emri] për [periudha]: aktivitetet, objektivat dhe sa u arritën. Shkruaj një koment për raportin te donatori.\nPërdor vetëm numrat e tabelës dhe shëno qelizën pas secilit. Për çdo vonesë ose tejkalim, shkruaj [arsyeja] dhe mos e plotëso.',
+    },
+  ]}
+>
+<RoleVisual slot="pamja-1" title="Raporti mujor">
+
+Numri i ditëve të mungesës është në tabelë. Arsyet e mungesave janë të dhëna personale dhe nuk hyjnë në koment.
+
+</RoleVisual>
+<RoleVisual slot="pamja-2" title="Shpenzimet kundrejt buxhetit">
+
+Totali, diferenca dhe ndryshimi, me formula në Excel. Komenti i merr nga qelizat, jo nga llogaritjet e AI-së.
+
+</RoleVisual>
+<RoleVisual slot="pamja-3" title="Raporti te donatori">
+
+Sa aktivitete u mbajtën dhe sa pjesëmarrës pati: nga tabela. Pse një aktivitet u shty: nga koordinatorja.
+
+</RoleVisual>
+</RoleTabs>
+</Figure>
+
+</Section>
+
+<Section id="provojeni" title="Një tabelë, një koment, pesë qeliza.">
+
+<Row>
+
+Ju duhen njëzet minuta dhe dosja e ushtrimeve. Dokumentet janë fiktive, të gjitha nga një organizatë e shpikur, Rivergate.
+
+<DownloadLink href="/materiale/profesionet-e-zyres/dosja-e-ushtrimeve.zip">Shkarkoni dosjen e ushtrimeve (.zip)</DownloadLink>
+
+<Note slot="note">Dosja e ushtrimeve është fiktive, prandaj mund ta përdorni edhe me llogari personale. Tabelat e vërteta financiare, vetëm me mjetin dhe llogarinë e punës që ka miratuar organizata juaj.</Note>
+</Row>
+
+1. **Hapni «shpenzimet-tremujori.xlsx».** Klikoni qelizën F15 dhe shikoni formulën. Kështu janë llogaritur totalet dhe ndryshimet.
+2. **Ngarkojeni tabelën te mjeti juaj AI dhe ngjitni prompt-in e figurës 3.** Copilot në Excel e lexon tabelën aty ku është, kur licenca e lejon. Çdo mjet tjetër që pranon skedarë bën punë.
+3. **Kontrolloni çdo numër me qelizën e vet.** Ndryshimi i totalit duhet të jetë 8,0%, jo 12%.
+4. **Shikoni vendet [arsyeja].** A shtoi AI-ja ndonjë arsye gjithsesi?
+5. **Bëni grafikun në Excel, nga kolona J.** Mos ia kërkoni AI-t. Grafiku vjen nga e njëjta qelizë si komenti.
+
+</Section>
+
+<Section id="kontrolloni" title="Çdo numër te qeliza e vet.">
+
+Kontrolli i një komenti zgjat sa numrat e tij. Për secilin, gjeni qelizën. Pastaj lexoni fjalitë pa numra: aty fshihen arsyet e shpikura dhe drejtimet e gabuara.
+
+Provojeni tani me një koment që ka tri gabime.
+
+<Figure n={6} caption="Tre gabime: një arsye e shpikur, një rritje e shkruar si rënie dhe një shënim i tabelës i harruar.">
+<ErrorHunt
+  reportTitle="Komenti për raportin"
+  notesTitle="Tabela · T3 2026"
+  notes={[
+    { id: 'n1', text: 'Totali T3: 3.808.944 · Totali T2: 3.526.800 · Ndryshimi: 8,0%' },
+    { id: 'n2', text: 'Buxheti T3: 3.645.000 · i përdorur: 104,5%' },
+    { id: 'n3', text: 'Energjia dhe uji: 17,0% nga T2' },
+    { id: 'n4', text: 'Udhëtimet zyrtare: 14,8% nga T2' },
+    { id: 'n5', text: 'Mirëmbajtja e ambienteve: −14,4% nga T2' },
+    { id: 'n6', text: 'Shënim: shifrat e korrikut dhe të gushtit janë përfundimtare; shtatori përfshin edhe faturat e mbërritura deri më 10 tetor.' },
+  ]}
+  sentences={[
+    { id: 'r1', text: 'Shpenzimet e tremujorit të tretë ishin 3.808.944 lekë, 8,0% më shumë se në tremujorin e dytë.', note: 'n1', why: 'Totali dhe ndryshimi janë të dy te rreshti 15.' },
+    { id: 'r2', text: 'U përdor 104,5% e buxhetit.', note: 'n2', why: 'Qeliza H15.' },
+    { id: 'r3', text: 'Energjia dhe uji u rrit me 17,0%, për shkak të verës së nxehtë.', error: 'Arsye e shpikur', note: 'n3', why: '17,0% është i saktë. Vera e nxehtë nuk është në asnjë qelizë dhe në asnjë dokument.' },
+    { id: 'r4', text: 'Udhëtimet zyrtare ranë me 14,8%.', error: 'Drejtim i gabuar', note: ['n4', 'n5'], why: 'Udhëtimet u rritën me 14,8%. Ajo që ra, me 14,4%, ishte mirëmbajtja.' },
+    { id: 'r5', text: 'Mirëmbajtja e ambienteve ra me 14,4%.', note: 'n5', why: 'Qeliza J10, me shenjë minus.' },
+    { id: 'r6', text: 'Të gjitha shifrat e tremujorit janë përfundimtare.', error: 'Shënim i harruar', note: 'n6', why: 'Tabela e thotë këtë vetëm për korrikun dhe gushtin. Për shtatorin thotë që përfshin faturat deri më 10 tetor.' },
+  ]}
+/>
+</Figure>
+
+</Section>
+
+<Section id="merrni" title="Një rregull dhe dy prompt-e.">
+
+<RuleCard
+  eyebrow="Rregulli i njësisë"
+  rule="«Numrat i llogarit tabela, fjalët AI-ja.»"
+  text="Qeliza pranë çdo numri, dhe arsyet nga ju."
+/>
+
+<Row>
+  <PromptList
+    items={[
+      {
+        title: 'Koment për raportin nga tabela',
+        text: 'Për çdo raport që përsëritet, kur tabela është gati.',
+        prompt: 'Më poshtë është tabela e [raporti, periudha], me totalet dhe ndryshimet të llogaritura.\nShkruaj një koment prej katër deri në pesë fjalish për raportin. Përdor vetëm numrat e tabelës, ashtu siç janë. Mos llogarit asgjë vetë.\nPas çdo numri, shëno qelizën në kllapa, për shembull (F15).\nMos shkruaj arsye për ndryshimet. Aty ku duhet një arsye, shkruaj [arsyeja].',
+        core: true,
+        task: 'raporto',
+        when: 'Për çdo raport që përsëritet, kur tabela është gati.',
+        check: 'çdo numër te qeliza e vet; asnjë arsye që nuk e keni shkruar ju.',
+      },
+      {
+        title: 'Formulat për tabelën e raportit',
+        text: 'Kur tabela juaj nuk ka ende totale dhe ndryshime.',
+        prompt: 'Tabela ime ka këto kolona: [kolonat]. Më shkruaj formulat e Excel për [totalin, diferencën nga buxheti, ndryshimin nga periudha e kaluar], me qelizat ku shkojnë.\nMos llogarit vlerat. Më jep vetëm formulat, që t’i ngjis në tabelë.',
+      },
+    ]}
+  />
+  <Note slot="note">Formulat i kontrolloni një herë. Pastaj tabela llogarit çdo muaj, dhe AI-ja shkruan vetëm komentin.</Note>
+</Row>
+
+### Çfarë mbetet
+
+<Summary />
+
+Çfarë merrni: **një model raporti: tabela me formula dhe prompt-i për komentin.**
+
+</Section>
