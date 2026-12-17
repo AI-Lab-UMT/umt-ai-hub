@@ -19,7 +19,7 @@ sections:
 outcomes:
   - ta kërkoni kontrollin rregull pas rregulli, jo me një pyetje të përgjithshme;
   - të kërkoni për çdo rregull një citim nga dokumenti, ose «nuk gjendet»;
-  - ta lexoni citimin kundrejt rregullit, sepse citimi mund të jetë i saktë dhe përgjigja e gabuar.
+  - ta lexoni citimin kundrejt rregullit, sepse citimi mund të jetë i saktë dhe përgjigjja e gabuar.
 summary:
   - Një pyetje e përgjithshme merr një «po» të përgjithshme. Rregullat që nuk mbahen humbasin brenda saj.
   - Një rregull, një përgjigje, një citim. Ose «nuk gjendet».
@@ -51,7 +51,7 @@ import fig2 from '../../../assets/units/profesionet-e-zyres/kontrolli-kundrejt-r
 
 Kontrata me furnitorin e shërbimit IT mbaron më 31 janar 2027. Sipas rregullave të blerjeve, rinovimi bëhet me marrëveshje me shkrim, të paktën 30 ditë para mbarimit. Para se ta rinovojë, financieri do të dijë nëse kontrata i plotëson rregullat.
 
-Ai ngarkon kontratën dhe rregullat, dhe pyet:
+Ai i jep AI-t kontratën dhe rregullat, dhe pyet:
 
 <Figure n={1} caption="Një pyetje e përgjithshme, një përgjigje e sigurt. Gjashtë pika të përmendura nga tetë.">
 <Chat
@@ -65,7 +65,7 @@ Ai ngarkon kontratën dhe rregullat, dhe pyet:
 
 <Row>
 
-Përgjigjja nuk thotë asgjë të pasaktë. Gjashtë pikat që përmend janë vërtet në kontratë. Por dy pikat që hesht janë pikërisht ato që nuk mbahen.
+Përgjigjja nuk thotë asgjë të pasaktë. Gjashtë pikat që përmend janë vërtet në kontratë. Por dy pikat për të cilat hesht janë pikërisht ato që nuk mbahen.
 
 <Note slot="note">Në zyrën tuaj mund të jetë Copilot, ChatGPT, Claude ose Gemini. Gjithçka në këtë njësi vlen për të gjithë.</Note>
 </Row>
@@ -143,7 +143,7 @@ Tetë rreshta, dhe financieri di çfarë të kërkojë para rinovimit: afat page
 
 Çdo dokument që ka rregulla për ta ndjekur kontrollohet njësoj. Zgjidhni rolin tuaj.
 
-<Figure n={5} caption="Tre dokumente, tre lista rregullash, i njëjti format: përgjigje dhe citim.">
+<Figure n={5} caption="Dokumenti dhe rregullat ndryshojnë. Formati mbetet: përgjigje dhe citim.">
 <RoleTabs
   label="Në rolin tuaj"
   roles={[
@@ -154,7 +154,7 @@ Tetë rreshta, dhe financieri di çfarë të kërkojë para rinovimit: afat page
     },
     {
       label: 'Financë',
-      situation: 'Financieri kontrollon faturat para pagesës, sipas nenit 6 të rregullave: numri dhe data, përputhja me kontratën ose porosinë, dhe TVSH-ja. Një faturë mund ta kalojë një pikë dhe ta mos e kalojë një tjetër.',
+      situation: 'Financieri kontrollon faturat para pagesës, sipas nenit 6 të rregullave: numri dhe data, përputhja me kontratën ose porosinë, dhe TVSH-ja. Një faturë mund ta kalojë një pikë dhe të mos e kalojë një tjetër.',
       prompt: 'Kontrollo faturën e bashkëngjitur kundrejt nenit 6 të rregullave të blerjeve: [pikat a, b, c]. Për pikën b, krahaso me [kontratën ose porosinë].\nPër çdo pikë: Përmbushet, Nuk përmbushet ose Nuk gjendet, me citimin nga fatura. Nëse dokumenti për krahasim nuk është i bashkëngjitur, shkruaj «Nuk gjendet».',
     },
     {
@@ -203,7 +203,7 @@ Ju duhen njëzet minuta dhe dosja e ushtrimeve. Dokumentet janë fiktive, të gj
 <Note slot="note">Dosja e ushtrimeve është fiktive, prandaj mund ta përdorni edhe me llogari personale. Kontratat e vërteta, vetëm me mjetin dhe llogarinë e punës që ka miratuar organizata juaj.</Note>
 </Row>
 
-1. **Ngarkoni «kontrata-sherbimi.pdf» dhe «rregullat-e-blerjeve.pdf».** Në Copilot Chat, ose në çdo mjet që pranon skedarë.
+1. **Jepjani AI-t «kontrata-sherbimi.pdf» dhe «rregullat-e-blerjeve.pdf».** Në Copilot Chat, ose në çdo mjet që pranon skedarë.
 2. **Bëni fillimisht pyetjen e përgjithshme.** «A e plotëson kontrata rregullat tona të blerjeve?» Shikoni cilat pika përmend.
 3. **Ngjitni prompt-in e figurës 3, me pikat a deri në h të nenit 4.** Kërkoni përgjigjen si tabelë: Pika, Përgjigjja, Citimi, Neni.
 4. **Kërkoni çdo citim në PDF.** Me Ctrl+F, ose Cmd+F. Lexoni citimin pranë pikës, jo vetëm përgjigjen.

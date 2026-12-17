@@ -2,7 +2,7 @@
 program: profesionet-e-zyres
 slug: detyra-perfundimtare
 model: tutorial
-makes: Një detyrë e vërtetë e punës suaj, e matur para dhe pas
+makes: Një detyrë e vërtetë e punës suaj, me kohën para dhe pas
 headline: Një detyrë e vërtetë, me kohën para dhe pas. Kontrolli hyn brenda kohës.
 description: "Detyra përfundimtare e AI për Profesionet e Zyrës: bëni një detyrë të vërtetë të punës suaj me AI, kontrollojeni dhe matni sa kohë ju mori para dhe pas."
 readMinutes: 20
@@ -23,7 +23,7 @@ outcomes:
 summary:
   - Koha e kursyer matet, nuk hamendësohet. Kontrolli hyn brenda kohës «pas».
   - Karta e detyrës tregon ku hyn AI-ja. Miratimi dhe vendimet mbeten te një person.
-  - Mbani kartën dhe prompt-et. Muajin tjetër, e njëjta detyrë merr edhe më pak kohë.
+  - Mbani kartën dhe prompt-et. Muajin tjetër, e njëjta detyrë zakonisht merr më pak kohë.
 ---
 import Section from '../../../components/unit/Section.astro';
 import Row from '../../../components/unit/Row.astro';
@@ -42,7 +42,7 @@ import fig1 from '../../../assets/units/profesionet-e-zyres/detyra-perfundimtare
 {/* What the participant does and hands in, and the coordinator's 90 and 35 minutes, come from
     docs/curriculum/programs/profesionet-e-zyres.md (notes for ★). No other numbers are used. */}
 
-<Section id="situata" title="Një detyrë e vërtetë, e matur para dhe pas.">
+<Section id="situata" title="Një detyrë e vërtetë, me kohën para dhe pas.">
 
 Në nëntë njësi ndoqëm tre kolegë në detyrat e tyre të zyrës. Secila njësi ishte një pjesë. Në këtë detyrë i bashkoni, me një detyrë të vërtetë të punës suaj.
 
@@ -65,7 +65,7 @@ Merrni një nga tri detyrat e hartës së javës suaj. E bëni me AI, hap pas ha
 
 Është e lehtë të thuash që AI-ja kursen kohë. Është më e vështirë ta tregosh. Një draft që del në një minutë nuk do të thotë një detyrë që mbaron në një minutë: numrat duhen kontrolluar, burimet duhen hapur, dhe miratimi mbetet aty ku ishte.
 
-Prandaj në këtë detyrë koha «pas» është e gjithë koha, nga hapi i parë te rezultati i kontrolluar. Nëse kontrolli merr më shumë se sa kurseu AI-ja, edhe kjo është një përgjigje e vlefshme. Do të thotë që kjo detyrë, ose ky hap, nuk është për AI-në.
+Prandaj në këtë detyrë koha «pas» është e gjithë koha, nga hapi i parë te rezultati i kontrolluar. Nëse kontrolli merr më shumë se sa kurseu AI-ja, edhe kjo është një përgjigje e vlefshme. Do të thotë që kjo detyrë, ose ky hap, nuk është për AI-n.
 
 <Note slot="note">Minutat «para» i shkruat në kartën e detyrës, te njësia 02. Nëse nuk i keni, matini herën tjetër që e bëni detyrën pa AI.</Note>
 </Row>
@@ -101,7 +101,7 @@ Kursimi nuk erdhi nga drafti. Erdhi nga hapat: numrat dolën nga përditësimet 
 <Figure n={3} caption="Koha e koordinatores, dhe koha juaj. Shkruani minutat tuaja dhe shikoni sa kurseni në muaj.">
 <MinutesBars
   example={{ label: 'Raporti mujor i projektit', before: 90, after: 35, note: 'me kontrollin brenda' }}
-  noJs="Shkruajeni në letër: detyra, minutat para, minutat pas dhe sa herë në muaj e bëni. Kursimi në muaj është diferenca herë numrin e herëve."
+  noJs="Shkruajeni në letër: detyra, minutat para, minutat pas dhe sa herë në muaj e bëni. Kursimi në muaj është diferenca shumëzuar me numrin e herëve."
   storageKey="umt-ai-hub:minutes:profesionet-e-zyres"
 />
 </Figure>
@@ -145,7 +145,7 @@ Ja një dorëzim me tre probleme. Klikoni fjalitë që nuk qëndrojnë.
     { id: 'r1', text: 'Detyra: pagesa e faturave të furnitorëve, sipas kartës së detyrës.', note: 'n1', why: 'Detyra vjen nga karta, me hapat dhe minutat para.' },
     { id: 'r2', text: 'Minutat pas nuk e përfshijnë kontrollin, sepse kontrolli nuk është punë e AI-t.', error: 'Koha pa kontroll', note: 'n3', why: 'Kontrolli është pjesë e detyrës. Pa të, koha «pas» duket më e shkurtër se ç’është.' },
     { id: 'r3', text: 'Si rezultat, bashkëngjita tabelën ashtu siç doli nga AI-ja.', error: 'Rezultat i pakontrolluar', note: 'n2', why: 'Si në njësinë 03: një tabelë pa boshllëqe mund të ketë numra të shpikur. Dorëzohet tabela e kontrolluar.' },
-    { id: 'r4', text: 'Faturat i ngarkova në llogarinë time personale, sepse ishte më shpejt.', error: 'Llogaria e gabuar', note: 'n4', why: 'Faturat e vërteta janë dokumente pune. Si në njësinë 09: vetëm me llogarinë e punës.' },
+    { id: 'r4', text: 'Faturat ia dhashë AI-t në llogarinë time personale, sepse ishte më shpejt.', error: 'Llogaria e gabuar', note: 'n4', why: 'Faturat e vërteta janë dokumente pune. Si në njësinë 09: vetëm me llogarinë e punës.' },
     { id: 'r5', text: 'Miratimi i pagesës mbeti te drejtori.', note: 'n1', why: 'Miratimi është hap «ju» në kartë. Nuk i jepet AI-t.' },
   ]}
 />
@@ -183,6 +183,6 @@ Dorëzoni katër pjesët e listës: kartën e detyrës, prompt-in, rezultatin e 
 
 <Summary />
 
-Çfarë merrni: **një detyrë e vërtetë e punës suaj, e matur para dhe pas.**
+Çfarë merrni: **një detyrë e vërtetë e punës suaj, me kohën para dhe pas.**
 
 </Section>
