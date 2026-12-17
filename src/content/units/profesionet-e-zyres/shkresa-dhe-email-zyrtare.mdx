@@ -1,0 +1,281 @@
+---
+program: profesionet-e-zyres
+slug: shkresa-dhe-email-zyrtare
+model: tutorial
+makes: Tre modele shkresash për zyrën tuaj
+headline: Njoftimi ishte gati për nënshkrim. Ligji dhe data nuk ishin të saj.
+description: "Njësia 05 e AI për Profesionet e Zyrës: shkresa dhe email-e zyrtare me AI, ku AI-ja jep formën dhe ju jepni faktet dhe referencat."
+readMinutes: 25
+practiceMinutes: 25
+needs: dosja e ushtrimeve
+openerNote: "Kjo njësi mbështetet te Bazat e AI, njësia 03: katër pjesët e një prompt-i."
+sections:
+  - { id: situata, label: Situata, minutes: 3 }
+  - { id: pse, label: Pse ndodh, minutes: 10 }
+  - { id: shembull, label: Shembull i plotë, minutes: 12 }
+  - { id: provojeni, label: Provojeni, minutes: 15 }
+  - { id: kontrolloni, label: Kontrolloni, minutes: 8 }
+  - { id: merrni, label: Merrni me vete, minutes: 2 }
+outcomes:
+  - të shkruani me AI një shkresë zyrtare me lëndën, drejtimin, numrin e protokollit dhe nënshkrimin;
+  - t’i jepni AI-t faktet dhe referencat, dhe ta ndaloni të shtojë të tjera;
+  - të kontrolloni çdo datë, numër dhe referencë ligjore para se ta nënshkruani.
+summary:
+  - AI-ja e shkruan lehtë gjuhën zyrtare, edhe referencat dhe datat që nuk ekzistojnë.
+  - Ju jepni faktet dhe referencat. AI-ja jep formën.
+  - Çdo datë, numër dhe referencë vjen nga ju ose nga një dokument që e emërtoni. Ajo që mungon, mbetet në kllapa.
+---
+import Section from '../../../components/unit/Section.astro';
+import Row from '../../../components/unit/Row.astro';
+import Note from '../../../components/unit/Note.astro';
+import Figure from '../../../components/unit/Figure.astro';
+import Drawing from '../../../components/unit/Drawing.astro';
+import Callout from '../../../components/unit/Callout.astro';
+import AnswerLayers from '../../../components/unit/AnswerLayers.astro';
+import AnnotatedPrompt from '../../../components/unit/AnnotatedPrompt.astro';
+import RoleTabs from '../../../components/unit/RoleTabs.astro';
+import RoleVisual from '../../../components/unit/RoleVisual.astro';
+import DownloadLink from '../../../components/unit/DownloadLink.astro';
+import ErrorHunt from '../../../components/unit/ErrorHunt.astro';
+import RuleCard from '../../../components/unit/RuleCard.astro';
+import PromptList from '../../../components/unit/PromptList.astro';
+import Summary from '../../../components/unit/Summary.astro';
+import fig1 from '../../../assets/units/profesionet-e-zyres/shkresa-dhe-email-zyrtare/fig1-njoftimi-gati.svg?raw';
+import fig4 from '../../../assets/units/profesionet-e-zyres/shkresa-dhe-email-zyrtare/fig4-njoftimi-i-kontrolluar.svg?raw';
+
+{/* PLACEHOLDER UNIT, for the curriculum lead to adjust. The trainer key has no section for unit 05.
+    From the folder (rregullorja-e-personelit.pdf, article 4): the hours of the head offices,
+    08:30 deri 16:30, and the rule that changes are announced in writing at least 7 calendar days
+    ahead. From shenimet-e-mbledhjes.txt: every fact of the forum invitation (Provojeni, ErrorHunt).
+    PLACEHOLDER values, not in the folder: the new hours 08:00 deri 16:00 and the date
+    «1 shkurt 2027» that AI invents in the first draft. Replace both if the story changes. */}
+
+<Section id="situata" title="Një njoftim zyrtar, gati për nënshkrim.">
+
+Drejtori vendosi një orar të ri për zyrat qendrore. Specialistja e burimeve njerëzore duhet t’ua njoftojë punonjësve me shkrim. Ajo i jep AI-t tri fakte dhe kërkon një shkresë zyrtare.
+
+<Figure n={1} caption="Tri fakte hynë, një shkresë doli. Dy gjëra në të nuk i dha askush.">
+  <Drawing svg={fig1} wide />
+</Figure>
+
+<Row>
+
+Shkresa ka gjithçka që duhet: lëndën, kujt i drejtohet, tonin e duhur. Ka edhe dy gjëra që specialistja nuk i dha: një ligj pa numër dhe një datë fillimi. Drejtori nuk ka vendosur ende kur fillon orari i ri.
+
+Me nënshkrimin e saj, të dyja bëhen të vërteta për çdo punonjës të zyrave qendrore.
+
+<Note slot="note">Në zyrën tuaj mund të jetë Copilot, ChatGPT, Claude ose Gemini. Gjithçka në këtë njësi vlen për të gjithë.</Note>
+</Row>
+
+</Section>
+
+<Section id="pse" title="Forma zyrtare kërkon referenca. AI-ja i gjen.">
+
+Si në Bazat e AI, njësia 03: AI-ja e mëson tonin nga mijëra shkresa. Në shkresat zyrtare, pothuajse çdo njoftim fillon me «në zbatim të» dhe ka një datë. Kur ju nuk i jepni, AI-ja i shton, sepse forma i kërkon. Duken si pjesë e formës. Janë fakte.
+
+Shikojeni njoftimin në dy shtresa: forma dhe faktet.
+
+<Figure n={2} caption="E njëjta shkresë, dy shtresa. Forma lexohet. Faktet krahasohen me burimin, një nga një.">
+<AnswerLayers
+  segments={[
+    { kind: 'form', text: 'Në zbatim të ' },
+    { kind: 'fact-added', text: 'ligjit nr. …' },
+    { kind: 'form', text: ', ju njoftojmë se duke filluar nga data ' },
+    { kind: 'fact-added', text: '1 shkurt 2027' },
+    { kind: 'form', text: ', orari i punës për ' },
+    { kind: 'fact-ok', text: 'zyrat qendrore' },
+    { kind: 'form', text: ' do të jetë ' },
+    { kind: 'fact-ok', text: '08:00 deri 16:00' },
+    { kind: 'form', text: '. Ju faleminderit për mirëkuptimin.' },
+  ]}
+  labels={{ ok: 'nga specialistja', added: 'e shtoi AI' }}
+  captions={{
+    form: 'Forma është e mirë: tonin zyrtar AI-ja e bën shpejt dhe mirë.',
+    facts: 'Dy fakte nuk vijnë nga askush. Një ligj pa numër dhe një datë që drejtori nuk e ka vendosur.',
+  }}
+/>
+</Figure>
+
+<Row>
+
+Ligji i shpikur nuk është detaj. Baza e vërtetë është rregullorja e brendshme e personelit, neni 4, dhe ajo kërkon që ndryshimi i orarit të njoftohet të paktën 7 ditë kalendarike më parë. Me një datë të shpikur, njoftimi mund ta shkelë vetë këtë rregull.
+
+<Note slot="note">Numri i protokollit nuk i takon AI-t. Në shkresë mbetet bosh ose në kllapa, derisa ta japë protokolli.</Note>
+</Row>
+
+<Callout type="kujdes">Një shkresë zyrtare e AI-t nuk është gati për nënshkrim. Çdo datë, numër dhe referencë ligjore duhet të vijë nga ju ose nga një dokument që e emërtoni.</Callout>
+
+</Section>
+
+<Section id="shembull" title="Faktet nga ju, forma nga AI-ja.">
+
+Specialistja e shkruan sërish, me katër pjesët e prompt-it dhe me një rregull për referencat.
+
+<Figure n={3} caption="Rreshti i pestë është ai që mungonte: vetëm referencat që i jepni, dhe kllapa për atë që nuk dihet ende.">
+<AnnotatedPrompt
+  label="Shkresë zyrtare nga pikat kryesore"
+  lines={[
+    { marker: 1, text: 'Jam specialistja e burimeve njerëzore. Shkruaj një njoftim zyrtar për punonjësit e zyrave qendrore.' },
+    { marker: 2, text: 'Faktet: orari i punës ndryshon nga 08:30 deri 16:30 në 08:00 deri 16:00. Data e fillimit nuk është vendosur.' },
+    { marker: 3, text: 'Formati: lënda, drejtuar, nr. prot. dhe data bosh, tekst i shkurtër, nënshkrimi me detyrën.' },
+    { marker: 4, text: 'Toni: si në shkresën e mëposhtme, pa emra. [ngjitni një shkresë të mëparshme të zyrës]' },
+    { marker: 5, text: 'Referenca e vetme: Rregullorja e brendshme e personelit, neni 4. Mos shto ligje, data ose numra. Atë që mungon, lëre në [kllapa].' },
+  ]}
+  notes={[
+    { title: 'Konteksti.', text: 'Kush shkruan dhe kujt. Kjo vendos tonin.' },
+    { title: 'Detyra dhe faktet.', text: 'Të gjitha faktet, edhe ai që mungon: data nuk është vendosur.' },
+    { title: 'Formati.', text: 'Pjesët e një shkrese zyrtare. Numri i protokollit mbetet bosh.' },
+    { title: 'Shembulli.', text: 'Zëri i zyrës suaj, nga një shkresë e vërtetë, pa emra dhe pa të dhëna personale.' },
+    { title: 'Referencat.', text: 'Vetëm ato që i jepni ju. Kështu forma nuk ka nevojë të shpikë.' },
+  ]}
+/>
+</Figure>
+
+Ky është rezultati. Çdo fakt ka një burim, dhe data pret drejtorin.
+
+<Figure n={4} caption="Njoftimi i ri. Çdo fakt ka ngjyrën e burimit të vet. Asnjë nuk vjen nga askund.">
+  <Drawing svg={fig4} wide />
+</Figure>
+
+<Row>
+
+Ky version kërkon një minutë më shumë për t’u shkruar. Por kur drejtori vendos datën, specialistja ndryshon vetëm kllapat, dhe kontrolli zgjat sa leximi i pesë fakteve.
+
+<Note slot="note">Shkresa e parë e mirë bëhet model. Ruajeni pa faktet, vetëm me kllapat, dhe përdoreni herën tjetër.</Note>
+</Row>
+
+### Në rolin tuaj
+
+Çdo shkresë zyrtare ka të njëjtin rrezik: forma kërkon fakte. Zgjidhni rolin tuaj.
+
+<Figure n={5} caption="Tri shkresa, i njëjti rregull: faktet dhe referencat nga ju, forma nga AI-ja.">
+<RoleTabs
+  label="Në rolin tuaj"
+  roles={[
+    {
+      label: 'Burime njerëzore',
+      situation: 'Specialistja e burimeve njerëzore njofton punonjësit për një ndryshim në rregulla. Njoftimi duhet të citojë nenin e saktë dhe të mos premtojë asgjë që nuk është vendosur.',
+      prompt: 'Shkruaj një njoftim zyrtar për [kujt] për [çfarë ndryshon].\nFaktet: [faktet, me data dhe numra].\nReferenca e vetme: [dokumenti, neni]. Mos shto ligje, data ose numra. Atë që mungon, lëre në [kllapa].\nFormati: lënda, drejtuar, nr. prot. bosh, tekst i shkurtër, nënshkrimi.',
+    },
+    {
+      label: 'Financë',
+      situation: 'Financieri i shkruan një furnitori për një pagesë të vonuar. Letra duhet të jetë e sjellshme dhe e saktë: numri i faturës, shuma dhe afati, ashtu siç janë në kontratë.',
+      prompt: 'Shkruaj një letër zyrtare për [furnitori] për pagesën e faturës [numri].\nFaktet: shuma [shuma], afati sipas kontratës [neni dhe afati], çfarë ndodhi [arsyeja].\nMos shto shuma, data, kamatë ose penalitete që nuk janë në faktet e mia ose në kontratë. Atë që mungon, lëre në [kllapa].',
+    },
+    {
+      label: 'Koordinim',
+      situation: 'Koordinatorja fton partnerët në një aktivitet. Disa gjëra janë vendosur, disa jo. Ftesa i jep vetëm ato që janë vendosur.',
+      prompt: 'Shkruaj një ftesë zyrtare për partnerët për [aktiviteti].\nFaktet e vendosura: [data, ora, regjistrimi, afati].\nTë pavendosura: [p.sh. vendi]. Për to shkruaj që do t’i njoftojmë më vonë.\nMos shto vend, program, transport ose detyrime që nuk janë në faktet e mia.',
+    },
+  ]}
+>
+<RoleVisual slot="pamja-1" title="Njoftimi për punonjësit">
+
+Neni i saktë, nga rregullorja që e keni para syve. Jo «në zbatim të ligjit», nëse nuk e dini cilin.
+
+</RoleVisual>
+<RoleVisual slot="pamja-2" title="Letra për furnitorin">
+
+Afati i pagesës është ai i kontratës, si në njësinë 08. Një penalitet që nuk është në kontratë nuk hyn në letër.
+
+</RoleVisual>
+<RoleVisual slot="pamja-3" title="Ftesa për partnerët">
+
+Një sallë që nuk është vendosur nuk shkruhet në ftesë. Partnerët e lexojnë ftesën si premtim.
+
+</RoleVisual>
+</RoleTabs>
+</Figure>
+
+</Section>
+
+<Section id="provojeni" title="Një ftesë nga shënimet e mbledhjes.">
+
+<Row>
+
+Ju duhen njëzet minuta dhe dosja e ushtrimeve. Dokumentet janë fiktive, të gjitha nga një organizatë e shpikur, Rivergate.
+
+<DownloadLink href="/materiale/profesionet-e-zyres/dosja-e-ushtrimeve.zip">Shkarkoni dosjen e ushtrimeve (.zip)</DownloadLink>
+
+<Note slot="note">Dosja e ushtrimeve është fiktive, prandaj mund ta përdorni edhe me llogari personale. Shkresat e vërteta të zyrës, vetëm me mjetin dhe llogarinë e punës që ka miratuar organizata juaj.</Note>
+</Row>
+
+1. **Hapni «shenimet-e-mbledhjes.txt».** Gjeni çfarë u vendos për forumin dhe çfarë jo.
+2. **Shkruani faktet.** Data, regjistrimi dhe afati i tij. Pastaj të pavendosurat: salla dhe transporti.
+3. **Ngjitni prompt-in e koordinimit nga figura 5.** Me faktet tuaja në kllapa, në Copilot Chat ose në çdo mjet tjetër AI.
+4. **Kontrolloni ftesën me ngjyra.** Nënvizoni çdo datë, vend dhe premtim. Secili duhet të jetë në shënime, si i vendosur.
+5. **Provojeni me një shkresë tuajën.** Pa emra dhe pa të dhëna personale. Në Word me Copilot, kur licenca e lejon, drafti hapet drejt në dokument. Kontrolli mbetet i njëjtë.
+
+</Section>
+
+<Section id="kontrolloni" title="Çdo datë, vend dhe premtim, me burimin e vet.">
+
+Kontrolli i një shkrese zyrtare nuk është leximi i tonit. Është gjetja e çdo fakti: data, numra, vende, referenca dhe premtime. Për secilin pyesni: ku e thotë këtë burimi?
+
+Provojeni tani me një ftesë që ka tri gabime.
+
+<Figure n={6} caption="Tre gabime: një sallë e pavendosur, një premtim pa vendim dhe një referencë që nuk ekziston.">
+<ErrorHunt
+  reportTitle="Ftesa për partnerët"
+  notesTitle="Shënimet e mbledhjes"
+  notes={[
+    { id: 'n1', text: '1. Forumi më 28 janar 2027, gjithë ditën. Rreth 120 të ftuar.' },
+    { id: 'n2', text: '2. Salla: NUK u vendos. Vendosim kur të vijnë ofertat.' },
+    { id: 'n3', text: '4. Formular online. Regjistrimi mbyllet 20 janar.' },
+    { id: 'n4', text: '7. Transporti i partnerëve nga rrethet: drejtori do ta mendojë. Pa vendim.' },
+  ]}
+  sentences={[
+    { id: 'r1', text: 'Ju ftojmë në Forumin vjetor të partnerëve, më 28 janar 2027, gjatë gjithë ditës.', note: 'n1', why: 'Data dhe kohëzgjatja janë te pika 1.' },
+    { id: 'r2', text: 'Forumi zhvillohet në sallën e konferencave të hotelit.', error: 'Vend i pavendosur', note: 'n2', why: 'Pika 2 thotë që salla nuk u vendos. Në ftesë shkruhet që vendi do të njoftohet më vonë.' },
+    { id: 'r3', text: 'Regjistrohuni në formularin online deri më 20 janar.', note: 'n3', why: 'Pika 4.' },
+    { id: 'r4', text: 'Për partnerët nga rrethet, transporti sigurohet nga ne.', error: 'Premtim pa vendim', note: 'n4', why: 'Pika 7: pa vendim. Një premtim në ftesë bëhet detyrim për organizatën.' },
+    { id: 'r5', text: 'Në zbatim të marrëveshjes së partneritetit nr. 12/2026, pjesëmarrja juaj është e rëndësishme.', error: 'Referencë e shpikur', note: 'n1', why: 'Asnjë pikë e shënimeve nuk përmend një marrëveshje. Numri vjen nga forma, jo nga burimi.' },
+  ]}
+/>
+</Figure>
+
+</Section>
+
+<Section id="merrni" title="Një rregull dhe tri modele.">
+
+<RuleCard
+  eyebrow="Rregulli i njësisë"
+  rule="«Forma nga AI-ja, faktet nga ju.»"
+  text="Çdo datë, numër dhe referencë vjen nga ju ose nga një dokument që e emërtoni. Ajo që mungon, mbetet në kllapa."
+/>
+
+<Row>
+  <PromptList
+    items={[
+      {
+        title: 'Shkresë zyrtare nga pikat kryesore',
+        text: 'Për çdo njoftim, shkresë ose email zyrtar.',
+        prompt: 'Jam [detyra juaj]. Shkruaj [një njoftim / një shkresë / një email zyrtar] për [kujt].\nFaktet: [pikat kryesore, me data dhe numra]. [Çfarë nuk është vendosur ende.]\nFormati: lënda, drejtuar, nr. prot. dhe data bosh, tekst i shkurtër, nënshkrimi me detyrën.\nToni: si në shkresën e mëposhtme, pa emra. [një shkresë e mëparshme e zyrës]\nReferencat: vetëm [dokumenti, neni]. Mos shto ligje, data ose numra. Atë që mungon, lëre në [kllapa].',
+        core: true,
+        task: 'shkruaj',
+        when: 'Për çdo shkresë ose email zyrtar, nga faktet tuaja.',
+        check: 'çdo datë, numër dhe referencë është në faktet tuaja ose në dokumentin që emërtuat.',
+        featured: true,
+      },
+      {
+        title: 'Ftesë për partnerët',
+        text: 'Kur disa gjëra janë vendosur dhe disa jo.',
+        prompt: 'Shkruaj një ftesë zyrtare për partnerët për [aktiviteti].\nFaktet e vendosura: [data, ora, regjistrimi, afati].\nTë pavendosura: [p.sh. vendi]. Për to shkruaj që do t’i njoftojmë më vonë.\nMos shto vend, program, transport ose detyrime që nuk janë në faktet e mia.',
+      },
+      {
+        title: 'Letër për furnitorin',
+        text: 'Për një pagesë, një vonesë ose një ndryshim në kontratë.',
+        prompt: 'Shkruaj një letër zyrtare për [furnitori] për [çështja].\nFaktet: [numri i faturës ose i kontratës, shuma, afati, çfarë ndodhi].\nMos shto shuma, data, kamatë ose penalitete që nuk janë në faktet e mia ose në kontratë. Atë që mungon, lëre në [kllapa].',
+      },
+    ]}
+  />
+  <Note slot="note">Tre modelet janë për tri shkresat që zyra juaj i shkruan më shpesh. Ndryshoni vetëm kllapat.</Note>
+</Row>
+
+### Çfarë mbetet
+
+<Summary />
+
+Çfarë merrni: **tre modele shkresash për zyrën tuaj.**
+
+</Section>
