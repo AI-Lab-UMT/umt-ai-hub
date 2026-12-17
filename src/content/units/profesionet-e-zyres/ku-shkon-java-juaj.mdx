@@ -1,0 +1,274 @@
+---
+program: profesionet-e-zyres
+slug: ku-shkon-java-juaj
+model: tutorial
+makes: Harta e javës suaj, me tri detyrat që i nisni me AI
+headline: Detyra më e vështirë nuk ishte ajo ku ndihmon AI-ja.
+description: "Njësia 01 e AI për Profesionet e Zyrës: matni një javë të zakonshme dhe gjeni detyrat që ia vlen t’i nisni me AI, ato që përsëriten, marrin kohë dhe kontrollohen shpejt."
+readMinutes: 25
+practiceMinutes: 25
+needs: kalendarin ose shënimet e një jave të zakonshme
+openerNote: "Kjo njësi mbështetet te Bazat e AI, njësia 02: harta e detyrave. Këtu i shtojmë kohën dhe sa shpesh përsëritet çdo detyrë."
+sections:
+  - { id: situata, label: Situata, minutes: 3 }
+  - { id: pse, label: Pse ndodh, minutes: 10 }
+  - { id: shembull, label: Shembull i plotë, minutes: 12 }
+  - { id: provojeni, label: Provojeni, minutes: 15 }
+  - { id: kontrolloni, label: Kontrolloni, minutes: 8 }
+  - { id: merrni, label: Merrni me vete, minutes: 2 }
+outcomes:
+  - të matni një javë të zakonshme pune, detyrë pas detyre, me minutat e secilës;
+  - ta vendosni çdo detyrë në hartë, sipas sa përsëritet dhe sa rrezik ka;
+  - të zgjidhni tri detyra për t’i nisur me AI, me minutat e tyre sot.
+summary:
+  - Detyrat që ia vlen t’i nisni me AI përsëriten, marrin kohë dhe kontrollohen shpejt.
+  - Detyra më e vështirë rrallë është e AI-t. Shpesh është një vendim.
+  - Minutat e sotme janë koha «para». Pa to, nuk e dini kurrë sa kurseni.
+---
+import Section from '../../../components/unit/Section.astro';
+import Row from '../../../components/unit/Row.astro';
+import Note from '../../../components/unit/Note.astro';
+import Figure from '../../../components/unit/Figure.astro';
+import Drawing from '../../../components/unit/Drawing.astro';
+import Callout from '../../../components/unit/Callout.astro';
+import AnnotatedPrompt from '../../../components/unit/AnnotatedPrompt.astro';
+import DataTable from '../../../components/unit/DataTable.astro';
+import RoleTabs from '../../../components/unit/RoleTabs.astro';
+import RoleVisual from '../../../components/unit/RoleVisual.astro';
+import WeekMap from '../../../components/unit/WeekMap.astro';
+import ErrorHunt from '../../../components/unit/ErrorHunt.astro';
+import RuleCard from '../../../components/unit/RuleCard.astro';
+import PromptList from '../../../components/unit/PromptList.astro';
+import Summary from '../../../components/unit/Summary.astro';
+import fig1 from '../../../assets/units/profesionet-e-zyres/ku-shkon-java-juaj/fig1-java-e-zakonshme.svg?raw';
+import fig2 from '../../../assets/units/profesionet-e-zyres/ku-shkon-java-juaj/fig2-harta-e-javes.svg?raw';
+
+{/* PLACEHOLDER UNIT, for the curriculum lead to adjust. The trainer key has no section for unit 01
+    and the exercise folder has no week of the coordinator.
+    From the programme notes: the six hours in emails, minutes and the monthly report; choosing
+    which partners to invite as her hardest task; the 2×2 grid «sa përsëritet» × «sa rrezik ka».
+    From unit 02 and ★: the monthly report takes 90 minutes.
+    PLACEHOLDER values, not in the folder: her ten tasks, their minutes (150, 120, 90, 60, 45, 30,
+    45, 20, 60, 60) and their place in the grid, the calendar in figure 1, and the four quadrant
+    names. WeekMap is a working placeholder for the curriculum lead's own design. */}
+
+<Section id="situata" title="Gjashtë orë që përsëriten çdo javë.">
+
+Koordinatorja do të nisë me AI, por nuk di nga t’ia fillojë. Mendimi i parë: detyra më e vështirë e javës, zgjedhja e partnerëve që ftohen në aktivitete. Merr shumë kohë dhe shumë mendim.
+
+Para se të vendosë, bën diçka tjetër. Shënon një javë të zakonshme, orë pas ore.
+
+<Figure n={1} caption="Një javë e zakonshme. Tri detyra me tekst që përsëritet zënë gjashtë orë.">
+  <Drawing svg={fig1} wide />
+</Figure>
+
+<Row>
+
+Email-et kujtese për partnerët, procesverbalet e mbledhjeve dhe raporti mujor shkruhen pothuajse njësoj çdo herë. Bashkë bëjnë gjashtë orë në javë. Zgjedhja e partnerëve, detyra që ajo kishte në mend, merr një orë.
+
+<Note slot="note">Në zyrën tuaj mund të jetë Copilot, ChatGPT, Claude ose Gemini. Gjithçka në këtë njësi vlen për të gjithë.</Note>
+</Row>
+
+</Section>
+
+<Section id="pse" title="Detyra më e vështirë rrallë është ajo e AI-t.">
+
+Një detyrë është e vështirë kur kërkon gjykim: kë ftojmë, kë jo, pse. Kjo është pikërisht ajo që AI-ja nuk e bën dot për ju, dhe ku një gabim kushton më shumë. Detyrat që ia vlen t’i nisni me AI janë të tjera: përsëriten, marrin kohë dhe kontrollohen shpejt.
+
+Prandaj çdo detyrë vendoset në një hartë me dy pyetje: sa shpesh përsëritet, dhe sa rrezik ka nëse AI-ja gabon?
+
+<Figure n={2} caption="Harta e javës së koordinatores. Madhësia e pikës është koha. Pikat e mëdha në të majtë janë vendi ku nis.">
+  <Drawing svg={fig2} wide />
+</Figure>
+
+<Row>
+
+Në të majtë poshtë janë detyrat që përsëriten dhe nuk kanë rrezik të madh: nisni këtu. Në të majtë lart, procesverbalet dhe raporti: përsëriten, por një gabim në to shkon te të tjerët, prandaj kanë kontroll. Në të djathtë lart, zgjedhja e partnerëve: rrallë, me rrezik, dhe vendim. Mbetet te ju.
+
+<Note slot="note">Si në Bazat e AI, njësia 02: harta e detyrave. Këtu shtohen dy gjëra: koha që merr çdo detyrë dhe sa shpesh përsëritet.</Note>
+</Row>
+
+<Callout type="kujdes">Mos e nisni me detyrën më të vështirë. Nisni me atë që përsëritet më shpesh dhe kontrollohet më shpejt.</Callout>
+
+</Section>
+
+<Section id="shembull" title="Nga kalendari te lista e detyrave.">
+
+Koordinatorja nuk i mbledh minutat me dorë. I jep AI-t shënimet e javës nga kalendari dhe kërkon listën e detyrave.
+
+<Figure n={3} caption="AI-ja e bën listën. Rreshti i katërt e ndal të shpikë minuta.">
+<AnnotatedPrompt
+  label="Lista e detyrave të javës"
+  lines={[
+    { marker: 1, text: 'Këto janë shënimet e javës sime nga kalendari. Bëj një listë të detyrave që përsëriten.' },
+    { marker: 2, text: 'Për çdo detyrë: sa herë në javë, sa minuta gjithsej, dhe a është tekst që shkruhet pothuajse njësoj çdo herë.' },
+    { marker: 3, text: 'Rendit nga detyra që merr më shumë kohë.' },
+    { marker: 4, text: 'Mos shto detyra që nuk janë në shënime. Kur minutat nuk shihen, shkruaj «?».' },
+  ]}
+  notes={[
+    { title: 'Burimi.', text: 'Kalendari ose shënimet e një jave të zakonshme, pa emra të jashtëm dhe pa të dhëna personale.' },
+    { title: 'Tri gjëra.', text: 'Sa shpesh, sa kohë, dhe a përsëritet teksti. Kjo e fundit tregon ku ndihmon AI-ja.' },
+    { title: 'Rendi.', text: 'Detyrat e mëdha dalin në krye. Aty është kursimi.' },
+    { title: '«?».', text: 'Një minutë e shpikur prish krahasimin e detyrës përfundimtare. Më mirë «?» dhe e matni vetë.' },
+  ]}
+/>
+</Figure>
+
+Ky është rezultati, pasi ajo e kontrolloi me kalendarin. Tri detyrat e para janë ato që zgjodhi.
+
+<Figure n={4} caption="Lista e koordinatores. Tri detyrat e para janë gjashtë orët e figurës 1.">
+<DataTable
+  label="Detyrat e javës"
+  columns={[{ label: 'Detyra' }, { label: 'Sa shpesh' }, { label: 'Minuta në javë', kind: 'code' }, { label: 'Në hartë' }]}
+  rows={[
+    [{ text: 'Email-e kujtese për partnerët', state: 'fixed' }, 'çdo ditë', '150', 'Nisni këtu'],
+    [{ text: 'Procesverbalet e mbledhjeve', state: 'fixed' }, 'dy herë në javë', '120', 'Me AI, me kontroll'],
+    [{ text: 'Raporti mujor i projektit', state: 'fixed' }, 'një herë në muaj', '90', 'Me AI, me kontroll'],
+    ['Përgjigje për pyetjet e partnerëve', 'disa herë në javë', '60', 'Nisni këtu'],
+    ['Zgjedhja e partnerëve për ftesë', 'para çdo aktiviteti', '60', 'Mbetet te ju'],
+  ]}
+/>
+</Figure>
+
+<Row>
+
+Këto minuta janë koha «para». Te njësia 02 ajo e ndan raportin mujor në hapa, dhe te detyra përfundimtare e mat sërish, pas AI-t.
+
+<Note slot="note">Raporti bëhet një herë në muaj, por në javën e raportit zë 90 minuta. Shënoni javën ashtu siç është.</Note>
+</Row>
+
+### Në rolin tuaj
+
+Çdo zyrë ka gjashtë orët e veta. Zgjidhni rolin tuaj.
+
+<Figure n={5} caption="Tri javë të ndryshme, e njëjta pyetje: çfarë përsëritet, dhe çfarë është vendim.">
+<RoleTabs
+  label="Në rolin tuaj"
+  roles={[
+    {
+      label: 'Burime njerëzore',
+      situation: 'Specialistja e burimeve njerëzore shkruan njoftime për stafin dhe u përgjigjet pyetjeve për rregulloren çdo javë. Vendimet për njerëzit, si punësimi dhe vlerësimi, janë të sajat.',
+      prompt: 'Këto janë shënimet e javës sime nga kalendari. Bëj një listë të detyrave që përsëriten.\nPër çdo detyrë: sa herë në javë, sa minuta gjithsej, dhe a është tekst që shkruhet pothuajse njësoj çdo herë.\nShëno veçmas çdo detyrë që është vendim për njerëz.\nMos shto detyra që nuk janë në shënime. Kur minutat nuk shihen, shkruaj «?».',
+    },
+    {
+      label: 'Financë',
+      situation: 'Financieri kopjon të dhëna nga faturat dhe përgatit listat e pagesave çdo javë. Miratimi i një pagese nuk është detyrë që përsëritet, është vendim.',
+      prompt: 'Këto janë shënimet e javës sime nga kalendari. Bëj një listë të detyrave që përsëriten.\nPër çdo detyrë: sa herë në javë, sa minuta gjithsej, dhe a është kopjim ose tekst që përsëritet.\nShëno veçmas çdo miratim ose vendim për para.\nMos shto detyra që nuk janë në shënime. Kur minutat nuk shihen, shkruaj «?».',
+    },
+    {
+      label: 'Koordinim',
+      situation: 'Koordinatorja shkruan kujtesa, procesverbale dhe raporte që përsëriten. Kë fton dhe me cilët partnerë punon vendos ajo.',
+      prompt: 'Këto janë shënimet e javës sime nga kalendari. Bëj një listë të detyrave që përsëriten.\nPër çdo detyrë: sa herë në javë, sa minuta gjithsej, dhe a është tekst që shkruhet pothuajse njësoj çdo herë.\nRendit nga detyra që merr më shumë kohë.\nMos shto detyra që nuk janë në shënime. Kur minutat nuk shihen, shkruaj «?».',
+    },
+  ]}
+>
+<RoleVisual slot="pamja-1" title="Njoftimet dhe pyetjet">
+
+Njoftimet për stafin dhe përgjigjet për rregulloren përsëriten. Kush punësohet dhe si vlerësohet, jo: ato janë vendime.
+
+</RoleVisual>
+<RoleVisual slot="pamja-2" title="Faturat dhe pagesat">
+
+Kopjimi i të dhënave nga faturat është detyra që përsëritet më shumë. Miratimi i pagesës mbetet te një person.
+
+</RoleVisual>
+<RoleVisual slot="pamja-3" title="Kujtesat dhe ftesat">
+
+Kujtesat dhe procesverbalet përsëriten. Zgjedhja e partnerëve është vendim, edhe kur merr shumë kohë.
+
+</RoleVisual>
+</RoleTabs>
+</Figure>
+
+</Section>
+
+<Section id="provojeni" title="Harta e javës suaj.">
+
+<Row>
+
+Ju duhen njëzet minuta dhe kalendari ose shënimet e një jave të zakonshme. Jo java e pushimeve, jo java e një afati të madh.
+
+<Note slot="note">Për listën mjafton të shkruani emrat e detyrave dhe kohën. Mos ngjitni emra kolegësh, partnerësh ose të dhëna personale. Kalendari i punës, vetëm me mjetin dhe llogarinë e punës që ka miratuar organizata juaj.</Note>
+</Row>
+
+1. **Hapni kalendarin e javës.** Ose shkruani nga kujtesa, ditë pas dite.
+2. **Kërkoni listën me prompt-in e figurës 3.** Kontrollojeni me kalendarin: hiqni detyrat e shtuara, plotësoni «?».
+3. **Shkruani dhjetë detyrat më poshtë.** Me minutat në javë, dhe me dy zgjedhje për secilën: sa përsëritet, sa rrezik ka.
+4. **Zgjidhni tri detyra.** Nga «Nisni këtu» ose «Me AI, me kontroll», ato me pikat më të mëdha.
+5. **Kopjoni hartën.** Do t’ju duhet te njësia 02 dhe te detyra përfundimtare.
+
+<WeekMap
+  quadrants={{ start: 'Nisni këtu', check: 'Me AI, me kontroll', later: 'Më vonë', you: 'Mbetet te ju' }}
+  copyTitle="Harta e javës sime"
+  noJs="Vizatoni në letër një katror me katër pjesë: lart rreziku i lartë, poshtë i ulët; majtas shpesh, djathtas rrallë. Shkruani çdo detyrë me minutat e saj në pjesën e vet."
+  storageKey="umt-ai-hub:week-map:profesionet-e-zyres"
+/>
+
+</Section>
+
+<Section id="kontrolloni" title="Çdo rresht me kalendarin.">
+
+Kontrolli i listës është i shkurtër. Për çdo rresht pyesni: a është në kalendar, a është kaq shpesh, dhe a është vendim?
+
+Provojeni tani me një listë që ka tre gabime.
+
+<Figure n={6} caption="Tre gabime: një detyrë e huaj, një raport mujor që u bë javor dhe një vendim në «Nisni këtu».">
+<ErrorHunt
+  table={{
+    lead: 'Kjo listë erdhi nga kalendari i koordinatores, me prompt-in e figurës 3, pa rreshtin e katërt.',
+    task: 'Klikoni tri qelizat që nuk qëndrojnë.',
+    columns: [
+      { label: 'Detyra', pick: true },
+      { label: 'Sa shpesh', pick: true },
+      { label: 'Në hartë', pick: true },
+    ],
+    rows: [
+      ['Email-e kujtese për partnerët', 'çdo ditë', 'Nisni këtu'],
+      ['Raporti mujor i projektit', { text: 'çdo javë', error: 'shpeshtesia' }, 'Me AI, me kontroll'],
+      [{ text: 'Buxheti i aktivitetit', error: 'shtuar' }, 'një herë në muaj', 'Me AI, me kontroll'],
+      ['Procesverbalet e mbledhjeve', 'dy herë në javë', 'Me AI, me kontroll'],
+      ['Zgjedhja e partnerëve për ftesë', 'para çdo aktiviteti', { text: 'Nisni këtu', error: 'vendimi' }],
+    ],
+    errors: [
+      { id: 'shpeshtesia', title: 'Raporti mujor.', why: 'Bëhet një herë në muaj. Si detyrë javore, minutat e tij në muaj dalin katër herë më shumë.' },
+      { id: 'shtuar', title: 'Buxheti.', why: 'Nuk është në kalendarin e saj. E përgatit financieri. AI-ja e shtoi sepse shkon me aktivitetet.' },
+      { id: 'vendimi', title: 'Zgjedhja e partnerëve.', why: 'Kë ftojmë është vendim, me rrezik. Mbetet te ju, edhe kur merr kohë.' },
+    ],
+  }}
+/>
+</Figure>
+
+</Section>
+
+<Section id="merrni" title="Një hartë, një rregull, një prompt.">
+
+<RuleCard
+  eyebrow="Rregulli i njësisë"
+  rule="«Matni javën, pastaj zgjidhni.»"
+  text="Nisni me detyrat që përsëriten, marrin kohë dhe kontrollohen shpejt. Vendimet mbeten te ju."
+/>
+
+<Row>
+  <PromptList
+    items={[
+      {
+        title: 'Lista e detyrave të javës',
+        text: 'Nga kalendari ose shënimet e një jave të zakonshme.',
+        prompt: 'Këto janë shënimet e javës sime nga kalendari. Bëj një listë të detyrave që përsëriten.\nPër çdo detyrë: sa herë në javë, sa minuta gjithsej, dhe a është tekst që shkruhet pothuajse njësoj çdo herë.\nRendit nga detyra që merr më shumë kohë.\nMos shto detyra që nuk janë në shënime. Kur minutat nuk shihen, shkruaj «?».\n\n[shënimet ose kalendari i javës, pa emra të jashtëm]',
+        core: true,
+        task: 'hartezo',
+        when: 'Kur doni të dini ku shkon java juaj, para se të zgjidhni ku të nisni me AI.',
+        check: 'çdo detyrë është në kalendar; minutat që nuk shihen janë «?»; vendimet janë të shënuara.',
+      },
+    ]}
+  />
+  <Note slot="note">Përsëriteni pas një muaji. Harta ndryshon, dhe tri detyrat e ardhshme dalin vetë.</Note>
+</Row>
+
+### Çfarë mbetet
+
+<Summary />
+
+Çfarë merrni: **harta e javës suaj, me tri detyrat që i nisni me AI dhe minutat e tyre sot.**
+
+</Section>
