@@ -1,0 +1,144 @@
+---
+/**
+ * Interactive checklist: a document checked against a list of rules, one rule at a time.
+ * Each rule is a <details>: opening it shows what the document says for that rule, as a
+ * quote with its place, or «nuk gjendet», with the verdict. A counter follows how many rules
+ * are open, and when all are open a tally appears. "Hapni të gjitha" opens the rest.
+ *   <RuleCheck
+ *     rulesTitle="Rregullat e blerjeve, neni 4" docTitle="Kontrata nr. 37/2026"
+ *     rules={[
+ *       { ref: 'a', rule: '...', verdict: 'ok', where: 'Hyrja', quote: '...' },
+ *       { ref: 'd', rule: '...', verdict: 'no', where: 'Neni 4', quote: '...', note: '...' },
+ *       { ref: 'g', rule: '...', verdict: 'missing', note: '...' },
+ *     ]}
+ *   />
+ * verdict: ok (green, «me citim»), no (terracotta, «nuk përputhet»), missing (amber, «nuk gjendet»).
+ * Works without JavaScript (the details open natively); the counter and the button need it.
+ */
+type Verdict = 'ok' | 'no' | 'missing';
+interface Rule { ref: string; rule: string; verdict: Verdict; where?: string; quote?: string; note?: string }
+interface Props { rulesTitle: string; docTitle: string; rules: Rule[] }
+const { rulesTitle, docTitle, rules } = Astro.props;
+const label: Record<Verdict, string> = { ok: 'me citim', no: 'nuk përputhet', missing: 'nuk gjendet' };
+const count = (v: Verdict) => rules.filter((r) => r.verdict === v).length;
+---
+<figure class="rc" data-rc>
+  <div class="rc-head">
+    <div class="rc-titles">
+      <span class="rc-title">{rulesTitle}</span>
+      <span class="rc-doc">kundrejt: {docTitle}</span>
+    </div>
+    <div class="rc-tools">
+      <span class="rc-count" aria-live="polite"><span data-rc-open>0</span> nga {rules.length} të kontrolluara</span>
+      <button type="button" class="rc-all" data-rc-all>Hapni të gjitha</button>
+    </div>
+  </div>
+  <ol class="rc-list">
+    {rules.map((r) => (
+      <li>
+        <details class={`rc-item v-${r.verdict}`} data-rc-item>
+          <summary>
+            <span class="rc-ref">{r.ref}</span>
+            <span class="rc-rule">{r.rule}</span>
+            <span class="rc-chip">{label[r.verdict]}</span>
+            <span class="rc-open" aria-hidden="true">Kontrolloni</span>
+          </summary>
+          <div class="rc-body">
+            {r.quote
+              ? <blockquote class="rc-quote"><span class="rc-where">{r.where}</span>«{r.quote}»</blockquote>
+              : <p class="rc-none">Asnjë nen i kontratës nuk e trajton.</p>}
+            {r.note && <p class="rc-note">{r.note}</p>}
+          </div>
+        </details>
+      </li>
+    ))}
+  </ol>
+  <p class="rc-tally" data-rc-tally>
+    <span class="t-ok">{count('ok')} me citim</span>
+    <span class="t-no">{count('no')} nuk përputhet</span>
+    <span class="t-missing">{count('missing')} nuk gjendet</span>
+  </p>
+</figure>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-rc]').forEach((root) => {
+    const items = Array.from(root.querySelectorAll<HTMLDetailsElement>('[data-rc-item]'));
+    const opened = new Set<HTMLDetailsElement>();
+    const num = root.querySelector<HTMLElement>('[data-rc-open]')!;
+    const all = root.querySelector<HTMLButtonElement>('[data-rc-all]')!;
+    const update = () => {
+      items.forEach((d) => { if (d.open) opened.add(d); });
+      num.textContent = String(opened.size);
+      root.classList.toggle('done', opened.size === items.length);
+      items.forEach((d) => d.classList.toggle('seen', opened.has(d)));
+      all.hidden = opened.size === items.length;
+    };
+    items.forEach((d) => d.addEventListener('toggle', update));
+    all.addEventListener('click', () => { items.forEach((d) => (d.open = true)); update(); });
+    root.classList.add('ready');
+    update();
+  });
+</script>
+
+<style>
+  .rc { margin: 0; padding: 22px; border-radius: 24px; background: var(--color-surface-pale); display: flex; flex-direction: column; gap: 14px; }
+  .rc-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; flex-wrap: wrap; }
+  .rc-titles { display: flex; flex-direction: column; gap: 2px; }
+  .rc-title { font-family: var(--font-heading); font-weight: 700; font-size: 11.5px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--color-navy); }
+  .rc-doc { font-size: 13px; color: var(--color-meta); }
+  .rc-tools { display: flex; align-items: center; gap: 10px; }
+  .rc-count { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 12.5px; color: var(--color-meta); }
+  .rc-all { cursor: pointer; min-height: 36px; padding: 6px 12px; border-radius: 10px; border: 1.5px solid var(--color-border); background: var(--color-white); color: var(--color-navy); font-family: var(--font-heading); font-weight: 600; font-size: 13.5px; }
+  .rc-all:focus-visible { outline: 3px solid var(--color-sky); outline-offset: 2px; }
+  .rc:not(.ready) .rc-tools { display: none; }
+
+  .rc-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+  .rc-item { border-radius: 14px; border: 1px solid var(--color-border-strong); background: var(--color-white); transition: border-color .25s; }
+  summary { display: flex; align-items: center; gap: 12px; padding: 12px 14px; cursor: pointer; list-style: none; }
+  summary::-webkit-details-marker { display: none; }
+  summary:focus-visible { outline: 3px solid var(--color-sky); outline-offset: 2px; border-radius: 14px; }
+  .rc-ref { flex: none; width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; background: var(--color-navy); color: var(--color-white); font-family: var(--font-heading); font-weight: 700; font-size: 13px; transition: background .25s; }
+  .rc-rule { flex: 1; font-size: 15px; line-height: 1.45; color: var(--color-navy); }
+  .rc-chip { flex: none; display: none; padding: 3px 10px; border-radius: var(--radius-pill); font-family: var(--font-heading); font-weight: 700; font-size: 12px; color: var(--color-white); }
+  .rc-open { flex: none; font-family: var(--font-heading); font-weight: 600; font-size: 13px; color: var(--color-sky-text); }
+  .rc-open::after { content: ' ↓'; }
+
+  /* Opened (or seen): the verdict shows. */
+  .rc-item[open] .rc-chip, .rc-item.seen .rc-chip { display: inline-block; }
+  .rc-item[open] .rc-open, .rc-item.seen .rc-open { display: none; }
+  .v-ok .rc-chip { background: #2F7A6C; }
+  .v-no .rc-chip { background: #9A4A36; }
+  .v-missing .rc-chip { background: #9A6312; }
+  .v-ok:is([open], .seen) .rc-ref { background: #2F7A6C; }
+  .v-no:is([open], .seen) { border-color: #9A4A36; }
+  .v-no:is([open], .seen) .rc-ref { background: #9A4A36; }
+  .v-missing:is([open], .seen) { border-color: #E0A040; border-style: dashed; }
+  .v-missing:is([open], .seen) .rc-ref { background: #9A6312; }
+
+  .rc-body { padding: 0 14px 14px 52px; display: flex; flex-direction: column; gap: 8px; animation: rc-in .3s var(--ease-out); }
+  @keyframes rc-in { from { opacity: 0; transform: translateY(-3px); } to { opacity: 1; transform: none; } }
+  .rc-quote { margin: 0; padding: 10px 14px; border-left: 3px solid var(--color-navy); border-radius: 0 10px 10px 0; background: var(--color-surface-pale); font-size: 14.5px; line-height: 1.55; color: var(--color-text); }
+  .v-no .rc-quote { border-left-color: #9A4A36; background: #FBEDEA; }
+  .rc-where { display: inline-block; margin-right: 8px; padding: 1px 8px; border-radius: 6px; background: var(--color-white); border: 1px solid var(--color-border-strong); font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 12px; color: var(--color-navy); }
+  .rc-none { margin: 0; padding: 10px 14px; border-radius: 10px; border: 1.5px dashed #E0A040; background: #FFF6E8; font-size: 14.5px; font-weight: 600; color: #9A6312; }
+  .rc-note { margin: 0; font-size: 14px; line-height: 1.55; color: var(--color-text-secondary); }
+
+  .rc-tally { margin: 0; display: none; gap: 8px; flex-wrap: wrap; }
+  .rc.done .rc-tally, .rc:not(.ready) .rc-tally { display: flex; }
+  .rc-tally span { padding: 4px 12px; border-radius: var(--radius-pill); font-family: var(--font-heading); font-weight: 700; font-size: 13px; color: var(--color-white); }
+  .t-ok { background: #2F7A6C; }
+  .t-no { background: #9A4A36; }
+  .t-missing { background: #9A6312; }
+
+  @media (max-width: 760px) {
+    .rc { padding: 16px; }
+    summary { flex-wrap: wrap; }
+    .rc-rule { flex-basis: calc(100% - 40px); }
+    .rc-chip, .rc-open { margin-left: 38px; }
+    .rc-body { padding-left: 14px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .rc-body { animation: none; }
+    .rc-item, .rc-ref { transition: none; }
+  }
+</style>

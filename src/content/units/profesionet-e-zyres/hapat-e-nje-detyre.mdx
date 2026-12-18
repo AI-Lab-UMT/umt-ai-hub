@@ -1,0 +1,301 @@
+---
+program: profesionet-e-zyres
+slug: hapat-e-nje-detyre
+model: tutorial
+makes: Karta e detyrës, për një detyrë që e bëni çdo muaj
+headline: Raporti doli i përgjithshëm. Prompt-i nuk ishte problemi.
+description: "Njësia 02 e AI për Profesionet e Zyrës: një detyrë e përsëritur, e ndarë në hapa të vegjël, me vendin ku ndihmon AI, çfarë kontrolloni dhe kush miraton."
+readMinutes: 25
+practiceMinutes: 25
+needs: një detyrë që e bëni çdo javë ose çdo muaj
+openerNote: "Kjo njësi mbështetet te Bazat e AI, njësia 02: tri grupet e detyrave."
+sections:
+  - { id: situata, label: Situata, minutes: 3 }
+  - { id: pse, label: Pse ndodh, minutes: 10 }
+  - { id: shembull, label: Shembull i plotë, minutes: 12 }
+  - { id: provojeni, label: Provojeni, minutes: 15 }
+  - { id: kontrolloni, label: Kontrolloni, minutes: 8 }
+  - { id: merrni, label: Merrni me vete, minutes: 2 }
+outcomes:
+  - ta ndani një detyrë të përsëritur në hapa të vegjël, me atë që hyn dhe atë që del nga secili;
+  - të shënoni për çdo hap kush e bën, AI, AI me kontroll apo ju;
+  - ta mbani miratimin dhe çdo vendim për para ose për njerëz te një person.
+summary:
+  - Një rezultat i përgjithshëm vjen shpesh nga një detyrë e madhe, jo nga një prompt i dobët.
+  - Në hapa të vegjël, AI-ja merr një hyrje të qartë dhe ju e kontrolloni para hapit tjetër.
+  - Miratimi nuk është hap i AI-t. As kur gjithçka tjetër përputhet.
+---
+import Section from '../../../components/unit/Section.astro';
+import Row from '../../../components/unit/Row.astro';
+import Note from '../../../components/unit/Note.astro';
+import Figure from '../../../components/unit/Figure.astro';
+import Drawing from '../../../components/unit/Drawing.astro';
+import Callout from '../../../components/unit/Callout.astro';
+import AnnotatedPrompt from '../../../components/unit/AnnotatedPrompt.astro';
+import PlanTable from '../../../components/unit/PlanTable.astro';
+import RoleTabs from '../../../components/unit/RoleTabs.astro';
+import RoleVisual from '../../../components/unit/RoleVisual.astro';
+import TaskMap from '../../../components/unit/TaskMap.astro';
+import ErrorHunt from '../../../components/unit/ErrorHunt.astro';
+import ChecklistCard from '../../../components/unit/ChecklistCard.astro';
+import RuleCard from '../../../components/unit/RuleCard.astro';
+import PromptList from '../../../components/unit/PromptList.astro';
+import Summary from '../../../components/unit/Summary.astro';
+import fig1 from '../../../assets/units/profesionet-e-zyres/hapat-e-nje-detyre/fig1-raporti-i-pergjithshem.svg?raw';
+import fig2 from '../../../assets/units/profesionet-e-zyres/hapat-e-nje-detyre/fig2-pese-hapat.svg?raw';
+
+export const GROUPS = [
+  { id: 'ai', label: 'AI', short: 'AI', tone: 'ai' },
+  { id: 'check', label: 'AI + kontroll', short: 'AI + kontroll', tone: 'check' },
+  { id: 'source', label: 'Ju', short: 'Ju', tone: 'source' },
+];
+
+{/* The monthly report and its five steps come from docs/curriculum/programs/profesionet-e-zyres.md
+    (unit 02 notes). The 90 minutes are the "before" of the final task. The finance tab and the
+    ErrorHunt use the invoices of unit 03 and the contract of unit 08 from the exercise folder. */}
+
+<Section id="situata" title="Një kërkesë, një raport që mund të jetë për çdo projekt.">
+
+Çdo fillim muaji, koordinatorja shkruan raportin mujor të projektit. Partnerët i dërgojnë përditësimet me email, ajo i mbledh, i krahason me planin dhe e dërgon raportin te përgjegjësi për miratim.
+
+Këtë muaj provon me AI: **«Bëj raportin mujor të projektit.»**
+
+<Figure n={1} caption="Një kërkesë e madhe dhe një draft i rregullt. Asnjë fjali nuk thotë diçka për këtë projekt.">
+  <Drawing svg={fig1} wide />
+</Figure>
+
+<Row>
+
+Drafti është i rregullt dhe i sjellshëm. Por mund të jetë për çdo projekt, në çdo muaj. Nuk ka asnjë partner, asnjë numër dhe asnjë datë.
+
+Koordinatorja mendon që i duhet një prompt më i mirë. E shkruan më gjatë, me ton më zyrtar. Drafti i ri është më i gjatë, dhe po aq i përgjithshëm.
+
+<Note slot="note">Në zyrën tuaj mund të jetë Copilot, ChatGPT, Claude ose Gemini. Gjithçka në këtë njësi vlen për të gjithë.</Note>
+</Row>
+
+</Section>
+
+<Section id="pse" title="Detyra ishte e madhe, jo prompt-i i dobët.">
+
+«Raporti mujor» nuk është një detyrë. Janë disa detyra të vogla njëra pas tjetrës, dhe secila ka nevojë për diçka që AI-ja nuk e ka: përditësimet e partnerëve, planin, çfarë ndodhi këtë muaj. Një prompt më i gjatë nuk i sjell këto. AI-ja e plotëson boshllëkun me fjali që shkojnë kudo.
+
+Kur detyra shkruhet në hapa, duket ku hyn AI-ja dhe ku jo.
+
+<Figure n={2} caption="Pesë hapa. Dy janë të AI-t, me kontrollin tuaj. Miratimi nuk është kurrë i AI-t.">
+  <Drawing svg={fig2} wide />
+</Figure>
+
+<Row>
+
+Në hapin 2, AI-ja ka një hyrje të qartë: përditësimet e partnerëve. Nxjerr numrat, dhe ju i kontrolloni me email-et para se t’i përdorni. Në hapin 4, shkruan nga numrat që keni kontrolluar, jo nga asgjëja. Krahasimin me planin e bën tabela, si në njësinë 07.
+
+<Note slot="note">Si në Bazat e AI, njësia 02: tri grupet e detyrave. Këtu grupet u jepen hapave, një nga një.</Note>
+</Row>
+
+<Callout type="kujdes">Miratimi nuk është hap i AI-t. As kur numrat përputhen dhe drafti duket gati.</Callout>
+
+</Section>
+
+<Section id="shembull" title="Një detyrë, pesë hapa, një kartë.">
+
+Koordinatorja nuk kërkon më raportin. Kërkon hapat e tij.
+
+<Figure n={3} caption="Prompt-i nuk e bën raportin. E ndan detyrën dhe tregon ku hyn AI-ja.">
+<AnnotatedPrompt
+  label="Ndaje detyrën në hapa"
+  lines={[
+    { marker: 1, text: 'Detyra ime: raporti mujor i projektit. E bëj një herë në muaj dhe më merr rreth 90 minuta.' },
+    { marker: 2, text: 'Ndaje në hapa të vegjël. Për çdo hap shkruaj çfarë hyn, çfarë del dhe kush e bën.' },
+    { marker: 3, text: 'Te «kush e bën» përdor vetëm: AI, AI + kontroll ose ju.' },
+    { marker: 4, text: 'Çdo miratim, dhe çdo vendim për para ose për njerëz, shënoje «ju».' },
+  ]}
+  notes={[
+    { title: 'Detyra dhe koha.', text: 'Sa shpesh e bëni dhe sa ju merr tani. Kjo është koha «para» për detyrën përfundimtare.' },
+    { title: 'Hyrja dhe dalja.', text: 'Një hap pa hyrje të qartë është vendi ku AI-ja shpik.' },
+    { title: 'Tri fjalë.', text: 'Të njëjtat tri grupe si në Bazat e AI, njësia 02, për çdo hap.' },
+    { title: 'Miratimi.', text: 'AI-ja mund ta propozojë si hap të vetin. Ky rresht e mban te ju.' },
+  ]}
+/>
+</Figure>
+
+AI-ja propozon hapat. Koordinatorja i rregullon dhe i shkruan në kartën e detyrës.
+
+<Figure n={4} caption="Karta e detyrës e koordinatores. Rreshti i fundit është koha që do të krahasojë në detyrën përfundimtare.">
+<PlanTable
+  label="Karta e detyrës · Raporti mujor i projektit"
+  rows={[
+    { label: 'Detyra', text: 'Raporti mujor i projektit, një herë në muaj.' },
+    { label: 'Hyrjet', text: 'Përditësimet e partnerëve me email, plani i projektit.' },
+    { label: 'Hapat', text: '1 Mblidhni përditësimet · 2 Nxirrni numrat · 3 Krahasoni me planin · 4 Shkruani draftin · 5 Miratimi.' },
+    { label: 'Ku ndihmon AI', text: 'Hapi 2 dhe hapi 4, me kontroll.' },
+    { label: 'Çfarë kontrolloni', text: 'Çdo numër me email-in e partnerit. Çdo fjali e draftit me numrat e kontrolluar.' },
+    { label: 'Kush miraton', text: 'Përgjegjësi i saj. Kurrë AI.', highlight: 'Kurrë AI.' },
+    { label: 'Minutat tani', text: '90' },
+  ]}
+/>
+</Figure>
+
+<Row>
+
+Karta nuk e bën raportin më të shpejtë vetë. Por tregon ku do të shkojë koha e kursyer dhe ku jo: mbledhja dhe miratimi mbeten si ishin.
+
+<Note slot="note">Detyrat që zgjidhni me njësinë 01, harta e javës suaj, janë ato që i ndani këtu në hapa.</Note>
+</Row>
+
+### Në rolin tuaj
+
+Çdo detyrë e përsëritur ka hapat e vet, dhe një hap që nuk është i AI-t. Zgjidhni rolin tuaj.
+
+<Figure n={5} caption="I njëjti prompt për çdo detyrë: hapat, kush i bën dhe kush miraton.">
+<RoleTabs
+  label="Në rolin tuaj"
+  roles={[
+    {
+      label: 'Burime njerëzore',
+      situation: 'Specialistja e burimeve njerëzore pret një punonjës të ri çdo disa javë. Lista e gjërave për ditën e parë është gjithmonë e njëjtë, dhe gjithmonë harrohet diçka.',
+      prompt: 'Detyra ime: pritja e një punonjësi të ri, nga kontrata te java e parë. E bëj [sa herë] dhe më merr [sa minuta].\nNdaje në hapa të vegjël. Për çdo hap shkruaj çfarë hyn, çfarë del dhe kush e bën: AI, AI + kontroll ose ju.\nÇdo vendim për punonjësin shënoje «ju».',
+    },
+    {
+      label: 'Financë',
+      situation: 'Financieri paguan faturat e furnitorëve çdo muaj. Hapat janë gjithmonë të njëjtët: merr faturën, nxjerr të dhënat, i krahason me porosinë ose kontratën, përgatit listën, dhe pagesa miratohet.',
+      prompt: 'Detyra ime: pagesa e faturave të furnitorëve, një herë në muaj. Më merr [sa minuta].\nNdaje në hapa të vegjël. Për çdo hap shkruaj çfarë hyn, çfarë del dhe kush e bën: AI, AI + kontroll ose ju.\nMiratimi i pagesës dhe çdo vendim për para shënoje «ju».',
+    },
+    {
+      label: 'Koordinim',
+      situation: 'Koordinatorja përgatit mbledhjet me partnerët. Para çdo mbledhjeje: rendi i ditës, ftesa, materialet, dhe pas saj procesverbali.',
+      prompt: 'Detyra ime: përgatitja e një mbledhjeje me partnerët, nga rendi i ditës te procesverbali. E bëj [sa herë] dhe më merr [sa minuta].\nNdaje në hapa të vegjël. Për çdo hap shkruaj çfarë hyn, çfarë del dhe kush e bën: AI, AI + kontroll ose ju.\nKush ftohet dhe çfarë vendoset shënoje «ju».',
+    },
+  ]}
+>
+<RoleVisual slot="pamja-1" title="Punonjësi i ri">
+
+Lista e ditës së parë dhe email-i i mirëseardhjes janë hapa të AI-t, me kontroll. Çdo gjë që lidhet me kontratën dhe pagën mbetet te ju.
+
+</RoleVisual>
+<RoleVisual slot="pamja-2" title="Pagesa e faturave">
+
+Nxjerrja e të dhënave nga faturat është hapi i njësisë 03, me kontroll. Krahasimi me kontratën është hapi i njësisë 08. Miratimi i pagesës, kurrë AI.
+
+</RoleVisual>
+<RoleVisual slot="pamja-3" title="Mbledhja me partnerët">
+
+Rendi i ditës dhe procesverbali janë hapa të AI-t, me kontroll, si në njësinë 06. Kush ftohet, vendosni ju.
+
+</RoleVisual>
+</RoleTabs>
+</Figure>
+
+</Section>
+
+<Section id="provojeni" title="Detyra juaj, në hapa.">
+
+<Row>
+
+Ju duhen njëzet minuta dhe një detyrë që e bëni çdo javë ose çdo muaj. Ndonjë që ju merr kohë dhe që e njihni mirë.
+
+<Note slot="note">Për hapat mjafton të përshkruani detyrën. Mos ngjitni dokumente të punës, emra kolegësh apo të dhëna personale. Dokumentet e punës, vetëm me mjetin dhe llogarinë e punës që ka miratuar organizata juaj.</Note>
+</Row>
+
+1. **Shkruani detyrën dhe kohën.** Sa shpesh e bëni dhe sa minuta ju merr tani. Një vlerësim i ndershëm mjafton.
+2. **Ngjitni prompt-in e figurës 3.** Me detyrën tuaj në rreshtin e parë, në Copilot Chat ose në çdo mjet tjetër AI.
+3. **Rregulloni hapat.** AI-ja nuk e njeh zyrën tuaj. Shtoni hapin që harroi, hiqni atë që nuk e bëni.
+4. **Shënoni çdo hap më poshtë.** AI, AI + kontroll ose ju. Lista ruhet vetëm në këtë shfletues.
+5. **Plotësoni kartën e detyrës.** Te «Merrni me vete». Do t’ju duhet në detyrën përfundimtare.
+
+<TaskMap
+  groups={GROUPS}
+  rows={6}
+  itemLabel="Hapi"
+  copyTitle="Hapat e detyrës sime"
+  noJs="Shkruajini hapat në letër, një rresht për secilin, dhe shënoni pranë: AI, AI + kontroll ose ju."
+  storageKey="umt-ai-hub:task-map:profesionet-e-zyres-02"
+/>
+
+</Section>
+
+<Section id="kontrolloni" title="Kush e bën çdo hap?">
+
+Kontrolli i një karte është i shkurtër. Për çdo hap pyesni: a ka AI-ja një hyrje të qartë, kush e kontrollon, dhe a është ky një vendim?
+
+Financieri e kërkoi kartën për pagesën e faturave. Tri gjëra në të nuk qëndrojnë.
+
+<Figure n={6} caption="Tre gabime: një hap pa kontroll, një kontroll që ia la AI-t vetë krahasimin, dhe një miratim i dhënë AI-t.">
+<ErrorHunt
+  table={{
+    lead: 'Kjo kartë erdhi nga prompt-i i figurës 3, për pagesën e faturave të nëntorit.',
+    task: 'Klikoni tri qelizat që nuk qëndrojnë.',
+    columns: [
+      { label: 'Hapi' },
+      { label: 'Kush e bën', pick: true },
+      { label: 'Çfarë kontrolloni', pick: true },
+    ],
+    rows: [
+      ['1 Merrni faturat e muajit', 'ju', 'që janë të gjitha'],
+      ['2 Nxirrni të dhënat në tabelë', { text: 'AI', error: 'nxjerrja' }, 'asgjë, janë nga PDF-ja'],
+      ['3 Krahasoni me kontratën', 'AI + kontroll', { text: 'asgjë, AI-ja i krahason vetë', error: 'krahasimi' }],
+      ['4 Përgatitni listën e pagesave', 'AI', 'totali, me formulë'],
+      ['5 Miratoni pagesën', { text: 'AI, kur shumat përputhen', error: 'miratimi' }, 'asgjë'],
+    ],
+    errors: [
+      { id: 'nxjerrja', title: 'Nxjerrja.', why: 'Si në njësinë 03: te fatura-07 mungon numri dhe AI-ja shpik një. Hapi është AI + kontroll, me disa rreshta të krahasuar me PDF-të.' },
+      { id: 'krahasimi', title: 'Krahasimi.', why: 'Si në njësinë 08: licenca e antivirusit, 54.000 lekë, kërkon ofertën e pranuar, që nuk gjendet. Ju e kontrolloni çdo rregull me citim.' },
+      { id: 'miratimi', title: 'Miratimi.', why: 'Miratimi i një pagese është vendim për para. Mbetet te një person, edhe kur çdo shumë përputhet.' },
+    ],
+  }}
+/>
+</Figure>
+
+</Section>
+
+<Section id="merrni" title="Një kartë, një rregull, dy prompt-e.">
+
+<ChecklistCard
+  title="Karta e detyrës"
+  steps={[
+    { q: 'Detyra', text: 'Çfarë është, dhe sa shpesh e bëni.' },
+    { q: 'Hyrjet', text: 'Çfarë ju duhet për ta nisur: dokumente, email-e, tabela.' },
+    { q: 'Hapat', text: 'Të vegjël, njëri pas tjetrit, secili me hyrjen dhe daljen e vet.' },
+    { q: 'Ku ndihmon AI', text: 'Hapat AI dhe AI + kontroll.' },
+    { q: 'Çfarë kontrolloni', text: 'Për çdo hap të AI-t, me çfarë e krahasoni.' },
+    { q: 'Kush miraton', text: 'Një person. Kurrë AI.' },
+    { q: 'Minutat tani', text: 'Koha «para» e detyrës përfundimtare.' },
+  ]}
+  note="Mbajeni kartën. Në detyrën përfundimtare e bëni detyrën sipas saj dhe matni kohën «pas»."
+  footer="UMT AI Hub · AI për Profesionet e Zyrës"
+/>
+
+<RuleCard
+  eyebrow="Rregulli i njësisë"
+  rule="«Hapa të vegjël, miratimi te një person.»"
+  text="Kur rezultati del i përgjithshëm, ndajeni detyrën para se të ndryshoni prompt-in."
+/>
+
+<Row>
+  <PromptList
+    items={[
+      {
+        title: 'Ndaje detyrën në hapa',
+        text: 'Për çdo detyrë që përsëritet dhe që doni ta nisni me AI.',
+        prompt: 'Detyra ime: [detyra]. E bëj [sa shpesh] dhe më merr rreth [sa minuta].\nNdaje në hapa të vegjël. Për çdo hap shkruaj çfarë hyn, çfarë del dhe kush e bën.\nTe «kush e bën» përdor vetëm: AI, AI + kontroll ose ju.\nÇdo miratim, dhe çdo vendim për para ose për njerëz, shënoje «ju».',
+        core: true,
+        task: 'hartezo',
+        when: 'Para se ta nisni me AI një detyrë që përsëritet.',
+        check: 'çdo hap ka hyrje dhe dalje; miratimi dhe vendimet janë «ju».',
+      },
+      {
+        title: 'Një hap, me hyrjen e vet',
+        text: 'Kur e bëni hapin e AI-t, një nga një.',
+        prompt: 'Ky është hapi [numri] i detyrës [detyra]: [çfarë bën hapi].\nHyrja: [ngjitni vetëm atë që i duhet këtij hapi].\nMë jep vetëm daljen e këtij hapi: [çfarë duhet të dalë]. Mos shto asgjë që nuk është në hyrje. Nëse diçka mungon, shkruaj «mungon».',
+      },
+    ]}
+  />
+  <Note slot="note">Prompt-i i dytë përdoret një herë për çdo hap të AI-t. Kontrolli bëhet para hapit tjetër.</Note>
+</Row>
+
+### Çfarë mbetet
+
+<Summary />
+
+Çfarë merrni: **karta e detyrës, për një detyrë që e bëni çdo muaj.**
+
+</Section>

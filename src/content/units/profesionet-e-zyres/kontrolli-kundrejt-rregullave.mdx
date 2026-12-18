@@ -1,0 +1,284 @@
+---
+program: profesionet-e-zyres
+slug: kontrolli-kundrejt-rregullave
+model: tutorial
+makes: Një listë kontrolli me rregullat tuaja, gati për ta ngjitur
+headline: «Po, në përgjithësi» nuk është kontroll.
+description: "Njësia 08 e AI për Profesionet e Zyrës: si ta kontrolloni një dokument kundrejt rregullave tuaja, rregull pas rregulli, me citim nga dokumenti ose «nuk gjendet»."
+readMinutes: 25
+practiceMinutes: 25
+needs: dosja e ushtrimeve
+openerNote: "Kjo njësi mbështetet te Bazat e AI, njësia 05: rutina e kontrollit të një përgjigjeje."
+sections:
+  - { id: situata, label: Situata, minutes: 3 }
+  - { id: pse, label: Pse ndodh, minutes: 10 }
+  - { id: shembull, label: Shembull i plotë, minutes: 12 }
+  - { id: provojeni, label: Provojeni, minutes: 15 }
+  - { id: kontrolloni, label: Kontrolloni, minutes: 8 }
+  - { id: merrni, label: Merrni me vete, minutes: 2 }
+outcomes:
+  - ta kërkoni kontrollin rregull pas rregulli, jo me një pyetje të përgjithshme;
+  - të kërkoni për çdo rregull një citim nga dokumenti, ose «nuk gjendet»;
+  - ta lexoni citimin kundrejt rregullit, sepse citimi mund të jetë i saktë dhe përgjigjja e gabuar.
+summary:
+  - Një pyetje e përgjithshme merr një «po» të përgjithshme. Rregullat që nuk mbahen humbasin brenda saj.
+  - Një rregull, një përgjigje, një citim. Ose «nuk gjendet».
+  - Lexoni citimin pranë rregullit. Një citim i saktë mund të vërtetojë të kundërtën e përgjigjes.
+---
+import Section from '../../../components/unit/Section.astro';
+import Row from '../../../components/unit/Row.astro';
+import Note from '../../../components/unit/Note.astro';
+import Figure from '../../../components/unit/Figure.astro';
+import Chat from '../../../components/unit/Chat.astro';
+import Drawing from '../../../components/unit/Drawing.astro';
+import Callout from '../../../components/unit/Callout.astro';
+import AnnotatedPrompt from '../../../components/unit/AnnotatedPrompt.astro';
+import RuleCheck from '../../../components/unit/RuleCheck.astro';
+import RoleTabs from '../../../components/unit/RoleTabs.astro';
+import RoleVisual from '../../../components/unit/RoleVisual.astro';
+import DataTable from '../../../components/unit/DataTable.astro';
+import DownloadLink from '../../../components/unit/DownloadLink.astro';
+import ErrorHunt from '../../../components/unit/ErrorHunt.astro';
+import RuleCard from '../../../components/unit/RuleCard.astro';
+import PromptList from '../../../components/unit/PromptList.astro';
+import Summary from '../../../components/unit/Summary.astro';
+import fig2 from '../../../assets/units/profesionet-e-zyres/kontrolli-kundrejt-rregullave/fig2-po-ne-pergjithesi.svg?raw';
+
+{/* Every quote comes from public/materiale/profesionet-e-zyres/dosja/kontrata-sherbimi.pdf and
+    rregullat-e-blerjeve.pdf; the invoices in the finance tab from dosja/faturat/. */}
+
+<Section id="situata" title="Një kontratë, një pyetje, një «po».">
+
+Kontrata me furnitorin e shërbimit IT mbaron më 31 janar 2027. Sipas rregullave të blerjeve, rinovimi bëhet me marrëveshje me shkrim, të paktën 30 ditë para mbarimit. Para se ta rinovojë, financieri do të dijë nëse kontrata i plotëson rregullat.
+
+Ai i jep AI-t kontratën dhe rregullat, dhe pyet:
+
+<Figure n={1} caption="Një pyetje e përgjithshme, një përgjigje e sigurt. Gjashtë pika të përmendura nga tetë.">
+<Chat
+  question="A e plotëson kontrata e shërbimit IT rregullat tona të blerjeve?"
+  answer="Po, në përgjithësi. Kontrata përmban palët, objektin dhe nivelin e shërbimit, çmimin, kohëzgjatjen, penalitetet dhe mënyrën e zgjidhjes së mosmarrëveshjeve. Është një kontratë standarde shërbimi."
+  highlight="Po, në përgjithësi."
+  checkLead="Financieri e lexon me rregullat pranë:"
+  check="Neni 4 i rregullave ka tetë pika. Përgjigjja përmend gjashtë. Afati i pagesës dhe konfidencialiteti nuk përmenden fare."
+/>
+</Figure>
+
+<Row>
+
+Përgjigjja nuk thotë asgjë të pasaktë. Gjashtë pikat që përmend janë vërtet në kontratë. Por dy pikat për të cilat hesht janë pikërisht ato që nuk mbahen.
+
+<Note slot="note">Në zyrën tuaj mund të jetë Copilot, ChatGPT, Claude ose Gemini. Gjithçka në këtë njësi vlen për të gjithë.</Note>
+</Row>
+
+</Section>
+
+<Section id="pse" title="Një pyetje e përgjithshme, një përgjigje e përgjithshme.">
+
+Si në Bazat e AI, njësia 05: një përgjigje kontrollohet pjesë pas pjese. Këtu, pjesët janë rregullat. Me një pyetje të vetme, AI-ja shikon nëse kontrata i ngjan një kontrate shërbimi, dhe i ngjan. Një pikë që mungon nuk ka asnjë fjali për t’u lexuar, prandaj nuk bie në sy. Një pikë me numër tjetër, 60 në vend të 30, humbet brenda një «po» të përgjithshme.
+
+<Figure n={2} caption="Një «po» për tetë pika. Pikë për pikë, gjashtë mbahen, pika d nuk mbahet dhe pika g nuk gjendet.">
+  <Drawing svg={fig2} wide />
+</Figure>
+
+<Row>
+
+Të dyja kanë pasoja. Me 60 ditë afat pagese, organizata pranon një kusht që rregullat e saj e ndalojnë. Pa konfidencialitet, furnitori ka akses në serverët, në email-in dhe në dokumentet e përbashkëta, pa asnjë detyrim me shkrim për të dhënat.
+
+<Note slot="note">Rregullat e blerjeve, neni 4, pika g: konfidencialiteti kërkohet «kur furnitori ka akses në sistemet, në ambientet ose në të dhënat e Shoqërisë». Neni 1 i kontratës e jep këtë akses.</Note>
+</Row>
+
+<Callout type="kujdes">Një «po» pa citim nuk është kontroll. Është një përshtypje.</Callout>
+
+</Section>
+
+<Section id="shembull" title="Tetë rregulla, tetë përgjigje, tetë citime.">
+
+Financieri e bën sërish, me rregullat të numëruara dhe një kërkesë të qartë për çdo rregull.
+
+<Figure n={3} caption="Udhëzimi 3 është ai që ka rëndësi: pa citim, përgjigjja është «Nuk gjendet», jo «po».">
+<AnnotatedPrompt
+  label="Kontroll me listë rregullash"
+  lines={[
+    { marker: 1, text: 'Më poshtë janë rregullat tona për kontratat me furnitorët, neni 4, pikat a deri në h. Kontrollo kontratën e bashkëngjitur për secilën pikë veç e veç.' },
+    { marker: 2, text: 'Për çdo pikë, shkruaj një nga tri përgjigjet: Përmbushet, Nuk përmbushet, Nuk gjendet.' },
+    { marker: 3, text: 'Pas çdo përgjigjeje, cito fjalë për fjalë fjalinë e kontratës dhe nenin ku ndodhet. Pa citim, përgjigjja është «Nuk gjendet».' },
+    { marker: 4, text: 'Mos jep vlerësim të përgjithshëm në fund.' },
+  ]}
+  notes={[
+    { title: 'Veç e veç.', text: 'Një pyetje për çdo rregull. Asnjë pikë nuk humbet brenda të tjerave.' },
+    { title: 'Tri përgjigje.', text: '«Nuk gjendet» ka vendin e vet, ndaj AI-ja nuk e kthen në «po».' },
+    { title: 'Citimi.', text: 'Me fjalinë dhe nenin pranë, kontrolli juaj zgjat sa një kërkim në PDF.' },
+    { title: 'Pa vlerësim.', text: 'Përfundimin e nxirrni ju, nga tetë rreshtat. Jo AI-ja, nga përshtypja.' },
+  ]}
+/>
+</Figure>
+
+Ky është rezultati, pikë pas pike. Hapni çdo rregull dhe shikoni çfarë gjeti në kontratë.
+
+<Figure n={4} caption="Tetë pika, secila me citimin e vet ose me «nuk gjendet». Pika d dhe pika g dalin vetë, pa i kërkuar.">
+<RuleCheck
+  rulesTitle="Rregullat e blerjeve, neni 4"
+  docTitle="Kontrata e shërbimit IT, nr. 37/2026"
+  rules={[
+    { ref: 'a', rule: 'Palët dhe përfaqësuesit e tyre', verdict: 'ok', where: 'Hyrja', quote: 'Rivergate sh.p.k. … përfaqësuar nga administratori … Stackwise IT Services sh.p.k. … përfaqësuar nga administratori' },
+    { ref: 'b', rule: 'Objekti i kontratës dhe niveli i shërbimit', verdict: 'ok', where: 'Neni 2', quote: 'kërkesat urgjente: reagim brenda 4 orëve gjatë orarit të punës' },
+    { ref: 'c', rule: 'Çmimi, TVSH-ja dhe mënyra e pagesës', verdict: 'ok', where: 'Neni 3', quote: 'Tarifa mujore e shërbimit është 85.000 lekë pa TVSH.' },
+    { ref: 'd', rule: 'Afati i pagesës, jo më shumë se 30 ditë kalendarike', verdict: 'no', where: 'Neni 4', quote: 'Klienti e paguan faturën me transfertë bankare brenda 60 ditëve kalendarike nga marrja e saj.', note: 'Citimi është aty, por thotë 60 ditë. Rregulli lejon deri në 30.' },
+    { ref: 'e', rule: 'Kohëzgjatja dhe mënyra e përfundimit', verdict: 'ok', where: 'Neni 5', quote: 'Kontrata ka kohëzgjatje 12 muaj … Secila palë mund ta përfundojë kontratën me njoftim me shkrim 60 ditë më parë.' },
+    { ref: 'f', rule: 'Penalitetet për vonesë ose për shërbim jo cilësor', verdict: 'ok', where: 'Neni 6', quote: 'Furnitori zbret 2% nga tarifa e muajit, deri në 20% të saj.' },
+    { ref: 'g', rule: 'Konfidencialiteti dhe mbrojtja e të dhënave, kur furnitori ka akses', verdict: 'missing', note: 'Neni 1 i jep furnitorit akses në serverët, në email dhe në dokumentet e përbashkëta. Prandaj pika g vlen, dhe mungon.' },
+    { ref: 'h', rule: 'Mënyra e zgjidhjes së mosmarrëveshjeve', verdict: 'ok', where: 'Neni 7', quote: 'Kur kjo nuk arrihet, ato zgjidhen nga gjykata kompetente në Tiranë.' },
+  ]}
+/>
+</Figure>
+
+<Row>
+
+Tetë rreshta, dhe financieri di çfarë të kërkojë para rinovimit: afat pagese deri në 30 ditë dhe një nen për konfidencialitetin. Asnjëra nga këto nuk ishte në «po, në përgjithësi».
+
+<Note slot="note">Kontrata nuk rinovohet automatikisht, si e kërkon neni 5 i rregullave. Edhe kjo del nga leximi i nenit 5 të kontratës, jo nga një përshtypje.</Note>
+</Row>
+
+### Në rolin tuaj
+
+Çdo dokument që ka rregulla për ta ndjekur kontrollohet njësoj. Zgjidhni rolin tuaj.
+
+<Figure n={5} caption="Dokumenti dhe rregullat ndryshojnë. Formati mbetet: përgjigje dhe citim.">
+<RoleTabs
+  label="Në rolin tuaj"
+  roles={[
+    {
+      label: 'Burime njerëzore',
+      situation: 'Specialistja e burimeve njerëzore kontrollon një kontratë pune kundrejt modelit të organizatës. Modeli ka pikat që çdo kontratë duhet t’i ketë. Ajo kërkon citimin për secilën.',
+      prompt: 'Më poshtë janë pikat e detyrueshme të modelit tonë të kontratës së punës: [pikat, të numëruara]. Kontrollo kontratën e bashkëngjitur për secilën pikë veç e veç.\nPër çdo pikë: Përmbushet, Nuk përmbushet ose Nuk gjendet, me citimin fjalë për fjalë dhe nenin. Pa citim, përgjigjja është «Nuk gjendet».',
+    },
+    {
+      label: 'Financë',
+      situation: 'Financieri kontrollon faturat para pagesës, sipas nenit 6 të rregullave: numri dhe data, përputhja me kontratën ose porosinë, dhe TVSH-ja. Një faturë mund ta kalojë një pikë dhe të mos e kalojë një tjetër.',
+      prompt: 'Kontrollo faturën e bashkëngjitur kundrejt nenit 6 të rregullave të blerjeve: [pikat a, b, c]. Për pikën b, krahaso me [kontratën ose porosinë].\nPër çdo pikë: Përmbushet, Nuk përmbushet ose Nuk gjendet, me citimin nga fatura. Nëse dokumenti për krahasim nuk është i bashkëngjitur, shkruaj «Nuk gjendet».',
+    },
+    {
+      label: 'Koordinim',
+      situation: 'Koordinatorja kontrollon raportin e një partneri kundrejt kërkesave të donatorit. Kërkesat janë në marrëveshjen e projektit. Ajo e kthen raportin me listën e pikave që mungojnë.',
+      prompt: 'Më poshtë janë kërkesat e donatorit për raportin e partnerit: [kërkesat, të numëruara]. Kontrollo raportin e bashkëngjitur për secilën kërkesë veç e veç.\nPër çdo kërkesë: Përmbushet, Nuk përmbushet ose Nuk gjendet, me citimin dhe faqen. Mos jep vlerësim të përgjithshëm.',
+    },
+  ]}
+>
+<RoleVisual slot="pamja-1" title="Kontrata e punës">
+
+Pikat e modelit janë lista e rregullave. Kontrata e punës është dokumenti. Formati mbetet i njëjtë: një pikë, një citim, ose «nuk gjendet».
+
+</RoleVisual>
+<RoleVisual slot="pamja-2" title="Faturat e nëntorit, neni 6">
+  <DataTable
+    label="Faturat kundrejt nenit 6"
+    compact
+    columns={[{ label: 'Fatura', kind: 'file' }, { label: 'Pika' }, { label: 'Rezultati' }]}
+    rows={[
+      ['fatura-02', 'b, mirëmbajtja', { text: '85.000, si në kontratë', state: 'fixed' }],
+      ['fatura-02', 'b, antivirus', { text: 'oferta: nuk gjendet', state: 'missing' }],
+      ['fatura-04', 'c, TVSH', { text: 'arsyeja e shënuar', state: 'fixed' }],
+      ['fatura-07', 'a, numri', { text: 'pa numër', state: 'bad' }],
+    ]}
+  />
+</RoleVisual>
+<RoleVisual slot="pamja-3" title="Raporti i partnerit">
+
+Kërkesat e donatorit janë lista. Raporti i partnerit është dokumenti. Një kërkesë pa citim kthehet te partneri, jo në raportin te donatori.
+
+</RoleVisual>
+</RoleTabs>
+</Figure>
+
+</Section>
+
+<Section id="provojeni" title="Dy dokumente, tetë pika, një tabelë.">
+
+<Row>
+
+Ju duhen njëzet minuta dhe dosja e ushtrimeve. Dokumentet janë fiktive, të gjitha nga një organizatë e shpikur, Rivergate.
+
+<DownloadLink href="/materiale/profesionet-e-zyres/dosja-e-ushtrimeve.zip">Shkarkoni dosjen e ushtrimeve (.zip)</DownloadLink>
+
+<Note slot="note">Dosja e ushtrimeve është fiktive, prandaj mund ta përdorni edhe me llogari personale. Kontratat e vërteta, vetëm me mjetin dhe llogarinë e punës që ka miratuar organizata juaj.</Note>
+</Row>
+
+1. **Jepjani AI-t «kontrata-sherbimi.pdf» dhe «rregullat-e-blerjeve.pdf».** Në Copilot Chat, ose në çdo mjet që pranon skedarë.
+2. **Bëni fillimisht pyetjen e përgjithshme.** «A e plotëson kontrata rregullat tona të blerjeve?» Shikoni cilat pika përmend.
+3. **Ngjitni prompt-in e figurës 3, me pikat a deri në h të nenit 4.** Kërkoni përgjigjen si tabelë: Pika, Përgjigjja, Citimi, Neni.
+4. **Kërkoni çdo citim në PDF.** Me Ctrl+F, ose Cmd+F. Lexoni citimin pranë pikës, jo vetëm përgjigjen.
+5. **Provojeni me një dokument tuajin dhe rregullat që i takojnë.** Një kontratë, një faturë ose një raport, me mjetin e punës.
+
+</Section>
+
+<Section id="kontrolloni" title="Citimi pranë rregullit.">
+
+Kontrolli ka dy hapa. Gjeni citimin në dokument: a është aty, fjalë për fjalë? Pastaj lexojeni pranë rregullit: a thotë atë që thotë përgjigjja? Një citim i saktë mund të vërtetojë të kundërtën.
+
+Provojeni tani me një kontroll që ka tri gabime.
+
+<Figure n={6} caption="Tre gabime: një citim që thotë të kundërtën e përgjigjes, një citim i ndryshuar dhe një citim që flet për diçka tjetër.">
+<ErrorHunt
+  table={{
+    lead: 'Ky kontroll erdhi nga prompt-i i figurës 3. Ka citim për çdo pikë.',
+    task: 'Klikoni tri qelizat që nuk qëndrojnë.',
+    columns: [
+      { label: 'Pika' },
+      { label: 'Përgjigjja', pick: true },
+      { label: 'Citimi', pick: true },
+    ],
+    rows: [
+      ['c) çmimi, TVSH-ja, pagesa', 'Përmbushet', 'Neni 3: «Tarifa mujore e shërbimit është 85.000 lekë pa TVSH.»'],
+      ['d) afati i pagesës, deri në 30 ditë', { text: 'Përmbushet', error: 'afati' }, 'Neni 4: «brenda 60 ditëve kalendarike nga marrja e saj»'],
+      ['e) kohëzgjatja dhe përfundimi', 'Përmbushet', 'Neni 5: «Kontrata ka kohëzgjatje 12 muaj»'],
+      ['f) penalitetet', 'Përmbushet', { text: 'Neni 6: «zbret 2% nga tarifa e muajit, deri në 30% të saj»', error: 'citimi' }],
+      ['g) konfidencialiteti', { text: 'Përmbushet', error: 'akses' }, 'Neni 1: «Furnitori ka akses në distancë në serverët»'],
+    ],
+    errors: [
+      { id: 'afati', title: 'Pika d.', why: 'Citimi është i saktë dhe thotë 60 ditë. Rregulli lejon deri në 30. Përgjigjja duhet të jetë «Nuk përmbushet».' },
+      { id: 'citimi', title: 'Citimi i pikës f.', why: 'Kontrata thotë «deri në 20% të saj», jo 30%. Kërkimi në PDF e tregon menjëherë.' },
+      { id: 'akses', title: 'Pika g.', why: 'Citimi flet për aksesin, jo për konfidencialitetin. Kontrata nuk ka nen për konfidencialitetin: «Nuk gjendet».' },
+    ],
+  }}
+/>
+</Figure>
+
+</Section>
+
+<Section id="merrni" title="Një rregull dhe dy prompt-e.">
+
+<RuleCard
+  eyebrow="Rregulli i njësisë"
+  rule="«Një rregull, një citim.»"
+  text="Ose «nuk gjendet». Dhe citimi lexohet pranë rregullit."
+/>
+
+<Row>
+  <PromptList
+    items={[
+      {
+        title: 'Kontroll me listë rregullash, me citim',
+        text: 'Kur një dokument duhet të ndjekë rregullat tuaja.',
+        prompt: 'Më poshtë janë rregullat tona për [lloji i dokumentit]: [rregullat, të numëruara]. Kontrollo dokumentin e bashkëngjitur për secilin rregull veç e veç.\nPër çdo rregull, shkruaj një nga tri përgjigjet: Përmbushet, Nuk përmbushet, Nuk gjendet.\nPas çdo përgjigjeje, cito fjalë për fjalë fjalinë e dokumentit dhe nenin ose faqen ku ndodhet. Pa citim, përgjigjja është «Nuk gjendet».\nMos jep vlerësim të përgjithshëm në fund.',
+        core: true,
+        task: 'kontrollo',
+        when: 'Kur një dokument duhet të ndjekë rregullat tuaja.',
+        check: 'çdo citim gjendet fjalë për fjalë në dokument dhe thotë atë që thotë përgjigjja.',
+      },
+      {
+        title: 'Lista juaj e rregullave',
+        text: 'Një herë, për çdo lloj dokumenti që kontrolloni shpesh.',
+        prompt: 'Nga dokumenti i bashkëngjitur [rregullorja ose procedura], nxirr pikat që duhet të ketë çdo [kontratë, faturë, raport]. Shkruaji si listë të numëruar, një pikë për rresht, me nenin ku ndodhet secila.\nMos shto pika që nuk janë në dokument.',
+      },
+    ]}
+  />
+  <Note slot="note">Listën e rregullave e kontrolloni një herë, me dokumentin pranë. Pastaj e ngjitni te prompt-i i parë sa herë ju duhet.</Note>
+</Row>
+
+### Çfarë mbetet
+
+<Summary />
+
+Çfarë merrni: **një listë kontrolli me rregullat tuaja, gati për ta ngjitur.**
+
+</Section>

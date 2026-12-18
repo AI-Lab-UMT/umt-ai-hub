@@ -1,0 +1,236 @@
+---
+/**
+ * PLACEHOLDER for the curriculum lead's own WeekMap design (programme notes, unit 01). Works as
+ * specified there, so the unit can be read and tried now; the look is meant to be replaced.
+ *
+ * Exercise tool: the participant's week map. Up to `rows` tasks, each with minutes per week and
+ * two choices: how often it repeats (rrallë / shpesh) and how much risk it carries (i ulët /
+ * i lartë). Below, a 2×2 grid places each task as a dot sized by its minutes, with the quadrant
+ * names. Updated while typing; the map can be copied as plain text or cleared.
+ * Kept per browser in localStorage under `storageKey` (no accounts, nothing sent anywhere).
+ *   <WeekMap quadrants={{ start: '...', check: '...', later: '...', you: '...' }} copyTitle="..." noJs="..." storageKey="..." />
+ * Quadrants: start = often, low risk · check = often, high risk · later = rarely, low risk ·
+ * you = rarely, high risk. Without JavaScript the tool is hidden and `noJs` is shown instead.
+ */
+import { stableId } from '../../lib/uid';
+
+interface Props {
+  quadrants: { start: string; check: string; later: string; you: string };
+  rows?: number;
+  copyTitle: string;
+  noJs: string;
+  storageKey: string;
+}
+
+const { quadrants, rows = 10, copyTitle, noJs, storageKey } = Astro.props;
+const uid = stableId('wm', { storageKey });
+const config = JSON.stringify({ quadrants, rows, copyTitle, storageKey });
+---
+<div class="wm" data-weekmap data-config={config}>
+  <p class="paper">{noJs}</p>
+
+  <div class="tool">
+    <ol class="rows">
+      {Array.from({ length: rows }, (_, i) => (
+        <li class="row">
+          <label class="visually-hidden" for={`${uid}-t${i}`}>Detyra {i + 1}</label>
+          <input class="task" id={`${uid}-t${i}`} type="text" maxlength="80" autocomplete="off" placeholder={`Detyra ${i + 1}`} data-task={i} />
+          <label class="visually-hidden" for={`${uid}-m${i}`}>Minuta në javë, detyra {i + 1}</label>
+          <input class="min" id={`${uid}-m${i}`} type="number" inputmode="numeric" min="0" max="3000" placeholder="min" data-min={i} />
+          <span class="pair" role="group" aria-label={`Sa përsëritet, detyra ${i + 1}`}>
+            <button type="button" aria-pressed="false" data-row={i} data-axis="often" data-v="0">rrallë</button>
+            <button type="button" aria-pressed="false" data-row={i} data-axis="often" data-v="1">shpesh</button>
+          </span>
+          <span class="pair" role="group" aria-label={`Sa rrezik ka, detyra ${i + 1}`}>
+            <button type="button" aria-pressed="false" data-row={i} data-axis="risk" data-v="0">rrezik i ulët</button>
+            <button type="button" aria-pressed="false" data-row={i} data-axis="risk" data-v="1">i lartë</button>
+          </span>
+        </li>
+      ))}
+    </ol>
+
+    <div class="map" aria-live="polite">
+      <span class="axis-y">Sa rrezik ka →</span>
+      <div class="grid">
+        <div class="q q-check"><span class="qn">{quadrants.check}</span><ul data-q="check"></ul></div>
+        <div class="q q-you"><span class="qn">{quadrants.you}</span><ul data-q="you"></ul></div>
+        <div class="q q-start"><span class="qn">{quadrants.start}</span><ul data-q="start"></ul></div>
+        <div class="q q-later"><span class="qn">{quadrants.later}</span><ul data-q="later"></ul></div>
+      </div>
+      <span class="axis-x">← shpesh · Sa përsëritet · rrallë →</span>
+    </div>
+
+    <div class="actions">
+      <button type="button" class="btn primary" data-copy><span data-copy-label>Kopjoni hartën</span></button>
+      <button type="button" class="btn" data-clear>Pastroni</button>
+      <span class="hint">Ruhet vetëm në këtë shfletues.</span>
+    </div>
+  </div>
+</div>
+
+<script>
+  type Q = 'start' | 'check' | 'later' | 'you';
+  type Config = { quadrants: Record<Q, string>; rows: number; copyTitle: string; storageKey: string };
+  type Row = { task: string; min: string; often: number | null; risk: number | null };
+
+  document.querySelectorAll<HTMLElement>('[data-weekmap]').forEach((root) => {
+    const { quadrants, rows, copyTitle, storageKey } = JSON.parse(root.dataset.config!) as Config;
+    const tasks = Array.from(root.querySelectorAll<HTMLInputElement>('[data-task]'));
+    const mins = Array.from(root.querySelectorAll<HTMLInputElement>('[data-min]'));
+    const buttons = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-axis]'));
+    const copyLabel = root.querySelector<HTMLElement>('[data-copy-label]')!;
+    const copyText = copyLabel.textContent!;
+    const empty = (): Row => ({ task: '', min: '', often: null, risk: null });
+
+    // Storage can be blocked or hold anything: read and write defensively, like progress.ts.
+    const load = (): Row[] => {
+      try {
+        const data = JSON.parse(window.localStorage.getItem(storageKey) ?? 'null');
+        if (!Array.isArray(data)) throw 0;
+        return Array.from({ length: rows }, (_, i) => {
+          const r = data[i] ?? {};
+          const bit = (v: unknown) => (v === 0 || v === 1 ? v : null);
+          return { task: typeof r.task === 'string' ? r.task.slice(0, 80) : '', min: typeof r.min === 'string' ? r.min.slice(0, 5) : '', often: bit(r.often), risk: bit(r.risk) };
+        });
+      } catch {
+        return Array.from({ length: rows }, empty);
+      }
+    };
+    const save = () => {
+      try {
+        window.localStorage.setItem(storageKey, JSON.stringify(state));
+      } catch {
+        // Storage unavailable: the map simply is not kept.
+      }
+    };
+    let state = load();
+
+    const quadrant = (r: Row): Q | null =>
+      r.often === null || r.risk === null ? null : r.often ? (r.risk ? 'check' : 'start') : (r.risk ? 'you' : 'later');
+    const minutes = (r: Row) => {
+      const n = Number(r.min);
+      return r.min.trim() !== '' && Number.isFinite(n) && n >= 0 ? n : 0;
+    };
+
+    const render = () => {
+      state.forEach((r, i) => {
+        tasks[i].value = r.task;
+        mins[i].value = r.min;
+      });
+      buttons.forEach((b) => {
+        const r = state[Number(b.dataset.row)];
+        const v = b.dataset.axis === 'often' ? r.often : r.risk;
+        b.setAttribute('aria-pressed', String(v === Number(b.dataset.v)));
+      });
+      const max = Math.max(60, ...state.map(minutes));
+      (['start', 'check', 'later', 'you'] as Q[]).forEach((q) => {
+        const ul = root.querySelector<HTMLElement>(`[data-q="${q}"]`)!;
+        ul.replaceChildren(
+          ...state
+            .filter((r) => r.task.trim() && quadrant(r) === q)
+            .map((r) => {
+              const li = document.createElement('li');
+              const dot = document.createElement('span');
+              dot.className = 'dot';
+              const size = 10 + Math.round((minutes(r) / max) * 26);
+              dot.style.width = dot.style.height = `${size}px`;
+              const label = document.createElement('span');
+              label.textContent = minutes(r) ? `${r.task.trim()} · ${minutes(r)} min` : r.task.trim();
+              li.append(dot, label);
+              return li;
+            }),
+        );
+      });
+    };
+
+    tasks.forEach((input, i) => input.addEventListener('input', () => { state[i].task = input.value; save(); render(); }));
+    mins.forEach((input, i) => input.addEventListener('input', () => { state[i].min = input.value; save(); render(); }));
+    buttons.forEach((b) =>
+      b.addEventListener('click', () => {
+        const r = state[Number(b.dataset.row)];
+        const v = Number(b.dataset.v);
+        if (b.dataset.axis === 'often') r.often = r.often === v ? null : v;
+        else r.risk = r.risk === v ? null : v;
+        save();
+        render();
+      }),
+    );
+
+    root.querySelector('[data-clear]')!.addEventListener('click', () => {
+      state = Array.from({ length: rows }, empty);
+      save();
+      render();
+    });
+
+    root.querySelector('[data-copy]')!.addEventListener('click', async () => {
+      const lines = [copyTitle, ''];
+      (['start', 'check', 'later', 'you'] as Q[]).forEach((q) => {
+        const items = state.filter((r) => r.task.trim() && quadrant(r) === q);
+        if (!items.length) return;
+        lines.push(`${quadrants[q]}:`);
+        items.forEach((r) => lines.push(`- ${r.task.trim()}${minutes(r) ? `, ${minutes(r)} min në javë` : ''}`));
+        lines.push('');
+      });
+      try {
+        await navigator.clipboard.writeText(lines.join('\n').trim());
+        copyLabel.textContent = 'U kopjua';
+      } catch {
+        copyLabel.textContent = 'Nuk u kopjua';
+      }
+      window.setTimeout(() => (copyLabel.textContent = copyText), 1800);
+    });
+
+    render();
+  });
+</script>
+
+<style>
+  .wm { padding: 22px; border-radius: 22px; background: var(--color-surface-pale); }
+  .tool { display: grid; gap: 18px; }
+  .rows { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+  .row { display: grid; grid-template-columns: 1fr 76px auto auto; gap: 8px; align-items: center; }
+  input { font: inherit; font-size: 14.5px; color: var(--color-navy); padding: 9px 12px; border: 1px solid var(--color-border-strong); border-radius: 10px; background: var(--color-white); min-width: 0; }
+  input:focus-visible, .pair button:focus-visible, .btn:focus-visible { outline: 2px solid var(--color-sky); outline-offset: 1px; }
+  .pair { display: inline-flex; border: 1px solid var(--color-border); border-radius: var(--radius-pill); background: var(--color-white); padding: 3px; }
+  .pair button { font: inherit; font-size: 12.5px; color: var(--color-label); background: none; border: 0; border-radius: var(--radius-pill); padding: 6px 10px; cursor: pointer; white-space: nowrap; }
+  .pair button[aria-pressed='true'] { background: var(--color-navy); color: var(--color-white); }
+
+  .map { display: grid; grid-template-columns: auto 1fr; grid-template-rows: 1fr auto; gap: 6px 10px; }
+  .axis-y { grid-row: 1; writing-mode: vertical-rl; transform: rotate(180deg); text-align: center; font-size: 12px; color: var(--color-meta); }
+  .axis-x { grid-column: 2; text-align: center; font-size: 12px; color: var(--color-meta); }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: auto auto; gap: 8px; }
+  .q { min-height: 120px; padding: 14px 16px; border-radius: 14px; background: var(--color-white); border: 1px solid var(--color-border); }
+  .q-start { border-color: var(--color-sky); }
+  .q-check { border-color: var(--color-brass); }
+  .q-you { border-color: var(--color-navy); }
+  .qn { display: block; margin-bottom: 8px; font-family: var(--font-heading); font-weight: 700; font-size: 13.5px; color: var(--color-navy); }
+  /* The list items are created by the script, so they carry no scope attribute: style them with :global. */
+  .q ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+  .q ul :global(li) { display: flex; align-items: center; gap: 8px; font-size: 13.5px; color: var(--color-text); }
+  .q ul :global(.dot) { display: inline-block; flex-shrink: 0; border-radius: 50%; background: var(--color-sky); opacity: .85; }
+  .q-check ul :global(.dot) { background: var(--color-brass); }
+  .q-you ul :global(.dot) { background: var(--color-navy); }
+  .q-later ul :global(.dot) { background: var(--color-border-strong); }
+
+  .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+  .btn { font: inherit; font-family: var(--font-heading); font-weight: 700; font-size: 14px; padding: 10px 16px; border-radius: 10px; border: 1px solid var(--color-border); background: var(--color-white); color: var(--color-navy); cursor: pointer; }
+  .btn.primary { background: var(--color-navy); color: var(--color-white); border-color: var(--color-navy); }
+  .hint { margin-left: auto; font-size: 12.5px; color: var(--color-meta); }
+
+  .paper { display: none; margin: 0; padding: 16px 18px; border-radius: 14px; border: 1px dashed var(--color-border-strong); background: var(--color-white); color: var(--color-text); }
+  :global(html:not(.js)) .paper { display: block; }
+  :global(html:not(.js)) .tool { display: none; }
+
+  @media (max-width: 760px) {
+    .wm { padding: 14px; }
+    .row { display: flex; flex-wrap: wrap; padding-bottom: 8px; border-bottom: 1px solid var(--color-border); }
+    .task { flex: 1 1 0; }
+    .min { flex: 0 0 70px; }
+    .pair { flex: 0 0 auto; }
+    .grid { grid-template-columns: 1fr; }
+    .axis-y { display: none; }
+    .map { grid-template-columns: 1fr; }
+    .axis-x { grid-column: 1; }
+    .hint { margin-left: 0; }
+  }
+</style>

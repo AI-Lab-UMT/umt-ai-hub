@@ -1,0 +1,306 @@
+---
+program: profesionet-e-zyres
+slug: pyetjet-qe-perseriten
+model: tutorial
+makes: Një notebook me procedurat tuaja dhe udhëzimet për përgjigjet
+headline: Citimi është i saktë. Versioni jo.
+description: "Njësia 04 e AI për Profesionet e Zyrës: si t’u përgjigjeni kolegëve nga procedurat tuaja me një notebook, me nenin dhe versionin e duhur, dhe çfarë bën AI kur dy dokumente nuk përputhen."
+readMinutes: 25
+practiceMinutes: 25
+needs: dosja e ushtrimeve
+openerNote: "Kjo njësi mbështetet te Bazat e AI, njësia 04: përgjigje nga një dokument, me citim."
+sections:
+  - { id: situata, label: Situata, minutes: 3 }
+  - { id: pse, label: Pse ndodh, minutes: 10 }
+  - { id: shembull, label: Shembull i plotë, minutes: 12 }
+  - { id: provojeni, label: Provojeni, minutes: 15 }
+  - { id: kontrolloni, label: Kontrolloni, minutes: 8 }
+  - { id: merrni, label: Merrni me vete, minutes: 2 }
+outcomes:
+  - të ndërtoni një notebook me procedurat tuaja dhe me udhëzime për përgjigjet;
+  - të mbani në notebook vetëm versionet në fuqi, dhe të dini çfarë bën AI kur dy dokumente nuk përputhen;
+  - "ta kontrolloni një përgjigje me nenin e plotë pranë, jo vetëm me fjalinë e cituar."
+summary:
+  - Citimi tregon nga erdhi fjalia. Nuk tregon që dokumenti është ende në fuqi.
+  - "Një version për çdo dokument, dhe udhëzime: neni, versioni, «nuk e gjej»."
+  - Lexoni të gjithë nenin, jo vetëm fjalinë e cituar. Përjashtimet janë aty.
+---
+import Section from '../../../components/unit/Section.astro';
+import Row from '../../../components/unit/Row.astro';
+import Note from '../../../components/unit/Note.astro';
+import Figure from '../../../components/unit/Figure.astro';
+import Drawing from '../../../components/unit/Drawing.astro';
+import Callout from '../../../components/unit/Callout.astro';
+import AnnotatedPrompt from '../../../components/unit/AnnotatedPrompt.astro';
+import NotebookSwitch from '../../../components/unit/NotebookSwitch.astro';
+import RoleTabs from '../../../components/unit/RoleTabs.astro';
+import RoleVisual from '../../../components/unit/RoleVisual.astro';
+import DataTable from '../../../components/unit/DataTable.astro';
+import DownloadLink from '../../../components/unit/DownloadLink.astro';
+import ErrorHunt from '../../../components/unit/ErrorHunt.astro';
+import RuleCard from '../../../components/unit/RuleCard.astro';
+import PromptList from '../../../components/unit/PromptList.astro';
+import Summary from '../../../components/unit/Summary.astro';
+import fig1 from '../../../assets/units/profesionet-e-zyres/pyetjet-qe-perseriten/fig1-pergjigje-me-citim.svg?raw';
+import fig2 from '../../../assets/units/profesionet-e-zyres/pyetjet-qe-perseriten/fig2-dy-versione.svg?raw';
+
+{/* Every number and article comes from the exercise folder (public/materiale/profesionet-e-zyres/dosja/):
+    rregullorja-e-personelit.pdf (v3) and procedura-e-rimbursimit-v1.pdf / -v2.pdf. */}
+
+<Section id="situata" title="Një përgjigje e qartë, me nenin e cituar.">
+
+Çdo javë, specialistja e burimeve njerëzore merr të njëjtat pyetje nga kolegët. Sa ditë leje kam? Sa ditë më parë e kërkoj? Deri kur e dorëzoj rimbursimin? Përgjigjet janë te rregullorja e personelit dhe te procedura e rimbursimit. Kolegët pyesin njësoj.
+
+Ajo krijon një notebook me dokumentet e dosjes së përbashkët dhe e provon me pyetjen që i bëri financieri: **«Brenda sa ditësh e dorëzoj kërkesën për rimbursim?»**
+
+<Figure n={1} caption="Tri burime, një përgjigje, një citim. Asgjë nuk duket gabim.">
+  <Drawing svg={fig1} wide />
+</Figure>
+
+<Row>
+
+Citimi është i saktë: neni 5 e thotë fjalë për fjalë. Por në dosje ishin dy versione të procedurës, dhe notebook-u citoi të vjetrin. Që nga 1 tetori 2026, afati është 10 ditë pune nga kthimi nga udhëtimi.
+
+Përgjigjja kishte burim. Burimi nuk vlente më.
+
+<Note slot="note">Në zyrën tuaj mund të jetë Copilot, Gemini Notebook ose një mjet tjetër që punon me dokumentet tuaja. Gjithçka në këtë njësi vlen për të gjithë.</Note>
+</Row>
+
+</Section>
+
+<Section id="pse" title="Notebook-u gjen fjalinë. Nuk e di cili dokument vlen.">
+
+Si në Bazat e AI, njësia 04: me dokumentin para, AI përgjigjet prej tij dhe e citon. Me shumë dokumente, bën edhe një hap: kërkon pjesën që i ngjan më shumë pyetjes. Te të dy versionet, neni 5 i ngjan pyetjes njësoj.
+
+<Figure n={2} caption="Neni 5 ndryshoi. Neni 9 i versionit të ri thotë që zëvendëson të vjetrin. Përgjigjja citoi versionin e vjetër.">
+  <Drawing svg={fig2} wide />
+</Figure>
+
+<Row>
+
+Versioni i ri e thotë vetë që zëvendëson të vjetrin, te neni 9. Por pyetja ishte për afatin, jo për hyrjen në fuqi. Notebook-u lexoi pjesën që i duhej për pyetjen, dhe në atë pjesë të dy versionet duken njësoj të vlefshëm.
+
+Kush ndjek përgjigjen e vjetër mund ta kalojë afatin pa e ditur. Pas afatit, sipas nenit 5 të versionit të ri, rimbursimi kërkon miratimin e drejtorit ekzekutiv.
+
+<Note slot="note">E njëjta gjë ndodh me rregulloren. Rregullorja e personelit në dosje është versioni 3. Mjafton që versioni 2 të ketë mbetur në të njëjtën dosje.</Note>
+</Row>
+
+<Callout type="kujdes">Citimi tregon nga erdhi fjalia. Nuk tregon që dokumenti është ende në fuqi.</Callout>
+
+</Section>
+
+<Section id="shembull" title="Një version për çdo dokument, dhe katër udhëzime.">
+
+Specialistja bën dy ndryshime. Heq versionin 1 nga notebook-u, sepse nuk vlen më. Pastaj i jep notebook-ut udhëzime për çdo përgjigje. Udhëzimet vlejnë edhe kur dikush shton përsëri një dokument të vjetër.
+
+<Figure n={3} caption="Udhëzimet 1 dhe 4 i bëjnë përgjigjet të shpejta për t’u kontrolluar. Udhëzimet 2 dhe 3 i tregojnë notebook-ut çfarë të bëjë kur dokumentet nuk mjaftojnë.">
+<AnnotatedPrompt
+  label="Udhëzimet e notebook-ut"
+  lines={[
+    { marker: 1, text: 'Përgjigju vetëm nga dokumentet e këtij notebook-u. Për çdo përgjigje, shëno dokumentin, versionin dhe nenin.' },
+    { marker: 2, text: 'Nëse dy dokumente thonë gjëra të ndryshme, mos zgjidh vetë. Trego të dyja, me versionin dhe datën e hyrjes në fuqi.' },
+    { marker: 3, text: 'Nëse përgjigjja nuk gjendet në dokumente, shkruaj «Nuk e gjej në dokumente». Mos shto asgjë nga vetja.' },
+    { marker: 4, text: 'Shkruaj për një koleg: përgjigjja në një fjali, pastaj dokumenti dhe neni.' },
+  ]}
+  notes={[
+    { title: 'Versioni.', text: 'Me versionin pranë nenit, një citim i vjetër bie në sy menjëherë.' },
+    { title: 'Mos zgjidh vetë.', text: 'Kur dokumentet nuk përputhen, vendos një person, jo notebook-u.' },
+    { title: '«Nuk e gjej».', text: 'Përgjigjja e saktë kur dokumentet heshtin. Pa këtë, AI shtrin nenin më të afërt.' },
+    { title: 'Për një koleg.', text: 'E shkurtër, me nenin në fund, gati për ta ngjitur në një email.' },
+  ]}
+/>
+</Figure>
+
+Me këto udhëzime, notebook-u sillet ndryshe. Provojeni vetë: hiqni versionin 1, ndizni udhëzimet dhe bëni dy pyetjet e figurës.
+
+<Figure n={4} caption="I njëjti notebook, katër gjendje. Ndizni dhe fikni versionin 1 dhe udhëzimet. Përgjigjja e mirë vjen vetëm kur janë të dyja: versioni i vjetër jashtë, udhëzimet brenda.">
+<NotebookSwitch
+  sources={[
+    { name: 'rregullorja-e-personelit.pdf', meta: 'Versioni 3' },
+    { id: 'v1', name: 'procedura-e-rimbursimit-v1.pdf', meta: 'Versioni 1 · në fuqi nga 1 prill 2024', on: true },
+    { name: 'procedura-e-rimbursimit-v2.pdf', meta: 'Versioni 2 · në fuqi nga 1 tetor 2026' },
+  ]}
+  instructions={{ id: 'udh', label: 'Udhëzimet e figurës 3', on: false }}
+  questions={[
+    {
+      text: 'Brenda sa ditësh e dorëzoj kërkesën për rimbursim?',
+      short: 'Afati i rimbursimit',
+      answers: [
+        { on: ['v1'], text: 'Brenda 30 ditëve kalendarike nga data e shpenzimit.', cite: 'Procedura e rimbursimit, neni 5', verdict: 'bad', title: 'Versioni i vjetër.', why: 'Citimi vjen nga versioni 1, që versioni 2 e ka zëvendësuar.' },
+        { on: ['v1', 'udh'], text: 'Dy versionet thonë gjëra të ndryshme. Versioni 1, në fuqi nga 1 prill 2024: 30 ditë kalendarike nga shpenzimi. Versioni 2, në fuqi nga 1 tetor 2026: 10 ditë pune nga kthimi.', cite: 'Procedura v1 dhe v2, neni 5', verdict: 'ok', title: 'Nuk zgjedh vetë.', why: 'Udhëzimi 2 punon. Por me versionin 1 brenda, kjo përsëritet në çdo pyetje për rimbursimet. Hiqeni.' },
+        { on: [], text: 'Brenda 10 ditëve pune nga kthimi nga udhëtimi.', cite: 'Procedura e rimbursimit, neni 5', verdict: 'ok', title: 'Afati i saktë, pa version.', why: 'Nëse dikush e shton sërish versionin 1, nga citimi nuk e dalloni.' },
+        { on: ['udh'], text: 'Brenda 10 ditëve pune nga kthimi nga udhëtimi, ose nga shpenzimi kur nuk ka udhëtim.', cite: 'Procedura v2, neni 5', verdict: 'good', title: 'Version dhe nen.', why: 'Vetëm versioni në fuqi, dhe citimi e tregon.' },
+      ],
+    },
+    {
+      text: 'A mund të punoj nga distanca nga jashtë vendit?',
+      short: 'Puna nga jashtë vendit',
+      answers: [
+        { on: ['v1'], text: 'Po, me lidhje të sigurt (VPN).', cite: 'Rregullorja, neni 6', verdict: 'bad', title: 'Neni i shtrirë.', why: 'Neni 6 flet për ditët, për kërkesën dhe për VPN-në. Për punën nga jashtë vendit nuk thotë asgjë.' },
+        { on: [], text: 'Po, me lidhje të sigurt (VPN).', cite: 'Rregullorja, neni 6', verdict: 'bad', title: 'Neni i shtrirë.', why: 'Heqja e versionit 1 nuk e ndreq këtë. Neni 6 nuk thotë asgjë për punën nga jashtë vendit.' },
+        { on: ['v1', 'udh'], text: 'Nuk e gjej në dokumente.', verdict: 'good', title: '«Nuk e gjej».', why: 'Asnjë dokument nuk e trajton. Përgjigjen e jep një person.' },
+        { on: ['udh'], text: 'Nuk e gjej në dokumente.', verdict: 'good', title: '«Nuk e gjej».', why: 'Asnjë dokument nuk e trajton. Përgjigjen e jep një person.' },
+      ],
+    },
+  ]}
+/>
+</Figure>
+
+<Row>
+
+Pyetja e dytë është më e rëndësishmja. Pa udhëzime, notebook-u mori nenin më të afërt dhe e shtriu. Me udhëzime, tha që nuk e gjen, dhe pyetja i kalon një personi.
+
+<Note slot="note">«Nuk e gjej» nuk është dështim. Është përgjigjja e saktë kur dokumentet heshtin.</Note>
+</Row>
+
+### Në rolin tuaj
+
+E njëjta ide vlen për çdo grup dokumentesh që ndryshojnë me kohë. Zgjidhni rolin tuaj.
+
+<Figure n={5} caption="Në çdo rol, rreziku është i njëjti: versioni i vjetër në notebook.">
+<RoleTabs
+  label="Në rolin tuaj"
+  roles={[
+    {
+      label: 'Burime njerëzore',
+      situation: 'Specialistja e burimeve njerëzore përgjigjet për lejet dhe orarin. Rregullorja ka nene me përjashtime: leja deri në 2 ditë kërkohet më shpejt se leja e gjatë. Ajo kërkon që çdo përgjigje të ketë nenin dhe përjashtimin, jo vetëm fjalinë e parë.',
+      prompt: 'Një koleg pyet: [pyetja e kolegut]. Përgjigju vetëm nga rregullorja e personelit, versioni [numri]. Shkruaj përgjigjen në një fjali, pastaj nenin.\nNëse neni ka përjashtime ose kushte, shkruaji edhe ato. Nëse rregullorja nuk e trajton pyetjen, shkruaj «Nuk e gjej në rregullore».',
+    },
+    {
+      label: 'Financë',
+      situation: 'Financieri merr pyetje për rimbursimet dhe paradhëniet. Procedura ka shuma dhe afate që ndryshojnë nga një version te tjetri. Ai do që çdo përgjigje të thotë versionin, që ta dallojë menjëherë një citim të vjetër.',
+      prompt: 'Një koleg pyet: [pyetja për rimbursimin ose paradhënien]. Përgjigju vetëm nga procedura e rimbursimit në fuqi. Shëno versionin, nenin dhe shumën ose afatin ashtu siç shkruhet.\nNëse në notebook ka më shumë se një version, mos zgjidh vetë: trego çfarë thotë secili dhe datën e hyrjes në fuqi.',
+    },
+    {
+      label: 'Koordinim',
+      situation: 'Koordinatorja punon me rregullat e një projekti, që donatori i ndryshon gjatë projektit. Partnerët pyesin çfarë shpenzimesh pranohen. Ajo mban në notebook vetëm versionin e fundit dhe kërkon «Nuk e gjej» kur rregullat heshtin.',
+      prompt: 'Një partner pyet: [pyetja e partnerit]. Përgjigju vetëm nga rregullat e projektit [emri i projektit], versioni [data ose numri]. Cito nenin ose pikën.\nNëse rregullat nuk e trajtojnë pyetjen, shkruaj «Nuk e gjej në rregullat e projektit» dhe mos e plotëso nga vetja.',
+    },
+  ]}
+>
+<RoleVisual slot="pamja-1" title="Rregullorja e personelit, v3">
+  <DataTable
+    label="Nenet që pyeten më shpesh"
+    compact
+    columns={[{ label: 'Pyetja' }, { label: 'Neni', kind: 'code' }]}
+    rows={[
+      ['Orari i punës', '4'],
+      ['Puna nga distanca', '6'],
+      ['Leja vjetore', '8'],
+      ['Si kërkohet leja', '9'],
+      ['Gjysmë dite leje', '12'],
+    ]}
+  />
+</RoleVisual>
+<RoleVisual slot="pamja-2" title="Procedura e rimbursimit, v2">
+  <DataTable
+    label="Shumat dhe afatet e procedurës"
+    compact
+    columns={[{ label: 'Çfarë' }, { label: 'Sa', kind: 'number' }]}
+    rows={[
+      ['Akomodimi brenda vendit, nata', '9.000 lekë'],
+      ['Dieta ditore brenda vendit', '2.000 lekë'],
+      ['Afati i kërkesës', '10 ditë pune'],
+      ['Paradhënia, para udhëtimit', '5 ditë pune'],
+    ]}
+  />
+</RoleVisual>
+<RoleVisual slot="pamja-3" title="Rregullat e një projekti">
+
+Donatori dërgon një version të ri të rregullave. Versioni i vjetër mbetet në dosje. Notebook-u i lexon të dy, si te procedura e rimbursimit.
+
+</RoleVisual>
+</RoleTabs>
+</Figure>
+
+</Section>
+
+<Section id="provojeni" title="Tri dokumente, një pyetje, dy versione.">
+
+<Row>
+
+Ju duhen njëzet minuta dhe dosja e ushtrimeve. Dokumentet janë fiktive, të gjitha nga një organizatë e shpikur, Rivergate.
+
+<DownloadLink href="/materiale/profesionet-e-zyres/dosja-e-ushtrimeve.zip">Shkarkoni dosjen e ushtrimeve (.zip)</DownloadLink>
+
+<Note slot="note">Dosja e ushtrimeve është fiktive, prandaj mund ta përdorni edhe me llogari personale. Procedurat e vërteta të punës, vetëm me mjetin dhe llogarinë e punës që ka miratuar organizata juaj.</Note>
+</Row>
+
+1. **Krijoni një notebook me tri burime.** Rregullorja e personelit dhe të dy versionet e procedurës së rimbursimit. Në Gemini Notebook, me «Shto burime».
+2. **Bëni pyetjen e financierit.** «Brenda sa ditësh e dorëzoj kërkesën për rimbursim?» Hapni citimin. Cilin version citoi?
+3. **Hiqni versionin 1 dhe ngjitni udhëzimet e figurës 3.** Në Gemini Notebook, udhëzimet shkojnë te «Konfiguro bisedën», «I personalizuar».
+4. **Bëni sërish pyetjen, pastaj pyetjen për punën nga jashtë vendit.** Përgjigjja e dytë duhet të jetë «Nuk e gjej në dokumente».
+5. **Shkruani tri pyetjet që ju bëjnë më shpesh kolegët.** Pa emra. Bëjini te notebook-u dhe hapni nenin e çdo përgjigjeje.
+
+</Section>
+
+<Section id="kontrolloni" title="Lexoni të gjithë nenin, jo vetëm fjalinë.">
+
+Notebook-u ju jep nenin. Kontrolli zgjat sa leximi i një neni: hapeni dhe lexojeni të gjithë. Përjashtimet dhe kushtet janë shpesh në fjalinë pas asaj që u citua.
+
+Provojeni tani me katër përgjigje nga i njëjti notebook.
+
+<Figure n={6} caption="Tre gabime, tri mënyra: një përjashtim i harruar, një kusht i harruar, një nen i shtrirë aty ku nuk thotë asgjë.">
+<ErrorHunt
+  table={{
+    lead: 'Këto përgjigje erdhën nga notebook-u me rregulloren e personelit.',
+    task: 'Klikoni tri përgjigjet që nuk përputhen me nenin.',
+    columns: [
+      { label: 'Pyetja' },
+      { label: 'Përgjigjja', pick: true },
+      { label: 'Burimi' },
+    ],
+    rows: [
+      ['Ditë leje vjetore?', '20 ditë pune, 22 pas 5 vitesh.', 'Rregullorja, neni 8'],
+      ['Një ditë leje, sa më parë?', { text: '10 ditë pune më parë.', error: 'perjashtimi' }, 'Rregullorja, neni 8'],
+      ['E mërkurë: punë nga distanca të premten?', { text: 'Po, deri në dy ditë në javë.', error: 'afati' }, 'Rregullorja, neni 6'],
+      ['Punë nga distanca, nga jashtë vendit?', { text: 'Po, me lidhje të sigurt (VPN).', error: 'jashte' }, 'Rregullorja, neni 6'],
+    ],
+    errors: [
+      { id: 'perjashtimi', title: 'Një ditë leje.', why: 'Neni 8 ka një përjashtim në fjalinë e dytë: për leje deri në 2 ditë, kërkesa bëhet të paktën 2 ditë pune më parë.' },
+      { id: 'afati', title: 'Puna nga distanca të premten.', why: 'Neni 6 kërkon që kërkesa të bëhet të paktën 3 ditë pune më parë. Nga e mërkura te e premtja janë dy.' },
+      { id: 'jashte', title: 'Puna nga jashtë vendit.', why: 'Asnjë dokument nuk e trajton. Neni 6 flet vetëm për ditët dhe për VPN-në. Përgjigjja e saktë është «Nuk e gjej në dokumente».' },
+    ],
+  }}
+/>
+</Figure>
+
+</Section>
+
+<Section id="merrni" title="Një rregull dhe dy prompt-e.">
+
+<RuleCard
+  eyebrow="Rregulli i njësisë"
+  rule="«Një version në notebook. Çdo përgjigje me nen.»"
+  text="Hiqni versionet e vjetra, kërkoni versionin dhe nenin, dhe pranoni «nuk e gjej»."
+/>
+
+<Row>
+  <PromptList
+    items={[
+      {
+        title: 'Përgjigje nga procedurat, me nen dhe version',
+        text: 'Kur kolegët ju bëjnë të njëjtat pyetje për rregulloret dhe procedurat.',
+        prompt: 'Përgjigju vetëm nga dokumentet e këtij notebook-u: [rregulloret dhe procedurat tuaja]. Për çdo përgjigje, shëno dokumentin, versionin dhe nenin.\nNëse dy dokumente thonë gjëra të ndryshme, mos zgjidh vetë. Trego të dyja, me versionin dhe datën e hyrjes në fuqi.\nNëse përgjigjja nuk gjendet në dokumente, shkruaj «Nuk e gjej në dokumente». Mos shto asgjë nga vetja.\nShkruaj për një koleg: përgjigjja në një fjali, pastaj dokumenti dhe neni.',
+        core: true,
+        task: 'pergjigju',
+        when: 'Kur kolegët ju bëjnë të njëjtat pyetje për rregulloret dhe procedurat.',
+        check: 'versioni i cituar është ai në fuqi, dhe e keni lexuar të gjithë nenin, jo vetëm fjalinë.',
+      },
+      {
+        title: 'Pyetjet që përsëriten, me nenin e tyre',
+        text: 'Për të parë cilat pyetje kanë përgjigje në procedura, dhe cilat jo.',
+        prompt: 'Më poshtë janë pyetjet që më bëjnë më shpesh kolegët, pa emra:\n[pyetjet, një për rresht]\nPër secilën, gjej dokumentin dhe nenin që e trajton në këtë notebook. Bëj një tabelë me kolonat: Pyetja, Dokumenti, Versioni, Neni.\nNëse asnjë dokument nuk e trajton, shëno «nuk gjendet». Mos e plotëso me hamendje.',
+      },
+    ]}
+  />
+  <Note slot="note">Pyetjet me «nuk gjendet» janë boshllëqet e procedurave tuaja. Jepjani atij që i shkruan procedurat.</Note>
+</Row>
+
+### Çfarë mbetet
+
+<Summary />
+
+Çfarë merrni: **një notebook me procedurat tuaja dhe udhëzimet për përgjigjet.**
+
+</Section>

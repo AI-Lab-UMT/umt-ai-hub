@@ -1,0 +1,189 @@
+---
+program: profesionet-e-zyres
+slug: detyra-perfundimtare
+model: tutorial
+makes: Një detyrë e vërtetë e punës suaj, me kohën para dhe pas
+headline: Një detyrë e vërtetë, me kohën para dhe pas. Kontrolli hyn brenda kohës.
+description: "Detyra përfundimtare e AI për Profesionet e Zyrës: bëni një detyrë të vërtetë të punës suaj me AI, kontrollojeni dhe matni sa kohë ju mori para dhe pas."
+readMinutes: 20
+practiceMinutes: 70
+needs: kartën e detyrës nga njësia 02 dhe një detyrë nga java juaj
+openerNote: "Kjo detyrë përdor të nëntë njësitë. Pranë çdo pjese shkruhet nga cila njësi vjen."
+sections:
+  - { id: situata, label: Detyra, minutes: 5 }
+  - { id: pse, label: Si lidhen pjesët, minutes: 8 }
+  - { id: shembull, label: Raporti i koordinatores, minutes: 7 }
+  - { id: provojeni, label: Bëni tuajën, minutes: 50 }
+  - { id: kontrolloni, label: Kontrolloni, minutes: 12 }
+  - { id: merrni, label: Dorëzojeni, minutes: 8 }
+outcomes:
+  - të bëni me AI një detyrë të vërtetë të punës suaj, sipas kartës së detyrës;
+  - ta kontrolloni rezultatin me rregullat dhe me të dhënat, para se ta përdorni;
+  - të matni kohën para dhe pas, me kontrollin brenda saj.
+summary:
+  - Koha e kursyer matet, nuk hamendësohet. Kontrolli hyn brenda kohës «pas».
+  - Karta e detyrës tregon ku hyn AI-ja. Miratimi dhe vendimet mbeten te një person.
+  - Mbani kartën dhe prompt-et. Muajin tjetër, e njëjta detyrë zakonisht merr më pak kohë.
+---
+import Section from '../../../components/unit/Section.astro';
+import Row from '../../../components/unit/Row.astro';
+import Note from '../../../components/unit/Note.astro';
+import Figure from '../../../components/unit/Figure.astro';
+import Drawing from '../../../components/unit/Drawing.astro';
+import Callout from '../../../components/unit/Callout.astro';
+import PlanTable from '../../../components/unit/PlanTable.astro';
+import MinutesBars from '../../../components/unit/MinutesBars.astro';
+import ErrorHunt from '../../../components/unit/ErrorHunt.astro';
+import ChecklistCard from '../../../components/unit/ChecklistCard.astro';
+import RuleCard from '../../../components/unit/RuleCard.astro';
+import Summary from '../../../components/unit/Summary.astro';
+import fig1 from '../../../assets/units/profesionet-e-zyres/detyra-perfundimtare/fig1-rruga.svg?raw';
+
+{/* What the participant does and hands in, and the coordinator's 90 and 35 minutes, come from
+    docs/curriculum/programs/profesionet-e-zyres.md (notes for ★). The split of the 90 minutes into
+    steps (20 + 70; 5, 5, 25, 10, 5) is a suggested session timing, not from the notes. */}
+
+<Section id="situata" title="Një detyrë e vërtetë, me kohën para dhe pas.">
+
+Në nëntë njësi ndoqëm tre kolegë në detyrat e tyre të zyrës. Secila njësi ishte një pjesë. Në këtë detyrë i bashkoni, me një detyrë të vërtetë të punës suaj.
+
+<Row>
+
+Merrni një nga tri detyrat e hartës së javës suaj. E bëni me AI, hap pas hapi sipas kartës së detyrës, e kontrolloni dhe matni sa kohë ju mori. Pastaj e krahasoni me kohën që ju merrte para.
+
+<Note slot="note">Ju duhen rreth 90 minuta: 20 për të lexuar dhe për të zgjedhur detyrën, 70 për ta bërë, kontrolluar dhe dorëzuar.</Note>
+</Row>
+
+<Figure n={1} caption="Pesë stacione. Pranë secilit, njësitë ku e mësuat.">
+  <Drawing svg={fig1} wide />
+</Figure>
+
+</Section>
+
+<Section id="pse" title="Koha matet me kontrollin brenda.">
+
+<Row>
+
+Është e lehtë të thuash që AI-ja kursen kohë. Është më e vështirë ta tregosh. Një draft që del në një minutë nuk do të thotë një detyrë që mbaron në një minutë: numrat duhen kontrolluar, burimet duhen hapur, dhe miratimi mbetet aty ku ishte.
+
+Prandaj në këtë detyrë koha «pas» është e gjithë koha, nga hapi i parë te rezultati i kontrolluar. Nëse kontrolli merr më shumë se sa kurseu AI-ja, edhe kjo është një përgjigje e vlefshme. Do të thotë që kjo detyrë, ose ky hap, nuk është për AI-n.
+
+<Note slot="note">Minutat «para» i shkruat në kartën e detyrës, te njësia 02. Nëse nuk i keni, matini herën tjetër që e bëni detyrën pa AI.</Note>
+</Row>
+
+<Callout type="kujdes">Minutat pa kontrollin nuk janë minutat e detyrës. Një rezultat i pakontrolluar nuk kursen kohë, e shtyn punën te dikush tjetër.</Callout>
+
+</Section>
+
+<Section id="shembull" title="Raporti mujor, nga 90 minuta në 35.">
+
+Koordinatorja zgjodhi raportin mujor të projektit, detyrën që e ndau në pesë hapa te njësia 02. Kështu duket dorëzimi i saj.
+
+<Figure n={2} caption="Dorëzimi i koordinatores. Çdo rresht tregon nga cila njësi vjen.">
+<PlanTable
+  label="Detyra përfundimtare · Raporti mujor i projektit"
+  rows={[
+    { label: 'Detyra', text: 'Raporti mujor i projektit, një nga tri detyrat e hartës së javës. Njësia 01.' },
+    { label: 'Karta', text: 'Pesë hapa: dy të AI-t me kontroll, miratimi te përgjegjësi. Njësia 02.' },
+    { label: 'Me AI', text: 'Numrat nga përditësimet e partnerëve, pastaj komenti nga tabela. Njësitë 03 dhe 07.' },
+    { label: 'Kontrolli', text: 'Çdo numër me email-in e partnerit dhe me tabelën. Dokumentet e punës vetëm me llogarinë e punës. Njësitë 08 dhe 09.' },
+    { label: 'Minutat', text: '90 para, 35 pas, me kontrollin brenda.', highlight: 'me kontrollin brenda' },
+  ]}
+/>
+</Figure>
+
+<Row>
+
+Kursimi nuk erdhi nga drafti. Erdhi nga hapat: numrat dolën nga përditësimet në pak minuta, dhe drafti nuk kishte më nevojë të rishkruhej nga e para, sepse u bë nga numra që ajo i kishte kontrolluar.
+
+<Note slot="note">Mbledhja e përditësimeve dhe miratimi zgjatën po aq sa më parë. Në kartë, ato janë hapat «ju».</Note>
+</Row>
+
+<Figure n={3} caption="Koha e koordinatores, dhe koha juaj. Shkruani minutat tuaja dhe shikoni sa kurseni në muaj.">
+<MinutesBars
+  example={{ label: 'Raporti mujor i projektit', before: 90, after: 35, note: 'me kontrollin brenda' }}
+  noJs="Shkruajeni në letër: detyra, minutat para, minutat pas dhe sa herë në muaj e bëni. Kursimi në muaj është diferenca shumëzuar me numrin e herëve."
+  storageKey="umt-ai-hub:minutes:profesionet-e-zyres"
+/>
+</Figure>
+
+</Section>
+
+<Section id="provojeni" title="Detyra juaj, stacion pas stacioni.">
+
+Tani detyra juaj. Keni rreth pesëdhjetë minuta. Nuk e nisni nga e para: keni kartën e detyrës dhe prompt-et e njësive.
+
+<Row>
+
+1. **Zgjidhni detyrën** (5 minuta). Një nga tri detyrat e hartës së javës suaj. Ndonjë që e bëni së shpejti, që ta matni në punë të vërtetë.
+2. **Hapni kartën e detyrës** (5 minuta). Nga njësia 02. Kontrolloni hapat dhe minutat «para».
+3. **Bëjeni me AI** (25 minuta). Hap pas hapi, me prompt-in e njësisë që i përshtatet: tabelë nga dokumentet (03), përgjigje nga procedurat (04), shkresë (05), procesverbal (06), raport (07). Nisni kohën kur nisni hapin e parë.
+4. **Kontrollojeni** (10 minuta). Me rregullat dhe citimet e njësisë 08, dhe me rregullat e të dhënave të njësisë 09. Ndalni kohën kur rezultati është gati për t’u përdorur.
+5. **Shkruani minutat** (5 minuta). Te figura 3, dhe në kartën e detyrës.
+
+<Note slot="note">Detyra është e vërtetë, prandaj dokumentet janë të vërteta. Përdorini vetëm me mjetin dhe llogarinë e punës që ka miratuar organizata juaj. Nëse nuk keni, bëjeni detyrën me dosjen e ushtrimeve.</Note>
+</Row>
+
+</Section>
+
+<Section id="kontrolloni" title="Para se ta dorëzoni.">
+
+Kontrolli i dorëzimit zgjat pak. Pyesni katër gjëra: a është karta e plotë, a është rezultati i kontrolluar, a është pa të dhëna personale, dhe a përfshin koha «pas» kontrollin?
+
+Ja një dorëzim me tre probleme. Klikoni fjalitë që nuk qëndrojnë.
+
+<Figure n={4} caption="Tre probleme: koha pa kontrollin, një rezultat i pakontrolluar dhe dokumente pune në një llogari personale.">
+<ErrorHunt
+  reportTitle="Dorëzimi i financierit"
+  notesTitle="Çfarë kërkon detyra"
+  notes={[
+    { id: 'n1', text: 'Karta e detyrës: hapat, ku ndihmon AI, kush miraton, minutat para.' },
+    { id: 'n2', text: 'Rezultati: i kontrolluar, pa të dhëna personale.' },
+    { id: 'n3', text: 'Minutat pas: e gjithë koha, me kontrollin brenda.' },
+    { id: 'n4', text: 'Dokumentet e punës: vetëm me mjetin dhe llogarinë e punës.' },
+  ]}
+  sentences={[
+    { id: 'r1', text: 'Detyra: pagesa e faturave të furnitorëve, sipas kartës së detyrës.', note: 'n1', why: 'Detyra vjen nga karta, me hapat dhe minutat para.' },
+    { id: 'r2', text: 'Minutat pas nuk e përfshijnë kontrollin, sepse kontrolli nuk është punë e AI-t.', error: 'Koha pa kontroll', note: 'n3', why: 'Kontrolli është pjesë e detyrës. Pa të, koha «pas» duket më e shkurtër se ç’është.' },
+    { id: 'r3', text: 'Si rezultat, bashkëngjita tabelën ashtu siç doli nga AI-ja.', error: 'Rezultat i pakontrolluar', note: 'n2', why: 'Si në njësinë 03: një tabelë pa boshllëqe mund të ketë numra të shpikur. Dorëzohet tabela e kontrolluar.' },
+    { id: 'r4', text: 'Faturat ia dhashë AI-t në llogarinë time personale, sepse ishte më shpejt.', error: 'Llogaria e gabuar', note: 'n4', why: 'Faturat e vërteta janë dokumente pune. Si në njësinë 09: vetëm me llogarinë e punës.' },
+    { id: 'r5', text: 'Miratimi i pagesës mbeti te drejtori.', note: 'n1', why: 'Miratimi është hap «ju» në kartë. Nuk i jepet AI-t.' },
+  ]}
+/>
+</Figure>
+
+<ChecklistCard
+  title="Dorëzimi, para se ta jepni"
+  steps={[
+    { q: 'Karta e detyrës', text: 'Hapat, ku ndihmon AI, çfarë kontrolloni, kush miraton, minutat para.' },
+    { q: 'Prompt-i', text: 'Ai që përdorët, me kllapat e plotësuara pa të dhëna personale.' },
+    { q: 'Rezultati', text: 'I kontrolluar, pa emra, telefona ose të dhëna të tjera personale.' },
+    { q: 'Minutat', text: 'Para dhe pas, me kontrollin brenda kohës «pas».' },
+  ]}
+  note="Shkruani në një rresht çfarë ndryshuat pas AI-t. Kjo është prova që rezultati është i juaji."
+  footer="UMT AI Hub · AI për Profesionet e Zyrës"
+/>
+
+</Section>
+
+<Section id="merrni" title="Dorëzojeni, dhe mbajeni.">
+
+<Row>
+
+Dorëzoni katër pjesët e listës: kartën e detyrës, prompt-in, rezultatin e kontrolluar dhe minutat para dhe pas. Rezultati dorëzohet pa të dhëna personale. Me dorëzimin merrni certifikatë aftësie profesionale; pa të, certifikatë pjesëmarrjeje.
+
+<Note slot="note">Në trajnim, tregojeni dorëzimin te një koleg në dy minuta: detyra, minutat, dhe një gjë që ndryshuat pas AI-t.</Note>
+</Row>
+
+<RuleCard
+  eyebrow="Rregulli"
+  rule={'Koha matet, nuk hamendësohet.\nKontrolli hyn brenda saj.'}
+/>
+
+### Çfarë mbetet
+
+<Summary />
+
+Çfarë merrni: **një detyrë e vërtetë e punës suaj, me kohën para dhe pas.**
+
+</Section>
