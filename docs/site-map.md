@@ -1,8 +1,8 @@
 # Site map and content model
 
-URLs are shown relative to the site root. While the site runs on the temporary GitHub Pages
-address, every URL is prefixed with `/umt-ai-hub`; on `ai.umt.edu.al` there is no prefix.
-All links go through `url()` in `src/lib/url.ts`, so the prefix is handled in one place.
+URLs are shown relative to the site root, `https://ai.umt.edu.al/` (`site` in
+`astro.config.mjs`). All links go through `url()` in `src/lib/url.ts`, so a base path would be
+handled in one place.
 All slugs are lowercase ASCII with hyphens.
 
 ## Pages and URLs

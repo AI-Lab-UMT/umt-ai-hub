@@ -1,15 +1,17 @@
 // Checks internal links in the built site. Run after `npm run build`:
 //   npm run check:links
 // Scans every HTML file in dist/ for href, src and srcset values that point inside the site
-// (under the base path, /umt-ai-hub) and checks that each target file exists. For links with a
-// fragment to another page (/page/#hapi-4) it also checks that the id exists on that page.
-// External, mailto:, tel:, data: and pure "#" links are ignored. Exits with code 1 if any
-// link is broken.
+// (under `base` in astro.config.mjs, "/" when it has none) and checks that each target file
+// exists. For links with a fragment to another page (/page/#hapi-4) it also checks that the id
+// exists on that page. External, mailto:, tel:, data: and pure "#" links are ignored. Exits with
+// code 1 if any link is broken.
 import { readdirSync, readFileSync, existsSync, statSync } from 'node:fs';
 import { join, relative, sep } from 'node:path';
+import config from '../astro.config.mjs';
 
 const DIST = 'dist';
-const BASE = '/umt-ai-hub';
+// Without slashes at the end: '' at the root of a domain, '/path' under a base path.
+const BASE = `/${config.base ?? ''}`.replace(/^\/+/, '/').replace(/\/+$/, '');
 
 if (!existsSync(DIST)) {
   console.error('No dist/ folder. Run `npm run build` first.');
@@ -28,7 +30,7 @@ const htmlFiles = [];
 const decode = (s) =>
   s.replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>');
 
-// The page's own URL, e.g. dist/materiale/index.html -> /umt-ai-hub/materiale/
+// The page's own URL, e.g. dist/materiale/index.html -> /materiale/
 const pageUrl = (file) => {
   const rel = relative(DIST, file).split(sep).join('/');
   return `${BASE}/${rel.replace(/(^|\/)index\.html$/, '$1')}`;
