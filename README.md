@@ -4,7 +4,7 @@ Practical AI training for professionals and organizations, by University Metropo
 program pages and free learning materials. The site is in Albanian; everything for developers
 is in English.
 
-- **Live:** https://ai-lab-umt.github.io/umt-ai-hub/
+- **Live:** https://ai.umt.edu.al/
 - **Curriculum lead:** Dr. Evis Plaku
 
 ## First-time setup (Ubuntu)
@@ -44,7 +44,7 @@ git clone https://github.com/AI-Lab-UMT/umt-ai-hub.git
 cd umt-ai-hub
 nvm install                 # installs and uses the Node version from .nvmrc
 npm install
-npm run dev            # then open http://localhost:4321/umt-ai-hub/
+npm run dev            # then open http://localhost:4321/
 ```
 
 Before every pull request:

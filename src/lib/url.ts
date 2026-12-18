@@ -1,6 +1,7 @@
 /**
- * Builds an internal URL that respects the site's base path.
- * Works on the temporary GitHub Pages address (/umt-ai-hub) and on the final domain.
+ * Builds an internal URL that respects the site's base path (`base` in astro.config.mjs).
+ * The site is at the root of its domain, so there is no prefix now; links keep working if a
+ * base path is ever set again.
  */
 export function url(path = '/'): string {
   const base = import.meta.env.BASE_URL.replace(/\/$/, '');

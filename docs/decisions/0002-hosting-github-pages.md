@@ -10,13 +10,14 @@ deployment and, eventually, a UMT address.
 ## Decision
 - The repository lives in the `AI-Lab-UMT` GitHub organization, not a personal account.
 - The site deploys to GitHub Pages through GitHub Actions on every push to `main`.
-- Temporary address: `https://ai-lab-umt.github.io/umt-ai-hub/`.
-- Planned address: `ai.umt.edu.al`, through a CNAME record and organization-level domain
-  verification (TXT record), both added by UMT IT.
+- Address: `https://ai.umt.edu.al/`, through a CNAME record and organization-level domain
+  verification (TXT record), both added by UMT IT. Until 2026-12-18 the site was built for the
+  temporary GitHub Pages address of the repository.
 
 ## Consequences
 - No server or hosting costs; every approved change goes live in minutes.
 - The repository is public; trainer guides and answer keys go in a separate private repository.
-- When the domain is ready: set `site` to the new domain, remove `base` in `astro.config.mjs`,
-  and add `public/CNAME`.
+- `site` in `astro.config.mjs` is the domain and there is no `base`. The domain itself is set in
+  the repository settings (Settings, Pages, Custom domain); with Actions deployment a
+  `public/CNAME` file is not needed.
 - The organization should always have at least two owners.

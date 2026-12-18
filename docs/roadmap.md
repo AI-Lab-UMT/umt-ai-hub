@@ -39,7 +39,7 @@ Update this file at the end of every work session: move finished tasks, add new 
   final task is next. Units are now tutorials (decision 0006): AI për Mësuesit has its plan,
   an idea map and unit 01, the reference tutorial unit; units 02 to 12 and the final task are
   still to be written. Bazat e AI keeps the seven-step model until it migrates.
-- **Live:** https://ai-lab-umt.github.io/umt-ai-hub/
+- **Live:** https://ai.umt.edu.al/
 
 ## Next tasks (phase 2)
 - [ ] Migrate Bazat e AI units 01 to 06 to the tutorial model, together with their language pass
