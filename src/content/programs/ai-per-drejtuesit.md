@@ -37,7 +37,7 @@ page:
   pathNote: "Program më vete. Nuk kërkon Bazat e AI."
   audience:
     heading: "Për ata që vendosin ku shkon AI në organizatë."
-    text: "Nuk kërkohet njohuri teknike. Sillni pyetjet dhe sfidat e organizatës suaj."
+    text: "Nuk kërkohet njohuri teknike. Sillni pyetjet dhe problemet e organizatës suaj."
     tiles:
       - { label: "Drejtues kompanish", icon: "briefcase", text: "Ku sjell AI kursim kohe dhe rritje." }
       - { label: "Drejtues institucionesh", icon: "building", text: "Shërbime më të mira, me rregulla të qarta." }
@@ -85,7 +85,7 @@ page:
   faq:
     - q: "A duhen njohuri teknike?"
       icon: "laptop"
-      a: "Jo. Programi flet për vendime, rreziqe dhe organizim, jo për mjete."
+      a: "Jo. Programi flet për vendime, rreziqe dhe organizim, pa hyrë në detaje teknike."
     - q: "A mund ta zhvillojmë për ekipin drejtues?"
       icon: "users"
       a: "Po, në UMT ose në ambientet tuaja, me rastet e organizatës suaj."

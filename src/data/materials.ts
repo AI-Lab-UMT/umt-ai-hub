@@ -213,7 +213,7 @@ export const MATERIALS: Record<string, ProgramMaterials> = {
   },
   'profesionet-e-zyres': {
     program: 'profesionet-e-zyres',
-    lead: 'Nëntë njësi dhe një detyrë përfundimtare, në dy ditë. Çdo njësi niset nga një detyrë e zakonshme e zyrës dhe përfundon me diçka që e përdorni të nesërmen.',
+    lead: 'Nëntë njësi dhe një detyrë përfundimtare, në dy ditë. Çdo njësi niset nga një detyrë e zakonshme e zyrës dhe përfundon me diçka që e përdorni në punën tuaj.',
     needs: 'Laptop, llogaria e punës për mjetin AI të zyrës dhe dosja e ushtrimeve',
     unitNeeds: 'Laptop, Copilot ose një mjet tjetër AI, dhe dosja e ushtrimeve',
     makesHeading: 'Detyra që i bëni më shpejt, të kontrolluara.',
@@ -222,7 +222,7 @@ export const MATERIALS: Record<string, ProgramMaterials> = {
       { title: 'Harta e javës suaj', text: 'Ku shkon koha dhe tri detyrat që i nisni me AI', icon: 'map', tone: 'ai' },
       { title: 'Prompt-e për zyrën', text: 'Tabela, përgjigje, shkresa, procesverbale dhe raporte', icon: 'pen', tone: 'check' },
       { title: 'Rregullat e zyrës për AI', text: 'Çfarë ndani, çfarë jo, dhe çfarë vendos vetëm një person', icon: 'lock', tone: 'data' },
-      { title: 'Një detyrë e matur', text: 'Një detyrë e vërtetë, me kohën para dhe pas', icon: 'chart', tone: 'decision' },
+      { title: 'Sa kohë kurseni', text: 'Një detyrë e vërtetë, me kohën para dhe pas', icon: 'chart', tone: 'decision' },
     ],
     example: {
       name: 'Zyra',
@@ -240,7 +240,7 @@ export const MATERIALS: Record<string, ProgramMaterials> = {
       { number: '07', slug: 'raporti-qe-perseritet', title: 'Raporti që përsëritet', idea: 'Numrat i llogarit tabela, komentin e shkruan AI.', stage: 'perdorni', minutes: 50 },
       { number: '08', slug: 'kontrolli-kundrejt-rregullave', title: 'Kontrolli kundrejt rregullave', idea: 'Çdo rregull me citim nga dokumenti, ose «nuk gjendet».', stage: 'kontrolloni', minutes: 50, key: true },
       { number: '09', slug: 'te-dhenat-dhe-vendimet', title: 'Të dhënat dhe vendimet për njerëz', idea: 'Çfarë nuk hyn kurrë në AI, dhe çfarë nuk vendos kurrë AI.', stage: 'kontrolloni', minutes: 50 },
-      { number: '★', slug: 'detyra-perfundimtare', title: 'Detyra përfundimtare', idea: 'Një detyrë e vërtetë e punës suaj, e matur para dhe pas.', stage: 'matni', minutes: 90, final: true },
+      { number: '★', slug: 'detyra-perfundimtare', title: 'Detyra përfundimtare', idea: 'Një detyrë e vërtetë e punës suaj, me kohën para dhe pas.', stage: 'matni', minutes: 90, final: true },
     ],
     resources: [
       { icon: 'download', tone: 'source', title: 'Dosja e ushtrimeve', text: 'Të gjitha dokumentet në këtë dosje janë fiktive.', href: '/materiale/profesionet-e-zyres/dosja-e-ushtrimeve.zip' },

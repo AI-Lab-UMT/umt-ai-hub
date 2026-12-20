@@ -131,7 +131,7 @@ export const METHOD_STEPS: MethodStep[] = [
   },
   {
     title: 'Merrni me vete',
-    text: 'Rregulli, prompt-et dhe karta që ju duhen të nesërmen.',
+    text: 'Rregulli, prompt-et dhe karta që ju duhen pas trajnimit.',
     icon: 'bookmark',
     preview: {
       title: 'Çfarë mbani nga kjo njësi.',
