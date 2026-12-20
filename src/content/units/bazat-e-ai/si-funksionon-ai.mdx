@@ -4,7 +4,7 @@ slug: si-funksionon-ai
 model: tutorial
 makes: Rregullin tuaj të parë për AI
 headline: AI nuk e kërkon përgjigjen. E parashikon, fjalë pas fjale.
-description: "Njësia 01 e Bazave të AI: AI nuk e kërkon përgjigjen, e parashikon fjalë pas fjale. Pse duket e bindur edhe kur gabon."
+description: "Njësia 01 e Bazave të AI: AI nuk e kërkon përgjigjen, e parashikon fjalë pas fjale. Pse duket i bindur edhe kur gabon."
 readMinutes: 25
 practiceMinutes: 25
 needs: një mjet AI, cilido qoftë
@@ -17,12 +17,12 @@ sections:
   - { id: kontrolloni, label: Kontrolloni, minutes: 9 }
   - { id: merrni, label: Merrni me vete, minutes: 5 }
 outcomes:
-  - të shpjegoni pse AI jep një përgjigje të sigurt edhe kur faktin nuk e ka;
-  - ta përdorni AI-n për formën e një teksti, me faktet që i sillni ju;
-  - ta kontrolloni një përgjigje të AI pranë burimit, fakt pas fakti.
+  - Të shpjegoni pse AI jep një përgjigje të sigurt edhe kur faktin nuk e ka.
+  - Ta përdorni AI-n për formën e një teksti, me faktet që i sillni ju.
+  - Ta kontrolloni një përgjigje të AI pranë burimit, fakt pas fakti.
 summary:
   - AI nuk e kërkon përgjigjen. E shkruan fjalë pas fjale, me atë që ka më shumë gjasa të vijë.
-  - Toni i sigurt nuk tregon asgjë për saktësinë. Saktësinë e tregon vetëm burimi.
+  - Që përgjigjja duket e sigurt nuk tregon asgjë për saktësinë. Saktësinë e tregon vetëm burimi.
   - Jepini AI-t formën. Faktet sillini ju, ose kontrollojini te burimi.
 ---
 import Section from '../../../components/unit/Section.astro';
@@ -87,7 +87,7 @@ Një model AI ka lexuar sasi të mëdha teksti. Prej tyre ka mësuar cila fjalë
 
 Te pyetja e Elirës, pas fjalëve «të paktën» duhej një numër. Në tekstet që ka lexuar AI për leje dhe afate, numra si 15 ose 30 vijnë shpesh. Rregullorja e kompanisë së Elirës nuk ishte mes tyre. Prandaj AI zgjodhi një numër që vjen shpesh në tekste të tilla. Numrin e rregullores nuk kishte nga ta merrte.
 
-<Figure n={2} caption="15 zgjidhet sepse vjen më shpesh në tekste të tilla. Rregullorja nuk hyn askund në këtë llogari.">
+<Figure n={2} caption="AI zgjedh «15 ditë», sepse në tekstet për lejet ky afat vjen më shpesh. Rregullorja nuk hyn askund në këtë llogari.">
   <NextWordDemo
     prefix="Leja vjetore duhet kërkuar të paktën"
     rounds={[
@@ -119,7 +119,7 @@ Elira e bën të njëjtën pyetje në tri biseda të reja. Shikoni sa ndryshojn�
   ]}
   checkLead="Rregullorja thotë 10 ditë."
   check="Asnjë nga të tria nuk e ka lexuar."
-  caption="Tri përgjigje të ndryshme, i njëjti ton i sigurt. Toni nuk tregon asgjë për saktësinë."
+  caption="Tri përgjigje të ndryshme, dhe të tria duken po aq të sigurta. Kjo nuk tregon asgjë për saktësinë."
 />
 
 <Row>
@@ -197,7 +197,7 @@ Dy prova të shkurtra, me punën tuaj. Ju duhen dhjetë minuta dhe një mjet AI,
 <Row>
 
 1. Pyesni AI-n për një fakt që gjendet vetëm në një dokument të brendshëm të punës suaj, si një afat ose një procedurë.
-2. Bëjeni të njëjtën pyetje në një bisedë të re. Krahasoni dy përgjigjet: a përputhen, dhe sa i sigurt është toni?
+2. Bëjeni të njëjtën pyetje në një bisedë të re. Krahasoni dy përgjigjet: a përputhen, dhe a duket secila po aq e sigurt?
 3. Merrni një email që e keni shkruar vetë dhe kërkojini AI-t ta rishkruajë, me modelin më poshtë. Vini re sa më e lehtë është kjo detyrë për të.
 4. Shënoni ku ju ndihmoi dhe ku duhej ta kontrollonit. Do t’ju duhet në njësinë tjetër.
 
@@ -247,7 +247,7 @@ Asnjë nga gabimet nuk dukej në leximin e parë. Të gjitha dolën kur përgjig
     { q: 'Kush e solli faktin?', text: 'Nëse nuk ia dhatë ju dokumentin, AI e shkroi sipas gjasave.' },
     { q: 'Ku e kontrolloni?', text: 'Te dokumenti, te faqja zyrtare ose te kolegu që e di. Një bisedë tjetër me AI nuk është burim.' },
     { q: 'A ka data, shifra ose nene?', text: 'Këto i kontrolloni një nga një. Aty AI gabon më shpesh.' },
-    { q: 'A ju bind vetëm toni?', text: 'Toni është gjithmonë i sigurt. Nuk tregon asgjë për saktësinë.' },
+    { q: 'A ju bind vetëm toni?', text: 'Përgjigjja duket gjithmonë e sigurt. Kjo nuk tregon asgjë për saktësinë.' },
   ]}
   note="Kur burimin nuk e gjeni, faktin mos e përdorni."
   footer="UMT AI Hub · Bazat e AI"

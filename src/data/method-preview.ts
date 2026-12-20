@@ -82,7 +82,7 @@ export const METHOD_STEPS: MethodStep[] = [
         lines: [
           'Punoj në shërbimin e klientëve të një kompanie shpërndarjeje në Durrës. Një dyqan që porosit çdo javë na shkruan se dërgesa e së martës erdhi me dy ditë vonesë.',
           'Shkruaj një përgjigje që e kupton shqetësimin e tyre dhe u thotë qartë çfarë ndryshon.',
-          'Deri në 100 fjalë, ton i qetë dhe i sjellshëm, pa premtime që nuk i kam përmendur.',
+          'Deri në 100 fjalë, ton i thjeshtë, konkret dhe i sjellshëm, pa premtime që nuk i kam përmendur.',
           'Ja si u përgjigjemi zakonisht: «Faleminderit që na shkruat. E kemi parë çfarë ndodhi me porosinë tuaj. […]»',
         ],
         legend: '1 Konteksti · 2 Detyra · 3 Formati · 4 Shembulli',

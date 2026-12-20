@@ -136,7 +136,7 @@ export const MATERIALS: Record<string, ProgramMaterials> = {
       parts: [
         { label: 'Konteksti', tone: 'sky', text: 'Punoj në shërbimin e klientëve të një kompanie shpërndarjeje në Durrës. Një dyqan që porosit çdo javë na shkruan se dërgesa e së martës erdhi me dy ditë vonesë, para fundjavës.' },
         { label: 'Detyra', tone: 'navy', text: 'Shkruaj një përgjigje që e kupton shqetësimin e tyre dhe u thotë qartë çfarë ndryshon.' },
-        { label: 'Formati', tone: 'green', text: 'Deri në 100 fjalë, ton i qetë dhe i sjellshëm, pa premtime që nuk i kam përmendur.' },
+        { label: 'Formati', tone: 'green', text: 'Deri në 100 fjalë, ton i thjeshtë, konkret dhe i sjellshëm, pa premtime që nuk i kam përmendur.' },
         { label: 'Shembulli', tone: 'indigo', text: 'Ja si u përgjigjemi zakonisht: «Faleminderit që na shkruat. E kemi parë çfarë ndodhi me porosinë tuaj. [...] Shërbimi i klientëve»' },
       ],
     },

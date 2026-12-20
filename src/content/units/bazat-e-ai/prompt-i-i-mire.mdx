@@ -17,9 +17,9 @@ sections:
   - { id: kontrolloni, label: Kontrolloni, minutes: 9 }
   - { id: merrni, label: Merrni me vete, minutes: 5 }
 outcomes:
-  - t’i jepni AI-t kontekstin, detyrën, formatin dhe një shembull;
-  - ta përmirësoni një përgjigje në të njëjtën bisedë, ose ta lini AI-n t’ju pyesë;
-  - të kontrolloni çfarë mori AI nga shembulli dhe cilat udhëzime nuk i ndoqi.
+  - T’i jepni AI-t kontekstin, detyrën, formatin dhe një shembull.
+  - Ta përmirësoni një përgjigje në të njëjtën bisedë, ose ta lini AI-n t’ju pyesë.
+  - Të kontrolloni çfarë mori AI nga shembulli dhe cilat udhëzime nuk i ndoqi.
 summary:
   - AI sheh vetëm atë që është në bisedë. Atë që nuk ia jepni, e plotëson vetë.
   - Shkruajeni prompt-in si për një koleg të ri, me kontekst, detyrë, format dhe një shembull.
@@ -65,7 +65,7 @@ export const NOTICE = [
 
 <Section id="situata" title="Një kërkesë e shkurtër, një njoftim që nuk vlen.">
 
-Fundviti po afron dhe Elira duhet t’u njoftojë klientëve se për disa ditë nuk do të ketë dërgesa. I shkruan AI-t një rresht të shkurtër.
+Fundviti po afron dhe Elira duhet t’i njoftojë klientët se për disa ditë nuk do të ketë dërgesa. I shkruan AI-t një rresht të shkurtër.
 
 <Figure n={1} caption="Një njoftim festash i rregullt, për një kompani të çfarëdoshme.">
   <Chat
@@ -120,7 +120,7 @@ Mendoni sikur ia jepni këtë detyrë një kolegu që nisi punë sot. Do t’i t
       label: 'Format',
       action: 'Shtoni formatin',
       text: 'Email i shkurtër, deri në 80 fjalë. Ton i sjellshëm dhe i thjeshtë, pa emoji.',
-      answer: 'Të nderuar klientë, nga 31 dhjetori deri më 2 janar nuk do të ketë dërgesa. Porositë e bëra në këto ditë do të dorëzohen më 3 janar. Ju faleminderit për bashkëpunimin gjatë këtij viti dhe ju urojmë festa të gëzuara.',
+      answer: 'Të nderuar klientë, nga 31 dhjetori deri më 2 janar nuk do të ketë dërgesa. Porositë e bëra në këto ditë do të dorëzohen më 3 janar. Ju faleminderit për bashkëpunimin gjatë këtij viti dhe ju urojmë festa të gëzuara!',
       caption: 'Me formatin, gjatësia dhe toni janë ato që duhen.',
     },
     {
@@ -206,7 +206,7 @@ Një dyqan i mërzitur, që porosit çdo javë, i shkruan kompanisë: dërgesa e
     { marker: 1, text: 'Punoj në shërbimin e klientëve të një kompanie shpërndarjeje në Durrës. Një dyqan që porosit çdo javë na shkruan se dërgesa e së martës erdhi me dy ditë vonesë, para fundjavës.' },
     { text: 'Çfarë ndodhi: kamioni u prish gjatë rrugës. Nga java e ardhshme kemi një kamion rezervë.' },
     { marker: 2, text: 'Shkruaj një përgjigje që e kupton shqetësimin e tyre dhe u thotë qartë çfarë ndryshon.' },
-    { marker: 3, text: 'Deri në 100 fjalë, ton i qetë dhe i sjellshëm, pa premtime që nuk i kam përmendur.' },
+    { marker: 3, text: 'Deri në 100 fjalë, ton i thjeshtë, konkret dhe i sjellshëm, pa premtime që nuk i kam përmendur.' },
     { marker: 4, text: 'Ja si u përgjigjemi zakonisht: «Faleminderit që na shkruat. E kemi parë çfarë ndodhi me porosinë tuaj. [...] Shërbimi i klientëve»' },
     { marker: 5, text: 'Përdor vetëm faktet që të kam dhënë. Nëse të mungon diçka, më pyet.' },
   ]}
@@ -236,7 +236,7 @@ Dhe kjo është përgjigjja që merr:
 
 <Row>
 
-Përgjigjja është e qetë dhe konkrete, dhe tingëllon si kompania e Elirës. Pjesa më e vështirë e një ankese, premtimi, është vetëm ai që Elira i dha. Pa rreshtin e formatit, AI shton shpesh një zbritje ose një «nuk do të ndodhë më», sepse në shumë përgjigje ankesash janë aty.
+Përgjigjja është e thjeshtë dhe konkrete, dhe tingëllon si kompania e Elirës. Pjesa më e vështirë e një ankese, premtimi, është vetëm ai që Elira i dha. Pa rreshtin e formatit, AI shton shpesh një zbritje ose një «nuk do të ndodhë më», sepse në shumë përgjigje ankesash janë aty.
 
 <Note slot="note">Shembulli jep zërin. Hiqni prej tij emrat dhe të dhënat e klientit të mëparshëm para se ta ngjitni.</Note>
 </Row>
@@ -352,8 +352,8 @@ I pari është modeli bosh. Të tjerët janë për detyrat që bëni më shpesh.
       },
       {
         title: 'Përgjigje për një email të vështirë',
-        text: 'E qetë, e qartë dhe pa premtime të reja.',
-        prompt: 'Kontekst: Një klient më ka shkruar email-in më poshtë. [Shkruani shkurt çfarë ka ndodhur në të vërtetë.]\nDetyrë: Shkruaj një përgjigje që e kupton shqetësimin e tij dhe i thotë qartë çfarë do të bëjmë.\nFormat: Deri në 120 fjalë, ton i qetë dhe i sjellshëm, pa premtime që nuk i kam përmendur.\n\nPërdor vetëm faktet që të kam dhënë. Nëse të mungon diçka, më pyet.\n\nEmaili i klientit: [ngjitni email-in, pa të dhëna personale]',
+        text: 'E thjeshtë, konkrete dhe pa premtime të reja.',
+        prompt: 'Kontekst: Një klient më ka shkruar email-in më poshtë. [Shkruani shkurt çfarë ka ndodhur në të vërtetë.]\nDetyrë: Shkruaj një përgjigje që e kupton shqetësimin e tij dhe i thotë qartë çfarë do të bëjmë.\nFormat: Deri në 120 fjalë, ton i thjeshtë, konkret dhe i sjellshëm, pa premtime që nuk i kam përmendur.\n\nPërdor vetëm faktet që të kam dhënë. Nëse të mungon diçka, më pyet.\n\nEmaili i klientit: [ngjitni email-in, pa të dhëna personale]',
         core: true,
         task: 'shkruaj',
         when: 'Kur një klient ju shkruan i pakënaqur.',
