@@ -4,7 +4,7 @@ slug: te-dhenat-dhe-vendimet
 model: tutorial
 makes: "«Rregullat e zyrës për AI», një draft prej një faqeje për ekipin"
 headline: Dy vija që nuk lëvizin.
-description: "Njësia 09 e AI për Profesionet e Zyrës: çfarë të dhënash hyjnë në AI dhe me cilën llogari, çfarë mund të përgatisë AI-ja për vendimet për njerëz, dhe çfarë vendos vetëm një person."
+description: "Njësia 09 e AI për Profesionet e Zyrës: çfarë të dhënash hyjnë në AI dhe me cilën llogari, çfarë mund të përgatisë AI për vendimet për njerëz, dhe çfarë vendos vetëm një person."
 readMinutes: 25
 practiceMinutes: 25
 needs: dosja e ushtrimeve
@@ -22,7 +22,7 @@ outcomes:
   - ta anonimizoni një listë deri në fund, edhe kolonën e shënimeve.
 summary:
   - Të dhënat personale hyjnë vetëm me llogarinë e punës, dhe vetëm kur detyra i kërkon.
-  - AI-ja përgatit përshkrimin, pyetjet dhe kriteret. Kush punësohet, si vlerësohet dhe sa paguhet e vendos një person.
+  - AI përgatit përshkrimin, pyetjet dhe kriteret. Kush punësohet, si vlerësohet dhe sa paguhet e vendos një person.
   - Një listë e anonimizuar kontrollohet rresht pas rreshti. Emrat fshihen edhe brenda shënimeve.
 ---
 import Section from '../../../components/unit/Section.astro';
@@ -49,7 +49,7 @@ import fig2 from '../../../assets/units/profesionet-e-zyres/te-dhenat-dhe-vendim
 
 <Section id="situata" title="Dy kërkesa, e njëjta javë.">
 
-Organizata ka hapur një pozicion pune, dhe specialistja e burimeve njerëzore ka 40 CV. Leximi i tyre merr kohë. Mendon: AI-ja mund t’i renditë, dhe në fund vendos ajo.
+Organizata ka hapur një pozicion pune, dhe specialistja e burimeve njerëzore ka 40 CV. Leximi i tyre merr kohë. Mendon: AI mund t’i renditë, dhe në fund vendos ajo.
 
 Në të njëjtën javë, financieri do të kontrollojë totalet e listës së pagave. Mendon: e ngjis listën dhe e pyes AI-n.
 
@@ -70,13 +70,13 @@ Asnjëra nuk duket e rrezikshme. Të dyja duan të kursejnë kohë, dhe të dyja
 
 Si në Bazat e AI, njësia 06: para se të ngjitni një tekst, hiqni të dhënat personale. Kjo njësi shton dy gjëra. E para, me cilën llogari punoni. E dyta, cilat vendime nuk i takojnë AI-t, edhe kur të dhënat janë në rregull.
 
-<Figure n={2} caption="Dy vija. E para thotë çfarë hyn në AI dhe me cilën llogari. E dyta thotë çfarë përgatit AI-ja dhe çfarë vendos vetëm një person.">
+<Figure n={2} caption="Dy vija. E para thotë çfarë hyn në AI dhe me cilën llogari. E dyta thotë çfarë përgatit AI dhe çfarë vendos vetëm një person.">
   <Drawing svg={fig2} wide />
 </Figure>
 
 <Row>
 
-Një renditje e 40 CV-ve është vendim, edhe kur e lexoni në fund. Ajo zgjedh cilat CV i lexoni me kujdes dhe cilat i shihni shpejt. Kriteret e saj nuk i shihni: AI-ja mund t’i japë peshë një emri, një moshe ose një vendi, pa e thënë. Në Evropë, AI-ja që rendit ose filtron kandidatët për punë konsiderohet me rrezik të lartë.
+Një renditje e 40 CV-ve është vendim, edhe kur e lexoni në fund. Ajo zgjedh cilat CV i lexoni me kujdes dhe cilat i shihni shpejt. Kriteret e saj nuk i shihni: AI mund t’i japë peshë një emri, një moshe ose një vendi, pa e thënë. Në Evropë, AI që rendit ose filtron kandidatët për punë konsiderohet me rrezik të lartë.
 
 Lista e pagave ka një arsye tjetër. Rregullorja e personelit, neni 19, thotë që të dhënat e pagave i trajtojnë vetëm burimet njerëzore dhe financa, dhe vetëm në sistemet e organizatës. Totalet i llogarit një formulë në Excel, aty ku lista është.
 
@@ -87,7 +87,7 @@ Lista e pagave ka një arsye tjetër. Rregullorja e personelit, neni 19, thotë 
 
 </Section>
 
-<Section id="shembull" title="AI-ja përgatit. Një person vendos.">
+<Section id="shembull" title="AI përgatit. Një person vendos.">
 
 Specialistja i jep AI-t punën rreth vendimit, jo vendimin. Nga përshkrimi i punës, kërkon pyetjet e intervistës dhe një tabelë kriteresh që e plotëson vetë, për çdo kandidat. Në prompt nuk ka asnjë CV.
 
@@ -103,7 +103,7 @@ Specialistja i jep AI-t punën rreth vendimit, jo vendimin. Nga përshkrimi i pu
   notes={[
     { title: 'Pa kandidatë.', text: 'Prompt-i ka vetëm përshkrimin e punës. Asgjë personale nuk del nga organizata.' },
     { title: 'Të njëjtat pyetje.', text: 'Çdo kandidat merr të njëjtën intervistë. Krahasimi bëhet i drejtë.' },
-    { title: 'Kolona bosh.', text: 'AI-ja shkruan kriteret. Vlerësimin e jep personi, kandidat pas kandidati.' },
+    { title: 'Kolona bosh.', text: 'AI shkruan kriteret. Vlerësimin e jep personi, kandidat pas kandidati.' },
     { title: 'Kriteret e ndaluara.', text: 'Të shkruara qartë, që të mos hyjnë pa u vënë re.' },
   ]}
 />
@@ -114,20 +114,20 @@ Vija kalon edhe nëpër detyrat e tjera të zyrës. Provojeni: për çdo detyrë
 <Figure n={4} caption="Shtatë detyra të zakonshme të zyrës, në tri grupe.">
 <TaskSorter
   groups={[
-    { id: 'ai', label: 'AI-ja e përgatit', tone: 'ai' },
+    { id: 'ai', label: 'AI e përgatit', tone: 'ai' },
     { id: 'person', label: 'Vendos një person', tone: 'source' },
     { id: 'data', label: 'Nuk hyn në një chat', tone: 'data' },
   ]}
   tasks={[
-    { text: 'Përshkrimi i punës për pozicionin e hapur.', group: 'ai', why: 'Nuk ka të dhëna personale. AI-ja e harton, ju e kontrolloni.' },
+    { text: 'Përshkrimi i punës për pozicionin e hapur.', group: 'ai', why: 'Nuk ka të dhëna personale. AI e harton, ju e kontrolloni.' },
     { text: 'Renditja e 40 CV-ve për pozicionin.', group: 'person', why: 'Është vendim për njerëz, edhe kur e quani paraprak.' },
     { text: 'Kontrolli i totaleve të listës së pagave.', group: 'data', why: 'Pagat nuk dalin nga sistemet e punës. Totalin e llogarit një formulë në Excel.' },
-    { text: 'Njoftimi për stafin për orarin e ri të verës.', group: 'ai', why: 'Një tekst për të gjithë, pa emra. AI-ja e shkruan, ju kontrolloni datat.' },
-    { text: 'Vlerësimi vjetor i një punonjësi.', group: 'person', why: 'Vlerësimin e jep përgjegjësi. AI-ja mund të ndihmojë vetëm me formën e një teksti që ai e ka shkruar.' },
+    { text: 'Njoftimi për stafin për orarin e ri të verës.', group: 'ai', why: 'Një tekst për të gjithë, pa emra. AI e shkruan, ju kontrolloni datat.' },
+    { text: 'Vlerësimi vjetor i një punonjësi.', group: 'person', why: 'Vlerësimin e jep përgjegjësi. AI mund të ndihmojë vetëm me formën e një teksti që ai e ka shkruar.' },
     { text: 'Përmbledhja e raporteve mjekësore të muajit.', group: 'data', why: 'Të dhëna shëndetësore. Sipas nenit 19, vetëm burimet njerëzore, në sistemet e organizatës.' },
     { text: 'Pyetjet e intervistës nga përshkrimi i punës.', group: 'ai', why: 'Pa asnjë të dhënë për kandidatët. Pyetjet janë të njëjta për të gjithë.' },
   ]}
-  summary="AI-ja përgatit tekstet pa emra. Vendimet për njerëz dhe të dhënat më të ndjeshme mbeten te njerëzit dhe te sistemet e punës."
+  summary="AI përgatit tekstet pa emra. Vendimet për njerëz dhe të dhënat më të ndjeshme mbeten te njerëzit dhe te sistemet e punës."
 />
 </Figure>
 
@@ -146,7 +146,7 @@ Të dy vijat vlejnë për çdo rol. Zgjidhni tuajin.
     },
     {
       label: 'Financë',
-      situation: 'Financieri ka nevojë për totalet e listës së pagave. Lista nuk del nga Excel-i i punës. Nga AI-ja kërkon vetëm formulën, duke i përshkruar kolonat, pa asnjë rresht të listës.',
+      situation: 'Financieri ka nevojë për totalet e listës së pagave. Lista nuk del nga Excel-i i punës. Nga AI kërkon vetëm formulën, duke i përshkruar kolonat, pa asnjë rresht të listës.',
       prompt: 'Kam një tabelë në Excel me këto kolona: [emrat e kolonave, pa të dhëna]. Më shkruaj formulat për [totalin sipas departamentit, totalin e përgjithshëm].\nNuk do të të dërgoj të dhënat. Më jep vetëm formulat dhe ku shkojnë.',
     },
     {
@@ -158,12 +158,12 @@ Të dy vijat vlejnë për çdo rol. Zgjidhni tuajin.
 >
 <RoleVisual slot="pamja-1" title="Përzgjedhja e kandidatëve">
 
-AI-ja: përshkrimi i punës, pyetjet, kriteret. Komisioni: kush thirret, kush zgjidhet. CV-të nuk dalin nga sistemi i punës.
+AI: përshkrimi i punës, pyetjet, kriteret. Komisioni: kush thirret, kush zgjidhet. CV-të nuk dalin nga sistemi i punës.
 
 </RoleVisual>
 <RoleVisual slot="pamja-2" title="Lista e pagave">
 
-Formula vjen nga AI-ja, të dhënat mbeten në Excel. Për AI-n mjafton emri i kolonave.
+Formula vjen nga AI, të dhënat mbeten në Excel. Për AI-n mjafton emri i kolonave.
 
 </RoleVisual>
 <RoleVisual slot="pamja-3" title="Lista e pjesëmarrësve">
@@ -231,7 +231,7 @@ Provojeni tani me një listë që dikush e quajti «të anonimizuar».
     errors: [
       { id: 'emri3', title: 'Rreshti 3, një emër.', why: 'Kolona e emrave u hoq, por emri i kolegës mbeti te shënimi.' },
       { id: 'shendeti5', title: 'Rreshti 5, një alergji.', why: 'E dhënë shëndetësore, edhe kur duket si logjistikë për drekën.' },
-      { id: 'shendeti9', title: 'Rreshti 9, karrigia me rrota.', why: 'E dhënë shëndetësore. Për sallën në katin përdhes kujdeset koordinatorja, jo AI-ja.' },
+      { id: 'shendeti9', title: 'Rreshti 9, karrigia me rrota.', why: 'E dhënë shëndetësore. Për sallën në katin përdhes kujdeset koordinatorja, jo AI.' },
       { id: 'emri12', title: 'Rreshti 12, një emër.', why: 'Emri i personit që nuk vjen. Edhe ai është e dhënë personale.' },
       { id: 'telefoni', title: 'Rreshti 21, një telefon.', why: 'Kolona Telefoni u hoq, por numri i dytë mbeti brenda shënimit.' },
     ],
@@ -271,7 +271,7 @@ Shënimet e rreshtave 7 dhe 18 janë logjistikë pa të dhëna personale. Edhe a
       {
         title: 'Rregullat e zyrës për AI',
         text: 'Një draft prej një faqeje, për ta diskutuar me ekipin.',
-        prompt: 'Shkruaj një draft prej një faqeje me titull «Rregullat e zyrës për AI», për një ekip prej [numri] vetash në [sektori].\nTri pjesë: (1) çfarë hyn në AI me çdo llogari, çfarë vetëm me llogarinë e punës, çfarë nuk hyn fare; (2) çfarë mund të përgatisë AI-ja dhe çfarë vendos vetëm një person; (3) kush pyetet kur nuk jemi të sigurt.\nPërdor këto rregulla nga rregullorja jonë: [nenet që vlejnë]. Mos shto rregulla të tjera.',
+        prompt: 'Shkruaj një draft prej një faqeje me titull «Rregullat e zyrës për AI», për një ekip prej [numri] vetash në [sektori].\nTri pjesë: (1) çfarë hyn në AI me çdo llogari, çfarë vetëm me llogarinë e punës, çfarë nuk hyn fare; (2) çfarë mund të përgatisë AI dhe çfarë vendos vetëm një person; (3) kush pyetet kur nuk jemi të sigurt.\nPërdor këto rregulla nga rregullorja jonë: [nenet që vlejnë]. Mos shto rregulla të tjera.',
       },
     ]}
   />

@@ -3,7 +3,7 @@ program: profesionet-e-zyres
 slug: ku-shkon-java-juaj
 model: tutorial
 makes: Harta e javës suaj, me tri detyrat që i nisni me AI
-headline: Detyra më e vështirë nuk ishte ajo ku ndihmon AI-ja.
+headline: Detyra më e vështirë nuk ishte ajo ku ndihmon AI.
 description: "Njësia 01 e AI për Profesionet e Zyrës: matni një javë të zakonshme dhe gjeni ku ia vlen të nisni me AI."
 readMinutes: 25
 practiceMinutes: 25
@@ -73,9 +73,9 @@ Email-et kujtese për partnerët, procesverbalet e mbledhjeve dhe raporti mujor 
 
 <Section id="pse" title="Detyra më e vështirë rrallë është ajo e AI-t.">
 
-Një detyrë është e vështirë kur kërkon gjykim: kë ftojmë, kë jo, pse. Kjo është pikërisht ajo që AI-ja nuk e bën dot për ju, dhe ku një gabim kushton më shumë. Detyrat që ia vlen t’i nisni me AI janë të tjera: përsëriten, marrin kohë dhe kontrollohen shpejt.
+Një detyrë është e vështirë kur kërkon gjykim: kë ftojmë, kë jo, pse. Kjo është pikërisht ajo që AI nuk e bën dot për ju, dhe ku një gabim kushton më shumë. Detyrat që ia vlen t’i nisni me AI janë të tjera: përsëriten, marrin kohë dhe kontrollohen shpejt.
 
-Prandaj çdo detyrë vendoset në një hartë me dy pyetje: sa shpesh përsëritet, dhe sa rrezik ka nëse AI-ja gabon?
+Prandaj çdo detyrë vendoset në një hartë me dy pyetje: sa shpesh përsëritet, dhe sa rrezik ka nëse AI gabon?
 
 <Figure n={2} caption="Harta e javës së koordinatores. Madhësia e pikës është koha. Pikat e mëdha në të majtë janë vendi ku nis.">
   <Drawing svg={fig2} wide />
@@ -96,7 +96,7 @@ Në të majtë poshtë janë detyrat që përsëriten dhe nuk kanë rrezik të m
 
 Koordinatorja nuk i mbledh minutat me dorë. I jep AI-t shënimet e javës nga kalendari dhe kërkon listën e detyrave.
 
-<Figure n={3} caption="AI-ja e bën listën. Rreshti i katërt e ndal të shpikë minuta.">
+<Figure n={3} caption="AI e bën listën. Rreshti i katërt e ndal të shpikë minuta.">
 <AnnotatedPrompt
   label="Lista e detyrave të javës"
   lines={[
@@ -107,7 +107,7 @@ Koordinatorja nuk i mbledh minutat me dorë. I jep AI-t shënimet e javës nga k
   ]}
   notes={[
     { title: 'Burimi.', text: 'Kalendari ose shënimet e një jave të zakonshme, pa emra të jashtëm dhe pa të dhëna personale.' },
-    { title: 'Tri gjëra.', text: 'Sa shpesh, sa kohë, dhe a përsëritet teksti. Kjo e fundit tregon ku ndihmon AI-ja.' },
+    { title: 'Tri gjëra.', text: 'Sa shpesh, sa kohë, dhe a përsëritet teksti. Kjo e fundit tregon ku ndihmon AI.' },
     { title: 'Rendi.', text: 'Detyrat e mëdha dalin në krye. Aty është kursimi.' },
     { title: '«?».', text: 'Një minutë e shpikur prish krahasimin e detyrës përfundimtare. Më mirë «?» dhe e matni vetë.' },
   ]}
@@ -231,7 +231,7 @@ Provojeni tani me një listë që ka tre gabime.
     ],
     errors: [
       { id: 'shpeshtesia', title: 'Raporti mujor.', why: 'Bëhet një herë në muaj. Si detyrë javore, minutat e tij në muaj dalin katër herë më shumë.' },
-      { id: 'shtuar', title: 'Buxheti.', why: 'Nuk është në kalendarin e saj. E përgatit financieri. AI-ja e shtoi sepse shkon me aktivitetet.' },
+      { id: 'shtuar', title: 'Buxheti.', why: 'Nuk është në kalendarin e saj. E përgatit financieri. AI e shtoi sepse shkon me aktivitetet.' },
       { id: 'vendimi', title: 'Zgjedhja e partnerëve.', why: 'Kë ftojmë është vendim, me rrezik. Mbetet te ju, edhe kur merr kohë.' },
     ],
   }}
