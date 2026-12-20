@@ -17,9 +17,9 @@ sections:
   - { id: kontrolloni, label: Kontrolloni, minutes: 8 }
   - { id: merrni, label: Merrni me vete, minutes: 2 }
 outcomes:
-  - të nxirrni një tabelë nga shumë dokumente të ngjashme, me kolonat dhe formatin që vendosni ju;
-  - ta ndaloni AI-n të plotësojë vetë fushat që mungojnë;
-  - "ta kontrolloni tabelën rastësisht: tre rreshta, totali dhe çdo MUNGON."
+  - Të nxirrni një tabelë nga shumë dokumente të ngjashme, me kolonat dhe formatin që vendosni ju.
+  - Ta ndaloni AI-n të plotësojë vetë fushat që mungojnë.
+  - "Ta kontrolloni tabelën rastësisht: tre rreshta, totali dhe çdo MUNGON."
 summary:
   - AI lexon, plotëson dhe llogarit. Në tabelë, të tria duken njësoj.
   - Kërkoni MUNGON dhe emrin e skedarit në çdo rresht. Llogaritjet lërini për Excel-in.
@@ -66,7 +66,7 @@ import fig7 from '../../../assets/units/profesionet-e-zyres/nga-dokumenti-te-tab
 
 Para se ta çojë për pagesë, krahason dy rreshta me PDF-të. Te Stackwise, tabela shkruan 139.000 lekë. Fatura kërkon 166.800. Te Airloop, tabela ka një numër fature. Fatura nuk ka asnjë.
 
-Tabela nuk kishte asnjë qelizë bosh. Pikërisht ky ishte problemi.
+Tabela nuk kishte asnjë qelizë bosh, sepse AI i plotësoi vetë fushat që mungonin. Ky ishte problemi.
 
 </Row>
 
@@ -189,7 +189,7 @@ Me këtë prompt, tabela merr një fjalë që AI nuk e shkruan vetë: MUNGON. Dh
 
 <Row>
 
-Tabela e dytë nuk është perfekte, por nuk fsheh asgjë. Çdo pasiguri është e dukshme, dhe çdo rresht çon te fatura e vet.
+Tabela e dytë nuk është perfekte, por nuk fsheh asgjë. Çdo pasiguri është e dukshme, dhe çdo rresht lidhet me faturën përkatëse.
 
 <Note slot="note">Me rregullat, AI ende mund të gabojë një shifër. Ndryshimi është që tani e gjeni më shpejt.</Note>
 </Row>
@@ -205,7 +205,7 @@ E njëjta ide vlen për çdo grumbull dokumentesh të ngjashme. Zgjidhni rolin t
     {
       label: 'Burime njerëzore',
       situation: 'Specialistja e burimeve njerëzore merr kërkesat për leje me email, secila e shkruar ndryshe. Një nuk ka datë mbarimi, një i jep datat me fjalë, një anulon një kërkesë të vjetër. Ajo kërkon një rresht për çdo kërkesë, dhe MUNGON aty ku punonjësi nuk e ka shkruar.',
-      prompt: 'Nga email-et e bashkëngjitura, bëj një tabelë me një rresht për çdo kërkesë për leje: Skedari, Kodi i punonjësit, Lloji i lejes, Nga, Deri, Ditë pune. Datat DD.MM.VVVV, viti [viti].\nNëse një fushë nuk shkruhet, shëno MUNGON. Mos i llogarit datat nga shprehje si «java tjetër»: kopjo shprehjen dhe shëno «për t’u kontrolluar».\nKërkesat e anuluara mos i fut në tabelë; listoji veçmas.',
+      prompt: 'Nga email-et e bashkëngjitura, bëj një tabelë me një rresht për çdo kërkesë për leje: Skedari, Kodi i punonjësit, Lloji i lejes, Nga, Deri, Ditë pune. Datat DD.MM.VVVV, viti [viti].\nNëse një fushë nuk shkruhet, shëno MUNGON. Mos i llogarit datat nga shprehje si «java tjetër»: kopjo shprehjen dhe shëno «për t’u kontrolluar».\nKërkesat e anuluara mos i fut në tabelë, por listoji veçmas.',
     },
     {
       label: 'Financë',
@@ -341,7 +341,7 @@ Provojeni tani me një tabelë që ka gabime brenda.
         core: true,
         task: 'kontrollo',
         when: 'Pasi AI ka bërë një tabelë nga dokumentet tuaja.',
-        check: 'krahasoni vetë citimet me dokumentet; AI nuk e korrigjon tabelën.',
+        check: 'krahasoni vetë citimet me dokumentet, sepse AI nuk e korrigjon tabelën.',
       },
     ]}
   />

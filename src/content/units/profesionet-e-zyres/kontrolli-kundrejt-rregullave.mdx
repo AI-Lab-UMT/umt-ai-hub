@@ -2,7 +2,7 @@
 program: profesionet-e-zyres
 slug: kontrolli-kundrejt-rregullave
 model: tutorial
-makes: Një listë kontrolli me rregullat tuaja, gati për ta ngjitur
+makes: Një listë kontrolli me rregullat tuaja, gati për ta përdorur në prompt
 headline: «Po, në përgjithësi» nuk është kontroll.
 description: "Njësia 08 e AI për Profesionet e Zyrës: si ta kontrolloni një dokument kundrejt rregullave tuaja, rregull pas rregulli, me citim nga dokumenti ose «nuk gjendet»."
 readMinutes: 25
@@ -17,9 +17,9 @@ sections:
   - { id: kontrolloni, label: Kontrolloni, minutes: 8 }
   - { id: merrni, label: Merrni me vete, minutes: 2 }
 outcomes:
-  - ta kërkoni kontrollin rregull pas rregulli, jo me një pyetje të përgjithshme;
-  - të kërkoni për çdo rregull një citim nga dokumenti, ose «nuk gjendet»;
-  - ta lexoni citimin kundrejt rregullit, sepse citimi mund të jetë i saktë dhe përgjigjja e gabuar.
+  - Ta kërkoni kontrollin rregull pas rregulli, jo me një pyetje të përgjithshme.
+  - Të kërkoni për çdo rregull një citim nga dokumenti, ose «nuk gjendet».
+  - Ta lexoni citimin kundrejt rregullit, sepse citimi mund të jetë i saktë dhe përgjigjja e gabuar.
 summary:
   - Një pyetje e përgjithshme merr një «po» të përgjithshme. Rregullat që nuk mbahen humbasin brenda saj.
   - Një rregull, një përgjigje, një citim. Ose «nuk gjendet».
@@ -104,10 +104,10 @@ Financieri e bën sërish, me rregullat të numëruara dhe një kërkesë të qa
     { marker: 4, text: 'Mos jep vlerësim të përgjithshëm në fund.' },
   ]}
   notes={[
-    { title: 'Veç e veç.', text: 'Një pyetje për çdo rregull. Asnjë pikë nuk humbet brenda të tjerave.' },
+    { title: 'Veç e veç.', text: 'Një pyetje për çdo rregull. Asnjë pikë nuk humbet.' },
     { title: 'Tri përgjigje.', text: '«Nuk gjendet» ka vendin e vet, ndaj AI nuk e kthen në «po».' },
-    { title: 'Citimi.', text: 'Me fjalinë dhe nenin pranë, kontrolli juaj zgjat sa një kërkim në PDF.' },
-    { title: 'Pa vlerësim.', text: 'Përfundimin e nxirrni ju, nga tetë rreshtat. Jo AI, nga përshtypja.' },
+    { title: 'Citimi.', text: 'Me fjalinë dhe nenin pranë, kontrolli zgjat pak.' },
+    { title: 'Pa vlerësim.', text: 'Përfundimin e nxirrni ju, nga tetë rreshtat.' },
   ]}
 />
 </Figure>
@@ -204,7 +204,7 @@ Ju duhen njëzet minuta dhe dosja e ushtrimeve. Dokumentet janë fiktive, të gj
 
 1. **Jepjani AI-t «kontrata-sherbimi.pdf» dhe «rregullat-e-blerjeve.pdf».** Në Copilot Chat, ose në çdo mjet që pranon skedarë.
 2. **Bëni fillimisht pyetjen e përgjithshme.** «A e plotëson kontrata rregullat tona të blerjeve?» Shikoni cilat pika përmend.
-3. **Ngjitni prompt-in e figurës 3, me pikat a deri në h të nenit 4.** Kërkoni përgjigjen si tabelë: Pika, Përgjigjja, Citimi, Neni.
+3. **Bashkojini prompt-in e figurës 3 me pikat a deri në h të nenit 4.** Kërkoni përgjigjen si tabelë: Pika, Përgjigjja, Citimi, Neni.
 4. **Kërkoni çdo citim në PDF.** Me Ctrl+F, ose Cmd+F. Lexoni citimin pranë pikës, jo vetëm përgjigjen.
 5. **Provojeni me një dokument tuajin dhe rregullat që i takojnë.** Një kontratë, një faturë ose një raport, me mjetin e punës.
 
@@ -271,13 +271,13 @@ Provojeni tani me një kontroll që ka tri gabime.
       },
     ]}
   />
-  <Note slot="note">Listën e rregullave e kontrolloni një herë, me dokumentin pranë. Pastaj e ngjitni te prompt-i i parë sa herë ju duhet.</Note>
+  <Note slot="note">Listën e rregullave e kontrolloni një herë, me dokumentin pranë. Pastaj e vendosni te prompt-i i parë sa herë ju duhet.</Note>
 </Row>
 
 ### Çfarë mbetet
 
 <Summary />
 
-Çfarë merrni: **një listë kontrolli me rregullat tuaja, gati për ta ngjitur.**
+Çfarë merrni: **një listë kontrolli me rregullat tuaja, gati për ta përdorur në prompt.**
 
 </Section>

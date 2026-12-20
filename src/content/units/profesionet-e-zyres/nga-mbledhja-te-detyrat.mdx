@@ -17,9 +17,9 @@ sections:
   - { id: kontrolloni, label: Kontrolloni, minutes: 8 }
   - { id: merrni, label: Merrni me vete, minutes: 2 }
 outcomes:
-  - të bëni nga shënimet një procesverbal me vendime, çështje pa vendim dhe detyra;
-  - të mbani në tabelë vetëm përgjegjësit dhe afatet që u thanë, dhe «e papërcaktuar» për të tjerat;
-  - të përgatitni email-in për ndjekjen pa shtuar asgjë që nuk u vendos.
+  - Të bëni nga shënimet një procesverbal me vendime, çështje pa vendim dhe detyra.
+  - Të mbani në tabelë vetëm përgjegjësit dhe afatet që u thanë, dhe «e papërcaktuar» për të tjerat.
+  - Të përgatitni email-in për ndjekjen pa shtuar asgjë që nuk u vendos.
 summary:
   - Një tabelë e plotë nuk do të thotë një mbledhje e plotë. AI i mbush qelizat bosh.
   - Afati që nuk u tha shkruhet «e papërcaktuar». Çështja pa vendim shkon te «Pa vendim».
@@ -123,10 +123,10 @@ Koordinatorja e bën sërish, me një prompt që i jep vend edhe asaj që nuk u 
     { marker: 4, text: 'Mbaji kushtet ashtu siç janë në shënime: «përveç», «nëse», «jo më shumë se».' },
   ]}
   notes={[
-    { title: 'Tri pjesë.', text: 'Procesverbali ka vend për çdo gjë që u tha, edhe për atë që mbeti e hapur.' },
-    { title: 'Pa vendim.', text: 'Salla dhe transporti i partnerëve shkojnë këtu, jo te detyrat.' },
-    { title: '«E papërcaktuar».', text: 'Një qelizë e ndershme. Ju tregon çfarë duhet pyetur në mbledhjen tjetër.' },
-    { title: 'Kushtet.', text: 'Ftesat dalin deri më 15 dhjetor, përveç partnerëve ndërkombëtarë. Pa «përveç», detyra është tjetër.' },
+    { title: 'Tri pjesë.', text: 'Vend edhe për atë që mbeti e hapur.' },
+    { title: 'Pa vendim.', text: 'Salla dhe transporti shkojnë këtu, jo te detyrat.' },
+    { title: '«E papërcaktuar».', text: 'Tregon çfarë duhet pyetur në mbledhjen tjetër.' },
+    { title: 'Kushtet.', text: 'Pa «përveç», detyra ndryshon.' },
   ]}
 />
 </Figure>
@@ -222,7 +222,7 @@ Ju duhen njëzet minuta dhe dosja e ushtrimeve. Dokumentet janë fiktive, të gj
 </Row>
 
 1. **Hapni «shenimet-e-mbledhjes.txt».** Lexojini një herë. Janë tetë pika.
-2. **Ngjitni prompt-in e figurës 3 dhe shënimet pas tij.** Në Copilot Chat, ose në çdo mjet tjetër AI.
+2. **Bashkojini prompt-in e figurës 3 me shënimet e mbledhjes.** Në Copilot Chat, ose në çdo mjet tjetër AI.
 3. **Kontrolloni dy rreshta.** Buxheti duhet të ketë «e papërcaktuar». Salla duhet të jetë te «Pa vendim».
 4. **Kërkoni email-in për ndjekjen.** Me prompt-in e dytë te «Merrni me vete». Kontrolloni që «përveç partnerëve ndërkombëtarë» është aty.
 5. **Provojeni me një mbledhje tuajën.** Pa emra të jashtëm dhe pa të dhëna personale. Për një mbledhje të regjistruar në Teams, Copilot në Teams e bën përmbledhjen kur licenca e lejon. Kontrolli i afateve mbetet i njëjtë.
@@ -281,7 +281,7 @@ Provojeni tani me një tabelë që ka tri gabime.
         core: true,
         task: 'shkruaj',
         when: 'Pas çdo mbledhjeje me detyra, nga shënimet tuaja.',
-        check: 'çdo përgjegjës dhe çdo afat ka një pikë në shënime; çështjet e hapura janë te «Pa vendim».',
+        check: 'çdo përgjegjës dhe çdo afat ka një pikë në shënime, dhe çështjet e hapura janë te «Pa vendim».',
         featured: true,
       },
       {

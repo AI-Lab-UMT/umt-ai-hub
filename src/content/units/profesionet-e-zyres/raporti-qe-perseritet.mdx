@@ -17,9 +17,9 @@ sections:
   - { id: kontrolloni, label: Kontrolloni, minutes: 8 }
   - { id: merrni, label: Merrni me vete, minutes: 2 }
 outcomes:
-  - "të ndani punën e raportit: tabela llogarit, AI shkruan komentin;"
-  - ta gjeni çdo numër të komentit në një qelizë të tabelës;
-  - të mos e lini AI-n të shpjegojë pse ndryshoi një shifër.
+  - "Të ndani punën e raportit: tabela llogarit, AI shkruan komentin."
+  - Ta gjeni çdo numër të komentit në një qelizë të tabelës.
+  - Të mos e lini AI-n të shpjegojë pse ndryshoi një shifër.
 summary:
   - Numrat i llogarit tabela, me formula. AI i merr ashtu siç janë.
   - Çdo numër i komentit ka një qelizë. Kërkojeni qelizën pranë numrit.
@@ -127,9 +127,9 @@ Financieri e ndan punën në tri. Totalet dhe përqindjet janë në tabelë, me 
     { marker: 4, text: 'Mos shkruaj arsye për ndryshimet. Aty ku duhet një arsye, shkruaj [arsyeja].' },
   ]}
   notes={[
-    { title: 'Tabela e plotë.', text: 'Me totalin dhe ndryshimet brenda, AI nuk ka pse të llogarisë.' },
-    { title: 'Pa llogaritje.', text: 'Një përqindje e llogaritur nga AI është një përqindje për ta kontrolluar.' },
-    { title: 'Qeliza.', text: 'Me qelizën pranë, kontrolli zgjat sekonda: e hapni dhe e shikoni.' },
+    { title: 'Tabela e plotë.', text: 'Me totalin brenda, AI nuk llogarit.' },
+    { title: 'Pa llogaritje.', text: 'Çdo përqindje e AI-t duhet kontrolluar.' },
+    { title: 'Qeliza.', text: 'Me qelizën pranë, kontrolli zgjat sekonda.' },
     { title: '[arsyeja]', text: 'Vendi bosh tregon ku duhet njohja juaj për punën.' },
   ]}
 />
@@ -205,7 +205,7 @@ Ju duhen njëzet minuta dhe dosja e ushtrimeve. Dokumentet janë fiktive, të gj
 </Row>
 
 1. **Hapni «shpenzimet-tremujori.xlsx».** Klikoni qelizën F15 dhe shikoni formulën. Kështu janë llogaritur totalet dhe ndryshimet.
-2. **Jepjani tabelën mjetit tuaj AI dhe ngjitni prompt-in e figurës 3.** Copilot në Excel e lexon tabelën aty ku është, kur licenca e lejon. Çdo mjet tjetër që pranon skedarë bën punë.
+2. **Jepjani tabelën mjetit tuaj AI dhe përdorni prompt-in e figurës 3.** Copilot në Excel e lexon tabelën aty ku është, kur licenca e lejon. Çdo mjet tjetër që pranon skedarë bën punë.
 3. **Kontrolloni çdo numër me qelizën e vet.** Ndryshimi i totalit duhet të jetë 8,0%, jo 12%.
 4. **Shikoni vendet [arsyeja].** A shtoi AI ndonjë arsye gjithsesi?
 5. **Bëni grafikun në Excel, nga kolona J.** Mos ia kërkoni AI-t. Grafiku vjen nga e njëjta qelizë si komenti.
@@ -228,7 +228,7 @@ Provojeni tani me një koment që ka tri gabime.
     { id: 'n3', text: 'Energjia dhe uji: 17,0% nga T2' },
     { id: 'n4', text: 'Udhëtimet zyrtare: 14,8% nga T2' },
     { id: 'n5', text: 'Mirëmbajtja e ambienteve: −14,4% nga T2' },
-    { id: 'n6', text: 'Shënim: shifrat e korrikut dhe të gushtit janë përfundimtare; shtatori përfshin edhe faturat e mbërritura deri më 10 tetor.' },
+    { id: 'n6', text: 'Shënim: shifrat e korrikut dhe të gushtit janë përfundimtare, ndërsa shtatori përfshin edhe faturat e mbërritura deri më 10 tetor.' },
   ]}
   sentences={[
     { id: 'r1', text: 'Shpenzimet e tremujorit të tretë ishin 3.808.944 lekë, 8,0% më shumë se në tremujorin e dytë.', note: 'n1', why: 'Totali dhe ndryshimi janë të dy te rreshti 15.' },
@@ -261,7 +261,7 @@ Provojeni tani me një koment që ka tri gabime.
         core: true,
         task: 'raporto',
         when: 'Për çdo raport që përsëritet, kur tabela është gati.',
-        check: 'çdo numër te qeliza e vet; asnjë arsye që nuk e keni shkruar ju.',
+        check: 'çdo numër te qeliza e vet, dhe asnjë arsye që nuk e keni shkruar ju.',
       },
       {
         title: 'Formulat për tabelën e raportit',

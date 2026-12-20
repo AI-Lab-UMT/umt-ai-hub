@@ -34,10 +34,10 @@ page:
   ticket:
     duration: "Bazat + 2 ditë"
     certificate: "Pjesëmarrjeje ose aftësie profesionale"
-  pathNote: "Nis pas Bazave të AI. Nëse i keni ndjekur, vazhdoni drejtpërdrejt këtu."
+  pathNote: "Programi fillon pas Bazave të AI. Nëse i keni ndjekur, vazhdoni drejtpërdrejt këtu."
   audience:
     heading: "Për ekipe që humbin orë me detyra të përsëritura."
-    text: "Nuk kërkohet programim. Sillni një detyrë që e bëni çdo javë: në trajnim e provoni me AI dhe matni sa kohë kurseni."
+    text: "Nuk kërkohet programim. Sillni një detyrë që e bëni çdo javë: në trajnim e provoni me AI dhe shihni sa kohë kurseni."
     tiles:
       - { label: "Financë dhe kontabilitet", icon: "calculator", text: "Fatura, pagesa dhe raporte mujore." }
       - { label: "Burime njerëzore", icon: "users", text: "Njoftime, procedura dhe pyetjet e stafit." }

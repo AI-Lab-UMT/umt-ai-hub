@@ -8,7 +8,7 @@ description: "Njësia 09 e AI për Profesionet e Zyrës: çfarë të dhënash hy
 readMinutes: 25
 practiceMinutes: 25
 needs: dosja e ushtrimeve
-openerNote: "Kjo njësi mbështetet te Bazat e AI, njësia 06: pastrimi i një teksti para se ta ngjitni."
+openerNote: "Kjo njësi mbështetet te Bazat e AI, njësia 06: pastrimi i një teksti para se t’ia jepni AI-t."
 sections:
   - { id: situata, label: Situata, minutes: 3 }
   - { id: pse, label: Pse ndodh, minutes: 10 }
@@ -17,9 +17,9 @@ sections:
   - { id: kontrolloni, label: Kontrolloni, minutes: 8 }
   - { id: merrni, label: Merrni me vete, minutes: 2 }
 outcomes:
-  - të dalloni çfarë hyn në AI me çdo llogari, çfarë vetëm me llogarinë e punës, dhe çfarë nuk hyn fare;
-  - të lini AI-n të përgatisë punën rreth një vendimi për njerëz, pa e marrë vendimin;
-  - ta anonimizoni një listë deri në fund, edhe kolonën e shënimeve.
+  - Të dalloni çfarë hyn në AI me çdo llogari, çfarë vetëm me llogarinë e punës, dhe çfarë nuk hyn fare.
+  - Të lini AI-n të përgatisë punën rreth një vendimi për njerëz, pa e marrë vendimin.
+  - Ta anonimizoni një listë deri në fund, edhe kolonën e shënimeve.
 summary:
   - Të dhënat personale hyjnë vetëm me llogarinë e punës, dhe vetëm kur detyra i kërkon.
   - AI përgatit përshkrimin, pyetjet dhe kriteret. Kush punësohet, si vlerësohet dhe sa paguhet e vendos një person.
@@ -68,7 +68,7 @@ Asnjëra nuk duket e rrezikshme. Të dyja duan të kursejnë kohë, dhe të dyja
 
 <Section id="pse" title="«Vendos unë në fund» nuk mjafton.">
 
-Si në Bazat e AI, njësia 06: para se të ngjitni një tekst, hiqni të dhënat personale. Kjo njësi shton dy gjëra. E para, me cilën llogari punoni. E dyta, cilat vendime nuk i takojnë AI-t, edhe kur të dhënat janë në rregull.
+Si në Bazat e AI, njësia 06: para se t’i jepni AI-t një tekst, hiqni të dhënat personale. Kjo njësi shton dy gjëra. E para, me cilën llogari punoni. E dyta, cilat vendime nuk i takojnë AI-t, edhe kur të dhënat janë në rregull.
 
 <Figure n={2} caption="Dy vija. E para thotë çfarë hyn në AI dhe me cilën llogari. E dyta thotë çfarë përgatit AI dhe çfarë vendos vetëm një person.">
   <Drawing svg={fig2} wide />
@@ -101,10 +101,10 @@ Specialistja i jep AI-t punën rreth vendimit, jo vendimin. Nga përshkrimi i pu
     { marker: 4, text: 'Mos përdor moshën, gjininë, vendbanimin ose gjendjen familjare si kriter.' },
   ]}
   notes={[
-    { title: 'Pa kandidatë.', text: 'Prompt-i ka vetëm përshkrimin e punës. Asgjë personale nuk del nga organizata.' },
-    { title: 'Të njëjtat pyetje.', text: 'Çdo kandidat merr të njëjtën intervistë. Krahasimi bëhet i drejtë.' },
-    { title: 'Kolona bosh.', text: 'AI shkruan kriteret. Vlerësimin e jep personi, kandidat pas kandidati.' },
-    { title: 'Kriteret e ndaluara.', text: 'Të shkruara qartë, që të mos hyjnë pa u vënë re.' },
+    { title: 'Pa kandidatë.', text: 'Vetëm përshkrimi i punës.' },
+    { title: 'Të njëjtat pyetje.', text: 'Çdo kandidat merr të njëjtën intervistë.' },
+    { title: 'Kolona bosh.', text: 'Vlerësimin e jep personi.' },
+    { title: 'Kriteret e ndaluara.', text: 'Të shkruara qartë në prompt.' },
   ]}
 />
 </Figure>
@@ -260,18 +260,18 @@ Shënimet e rreshtave 7 dhe 18 janë logjistikë pa të dhëna personale. Edhe a
   <PromptList
     items={[
       {
-        title: 'Anonimizo para se ta ngjitni',
+        title: 'Anonimizo para se t’ia japësh AI-t',
         text: 'Me mjetin e punës, para se një listë me njerëz të përdoret për një detyrë.',
         prompt: 'Nga lista e bashkëngjitur, bëj një kopje pa të dhëna personale. Zëvendëso emrat me P01, P02 e me radhë. Hiq telefonat dhe email-et.\nLexo çdo kolonë me tekst të lirë, si shënimet, dhe zëvendëso çdo emër, numër telefoni ose të dhënë shëndetësore me [hequr].\nMbaj vetëm këto kolona: [kolonat që i duhen detyrës]. Në fund, listo rreshtat ku ndryshove diçka te shënimet.',
         core: true,
         task: 'kontrollo',
         when: 'Me mjetin e punës, para se një listë me njerëz të përdoret për një detyrë.',
-        check: 'lexoni vetë çdo shënim; emrat brenda fjalive humbasin më lehtë.',
+        check: 'lexoni vetë çdo shënim, sepse emrat brenda fjalive humbasin më lehtë.',
       },
       {
         title: 'Rregullat e zyrës për AI',
         text: 'Një draft prej një faqeje, për ta diskutuar me ekipin.',
-        prompt: 'Shkruaj një draft prej një faqeje me titull «Rregullat e zyrës për AI», për një ekip prej [numri] vetash në [sektori].\nTri pjesë: (1) çfarë hyn në AI me çdo llogari, çfarë vetëm me llogarinë e punës, çfarë nuk hyn fare; (2) çfarë mund të përgatisë AI dhe çfarë vendos vetëm një person; (3) kush pyetet kur nuk jemi të sigurt.\nPërdor këto rregulla nga rregullorja jonë: [nenet që vlejnë]. Mos shto rregulla të tjera.',
+        prompt: 'Shkruaj një draft prej një faqeje me titull «Rregullat e zyrës për AI», për një ekip prej [numri] vetash në [sektori].\nTri pjesë: (1) çfarë hyn në AI me çdo llogari, çfarë vetëm me llogarinë e punës, çfarë nuk hyn fare. (2) çfarë mund të përgatisë AI dhe çfarë vendos vetëm një person. (3) kush pyetet kur nuk jemi të sigurt.\nPërdor këto rregulla nga rregullorja jonë: [nenet që vlejnë]. Mos shto rregulla të tjera.',
       },
     ]}
   />

@@ -17,9 +17,9 @@ sections:
   - { id: kontrolloni, label: Kontrolloni, minutes: 8 }
   - { id: merrni, label: Merrni me vete, minutes: 2 }
 outcomes:
-  - të shkruani me AI një shkresë zyrtare me lëndën, drejtimin, numrin e protokollit dhe nënshkrimin;
-  - t’i jepni AI-t faktet dhe referencat, dhe ta ndaloni të shtojë të tjera;
-  - të kontrolloni çdo datë, numër dhe referencë ligjore para se ta nënshkruani.
+  - Të shkruani me AI një shkresë zyrtare me lëndën, drejtimin, numrin e protokollit dhe nënshkrimin.
+  - T’i jepni AI-t faktet dhe referencat, dhe ta ndaloni të shtojë të tjera.
+  - Të kontrolloni çdo datë, numër dhe referencë ligjore para se ta nënshkruani.
 summary:
   - AI e shkruan lehtë gjuhën zyrtare, edhe referencat dhe datat që nuk ekzistojnë.
   - Ju jepni faktet dhe referencat. AI jep formën.
@@ -119,15 +119,15 @@ Specialistja e shkruan sërish, me katër pjesët e prompt-it dhe me një rregul
     { marker: 1, text: 'Jam specialistja e burimeve njerëzore. Shkruaj një njoftim zyrtar për punonjësit e zyrave qendrore.' },
     { marker: 2, text: 'Faktet: orari i punës ndryshon nga 08:30 deri 16:30 në 08:00 deri 16:00. Data e fillimit nuk është vendosur.' },
     { marker: 3, text: 'Formati: lënda, drejtuar, nr. prot. dhe data bosh, tekst i shkurtër, nënshkrimi me detyrën.' },
-    { marker: 4, text: 'Toni: si në shkresën e mëposhtme, pa emra. [ngjitni një shkresë të mëparshme të zyrës]' },
+    { marker: 4, text: 'Toni: si në shkresën e mëposhtme, pa emra. [vendosni një shkresë të mëparshme të zyrës]' },
     { marker: 5, text: 'Referenca e vetme: Rregullorja e brendshme e personelit, neni 4. Mos shto ligje, data ose numra. Atë që mungon, lëre në [kllapa].' },
   ]}
   notes={[
     { title: 'Konteksti.', text: 'Kush shkruan dhe kujt. Kjo vendos tonin.' },
-    { title: 'Detyra dhe faktet.', text: 'Të gjitha faktet, edhe ai që mungon: data nuk është vendosur.' },
-    { title: 'Formati.', text: 'Pjesët e një shkrese zyrtare. Numri i protokollit mbetet bosh.' },
-    { title: 'Shembulli.', text: 'Zëri i zyrës suaj, nga një shkresë e vërtetë, pa emra dhe pa të dhëna personale.' },
-    { title: 'Referencat.', text: 'Vetëm ato që i jepni ju. Kështu forma nuk ka nevojë të shpikë.' },
+    { title: 'Detyra dhe faktet.', text: 'Edhe fakti që mungon: data.' },
+    { title: 'Formati.', text: 'Numri i protokollit mbetet bosh.' },
+    { title: 'Shembulli.', text: 'Një shkresë e zyrës, pa të dhëna personale.' },
+    { title: 'Referencat.', text: 'Vetëm ato që i jepni ju.' },
   ]}
 />
 </Figure>
