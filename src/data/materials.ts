@@ -93,7 +93,7 @@ export interface ProgramMaterials {
 export const MATERIALS: Record<string, ProgramMaterials> = {
   'bazat-e-ai': {
     program: 'bazat-e-ai',
-    lead: 'Gjashtë njësi dhe një detyrë përfundimtare. I përdorni në klasë gjatë trajnimit dhe i rihapni sa herë t’ju duhen në punë.',
+    lead: 'Gjashtë njësi dhe një detyrë përfundimtare. I përdorni gjatë trajnimit dhe i rihapni sa herë t’ju duhen në punë.',
     needs: 'Laptop dhe një mjet AI',
     unitNeeds: 'Laptop dhe një mjet AI, cilido qoftë',
     makesHeading: 'Në fund të ditës keni katër gjëra për punën tuaj.',

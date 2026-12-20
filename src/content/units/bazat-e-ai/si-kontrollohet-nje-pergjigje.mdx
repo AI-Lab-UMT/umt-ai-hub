@@ -54,17 +54,17 @@ export const REPORT = [
   { id: 'r1', text: 'Në tetor realizuam 1.420 dërgesa.', error: 'Shifër e gabuar', note: 'n1', why: 'Shënimet thonë 1.240. Dy shifra të ndërruara, në një raport që duket i saktë.' },
   { id: 'r2', text: 'Krahasuar me shtatorin, kjo është një rritje prej rreth 5%.', note: 'n1', why: 'E saktë. Shtatori është në shënime: nga 1.180 në 1.240 është rreth 5%. Këtë herë faktin e dha Elira.', whyMarked: 'Shtatori është në shënime: nga 1.180 në 1.240 është rreth 5%. Këtë herë faktin e dha Elira.' },
   { id: 'r3', text: 'Vetëm 38 dërgesa patën vonesë.', note: 'n2', why: 'Përputhet me shënimet.' },
-  { id: 'r4', text: 'Të 6 ankesat e klientëve u zgjidhën brenda muajit.', error: 'Pohim i tepruar', note: 'n3', found: 'E gjeti drejtoresha', why: 'Shënimet thonë 5 nga 6. “Të gjitha” duket më mirë, por nuk është e vërtetë.' },
+  { id: 'r4', text: 'Të 6 ankesat e klientëve u zgjidhën brenda muajit.', error: 'Pohim i tepruar', note: 'n3', found: 'E gjeti drejtoresha', why: 'Shënimet thonë 5 nga 6. «Të gjitha» duket më mirë, por nuk është e vërtetë.' },
   { id: 'r5', text: 'Klientët e vlerësuan shërbimin me 4,6 nga 5.', error: 'Fakt i shtuar', why: 'Në shënime nuk ka asnjë vlerësim nga klientët. AI e shtoi sepse raportet shpesh kanë një të tillë.' },
   { id: 'r6', text: 'Magazina qëndroi e mbyllur 2 ditë për inventar.', note: 'n4', why: 'Përputhet me shënimet.' },
-  { id: 'r7', text: 'Nga 1 nëntori nis punë kamioni i ri.', error: 'Kusht që mungon', note: 'n5', why: 'Shënimet thonë “nëse miratohet buxheti”. Pa kushtin, një plan bëhet premtim.' },
+  { id: 'r7', text: 'Nga 1 nëntori nis punë kamioni i ri.', error: 'Kusht që mungon', note: 'n5', why: 'Shënimet thonë «nëse miratohet buxheti». Pa kushtin, një plan bëhet premtim.' },
 ];
 
 export const CHECKS = [
   { q: 'Çfarë faktesh ka?', text: 'Shënoni çdo shifër, datë, emër dhe pohim.' },
   { q: 'Nga vjen secili?', text: 'Nga ju, nga dokumenti, apo e shtoi AI?' },
   { q: 'A përputhet me burimin?', text: 'Krahasoni një nga një, dhe lexoni fjalinë para dhe pas.' },
-  { q: 'Çfarë mungon?', text: 'Një kusht, një përjashtim, një “por” që ishte në burim.' },
+  { q: 'Çfarë mungon?', text: 'Një kusht, një përjashtim, një «por» që ishte në burim.' },
 ];
 
 export const LEVELS = [
@@ -73,7 +73,7 @@ export const LEVELS = [
   { title: 'Gabimi kushton shumë', examples: 'Kontrata, paga, afate ligjore.', action: 'Rutina e plotë, te burimi zyrtar, dhe një sy i dytë.' },
 ];
 
-<Section id="situata" title="E rilexoi. Tingëllonte mirë. E dërgoi.">
+<Section id="situata" title="Raporti lexohej mirë, prandaj Elira e dërgoi.">
 
 Elira i jep AI-t shënimet e tetorit dhe i kërkon raportin e muajit. E rilexon, i pëlqen dhe ia dërgon drejtoreshës.
 
@@ -83,7 +83,7 @@ Elira i jep AI-t shënimet e tetorit dhe i kërkon raportin e muajit. E rilexon,
   answer={REPORT.map((r) => r.text).join(' ')}
   highlight="Të 6 ankesat e klientëve u zgjidhën brenda muajit"
   checkLead="Përgjigjja e drejtoreshës:"
-  check="“Kujdes, një ankesë është ende e hapur.” Shënimet e Elirës thoshin 5 nga 6."
+  check="«Kujdes, një ankesë është ende e hapur.» Shënimet e Elirës thoshin 5 nga 6."
 />
 </Figure>
 
