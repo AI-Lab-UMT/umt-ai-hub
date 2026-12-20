@@ -214,7 +214,7 @@ export const MATERIALS: Record<string, ProgramMaterials> = {
   'profesionet-e-zyres': {
     program: 'profesionet-e-zyres',
     lead: 'Nëntë njësi dhe një detyrë përfundimtare, në dy ditë. Çdo njësi niset nga një detyrë e zakonshme e zyrës dhe përfundon me diçka që e përdorni të nesërmen.',
-    needs: 'Laptop, llogaria e punës në Microsoft 365 dhe dosja e ushtrimeve',
+    needs: 'Laptop, llogaria e punës për mjetin AI të zyrës dhe dosja e ushtrimeve',
     unitNeeds: 'Laptop, Copilot ose një mjet tjetër AI, dhe dosja e ushtrimeve',
     makesHeading: 'Detyra që i bëni më shpejt, të kontrolluara.',
     mapHeading: 'Nga detyra e përsëritur, te koha e kursyer.',
