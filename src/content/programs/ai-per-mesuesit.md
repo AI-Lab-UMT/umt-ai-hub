@@ -57,7 +57,7 @@ page:
       - type: "prompt"
         caption: "Prompt-e për planifikim"
         label: "Prompt · Plan mësimi"
-        lines: ["Lënda: Biologji, klasa 8.", "Tema: qeliza, 45 minuta.", "Tri nivele vështirësie."]
+        lines: ["Lënda: Biologji, klasa 10.", "Tema: qeliza, 45 minuta.", "Tri nivele vështirësie."]
       - type: "checklist"
         caption: "Rubrika dhe komente"
         label: "Rubrika e vlerësimit"

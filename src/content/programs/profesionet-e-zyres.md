@@ -77,7 +77,7 @@ page:
     place: "Në UMT, Tiranë, ose në ambientet tuaja"
     time: "Dy ditë, pas Bazave të AI"
     bring: "Laptopin dhe një detyrë që e bëni çdo javë, pa të dhëna personale"
-    tools: "Microsoft 365 Copilot dhe mjete të njohura AI"
+    tools: "Mjeti AI që zyra juaj përdor tashmë"
   faq:
     - q: "A duhet të di programim?"
       icon: "code"
