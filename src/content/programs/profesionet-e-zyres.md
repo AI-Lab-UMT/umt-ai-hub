@@ -33,7 +33,7 @@ page:
     - "E dini sa kohë kurseni"
   ticket:
     duration: "Bazat + 2 ditë"
-    certificate: "Pjesëmarrjeje ose aftësie profesionale"
+    certificate: "Pjesëmarrjeje ose aftësie"
   pathNote: "Programi fillon pas Bazave të AI. Nëse i keni ndjekur, vazhdoni drejtpërdrejt këtu."
   audience:
     heading: "Për ekipe që humbin orë me detyra të përsëritura."
