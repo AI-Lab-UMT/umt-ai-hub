@@ -71,7 +71,7 @@ page:
         allow: ["Dokumente publike"]
         deny: ["Të dhëna personale"]
       - type: "certificate"
-        caption: "Certifikatë nga UMT"
+        caption: "Certifikatë pjesëmarrjeje"
   logistics:
     heading: "Punë praktike, me laptopin tuaj."
     place: "Në UMT, Tiranë, ose në ambientet tuaja"

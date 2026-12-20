@@ -33,7 +33,7 @@ page:
     - "E dini sa kohë kurseni"
   ticket:
     duration: "Bazat + 2 ditë"
-    certificate: "Pjesëmarrjeje / aftësie"
+    certificate: "Pjesëmarrjeje ose aftësie profesionale"
   pathNote: "Nis pas Bazave të AI. Nëse i keni ndjekur, vazhdoni drejtpërdrejt këtu."
   audience:
     heading: "Për ekipe që humbin orë me detyra të përsëritura."
@@ -71,7 +71,7 @@ page:
         label: "Prompt · Faturat"
         lines: ["Gjej numrin, datën, shumën.", "Nëse mungon, shëno MUNGON.", "Mos hamendëso."]
       - type: "certificate"
-        caption: "Certifikatë nga UMT"
+        caption: "Certifikatë pjesëmarrjeje ose aftësie profesionale"
   logistics:
     heading: "Dy ditë praktikë, me detyrat tuaja."
     place: "Në UMT, Tiranë, ose në ambientet tuaja"
