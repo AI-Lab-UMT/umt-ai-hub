@@ -33,7 +33,7 @@ These rules come from the language pass of December 2026. They apply to every pa
 
 ## Fixed wording
 - University: "Universiteti Metropolitan Tirana" (never "i Tiranës").
-- Training format: "Ballë për ballë".
+- Training format: "Fizikisht" (changed from "Ballë për ballë" in December 2026).
 - Certificates: "Certifikatë pjesëmarrjeje" and "Certifikatë aftësie profesionale".
 - The key step and its tag: "Kontrolloni" and "Hapi më i rëndësishëm".
 - English terms used as they are: AI, prompt (plural "prompt-e"), API, QA, pilot, open source.

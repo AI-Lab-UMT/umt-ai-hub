@@ -36,7 +36,7 @@ Follow `docs/curriculum/udhezues-stili.md`. The short version:
   threes, "not X but Y" contrasts, colon lists, translated phrases ("mbi punën", "dilni me").
 - Address the reader as "ju". English only for terms people already use in English: AI, prompt.
 - No em dashes. The university is always "Universiteti Metropolitan Tirana".
-- Format of the trainings: "Ballë për ballë" (never "Në klasë" or "On site").
+- Format of the trainings: "Fizikisht" (never "Ballë për ballë", "Në klasë" or "On site").
 - In the curriculum lead's own sessions, propose new text as two or three options and let the
   curriculum lead choose. Contributors drafting units write one version; the curriculum lead
   polishes it later in the language pass.

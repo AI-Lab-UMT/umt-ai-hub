@@ -16,7 +16,7 @@ interface Props {
 const { program } = Astro.props;
 const d = program.data;
 const p = d.page;
-const FORMAT_LABEL = { 'in-person': 'Ballë për ballë' } as const;
+const FORMAT_LABEL = { 'in-person': 'Fizikisht' } as const;
 const facts = [
   { icon: 'clock', label: 'Kohëzgjatja', value: p.ticket.duration },
   { icon: 'pin', label: 'Formati', value: FORMAT_LABEL[d.format] },

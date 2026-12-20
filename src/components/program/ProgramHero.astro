@@ -29,7 +29,7 @@ const p = d.page;
 const photoPath = `/images/programs/${program.id}.jpeg`;
 const hasPhoto = fs.existsSync(path.join(process.cwd(), 'public', photoPath));
 
-const FORMAT_LABEL = { 'in-person': 'Ballë për ballë' } as const;
+const FORMAT_LABEL = { 'in-person': 'Fizikisht' } as const;
 const interest = interestHref(d.name);
 ---
 <div class="bar" data-sticky-bar aria-hidden="true">
