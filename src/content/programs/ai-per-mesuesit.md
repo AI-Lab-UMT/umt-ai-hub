@@ -33,7 +33,7 @@ page:
   ticket:
     duration: "Bazat + 2 ditë"
     certificate: "Pjesëmarrjeje ose aftësie profesionale"
-  pathNote: "Nis pas Bazave të AI. Nëse i keni ndjekur, vazhdoni drejtpërdrejt këtu."
+  pathNote: "Programi fillon pas Bazave të AI. Nëse i keni ndjekur, vazhdoni drejtpërdrejt këtu."
   audience:
     heading: "Për mësues që duan më shumë kohë për nxënësit."
     text: "Për mësues të çdo lënde dhe niveli. Ushtrimet bëhen me temat dhe klasat tuaja."
