@@ -188,7 +188,7 @@ const links = [
     const setOpen = (open: boolean) => {
       header.classList.toggle('open', open);
       button.setAttribute('aria-expanded', String(open));
-      button.querySelector('.menu-label')!.textContent = open ? 'Mbyll' : 'Menu';
+      button.querySelector('.menu-label')!.textContent = open ? 'Mbyllni' : 'Menu';
     };
 
     button.addEventListener('click', () => setOpen(button.getAttribute('aria-expanded') !== 'true'));
