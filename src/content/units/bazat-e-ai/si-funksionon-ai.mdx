@@ -4,7 +4,7 @@ slug: si-funksionon-ai
 model: tutorial
 makes: Rregullin tuaj të parë për AI
 headline: AI nuk e kërkon përgjigjen. E parashikon, fjalë pas fjale.
-description: "Njësia 01 e Bazave të AI: AI nuk e kërkon përgjigjen, e parashikon fjalë pas fjale. Pse tingëllon e sigurt edhe kur gabon."
+description: "Njësia 01 e Bazave të AI: AI nuk e kërkon përgjigjen, e parashikon fjalë pas fjale. Pse duket e bindur edhe kur gabon."
 readMinutes: 25
 practiceMinutes: 25
 needs: një mjet AI, cilido qoftë
@@ -57,7 +57,7 @@ export const ANSWER = [
   { id: 'a2', text: 'Kërkesa duhet bërë të paktën 15 ditë para datës së fillimit.', error: 'Afat i shpikur', note: 'n2', found: 'E gjeti Elira', why: 'Neni 12 thotë 10 ditë.' },
   { id: 'a3', text: 'Kërkesa dorëzohet me shkrim në zyrën e burimeve njerëzore.', error: 'Vend i gabuar', note: 'n2', why: 'Sipas nenit 12, kërkesa shkon te përgjegjësi i drejtpërdrejtë. Në shumë kompani shkon te burimet njerëzore, prandaj AI e shkroi kështu.' },
   { id: 'a4', text: 'Në raste urgjente nuk bëhen përjashtime nga ky afat.', error: 'Rregull i kundërt', note: 'n3', why: 'Neni 12 e lejon kërkesën edhe 3 ditë më parë, me miratimin e drejtorit. AI shkroi të kundërtën.' },
-  { id: 'a5', text: 'Përgjegjësi është i detyruar të përgjigjet brenda 5 ditëve pune.', error: 'Rregull që nuk ekziston', why: 'Rregullorja nuk thotë asgjë për afatin e përgjigjes. Fjalia tingëllon si rregullore, prandaj AI e shtoi.' },
+  { id: 'a5', text: 'Përgjegjësi është i detyruar të përgjigjet brenda 5 ditëve pune.', error: 'Rregull që nuk ekziston', why: 'Rregullorja nuk thotë asgjë për afatin e përgjigjes. Fjalia duket si nga një rregullore, prandaj AI e shtoi.' },
   { id: 'a6', text: 'Për më shumë hollësi, shihni rregulloren e brendshme të kompanisë.', why: 'E saktë, dhe fjalia më e dobishme e përgjigjes: ju dërgon te burimi.', whyMarked: 'Kjo ishte e saktë. Ju dërgon te burimi, aty ku duhet të shkoni.' },
 ];
 
@@ -105,7 +105,7 @@ Te pyetja e Elirës, pas fjalëve «të paktën» duhej një numër. Në tekstet
 
 Kjo shpjegon edhe pse AI rrallë thotë «nuk e di». Edhe kur faktin nuk e ka, gjithmonë ka një fjalë me më shumë gjasa se të tjerat. Dhe në tekstet që ka lexuar, pas një pyetjeje vjen zakonisht një përgjigje e plotë.
 
-<Callout type="kujdes">AI nuk kontrollon nëse fjala është e vërtetë. Kontrollon vetëm nëse tingëllon e mundshme.</Callout>
+<Callout type="kujdes">AI nuk kontrollon nëse fjala është e vërtetë. Kontrollon vetëm nëse duket e mundshme.</Callout>
 
 ### E njëjta pyetje, tri herë
 
@@ -165,11 +165,11 @@ Pas lejes, përgjegjësi i kërkon Elirës t’u kujtojë kolegëve rregullin p�
   ]}
 />
 
-Dhe ky është emaili që merr:
+Dhe ky është email-i që merr:
 
 <Figure n={4} caption="Afatet, përjashtimi dhe neni janë ato të draftit. Ndryshoi vetëm forma.">
   <PlanTable
-    label="Emaili i AI"
+    label="Email-i i AI"
     rows={[
       { label: 'Subjekti', text: 'Kujtesë: kërkesat për leje vjetore' },
       { label: 'Përshëndetja', text: 'Përshëndetje të gjithëve,' },
@@ -207,7 +207,7 @@ Dy prova të shkurtra, me punën tuaj. Ju duhen dhjetë minuta dhe një mjet AI,
 <Row>
   <CopyPrompt
     label="Modeli · Rishkrim i sigurt"
-    prompt={'Rishkruaje këtë email më qartë dhe më shkurt.\nToni: [toni]. Deri në [numri] fjalë.\nMos shto data, shifra ose fakte që nuk janë në tekstin tim.\nNëse diçka nuk është e qartë, më pyet.\n\nTeksti: [ngjitni emailin tuaj]'}
+    prompt={'Rishkruaje këtë email më qartë dhe më shkurt.\nToni: [toni]. Deri në [numri] fjalë.\nMos shto data, shifra ose fakte që nuk janë në tekstin tim.\nNëse diçka nuk është e qartë, më pyet.\n\nTeksti: [ngjitni email-in tuaj]'}
     core
     task="shkruaj"
     when="Kur një email duhet të jetë më i qartë dhe më i shkurtër."
@@ -273,7 +273,7 @@ Përdoreni AI-n për të shkruar më qartë, më shkurt ose më mirë atë që e
       {
         title: 'Rishkrim i sigurt',
         text: 'Një email tuajin, më i qartë dhe më i shkurtër.',
-        prompt: 'Rishkruaje këtë email më qartë dhe më shkurt.\nMos shto data, shifra ose fakte që nuk janë në tekstin tim.\n\nTeksti: [ngjitni emailin tuaj]',
+        prompt: 'Rishkruaje këtë email më qartë dhe më shkurt.\nMos shto data, shifra ose fakte që nuk janë në tekstin tim.\n\nTeksti: [ngjitni email-in tuaj]',
       },
       {
         title: 'Shkurtim pa humbur faktet',
@@ -297,7 +297,7 @@ Përdoreni AI-n për të shkruar më qartë, më shkurt ose më mirë atë që e
 
 <Row>
 
-**Data dhe afate.** I shpik me siguri të plotë kur nuk i ka në dokument. **Shifra dhe llogari.** Llogarit me fjalë, jo si makinë llogaritëse, prandaj kontrollojini gjithmonë. **Ligje dhe rregullore.** Mund të citojë nene që nuk thonë atë që pretendon. **Ngjarje të fundit.** Nuk di çfarë ka ndodhur pas kohës kur është trajnuar.
+**Data dhe afate.** I shpik me plot bindje kur nuk i ka në dokument. **Shifra dhe llogari.** Llogarit me fjalë, pa formulë, prandaj kontrollojini gjithmonë. **Ligje dhe rregullore.** Mund të citojë nene që nuk thonë atë që pretendon. **Ngjarje të fundit.** Nuk di çfarë ka ndodhur pas kohës kur është trajnuar.
 
 <Note slot="note">**Në punën tuaj.** Njësia tjetër e çon këtë më tej: detyrë pas detyre, ku ju ndihmon AI dhe ku duhet të shkoni te burimi.</Note>
 </Row>

@@ -77,7 +77,7 @@ Fundviti po afron dhe Elira duhet t’u njoftojë klientëve se për disa ditë 
   />
 </Figure>
 
-AI nuk gaboi nga pakujdesia. Thjesht nuk dinte asgjë: as kush janë klientët, as cilat ditë, as çfarë ndodh me porositë. I mbushi boshllëqet me atë që tingëllon si një njoftim festash.
+AI nuk gaboi nga pakujdesia. Thjesht nuk dinte asgjë: as kush janë klientët, as cilat ditë, as çfarë ndodh me porositë. I mbushi boshllëqet me atë që zakonisht shkruhet në një njoftim festash.
 
 </Section>
 
@@ -97,7 +97,7 @@ Mendoni sikur ia jepni këtë detyrë një kolegu që nisi punë sot. Do t’i t
     prompt: 'Shkruaj një njoftim për klientët për festat.',
     answer: FIRST_ANSWER,
     highlight: 'nga 24 dhjetori deri më 1 janar',
-    caption: 'Një rresht i vetëm. AI nuk di asgjë, prandaj plotëson me atë që tingëllon si njoftim festash.',
+    caption: 'Një rresht i vetëm. AI nuk di asgjë, prandaj plotëson me atë që zakonisht shkruhet në një njoftim festash.',
   }}
   pieces={[
     {
@@ -160,13 +160,13 @@ Pse duhen këto katër gjëra? Sepse AI nuk e sheh punën tuaj. Sheh vetëm atë
   outside={{
     title: 'Çfarë nuk sheh',
     items: [
-      { icon: 'mail', text: 'Emailet tuaja' },
+      { icon: 'mail', text: 'Email-et tuaja' },
       { icon: 'book', text: 'Rregulloret e kompanisë' },
       { icon: 'calendar', text: 'Biseda e djeshme' },
       { icon: 'bulb', text: 'Çfarë keni në mendje' },
     ],
   }}
-  note="Disa mjete mbajnë shënime nga bisedat e mëparshme ose lidhen me emailin. Edhe atëherë, mos supozoni. Jepjani kontekstin."
+  note="Disa mjete mbajnë shënime nga bisedat e mëparshme ose lidhen me email-in. Edhe atëherë, mos supozoni. Jepjani kontekstin."
 />
 </Figure>
 
@@ -338,7 +338,7 @@ I pari është modeli bosh. Të tjerët janë për detyrat që bëni më shpesh.
       {
         title: 'Rishkrim më i qartë',
         text: 'Një email tuajin, pa ndryshuar kuptimin.',
-        prompt: 'Kontekst: Ky është një email që e kam shkruar vetë për [kujt i drejtohet].\nDetyrë: Rishkruaje më qartë dhe më shkurt, pa ndryshuar kuptimin.\nFormat: Të njëjtët paragrafë, ton i sjellshëm, jo më i gjatë se origjinali.\n\nMos shto data, shifra ose fakte që nuk janë në tekstin tim.\n\nTeksti: [ngjitni emailin tuaj]',
+        prompt: 'Kontekst: Ky është një email që e kam shkruar vetë për [kujt i drejtohet].\nDetyrë: Rishkruaje më qartë dhe më shkurt, pa ndryshuar kuptimin.\nFormat: Të njëjtët paragrafë, ton i sjellshëm, jo më i gjatë se origjinali.\n\nMos shto data, shifra ose fakte që nuk janë në tekstin tim.\n\nTeksti: [ngjitni email-in tuaj]',
       },
       {
         title: 'Përmbledhje e shënimeve',
@@ -353,7 +353,7 @@ I pari është modeli bosh. Të tjerët janë për detyrat që bëni më shpesh.
       {
         title: 'Përgjigje për një email të vështirë',
         text: 'E qetë, e qartë dhe pa premtime të reja.',
-        prompt: 'Kontekst: Një klient më ka shkruar emailin më poshtë. [Shkruani shkurt çfarë ka ndodhur në të vërtetë.]\nDetyrë: Shkruaj një përgjigje që e kupton shqetësimin e tij dhe i thotë qartë çfarë do të bëjmë.\nFormat: Deri në 120 fjalë, ton i qetë dhe i sjellshëm, pa premtime që nuk i kam përmendur.\n\nPërdor vetëm faktet që të kam dhënë. Nëse të mungon diçka, më pyet.\n\nEmaili i klientit: [ngjitni emailin, pa të dhëna personale]',
+        prompt: 'Kontekst: Një klient më ka shkruar email-in më poshtë. [Shkruani shkurt çfarë ka ndodhur në të vërtetë.]\nDetyrë: Shkruaj një përgjigje që e kupton shqetësimin e tij dhe i thotë qartë çfarë do të bëjmë.\nFormat: Deri në 120 fjalë, ton i qetë dhe i sjellshëm, pa premtime që nuk i kam përmendur.\n\nPërdor vetëm faktet që të kam dhënë. Nëse të mungon diçka, më pyet.\n\nEmaili i klientit: [ngjitni email-in, pa të dhëna personale]',
         core: true,
         task: 'shkruaj',
         when: 'Kur një klient ju shkruan i pakënaqur.',

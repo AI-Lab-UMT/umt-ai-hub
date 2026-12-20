@@ -3,7 +3,7 @@ program: bazat-e-ai
 slug: si-kontrollohet-nje-pergjigje
 model: tutorial
 makes: Listën tuaj të kontrollit
-headline: Një përgjigje që tingëllon mirë nuk është ende e kontrolluar.
+headline: Një përgjigje që duket e mirë nuk është ende e kontrolluar.
 description: "Njësia 05 e Bazave të AI: një rutinë me katër pyetje për të kontrolluar çdo përgjigje të AI, dhe si ta dini sa thellë të kontrolloni."
 readMinutes: 25
 practiceMinutes: 25
@@ -54,7 +54,7 @@ export const REPORT = [
   { id: 'r1', text: 'Në tetor realizuam 1.420 dërgesa.', error: 'Shifër e gabuar', note: 'n1', why: 'Shënimet thonë 1.240. Dy shifra të ndërruara, në një raport që duket i saktë.' },
   { id: 'r2', text: 'Krahasuar me shtatorin, kjo është një rritje prej rreth 5%.', note: 'n1', why: 'E saktë. Shtatori është në shënime: nga 1.180 në 1.240 është rreth 5%. Këtë herë faktin e dha Elira.', whyMarked: 'Shtatori është në shënime: nga 1.180 në 1.240 është rreth 5%. Këtë herë faktin e dha Elira.' },
   { id: 'r3', text: 'Vetëm 38 dërgesa patën vonesë.', note: 'n2', why: 'Përputhet me shënimet.' },
-  { id: 'r4', text: 'Të 6 ankesat e klientëve u zgjidhën brenda muajit.', error: 'Pohim i tepruar', note: 'n3', found: 'E gjeti drejtoresha', why: 'Shënimet thonë 5 nga 6. “Të gjitha” tingëllon më mirë, por nuk është e vërtetë.' },
+  { id: 'r4', text: 'Të 6 ankesat e klientëve u zgjidhën brenda muajit.', error: 'Pohim i tepruar', note: 'n3', found: 'E gjeti drejtoresha', why: 'Shënimet thonë 5 nga 6. “Të gjitha” duket më mirë, por nuk është e vërtetë.' },
   { id: 'r5', text: 'Klientët e vlerësuan shërbimin me 4,6 nga 5.', error: 'Fakt i shtuar', why: 'Në shënime nuk ka asnjë vlerësim nga klientët. AI e shtoi sepse raportet shpesh kanë një të tillë.' },
   { id: 'r6', text: 'Magazina qëndroi e mbyllur 2 ditë për inventar.', note: 'n4', why: 'Përputhet me shënimet.' },
   { id: 'r7', text: 'Nga 1 nëntori nis punë kamioni i ri.', error: 'Kusht që mungon', note: 'n5', why: 'Shënimet thonë “nëse miratohet buxheti”. Pa kushtin, një plan bëhet premtim.' },
@@ -69,7 +69,7 @@ export const CHECKS = [
 
 export const LEVELS = [
   { title: 'Gabimi kushton pak', examples: 'Ide, tituj, një draft për veten.', action: 'Mjafton një lexim.' },
-  { title: 'Gabimi bie në sy', examples: 'Emaile për klientë, raporte, njoftime.', action: 'Rutina e plotë.' },
+  { title: 'Gabimi bie në sy', examples: 'Email-e për klientë, raporte, njoftime.', action: 'Rutina e plotë.' },
   { title: 'Gabimi kushton shumë', examples: 'Kontrata, paga, afate ligjore.', action: 'Rutina e plotë, te burimi zyrtar, dhe një sy i dytë.' },
 ];
 
@@ -256,8 +256,8 @@ AI mund ta përgatisë kontrollin, por fjalën e fundit e ka burimi. Çdo gjë q
       },
       {
         title: 'Lexoje si marrësi',
-        text: 'Çfarë mund të keqkuptohet dhe çfarë tingëllon si premtim.',
-        prompt: 'Kontekst: Ky tekst do t’i shkojë [kujt: një klienti, drejtueses, prindërve].\nDetyrë: Lexoje si ai dhe trego çfarë mund të keqkuptohet, çfarë pyetjesh do të bënte dhe çfarë tingëllon si premtim.\nFormat: Deri në pesë pika, secila me fjalinë përkatëse.\n\nMos e rishkruaj tekstin.\n\nTeksti: [ngjitni tekstin]',
+        text: 'Çfarë mund të keqkuptohet dhe çfarë mund të lexohet si premtim.',
+        prompt: 'Kontekst: Ky tekst do t’i shkojë [kujt: një klienti, drejtueses, prindërve].\nDetyrë: Lexoje si ai dhe trego çfarë mund të keqkuptohet, çfarë pyetjesh do të bënte dhe çfarë mund të lexohet si premtim.\nFormat: Deri në pesë pika, secila me fjalinë përkatëse.\n\nMos e rishkruaj tekstin.\n\nTeksti: [ngjitni tekstin]',
       },
       {
         title: 'Kontrollo një përkthim',
