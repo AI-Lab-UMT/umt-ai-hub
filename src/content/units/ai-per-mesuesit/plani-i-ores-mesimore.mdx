@@ -17,9 +17,9 @@ sections:
   - { id: kontrolloni, label: Kontrolloni, minutes: 8 }
   - { id: merrni, label: Merrni me vete, minutes: 5 }
 outcomes:
-  - të shkruani një rezultat të nxëni që shihet në klasë;
-  - të merrni nga AI një skelet plani brenda programit dhe për klasën tuaj;
-  - ta kontrolloni skeletin me katër pyetje, para se të hyni në klasë.
+  - Të shkruani një rezultat të nxëni që shihet në klasë.
+  - Të merrni nga AI një skelet plani brenda programit dhe për klasën tuaj.
+  - Ta kontrolloni skeletin me katër pyetje, para se të hyni në klasë.
 summary:
   - AI ju jep planin më të zakonshëm. Rezultati, programi dhe klasa e bëjnë tuajin.
   - Shkruajeni rezultatin me një folje që shihet në klasë.
@@ -47,7 +47,7 @@ export const PLAN = [
   { id: 'p2', text: 'Hyrja: pyetje për klasën: «Nga se përbëhet trupi ynë?»', why: 'E saktë. Një hyrje e thjeshtë që e hap temën.', whyMarked: 'Një hyrje e thjeshtë që e hap temën.' },
   { id: 'p3', text: 'Zhvillimi: organelet kryesore, me një skemë në tabelë.', note: 'n2', why: 'E saktë. Përputhet me rezultatin e parë.', whyMarked: 'Përputhet me rezultatin e parë.' },
   { id: 'p4', text: 'Zhvillimi: mitoza dhe mejoza, fazat dhe krahasimi i tyre.', error: 'Temë e një ore tjetër', note: 'n4', found: 'E gjeti mësuesi', why: 'Sipas programit, ndarja e qelizës është tema e radhës. Kjo pjesë ia merr kohën rezultatit të dytë, që në plan mungon fare.' },
-  { id: 'p5', text: 'Punë praktike: çdo çift nxënësish vëzhgon qeliza qepe në mikroskop.', error: 'Nuk bëhet në këtë klasë', note: 'n5', why: '28 nxënës janë 14 çifte, por mikroskopë ka vetëm 2. Me stacione pune, ideja funksionon.' },
+  { id: 'p5', text: 'Punë praktike: çdo grup nxënësish vëzhgon qeliza qepe në mikroskop.', error: 'Nuk bëhet në këtë klasë', note: 'n5', why: '28 nxënës janë 7 grupe me nga katër, por mikroskopë ka vetëm 2. Me stacione pune, ideja funksionon.' },
   { id: 'p6', text: 'Përmbyllja: tri pyetje: Si quhet organeli që prodhon energji? Ku ndodhet ADN-ja? Çfarë e mbështjell qelizën?', error: 'Pyetjet nuk kontrollojnë rezultatin', note: ['n2', 'n3'], why: 'Pyetjet kërkojnë vetëm emra, ndërsa rezultatet kërkojnë funksionin dhe dallimin. Një pyetje si «Çfarë ka qeliza bimore që nuk e ka ajo shtazore?» i kontrollon.' },
   { id: 'p7', text: 'Detyrë shtëpie: vizatoni qelizën bimore dhe atë shtazore dhe shënoni tri dallime.', note: 'n3', why: 'E saktë. Duket si shtesë, por është i vetmi rresht që lidhet me rezultatin e dytë.', whyMarked: 'Duket si shtesë, por është i vetmi rresht që lidhet me rezultatin e dytë.' },
 ];
@@ -63,7 +63,7 @@ export const NOTES = [
 
 <Section id="situata" title="Një plan i plotë, për një klasë të çfarëdoshme.">
 
-Është mbrëmja e së mërkurës. Mësuesi ka nesër orën e parë me klasën 10B për qelizën. I shkruan AI-t një rresht: «Bëj një plan mësimi për qelizën, klasa 10.» Pas njëzet sekondash ka një plan të plotë, me rezultat, hyrje, zhvillim, punë praktike, pyetje në fund dhe detyrë shtëpie.
+Është e mërkurë në mbrëmje. Mësuesi ka nesër orën e parë me klasën 10B, dhe tema e javës është qeliza. I shkruan AI-t një rresht: «Bëj një plan mësimi për qelizën, klasa 10.» Pas njëzet sekondash ka një plan të plotë, me rezultat, hyrje, zhvillim, punë praktike, pyetje në fund dhe detyrë shtëpie.
 
 <Figure n={1} caption="Plani që mori mësuesi. Duket i plotë dhe i rregullt.">
   <PlanTable
@@ -73,14 +73,14 @@ export const NOTES = [
       { label: 'Hyrja', text: 'Pyetje për klasën: «Nga se përbëhet trupi ynë?»' },
       { label: 'Zhvillimi', text: 'Organelet kryesore, me një skemë në tabelë.' },
       { label: 'Zhvillimi', text: 'Mitoza dhe mejoza, fazat dhe krahasimi i tyre.', highlight: true },
-      { label: 'Punë praktike', text: 'Çdo çift nxënësish vëzhgon qeliza qepe në mikroskop.' },
+      { label: 'Punë praktike', text: 'Çdo grup nxënësish vëzhgon qeliza qepe në mikroskop.' },
       { label: 'Përmbyllja', text: 'Tri pyetje: Si quhet organeli që prodhon energji? Ku ndodhet ADN-ja? Çfarë e mbështjell qelizën?' },
       { label: 'Detyrë shtëpie', text: 'Vizatoni qelizën bimore dhe atë shtazore dhe shënoni tri dallime.' },
     ]}
   />
 </Figure>
 
-Duket gati për t’u printuar. Por kur e lexon me programin e lëndës para, mësuesi ndalet te rreshti i katërt. Gjysma e zhvillimit flet për mitozën dhe mejozën. Sipas programit, ndarja e qelizës është tema e radhës. Ndërkohë organelet, për të cilat është kjo orë, kanë një rresht të vetëm.
+Duket gati për t’u printuar. Por kur e lexon me programin e lëndës para, mësuesi ndalet te rreshti i katërt. Gjysma e zhvillimit flet për mitozën dhe mejozën. Sipas programit, ndarja e qelizës është tema e radhës. Ndërkohë organelet, për të cilat zhvillohet kjo orë mësimi, kanë një rresht të vetëm.
 
 Plani nuk është i keq. Ka vetëm një problem: nuk është për klasën e tij. Për ta kuptuar pse, duhet parë si e shkruan AI një plan.
 
@@ -95,7 +95,7 @@ Në Bazat e AI pamë se AI parashikon tekstin më të mundshëm, fjalë pas fjal
 <Note slot="note">Kujtoni njësinë 01 të Bazave: AI parashikon fjalën tjetër. Programin tuaj nuk e kërkon dhe nuk e di.</Note>
 </Row>
 
-Me fjalë të tjera, AI ju jep planin mesatar. Një plan mesatar është pikënisje e mirë, por klasa juaj nuk është mesatare. Ka programin e saj, nxënësit e saj dhe mjetet e saj. Këto AI nuk i sheh, nëse nuk ia jepni ju.
+Me fjalë të tjera, AI ju jep një plan të përgjithshëm. Si pikënisje vlen, por klasa juaj ka programin, nxënësit dhe mjetet e saj. Këto AI nuk i sheh, nëse nuk ia jepni ju.
 
 <Figure n={2} caption="E njëjta kërkesë, dy rrugë. Ndryshon vetëm ajo që i jepni AI-t.">
   <FlowDiagram
@@ -125,7 +125,7 @@ Me fjalë të tjera, AI ju jep planin mesatar. Një plan mesatar është pikëni
 
 ### Tri gjëra që i keni vetëm ju
 
-<Figure n={3} caption="Ndarja e punës. AI është i shpejtë me formën; përmbajtjen që e bën planin tuajin e sillni ju.">
+<Figure n={3} caption="Ndarja e punës. AI është i shpejtë me formën. Përmbajtjen që e bën planin tuajin e sillni ju.">
   <CompareColumns
     columns={[
       {
@@ -183,7 +183,7 @@ Nga të tria, rezultati i të nxënit është më i rëndësishmi, sepse çdo pj
   />
 </Figure>
 
-<Callout type="kujdes">AI nuk e njeh gjithmonë programin e lëndës dhe çfarë mësohet në çdo klasë. Krahasojeni planin me programin, çdo herë.</Callout>
+<Callout type="kujdes">AI nuk e njeh programin e lëndës dhe çfarë mësohet në çdo klasë. Krahasojeni planin me programin, çdo herë.</Callout>
 
 </Section>
 
@@ -212,12 +212,12 @@ Le ta bëjmë sërish, këtë herë me rezultatin, programin dhe klasën. Ky ës
 
 Dhe ky është skeleti që merr:
 
-<Figure n={5} caption="I njëjti AI, i njëjti mësues, një plan tjetër. Mitoza mungon, puna praktike bëhet me dy mikroskopë, vlerësimi kontrollon rezultatin.">
+<Figure n={5} caption="Kur AI merr programin dhe klasën në prompt, plani ndryshon. Mitoza mungon, puna praktike bëhet me dy mikroskopë, vlerësimi kontrollon rezultatin.">
   <PlanTable
     label="Skeleti i AI"
     rows={[
       { label: 'Tema', text: 'Struktura e qelizës' },
-      { label: 'Rezultatet', text: 'Përshkruan funksionin e organeleve kryesore; dallon qelizën bimore nga ajo shtazore.' },
+      { label: 'Rezultatet', text: 'Përshkruan funksionin e organeleve kryesore. Dallon qelizën bimore nga ajo shtazore.' },
       { label: 'Situata e të nxënit', text: '«Pse gjethja është e gjelbër, por lëkura jonë jo?»' },
       { label: 'Fjalët kyçe', text: 'qelizë, membranë qelizore, bërthamë, mitokondri, kloroplast, mur qelizor' },
       { label: 'Burimet', text: 'teksti, 2 mikroskopë, fotografi qelizash, preparat qepe' },

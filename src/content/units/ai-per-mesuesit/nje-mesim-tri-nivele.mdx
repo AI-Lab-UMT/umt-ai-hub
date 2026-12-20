@@ -17,11 +17,11 @@ sections:
   - { id: kontrolloni, label: Kontrolloni, minutes: 10 }
   - { id: merrni, label: Merrni me vete, minutes: 5 }
 outcomes:
-  - të kërkoni tri nivele materiali me të njëjtin rezultat të nxëni për të gjithë;
-  - të dalloni thjeshtimin që ndihmon nga thjeshtimi që e bën shkencën gabim;
-  - të përshtatni një material për nxënës që kanë nevojë për mbështetje, pa emra dhe pa diagnoza.
+  - Të kërkoni tri nivele materiali me të njëjtin rezultat të nxëni për të gjithë.
+  - Të dalloni thjeshtimin që ndihmon nga thjeshtimi që e bën shkencën gabim.
+  - Të përshtatni një material për nxënës që kanë nevojë për mbështetje, pa emra dhe pa diagnoza.
 summary:
-  - Diferencimi nuk do të thotë më shkurt. Rezultati mbetet i njëjti; ndryshon mbështetja.
+  - Diferencimi nuk do të thotë më shkurt. Rezultati mbetet i njëjti. Ndryshon mbështetja.
   - Kur AI thjeshton, fjalët e para që heq janë ato që e bëjnë fjalinë të saktë.
   - Kontrolloni nivelin bazë me tekstin para, dhe përshtatni pa emra dhe pa diagnoza.
 ---
@@ -55,7 +55,7 @@ export const SHEET = [
 
 <Section id="situata" title="Tri nivele, dhe niveli bazë që thotë diçka të gabuar.">
 
-Në klasën 10B, disa nxënës e kuptojnë osmozën në pesë minuta, të tjerë mbeten pas që në fjalinë e parë. Pas eksperimentit me patatet, mësuesi do të japë një fletë pune në tri nivele: bazë, standard dhe sfidë. I kërkon AI-t: «Bëj këtë fletë pune në tri nivele.» Në një minutë i ka të tria.
+Në klasën 10B, disa nxënës e kuptojnë osmozën në pesë minuta, të tjerë mbeten pas që në fjalinë e parë. Pas një eksperimenti me patate, mësuesi do të japë një fletë pune në tri nivele: bazë, standard dhe sfidë. I kërkon AI-t: «Bëj këtë fletë pune në tri nivele.» Në një minutë i ka të tria.
 
 <Figure n={1} caption="Fleta e punës në tri nivele. Niveli bazë është më i shkurtër, dhe aty është problemi.">
   <PlanTable
@@ -233,7 +233,7 @@ Këto janë rreshta nga fleta e parë, nga të tria nivelet dhe nga dy përshtat
   title="Para se t’i ndani nivelet në klasë"
   steps={[
     { q: 'Rezultati: a është i njëjti për të tria nivelet?', text: 'Çdo nivel arrin te i njëjti rezultat i të nxënit.' },
-    { q: 'Niveli bazë: a është ende i saktë?', text: 'Lexojeni me tekstin para; kërkoni fjalët që u hoqën.' },
+    { q: 'Niveli bazë: a është ende i saktë?', text: 'Lexojeni me tekstin para. Kërkoni fjalët që u hoqën.' },
     { q: 'Niveli sfidë: a është më i vështirë për arsyen e duhur?', text: 'Më shumë mendim, me të njëjtën gjuhë dhe temë.' },
     { q: 'Përshtatja: a është pa emra dhe pa diagnoza?', text: 'Materiali përshkruan nevojën dhe nuk e përmend nxënësin.' },
   ]}

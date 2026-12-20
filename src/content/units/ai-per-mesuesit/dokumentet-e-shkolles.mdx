@@ -17,11 +17,11 @@ sections:
   - { id: kontrolloni, label: Kontrolloni, minutes: 10 }
   - { id: merrni, label: Merrni me vete, minutes: 5 }
 outcomes:
-  - t’i jepni AI-t vetëm numra të përmbledhur, pa emra pranë notave;
-  - të merrni një analizë të qartë që përdor vetëm faktet tuaja;
-  - të gjeni krahasimet, shkaqet dhe masat që AI ka shtuar vetë.
+  - T’i jepni AI-t vetëm numra të përmbledhur, pa emra pranë notave.
+  - Të merrni një analizë të qartë që përdor vetëm faktet tuaja.
+  - Të gjeni krahasimet, shkaqet dhe masat që AI ka shtuar vetë.
 summary:
-  - Te raportet, ju sillni numrat dhe faktet; AI sjell strukturën dhe gjuhën e qartë.
+  - Te raportet, ju sillni numrat dhe faktet. AI sjell strukturën dhe gjuhën e qartë.
   - Kërkoni që AI të përdorë vetëm të dhënat tuaja dhe të pyesë kur i mungon diçka.
   - Kontrolloni çdo numër, çdo krahasim dhe çdo masë para se ta nënshkruani.
 ---
@@ -41,18 +41,18 @@ import PromptList from '../../../components/unit/PromptList.astro';
 
 {/* The first analysis the teacher got: shown in figure 1 and checked in the ErrorHunt (figure 4). */}
 export const ANALYSIS = [
-  { id: 'a1', label: 'Të dhënat', text: 'Klasa 10B ka 28 nxënës. 25 prej tyre e kaluan periudhën, me mesatare 6,75.', note: ['n1', 'n2'], why: 'E saktë. Të dy numrat janë te të dhënat e mësuesit.', whyMarked: 'Të dy numrat janë te të dhënat e mësuesit.' },
+  { id: 'a1', label: 'Të dhënat', text: 'Klasa 10B ka 28 nxënës. 25 prej tyre e kaluan semestrin, me mesatare 6,75.', note: ['n1', 'n2'], why: 'E saktë. Të dy numrat janë te të dhënat e mësuesit.', whyMarked: 'Të dy numrat janë te të dhënat e mësuesit.' },
   { id: 'a2', label: 'Krahasimi', text: 'Rezultati është 0,4 pikë më i lartë se mesatarja e shkollës.', error: 'Krahasim që nuk është në të dhëna', note: 'n2', found: 'E gjeti mësuesi', why: 'Mësuesi nuk i dha AI-t mesataren e shkollës. Numri 0,4 është i shpikur, edhe pse duket i saktë.' },
   { id: 'a3', label: 'Notat', text: 'Notat më të shpeshta ishin 6 dhe 7, me nga gjashtë nxënës secila. Dy nxënës morën notën 10.', note: 'n3', why: 'E saktë. Duket si detaj i shtuar, por është te shpërndarja e notave.', whyMarked: 'Duket si detaj i shtuar, por është te shpërndarja e notave.' },
-  { id: 'a4', label: 'Shkaqet', text: 'Tre nxënës nuk e kaluan, kryesisht për shkak të mungesave të shpeshta.', error: 'Shkak i shpikur', note: 'n1', why: 'Të dhënat thonë vetëm sa nxënës nuk kaluan. Për mungesat nuk ka asnjë numër; AI shtoi shkakun më të zakonshëm.' },
+  { id: 'a4', label: 'Shkaqet', text: 'Tre nxënës nuk e kaluan, kryesisht për shkak të mungesave të shpeshta.', error: 'Shkak i shpikur', note: 'n1', why: 'Të dhënat thonë vetëm sa nxënës nuk kaluan. Për mungesat nuk ka asnjë numër. AI shtoi shkakun më të zakonshëm.' },
   { id: 'a5', label: 'Puna laboratorike', text: '22 nxënës e dorëzuan punën laboratorike në kohë, pra mbi 85% e klasës.', error: 'Përqindje e gabuar', note: 'n5', why: '22 nga 28 janë rreth 79%. AI e shkroi përqindjen si tekst, pa e llogaritur.' },
   { id: 'a6', label: 'Vështirësitë', text: 'Vështirësitë më të mëdha u panë te ndarja e qelizës.', note: 'n4', why: 'E saktë. Është vëzhgimi i mësuesit.', whyMarked: 'Është vëzhgimi i mësuesit.' },
-  { id: 'a7', label: 'Masat', text: 'Në periudhën e dytë do të zhvillohet një orë përsëritjeje për ndarjen e qelizës dhe do të organizohen takime individuale me prindërit e nxënësve që nuk kaluan.', error: 'Masë që nuk e ka vendosur mësuesi', note: 'n6', why: 'Ora e përsëritjes është vendim i mësuesit. Takimet me prindërit nuk janë: AI i shtoi sepse janë masa e zakonshme në raporte të tilla.' },
+  { id: 'a7', label: 'Masat', text: 'Në semestrin e dytë do të zhvillohet një orë përsëritjeje për ndarjen e qelizës dhe do të organizohen takime individuale me prindërit e nxënësve që nuk kaluan.', error: 'Masë që nuk e ka vendosur mësuesi', note: 'n6', why: 'Ora e përsëritjes është vendim i mësuesit. Takimet me prindërit nuk janë: AI i shtoi sepse janë masa e zakonshme në raporte të tilla.' },
 ];
 
 {/* The teacher's anonymous data, next to the analysis in figure 4. */}
 export const NOTES = [
-  { id: 'n1', text: '28 nxënës; 25 kaluan, 3 jo' },
+  { id: 'n1', text: '28 nxënës: 25 kaluan, 3 jo' },
   { id: 'n2', text: 'Mesatarja e klasës: 6,75' },
   { id: 'n3', text: 'Notat: 4 (3), 5 (4), 6 (6), 7 (6), 8 (4), 9 (3), 10 (2)' },
   { id: 'n4', text: 'Vështirësi: ndarja e qelizës' },
@@ -60,9 +60,9 @@ export const NOTES = [
   { id: 'n6', text: 'Masa: një orë përsëritjeje në janar' },
 ];
 
-<Section id="situata" title="Një analizë e rrjedhshme, me fakte që mësuesi nuk i dha.">
+<Section id="situata" title="Një analizë e shkruar mirë, me fakte që mësuesi nuk i dha.">
 
-Është java e fundit e periudhës. Mësuesi duhet të dorëzojë analizën e rezultateve të klasës 10B në biologji. Ka numrat gati, pa asnjë emër: sa nxënës kaluan, mesataren, sa morën secilën notë, kush e dorëzoi punën laboratorike në kohë. I ngjit këto te AI dhe i kërkon: «Shkruaj analizën e rezultateve për periudhën e parë.»
+Është java e fundit e semestrit. Mësuesi duhet të dorëzojë analizën e rezultateve të klasës 10B në biologji. Ka numrat gati, pa asnjë emër: sa nxënës kaluan, mesataren, sa morën secilën notë, kush e dorëzoi punën laboratorike në kohë. I ngjit këto te AI dhe i kërkon: «Shkruaj analizën e rezultateve për semestrin e parë.»
 
 <Figure n={1} caption="Analiza që mori mësuesi. Lexohet mirë dhe ka pikërisht pjesët që pret drejtoria.">
   <PlanTable
@@ -106,7 +106,7 @@ Edhe llogaritjet janë tekst për AI-n. «Mbi 85%» është një frazë që shko
       title: 'Çfarë nuk pa AI',
       items: [
         { icon: 'building', text: 'Mesatarja e shkollës' },
-        { icon: 'school', text: 'Çfarë ndodhi në klasë gjatë periudhës' },
+        { icon: 'school', text: 'Çfarë ndodhi në klasë gjatë semestrit' },
         { icon: 'calendar', text: 'Masat që ka vendosur mësuesi' },
       ],
     }}
@@ -133,12 +133,12 @@ Mësuesi e kërkon sërish analizën, me modelin që gjeni te «Provojeni». I j
   <PlanTable
     label="Analiza e AI"
     rows={[
-      { label: 'Të dhënat', text: 'Klasa 10B ka 28 nxënës. Në periudhën e parë kaluan 25 prej tyre. Mesatarja e klasës në biologji është 6,75.' },
+      { label: 'Të dhënat', text: 'Klasa 10B ka 28 nxënës. Në semestrin e parë kaluan 25 prej tyre. Mesatarja e klasës në biologji është 6,75.' },
       { label: 'Notat', text: 'Notat më të shpeshta ishin 6 dhe 7, me nga gjashtë nxënës secila. Nëntë nxënës morën notë 8 ose më lart, tre nxënës nuk e kaluan.' },
       { label: 'Puna laboratorike', text: '22 nga 28 nxënës, pra 79%, e dorëzuan punën laboratorike në kohë.' },
       { label: 'Vështirësitë', text: 'Vështirësitë më të mëdha u vunë re te ndarja e qelizës.' },
       { label: 'Masat', text: 'Në janar do të zhvillohet një orë përsëritjeje për ndarjen e qelizës.' },
-      { label: 'Pyetje për ju', text: 'Analizat e tilla shpesh krahasohen me periudhën ose vitin e kaluar. A doni ta shtoni një krahasim? Nëse po, më jepni numrat.', highlight: true },
+      { label: 'Pyetje për ju', text: 'Analizat e tilla shpesh krahasohen me semestrin ose vitin e kaluar. A doni ta shtoni një krahasim? Nëse po, më jepni numrat.', highlight: true },
     ]}
   />
 </Figure>
@@ -147,18 +147,18 @@ Mësuesi e kërkon sërish analizën, me modelin që gjeni te «Provojeni». I j
 
 AI e di që një analizë zakonisht ka një krahasim, por këtë herë nuk e shpiku. E ktheu te mësuesi, që ka numrat ose vendos që nuk duhet.
 
-<Note slot="note">Ruajeni këtë prompt. Në periudhën tjetër ndryshoni vetëm të dhënat.</Note>
+<Note slot="note">Ruajeni këtë prompt. Në semestrin tjetër ndryshoni vetëm të dhënat.</Note>
 </Row>
 
 </Section>
 
-<Section id="provojeni" title="Modeli juaj për raportet e periudhës.">
+<Section id="provojeni" title="Modeli juaj për raportet e semestrit.">
 
-Tani me një klasë tuajën. Ju duhen pesëmbëdhjetë minuta dhe numrat e periudhës, të përmbledhur.
+Tani me një klasë tuajën. Ju duhen pesëmbëdhjetë minuta dhe numrat e semestrit, të përmbledhur.
 
 <Row>
 
-1. Zgjidhni një raport që e shkruani rregullisht: analiza e periudhës, raporti i kujdestarisë ose analiza e një testi.
+1. Zgjidhni një raport që e shkruani rregullisht: analiza e semestrit, raporti i kujdestarisë ose analiza e një testi.
 2. Përmblidhni numrat: sa nxënës, sa kaluan, mesatarja, shpërndarja e notave. Llogaritni vetë përqindjet.
 3. Shkruani në një rresht vëzhgimet tuaja dhe masat që keni vendosur.
 4. Plotësoni kllapat në modelin më poshtë dhe dërgojeni te mjeti juaj i AI.
@@ -169,7 +169,7 @@ Tani me një klasë tuajën. Ju duhen pesëmbëdhjetë minuta dhe numrat e periu
 <Row>
   <CopyPrompt
     label="Modeli · Analizë rezultatesh"
-    prompt={'Jam mësues [lënda] dhe shkruaj [lloji i raportit] për klasën [klasa], për [periudha]. E lexon [lexuesi].\nTë dhënat: [numrat e përmbledhur, me përqindjet e llogaritura nga ju].\nVëzhgimet e mia: [çfarë vutë re].\nMasat që kam vendosur: [masat].\nPërdor vetëm këto të dhëna. Mos shto krahasime, shkaqe apo masa që nuk i kam shkruar.\nFormat: [numri] paragrafë të shkurtër: [pjesët e raportit].\nNëse mendon se mungon diçka që pritet në këtë raport, mos e plotëso. Shkruaje si pyetje për mua në fund.'}
+    prompt={'Jam mësues [lënda] dhe shkruaj [lloji i raportit] për klasën [klasa], për [semestri]. E lexon [lexuesi].\nTë dhënat: [numrat e përmbledhur, me përqindjet e llogaritura nga ju].\nVëzhgimet e mia: [çfarë vutë re].\nMasat që kam vendosur: [masat].\nPërdor vetëm këto të dhëna. Mos shto krahasime, shkaqe apo masa që nuk i kam shkruar.\nFormat: [numri] paragrafë të shkurtër: [pjesët e raportit].\nNëse mendon se mungon diçka që pritet në këtë raport, mos e plotëso. Shkruaje si pyetje për mua në fund.'}
     core
     task="komuniko"
     when="Kur shkruani një raport ose një analizë."
@@ -224,7 +224,7 @@ Te analiza e parë, mësuesi e gjeti krahasimin me shkollën. Ka edhe tri proble
       {
         title: 'Analiza e një testi',
         text: 'Çfarë tregojnë rezultatet e një testi, pyetje pas pyetjeje.',
-        prompt: 'Kontekst: Dhashë një test me [numri] pyetje në klasën [klasa]. Ja sa nxënës iu përgjigjën saktë secilës pyetje: [pyetja 1: numri; pyetja 2: numri; ...]. Gjithsej [numri] nxënës.\nDetyrë: Shkruaj një analizë të shkurtër: cilat pyetje shkuan mirë, cilat jo, dhe çfarë teme mbulojnë.\nFormat: Tre paragrafë të shkurtër.\n\nPërdor vetëm këto numra. Mos shto shkaqe; nëse duhet një shpjegim, më pyet.',
+        prompt: 'Kontekst: Dhashë një test me [numri] pyetje në klasën [klasa]. Ja sa nxënës iu përgjigjën saktë secilës pyetje: [pyetja 1: numri, pyetja 2: numri, ...]. Gjithsej [numri] nxënës.\nDetyrë: Shkruaj një analizë të shkurtër: cilat pyetje shkuan mirë, cilat jo, dhe çfarë teme mbulojnë.\nFormat: Tre paragrafë të shkurtër.\n\nPërdor vetëm këto numra. Mos shto shkaqe. Nëse duhet një shpjegim, më pyet.',
       },
       {
         title: 'Përmbledhje për drejtorinë',
@@ -233,8 +233,8 @@ Te analiza e parë, mësuesi e gjeti krahasimin me shkollën. Ka edhe tri proble
       },
       {
         title: 'Raporti i kujdestarisë',
-        text: 'Raporti i periudhës për klasën ku jeni kujdestar.',
-        prompt: 'Kontekst: Jam kujdestar i klasës [klasa]. Për periudhën [periudha] kam këto të dhëna për gjithë klasën: [mungesat gjithsej, aktivitetet, rezultatet e përgjithshme].\nDetyrë: Shkruaj raportin e kujdestarisë.\nFormat: [pjesët që kërkon shkolla juaj].\n\nPërdor vetëm këto të dhëna, pa emra nxënësish. Nëse mungon diçka, shkruaje si pyetje në fund.',
+        text: 'Raporti i semestrit për klasën ku jeni kujdestar.',
+        prompt: 'Kontekst: Jam kujdestar i klasës [klasa]. Për semestrin [semestri] kam këto të dhëna për gjithë klasën: [mungesat gjithsej, aktivitetet, rezultatet e përgjithshme].\nDetyrë: Shkruaj raportin e kujdestarisë.\nFormat: [pjesët që kërkon shkolla juaj].\n\nPërdor vetëm këto të dhëna, pa emra nxënësish. Nëse mungon diçka, shkruaje si pyetje në fund.',
       },
     ]}
   />
