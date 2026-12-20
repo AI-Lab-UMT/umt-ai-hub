@@ -5,7 +5,7 @@
  *
  * Exercise tool: the participant's week map. Up to `rows` tasks, each with minutes per week and
  * two choices: how often it repeats (rrallë / shpesh) and how much risk it carries (i ulët /
- * i lartë). Below, a 2×2 grid places each task as a dot sized by its minutes, with the quadrant
+ * i lartë). Below, a 2×2 grid places each task as a dot with its minutes, with the quadrant
  * names. Updated while typing; the map can be copied as plain text or cleared.
  * Kept per browser in localStorage under `storageKey` (no accounts, nothing sent anywhere).
  *   <WeekMap quadrants={{ start: '...', check: '...', later: '...', you: '...' }} copyTitle="..." noJs="..." storageKey="..." />
@@ -122,18 +122,16 @@ const config = JSON.stringify({ quadrants, rows, copyTitle, storageKey });
         const v = b.dataset.axis === 'often' ? r.often : r.risk;
         b.setAttribute('aria-pressed', String(v === Number(b.dataset.v)));
       });
-      const max = Math.max(60, ...state.map(minutes));
       (['start', 'check', 'later', 'you'] as Q[]).forEach((q) => {
         const ul = root.querySelector<HTMLElement>(`[data-q="${q}"]`)!;
         ul.replaceChildren(
           ...state
             .filter((r) => r.task.trim() && quadrant(r) === q)
+            .sort((a, b) => minutes(b) - minutes(a))
             .map((r) => {
               const li = document.createElement('li');
               const dot = document.createElement('span');
               dot.className = 'dot';
-              const size = 10 + Math.round((minutes(r) / max) * 26);
-              dot.style.width = dot.style.height = `${size}px`;
               const label = document.createElement('span');
               label.textContent = minutes(r) ? `${r.task.trim()} · ${minutes(r)} min` : r.task.trim();
               li.append(dot, label);
@@ -207,7 +205,7 @@ const config = JSON.stringify({ quadrants, rows, copyTitle, storageKey });
   /* The list items are created by the script, so they carry no scope attribute: style them with :global. */
   .q ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
   .q ul :global(li) { display: flex; align-items: center; gap: 8px; font-size: 13.5px; color: var(--color-text); }
-  .q ul :global(.dot) { display: inline-block; flex-shrink: 0; border-radius: 50%; background: var(--color-sky); opacity: .85; }
+  .q ul :global(.dot) { display: inline-block; flex-shrink: 0; width: 14px; height: 14px; border-radius: 50%; background: var(--color-sky); opacity: .85; }
   .q-check ul :global(.dot) { background: var(--color-brass); }
   .q-you ul :global(.dot) { background: var(--color-navy); }
   .q-later ul :global(.dot) { background: var(--color-border-strong); }
