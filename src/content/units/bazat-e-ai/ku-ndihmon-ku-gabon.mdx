@@ -68,14 +68,14 @@ export const SUMMARY = [
   { id: 's5', text: 'Mbledhja e radhës do të bëhet pas dy javësh.', note: 'm5', why: 'E saktë.' },
 ];
 
-<Section id="situata" title="Një email i bukur, me një fakt që nuk e dha askush.">
+<Section id="situata" title="Një email i mirëstrukturuar, me një fakt që nuk ia dha askush.">
 
 Elira duhet t’i dërgojë drejtueses një përmbledhje të shkurtër për muajin tetor. Ka shënimet e saj dhe i kërkon AI-t ta shkruajë email-in.
 
 <Figure n={1} caption="Shënimet e Elirës janë të gjitha në email. Krahasimi me shtatorin nuk ishte mes tyre.">
   <Chat
     question="Shkruaj një email të shkurtër për drejtuesen time me përmbledhjen e tetorit. Shënimet: 1.240 dërgesa, 38 me vonesë, 6 ankesa nga klientët, të gjitha të zgjidhura."
-    answer="Përshëndetje, ju dërgoj përmbledhjen e tetorit. Këtë muaj realizuam 1.240 dërgesa, 8% më shumë se në shtator. Vetëm 38 dërgesa patën vonesë dhe të 6 ankesat e klientëve u zgjidhën. Jam në dispozicion për çdo pyetje."
+    answer="Përshëndetje, po ju dërgoj përmbledhjen e tetorit. Këtë muaj realizuam 1.240 dërgesa, 8% më shumë se në shtator. Vetëm 38 dërgesa patën vonesë dhe të 6 ankesat e klientëve u zgjidhën. Jam në dispozicion për çdo pyetje."
     highlight="8% më shumë se në shtator"
     checkLead="Elira e kontrollon:"
     check="shtatori nuk ishte në shënimet e saj. AI e shtoi vetë."
@@ -88,7 +88,7 @@ Email-i është i qartë, i sjellshëm dhe i mirëorganizuar. Ka edhe një fakt 
 
 <Section id="pse" title="Në çdo përgjigje ka dy pjesë: forma dhe faktet.">
 
-Forma është mënyra si shkruhet: radha, toni, fjalitë, gjatësia. Faktet janë shifrat, datat, emrat dhe çdo pohim që mund të jetë i vërtetë ose jo. AI është shumë i mirë me formën. Faktet i merr nga ju kur ia jepni, ose i krijon vetë kur nuk ia jepni.
+Forma është mënyra si shkruhet: radha, toni, fjalitë, gjatësia. Faktet janë shifrat, datat, emrat dhe çdo pohim që mund të jetë i vërtetë ose jo. AI është shumë i mirë për të krijuar formën. Faktet i merr nga ju kur ia jepni, ose i krijon vetë kur nuk ia jepni.
 
 <Row>
 
@@ -101,7 +101,7 @@ Kjo e bën gabimin të vështirë për t’u parë. Forma e mirë e mbulon fakti
 <Figure n={2} caption="Forma lexohet dhe kontrollohet me sy. Faktet krahasohen me shënimet, një nga një, dhe vetëm kështu del ai që shtoi AI.">
 <AnswerLayers
   segments={[
-    { kind: 'form', text: 'Përshëndetje, ju dërgoj përmbledhjen e ' },
+    { kind: 'form', text: 'Përshëndetje, po ju dërgoj përmbledhjen e ' },
     { kind: 'fact-ok', text: 'tetorit' },
     { kind: 'form', text: '. Këtë muaj realizuam ' },
     { kind: 'fact-ok', text: '1.240 dërgesa' },
@@ -232,7 +232,7 @@ Tani me javën tuaj. Ju duhen dhjetë minuta.
 
 <Section id="kontrolloni" title="Një përmbledhje që humbi një «përveç».">
 
-Edhe detyrat që duken vetëm formë kanë fakte brenda. Elira i ngjiti AI-t shënimet e mbledhjes së së hënës dhe i kërkoi një përmbledhje për kolegët. Faktet i dha ajo, por përmbledhja nuk i ka të gjitha siç ishin. Klikoni fjalitë që ju duken gabim, pastaj shikoni përgjigjet.
+Edhe detyrat të cilat duken se kërkojnë vetëm strukturim kanë fakte brenda. Elira i ngjiti AI-t shënimet e mbledhjes së së hënës dhe i kërkoi një përmbledhje për kolegët. Faktet i dha ajo, por përmbledhja nuk i ka të gjitha siç ishin. Klikoni fjalitë që ju duken gabim, pastaj shikoni përgjigjet.
 
 <Figure n={5} caption="Përmbledhja pranë shënimeve. Një përjashtim humbi, një pritje u bë vendim dhe një shifër doli nga askund.">
   <ErrorHunt
@@ -244,7 +244,7 @@ Edhe detyrat që duken vetëm formë kanë fakte brenda. Elira i ngjiti AI-t sh�
   />
 </Figure>
 
-Përmbledhja ishte më e shkurtër dhe më e qartë se shënimet. Pikërisht shkurtimi i hoqi përjashtimin, dhe gjuha e mbledhjeve e ktheu pritjen në vendim. Këto janë katër pyetjet që i nxjerrin në pah:
+Përmbledhja ishte më e shkurtër dhe më e qartë se shënimet. Pikërisht shkurtimi i hoqi përjashtimin, dhe gjuha e përdorur në mbledhje e ktheu pritjen në vendim. Këto janë katër pyetjet që i nxjerrin në pah:
 
 <ChecklistCard
   title="Para se ta dërgoni një tekst me fakte"
