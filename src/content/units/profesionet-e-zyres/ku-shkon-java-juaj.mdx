@@ -18,7 +18,7 @@ sections:
   - { id: merrni, label: Merrni me vete, minutes: 2 }
 outcomes:
   - Të matni një javë të zakonshme pune, detyrë pas detyre, me minutat e secilës.
-  - Ta vendosni çdo detyrë në hartë, sipas sa përsëritet dhe sa rrezik ka.
+  - Ta vendosni çdo detyrë në hartë, në bazë të përsëritjes dhe rrezikut të saj.
   - Të zgjidhni tri detyra për t’i nisur me AI, me minutat e tyre sot.
 summary:
   - Nisni me AI aty ku një detyrë përsëritet shpesh dhe një gabim kushton pak.
@@ -54,7 +54,7 @@ import fig2 from '../../../assets/units/profesionet-e-zyres/ku-shkon-java-juaj/f
 
 <Section id="situata" title="Gjashtë orë në një javë të zakonshme.">
 
-Koordinatorja dëshiron ta përdorë AI në punën e përditshme, por nuk di nga t’ia fillojë. Mendimi i parë: detyra më e vështirë e javës, zgjedhja e partnerëve që ftohen në aktivitete. Merr shumë kohë dhe shumë mendim.
+Koordinatorja dëshiron ta përdorë AI në punën e përditshme, por nuk di nga t’ia fillojë. Mendimi i parë është detyra më e vështirë e javës: zgjedhja e partnerëve që do të ftohen në aktivitete, e cila merr shumë kohë dhe mendim.
 
 Para se të vendosë, bën diçka tjetër. Shënon një javë të zakonshme, orë pas ore.
 
@@ -64,7 +64,7 @@ Para se të vendosë, bën diçka tjetër. Shënon një javë të zakonshme, or�
 
 <Row>
 
-Email-et kujtese për partnerët, procesverbalet e mbledhjeve dhe raporti mujor shkruhen pothuajse njësoj çdo herë. Bashkë bëjnë gjashtë orë në javë. Zgjedhja e partnerëve, detyra që ajo kishte në mend, merr një orë.
+Email-et kujtesë për partnerët, procesverbalet e mbledhjeve dhe raporti mujor shkruhen pothuajse njësoj çdo herë. Këto detyra së bashku bëjnë gjashtë orë në javë. Zgjedhja e partnerëve, detyra që ajo kishte në mend, merr një orë.
 
 <Note slot="note">Në zyrën tuaj mund të jetë Copilot, ChatGPT, Claude ose Gemini. Gjithçka në këtë njësi vlen për të gjithë.</Note>
 </Row>
@@ -109,7 +109,7 @@ Koordinatorja nuk i llogarit minutat manualisht. Ajo i dërgon AI-t shënimet e 
     { title: 'Burimi.', text: 'Një javë e zakonshme, pa të dhëna personale.' },
     { title: 'Tri gjëra.', text: 'Sa shpesh, sa kohë dhe a përsëritet teksti.' },
     { title: 'Rendi.', text: 'Detyrat e mëdha dalin në krye.' },
-    { title: '«?».', text: 'Minutat e shpikura prishin krahasimin. Matini vetë.' },
+    { title: '«?».', text: 'Minutat e hamendësuara prishin krahasimin. Matini vetë.' },
   ]}
 />
 </Figure>
@@ -121,7 +121,7 @@ Ky është rezultati, pasi ajo e kontrolloi me kalendarin. Tri detyrat e para ja
   label="Detyrat e javës"
   columns={[{ label: 'Detyra' }, { label: 'Sa shpesh' }, { label: 'Minuta në javë', kind: 'code' }, { label: 'Në hartë' }]}
   rows={[
-    [{ text: 'Email-e kujtese për partnerët', state: 'fixed' }, 'çdo ditë', '150', 'Nisni këtu'],
+    [{ text: 'Email-e kujtesë për partnerët', state: 'fixed' }, 'çdo ditë', '150', 'Nisni këtu'],
     [{ text: 'Procesverbalet e mbledhjeve', state: 'fixed' }, 'dy herë në javë', '120', 'Me AI, me kontroll'],
     [{ text: 'Raporti mujor i projektit', state: 'fixed' }, 'një herë në muaj', '90', 'Me AI, me kontroll'],
     ['Përgjigje për pyetjet e partnerëve', 'disa herë në javë', '60', 'Nisni këtu'],
@@ -223,7 +223,7 @@ Provojeni tani me një listë që ka tri gabime.
       { label: 'Në hartë', pick: true },
     ],
     rows: [
-      ['Email-e kujtese për partnerët', 'çdo ditë', 'Nisni këtu'],
+      ['Email-e kujtesë për partnerët', 'çdo ditë', 'Nisni këtu'],
       ['Raporti mujor i projektit', { text: 'çdo javë', error: 'shpeshtesia' }, 'Me AI, me kontroll'],
       [{ text: 'Buxheti i aktivitetit', error: 'shtuar' }, 'një herë në muaj', 'Me AI, me kontroll'],
       ['Procesverbalet e mbledhjeve', 'dy herë në javë', 'Me AI, me kontroll'],

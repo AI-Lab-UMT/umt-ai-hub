@@ -54,7 +54,7 @@ Merrni një nga tri detyrat e hartës së javës suaj. E bëni me AI, hap pas ha
 <Note slot="note">Ju duhen rreth 90 minuta: 20 për të lexuar dhe për të zgjedhur detyrën, 70 për ta bërë, kontrolluar dhe dorëzuar.</Note>
 </Row>
 
-<Figure n={1} caption="Pesë stacione. Pranë secilit, njësitë ku e mësuat.">
+<Figure n={1} caption="Pesë hapa. Pranë secilit, njësitë ku e mësuat.">
   <Drawing svg={fig1} wide />
 </Figure>
 
@@ -109,7 +109,7 @@ Kursimi nuk erdhi nga drafti. Erdhi nga hapat: numrat dolën nga përditësimet 
 
 </Section>
 
-<Section id="provojeni" title="Detyra juaj, stacion pas stacioni.">
+<Section id="provojeni" title="Detyra juaj, hap pas hapi.">
 
 Tani detyra juaj. Keni rreth pesëdhjetë minuta. Nuk e nisni nga e para: keni kartën e detyrës dhe prompt-et e njësive.
 
@@ -145,7 +145,7 @@ Ja një dorëzim me tri probleme. Klikoni fjalitë që nuk qëndrojnë.
   sentences={[
     { id: 'r1', text: 'Detyra: pagesa e faturave të furnitorëve, sipas kartës së detyrës.', note: 'n1', why: 'Detyra vjen nga karta, me hapat dhe minutat para.' },
     { id: 'r2', text: 'Minutat pas nuk e përfshijnë kontrollin, sepse kontrolli nuk është punë e AI-t.', error: 'Koha pa kontroll', note: 'n3', why: 'Kontrolli është pjesë e detyrës. Pa të, koha «pas» duket më e shkurtër se ç’është.' },
-    { id: 'r3', text: 'Si rezultat, bashkëngjita tabelën ashtu siç doli nga AI.', error: 'Rezultat i pakontrolluar', note: 'n2', why: 'Si në njësinë 03: një tabelë pa boshllëqe mund të ketë numra të shpikur. Dorëzohet tabela e kontrolluar.' },
+    { id: 'r3', text: 'Si rezultat, bashkëngjita tabelën ashtu siç doli nga AI.', error: 'Rezultat i pakontrolluar', note: 'n2', why: 'Si në njësinë 03: një tabelë pa boshllëqe mund të ketë numra jo të vërtetë. Dorëzohet tabela e kontrolluar.' },
     { id: 'r4', text: 'Faturat ia dhashë AI-t në llogarinë time personale, sepse ishte më shpejt.', error: 'Llogaria e gabuar', note: 'n4', why: 'Faturat e vërteta janë dokumente pune. Si në njësinë 09: vetëm me llogarinë e punës.' },
     { id: 'r5', text: 'Miratimi i pagesës mbeti te drejtori.', note: 'n1', why: 'Miratimi është hap «ju» në kartë. Nuk i jepet AI-t.' },
   ]}

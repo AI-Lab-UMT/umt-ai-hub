@@ -235,7 +235,7 @@ export const MATERIALS: Record<string, ProgramMaterials> = {
       { number: '02', slug: 'hapat-e-nje-detyre', title: 'Hapat e një detyre', idea: 'Një detyrë e përsëritur, e ndarë në hapa, me vendin ku ndihmon AI.', stage: 'hartezoni', minutes: 50 },
       { number: '03', slug: 'nga-dokumenti-te-tabela', title: 'Nga dokumenti te tabela', idea: 'Dhjetëra dokumente në një tabelë, pa boshllëqe të mbushura.', stage: 'perdorni', minutes: 50 },
       { number: '04', slug: 'pyetjet-qe-perseriten', title: 'Pyetjet që përsëriten', idea: 'Përgjigje për kolegët nga procedurat tuaja, me burim dhe me versionin e duhur.', stage: 'perdorni', minutes: 50 },
-      { number: '05', slug: 'shkresa-dhe-email-zyrtare', title: 'Shkresa dhe email-e zyrtare', idea: 'Toni i organizatës, pa referenca të shpikura.', stage: 'perdorni', minutes: 50 },
+      { number: '05', slug: 'shkresa-dhe-email-zyrtare', title: 'Shkresa dhe email-e zyrtare', idea: 'Toni i organizatës, pa referenca jo të vërteta.', stage: 'perdorni', minutes: 50 },
       { number: '06', slug: 'nga-mbledhja-te-detyrat', title: 'Nga mbledhja te detyrat', idea: 'Procesverbal me vendime, përgjegjës dhe afate që u thanë vërtet.', stage: 'perdorni', minutes: 50 },
       { number: '07', slug: 'raporti-qe-perseritet', title: 'Raporti që përsëritet', idea: 'Numrat i llogarit tabela, komentin e shkruan AI.', stage: 'perdorni', minutes: 50 },
       { number: '08', slug: 'kontrolli-kundrejt-rregullave', title: 'Kontrolli kundrejt rregullave', idea: 'Çdo rregull me citim nga dokumenti, ose «nuk gjendet».', stage: 'kontrolloni', minutes: 50, key: true },

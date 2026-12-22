@@ -104,7 +104,7 @@ Klikoni çdo numër të komentit dhe shikoni nga cila qelizë vjen.
 
 <Row>
 
-Numri i gabuar duket po aq i saktë sa të tjerët. Ka edhe qelizë, vetëm se në një rresht tjetër. Arsyeja e shpikur është më e rrezikshmja: drejtori mund të vendosë të negociojë me furnitorët për një problem që nuk ekziston.
+Numri i gabuar duket po aq i saktë sa të tjerët. Ka edhe qelizë, vetëm se në një rresht tjetër. Arsyeja e pavërtetë është më e rrezikshmja: drejtori mund të vendosë të negociojë me furnitorët për një problem që nuk ekziston.
 
 <Note slot="note">Edhe kur AI llogarit vetë nga numrat e tabelës, rezultati duhet kontrolluar. Një formulë jo. Si në Bazat e AI: totalet dhe përqindjet, në tabelë.</Note>
 </Row>
@@ -117,7 +117,7 @@ Numri i gabuar duket po aq i saktë sa të tjerët. Ka edhe qelizë, vetëm se n
 
 Financieri e ndan punën në tri. Totalet dhe përqindjet janë në tabelë, me formula. AI shkruan komentin vetëm me ato numra, dhe shënon qelizën pranë secilit. Arsyet i shkruan ai.
 
-<Figure n={3} caption="Udhëzimi 3 e bën kontrollin të shpejtë. Udhëzimi 4 i lë vend arsyes, pa e shpikur.">
+<Figure n={3} caption="Udhëzimi 3 e bën kontrollin të shpejtë. Udhëzimi 4 i lë vend arsyes, pa e trilluar.">
 <AnnotatedPrompt
   label="Komenti për raportin"
   lines={[
@@ -197,7 +197,7 @@ Sa aktivitete u mbajtën dhe sa pjesëmarrës pati: nga tabela. Pse një aktivit
 
 <Row>
 
-Ju duhen njëzet minuta dhe dosja e ushtrimeve. Dokumentet janë fiktive, të gjitha nga një organizatë e shpikur, Rivergate.
+Ju duhen njëzet minuta dhe dosja e ushtrimeve. Dokumentet janë fiktive, të gjitha nga një organizatë jo reale, Rivergate.
 
 <DownloadLink href="/materiale/profesionet-e-zyres/dosja-e-ushtrimeve.zip">Shkarkoni dosjen e ushtrimeve (.zip)</DownloadLink>
 
@@ -214,11 +214,11 @@ Ju duhen njëzet minuta dhe dosja e ushtrimeve. Dokumentet janë fiktive, të gj
 
 <Section id="kontrolloni" title="Çdo numër te qeliza e vet.">
 
-Kontrolli i një komenti zgjat sa numrat e tij. Për secilin, gjeni qelizën. Pastaj lexoni fjalitë pa numra: aty fshihen arsyet e shpikura dhe drejtimet e gabuara.
+Kontrolli i një komenti zgjat sa numrat e tij. Për secilin, gjeni qelizën. Pastaj lexoni fjalitë pa numra: aty fshihen arsyet jo të vërteta dhe drejtimet e gabuara.
 
 Provojeni tani me një koment që ka tri gabime.
 
-<Figure n={6} caption="Tri gabime: një arsye e shpikur, një rritje e shkruar si rënie dhe një shënim i tabelës i harruar.">
+<Figure n={6} caption="Tri gabime: një arsye jo e vërtetë, një rritje e shkruar si rënie dhe një shënim i tabelës i harruar.">
 <ErrorHunt
   reportTitle="Komenti për raportin"
   notesTitle="Tabela · T3 2026"
@@ -233,7 +233,7 @@ Provojeni tani me një koment që ka tri gabime.
   sentences={[
     { id: 'r1', text: 'Shpenzimet e tremujorit të tretë ishin 3.808.944 lekë, 8,0% më shumë se në tremujorin e dytë.', note: 'n1', why: 'Totali dhe ndryshimi janë të dy te rreshti 15.' },
     { id: 'r2', text: 'U përdor 104,5% e buxhetit.', note: 'n2', why: 'Qeliza H15.' },
-    { id: 'r3', text: 'Energjia dhe uji u rrit me 17,0%, për shkak të verës së nxehtë.', error: 'Arsye e shpikur', note: 'n3', why: '17,0% është i saktë. Vera e nxehtë nuk është në asnjë qelizë dhe në asnjë dokument.' },
+    { id: 'r3', text: 'Energjia dhe uji u rrit me 17,0%, për shkak të verës së nxehtë.', error: 'Arsye e pavërtetë', note: 'n3', why: '17,0% është i saktë. Vera e nxehtë nuk është në asnjë qelizë dhe në asnjë dokument.' },
     { id: 'r4', text: 'Udhëtimet zyrtare ranë me 14,8%.', error: 'Drejtim i gabuar', note: ['n4', 'n5'], why: 'Udhëtimet u rritën me 14,8%. Ajo që ra, me 14,4%, ishte mirëmbajtja.' },
     { id: 'r5', text: 'Mirëmbajtja e ambienteve ra me 14,4%.', note: 'n5', why: 'Qeliza J10, me shenjë minus.' },
     { id: 'r6', text: 'Të gjitha shifrat e tremujorit janë përfundimtare.', error: 'Shënim i harruar', note: 'n6', why: 'Tabela e thotë këtë vetëm për korrikun dhe gushtin. Për shtatorin thotë që përfshin faturat deri më 10 tetor.' },
