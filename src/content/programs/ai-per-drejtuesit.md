@@ -75,7 +75,7 @@ page:
         allow: ["Drafte të brendshme"]
         deny: ["Vendime pa miratim"]
       - type: "certificate"
-        caption: "Certifikatë nga UMT"
+        caption: "Certifikatë pjesëmarrjeje"
   logistics:
     heading: "Diskutim i drejtpërdrejtë, me rastet tuaja."
     place: "Në UMT, Tiranë, ose në ambientet tuaja"

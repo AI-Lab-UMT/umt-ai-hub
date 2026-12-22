@@ -1,6 +1,6 @@
 ---
 /**
- * The navy "Kopjo" button of a core prompt: copies the whole prompt, brackets included, then
+ * The navy "Kopjoni" button of a core prompt: copies the whole prompt, brackets included, then
  * says "U kopjua" in green for 2 seconds and announces it. It needs JavaScript, so without it
  * the button is not shown. `describedby` is the id of the prompt's title.
  */
@@ -16,7 +16,7 @@ const { prompt, describedby } = Astro.props;
 <span class="copy">
   <button type="button" class="btn-primary copy-btn" data-copy-prompt={prompt} aria-describedby={describedby}>
     <Icon name="copy" size={16} strokeWidth={2} />
-    <span data-copy-label>Kopjo</span>
+    <span data-copy-label>Kopjoni</span>
   </button>
   <span class="sr" role="status" data-copy-status></span>
 </span>

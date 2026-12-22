@@ -69,7 +69,7 @@ page:
         allow: ["Dokumentet e ekipit"]
         deny: ["Dosjet e personelit"]
       - type: "certificate"
-        caption: "Certifikatë aftësie nga UMT"
+        caption: "Certifikatë aftësie profesionale"
   logistics:
     heading: "Projekt i vërtetë, me mentorim."
     place: "Në UMT, Tiranë, ose në ambientet tuaja"

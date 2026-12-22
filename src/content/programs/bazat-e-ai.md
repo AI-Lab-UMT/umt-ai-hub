@@ -71,12 +71,12 @@ page:
         allow: ["Dokumente publike"]
         deny: ["Të dhëna personale"]
       - type: "certificate"
-        caption: "Certifikatë nga UMT"
+        caption: "Certifikatë pjesëmarrjeje"
   logistics:
     heading: "Punë praktike, me laptopin tuaj."
     place: "Në UMT, Tiranë, ose në ambientet tuaja"
     time: "Një ditë e plotë, me pushime"
-    bring: "Laptopin dhe një detyrë reale nga puna"
+    bring: "Laptopin dhe një detyrë reale nga puna, pa të dhëna personale"
     tools: "Ato që organizata juaj përdor tashmë"
   faq:
     - q: "A duhet të di programim?"

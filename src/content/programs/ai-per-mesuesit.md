@@ -32,7 +32,7 @@ page:
     - "Vendimi mbetet i juaji"
   ticket:
     duration: "Bazat + 2 ditë"
-    certificate: "Pjesëmarrjeje / aftësie"
+    certificate: "Pjesëmarrjeje ose aftësie profesionale"
   pathNote: "Nis pas Bazave të AI. Nëse i keni ndjekur, vazhdoni drejtpërdrejt këtu."
   audience:
     heading: "Për mësues që duan më shumë kohë për nxënësit."
@@ -57,13 +57,13 @@ page:
       - type: "prompt"
         caption: "Prompt-e për planifikim"
         label: "Prompt · Plan mësimi"
-        lines: ["Lënda: Biologji, klasa 8.", "Tema: qeliza, 45 minuta.", "Tri nivele vështirësie."]
+        lines: ["Lënda: Biologji, klasa 10.", "Tema: qeliza, 45 minuta.", "Tri nivele vështirësie."]
       - type: "checklist"
         caption: "Rubrika dhe komente"
         label: "Rubrika e vlerësimit"
         items:
           - { text: "Kriteret janë të qarta", done: true }
-          - { text: "Përputhet me objektivin", done: true }
+          - { text: "Përputhet me rezultatin e të nxënit", done: true }
           - { text: "E rishikon mësuesi", done: false }
       - type: "rules"
         caption: "Politikë për AI në klasë"
@@ -71,7 +71,7 @@ page:
         allow: ["Ide dhe shembuj"]
         deny: ["Emrat e nxënësve"]
       - type: "certificate"
-        caption: "Certifikatë nga UMT"
+        caption: "Certifikatë pjesëmarrjeje ose aftësie profesionale"
   logistics:
     heading: "Punë praktike, me materialet e lëndës suaj."
     place: "Në UMT, Tiranë, ose në shkollën tuaj"

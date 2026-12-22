@@ -23,7 +23,7 @@ const { items } = Astro.props;
         <b class="label">{item.label}</b>
         <button type="button" class="copy" data-lib-copy>
           <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2" /><path d="M5 15V5a2 2 0 0 1 2-2h10" /></svg>
-          <span data-lib-label>Kopjo</span>
+          <span data-lib-label>Kopjoni</span>
           <span class="visually-hidden">: {item.label}</span>
         </button>
       </div>
@@ -48,7 +48,7 @@ const { items } = Astro.props;
       btn.classList.add('done');
       window.clearTimeout(timer);
       timer = window.setTimeout(() => {
-        label.textContent = 'Kopjo';
+        label.textContent = 'Kopjoni';
         btn.classList.remove('done');
       }, 1800);
     });

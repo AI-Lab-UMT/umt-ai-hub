@@ -2,7 +2,7 @@
 /**
  * One core prompt on the prompts page (the card's id is the prompt's id): title and unit, when
  * to use it, the prompt on a light warm ground with its [fields] as chips, what to check, and
- * the actions. With JavaScript the prompt is cut to six lines with a fade and "Shiko të plotë"
+ * the actions. With JavaScript the prompt is cut to six lines with a fade and "Shikoni të plotë"
  * opens it; without JavaScript it is shown in full. The page's script (PromptsPage) lights the
  * card when the reader arrives at its address.
  */
@@ -33,7 +33,7 @@ const textId = `${p.id}-teksti`;
   <p class="check"><Icon name="shield" size={18} strokeWidth={1.9} /><span><b>Kontrolloni:</b> {p.check}</span></p>
   <footer class="foot">
     <CopyButton prompt={p.prompt} describedby={titleId} />
-    <button type="button" class="btn-secondary more" aria-expanded="false" aria-controls={textId} aria-describedby={titleId} data-prompt-more>Shiko të plotë</button>
+    <button type="button" class="btn-secondary more" aria-expanded="false" aria-controls={textId} aria-describedby={titleId} data-prompt-more>Shikoni të plotë</button>
     <a class="learn" href={url(`/materiale/${program}/${p.unit}/`)}>Mësoni si, te njësia {p.unitNumber} <span aria-hidden="true">→</span></a>
   </footer>
 </article>
@@ -45,7 +45,7 @@ const textId = `${p.id}-teksti`;
     more.addEventListener('click', () => {
       const open = box.classList.toggle('open');
       more.setAttribute('aria-expanded', String(open));
-      more.textContent = open ? 'Mbylle' : 'Shiko të plotë';
+      more.textContent = open ? 'Mbylleni' : 'Shikoni të plotë';
       // Closing a long prompt must not leave the reader below its card.
       if (!open && card.getBoundingClientRect().top < 0) card.scrollIntoView({ block: 'start' });
     });

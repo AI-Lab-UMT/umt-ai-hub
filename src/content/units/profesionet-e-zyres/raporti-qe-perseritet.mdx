@@ -3,12 +3,12 @@ program: profesionet-e-zyres
 slug: raporti-qe-perseritet
 model: tutorial
 makes: Një model raporti, tabela me formula dhe prompt-i për komentin
-headline: Numrat i llogarit tabela. Fjalët, AI-ja.
+headline: Numrat i llogarit tabela. Fjalët, AI.
 description: "Njësia 07 e AI për Profesionet e Zyrës: raporti që përsëritet çdo muaj ose tremujor, ku tabela llogarit numrat, AI shkruan komentin, dhe çdo numër i komentit gjendet në një qelizë."
 readMinutes: 25
 practiceMinutes: 25
 needs: dosja e ushtrimeve
-openerNote: "Kjo njësi mbështetet te Bazat e AI: totalet dhe përqindjet i llogarit tabela, jo AI-ja."
+openerNote: "Kjo njësi mbështetet te Bazat e AI: totalet dhe përqindjet i llogarit tabela, jo AI."
 sections:
   - { id: situata, label: Situata, minutes: 3 }
   - { id: pse, label: Pse ndodh, minutes: 10 }
@@ -21,9 +21,9 @@ outcomes:
   - ta gjeni çdo numër të komentit në një qelizë të tabelës;
   - të mos e lini AI-n të shpjegojë pse ndryshoi një shifër.
 summary:
-  - Numrat i llogarit tabela, me formula. AI-ja i merr ashtu siç janë.
+  - Numrat i llogarit tabela, me formula. AI i merr ashtu siç janë.
   - Çdo numër i komentit ka një qelizë. Kërkojeni qelizën pranë numrit.
-  - Arsyeja e një ndryshimi vjen nga ju. AI-ja e shpik, dhe duket e besueshme.
+  - Arsyeja e një ndryshimi vjen nga ju. AI e shpik, dhe duket e besueshme.
 ---
 import Section from '../../../components/unit/Section.astro';
 import Row from '../../../components/unit/Row.astro';
@@ -67,9 +67,9 @@ Drejtori lexon komentin, jo tabelën.
 
 </Section>
 
-<Section id="pse" title="AI-ja lexon numrat. Nuk di cili numër është totali.">
+<Section id="pse" title="AI lexon numrat. Nuk di cili numër është totali.">
 
-Për AI-n, tabela është një tekst me shumë numra. 12% është në tabelë, por te Shërbimet IT. AI-ja e mori nga rreshti i gabuar dhe e shkroi si ndryshim të totalit. Arsyen nuk e gjeti askund, prandaj e shkroi vetë: një arsye e zakonshme për një rritje shpenzimesh.
+Për AI-n, tabela është një tekst me shumë numra. 12% është në tabelë, por te Shërbimet IT. AI e mori nga rreshti i gabuar dhe e shkroi si ndryshim të totalit. Arsyen nuk e gjeti askund, prandaj e shkroi vetë: një arsye e zakonshme për një rritje shpenzimesh.
 
 Klikoni çdo numër të komentit dhe shikoni nga cila qelizë vjen.
 
@@ -95,7 +95,7 @@ Klikoni çdo numër të komentit dhe shikoni nga cila qelizë vjen.
     { text: ', ' },
     { text: '12% më shumë se në tremujorin e dytë', cell: 'J14', verdict: 'bad', note: '12,0% është ndryshimi i Shërbimeve IT. Ndryshimi i totalit është 8,0%, te qeliza J15.' },
     { text: '. ' },
-    { text: 'Rritja vjen kryesisht nga çmimet më të larta të furnitorëve.', verdict: 'bad', note: 'Asnjë qelizë dhe asnjë dokument i dosjes nuk e thotë këtë. AI-ja e shtoi.' },
+    { text: 'Rritja vjen kryesisht nga çmimet më të larta të furnitorëve.', verdict: 'bad', note: 'Asnjë qelizë dhe asnjë dokument i dosjes nuk e thotë këtë. AI e shtoi.' },
     { text: ' Aktivitetet me partnerët e kaluan buxhetin me ' },
     { text: '130.084 lekë', cell: 'G13', verdict: 'good', note: 'Diferenca nga buxheti te aktivitetet me partnerët.' },
     { text: '.' },
@@ -107,16 +107,16 @@ Klikoni çdo numër të komentit dhe shikoni nga cila qelizë vjen.
 
 Numri i gabuar duket po aq i saktë sa të tjerët. Ka edhe qelizë, vetëm se në një rresht tjetër. Arsyeja e shpikur është më e rrezikshmja: drejtori mund të vendosë të negociojë me furnitorët për një problem që nuk ekziston.
 
-<Note slot="note">Edhe kur AI-ja llogarit vetë nga numrat e tabelës, rezultati duhet kontrolluar. Një formulë jo. Si në Bazat e AI: totalet dhe përqindjet, në tabelë.</Note>
+<Note slot="note">Edhe kur AI llogarit vetë nga numrat e tabelës, rezultati duhet kontrolluar. Një formulë jo. Si në Bazat e AI: totalet dhe përqindjet, në tabelë.</Note>
 </Row>
 
-<Callout type="kujdes">AI-ja nuk e di pse ndryshoi një shifër. Kur shkruan një arsye, e shpik.</Callout>
+<Callout type="kujdes">AI nuk e di pse ndryshoi një shifër. Kur shkruan një arsye, e shpik.</Callout>
 
 </Section>
 
-<Section id="shembull" title="Tabela llogarit, AI-ja shkruan, ju jepni arsyen.">
+<Section id="shembull" title="Tabela llogarit, AI shkruan, ju jepni arsyen.">
 
-Financieri e ndan punën në tri. Totalet dhe përqindjet janë në tabelë, me formula. AI-ja shkruan komentin vetëm me ato numra, dhe shënon qelizën pranë secilit. Arsyet i shkruan ai.
+Financieri e ndan punën në tri. Totalet dhe përqindjet janë në tabelë, me formula. AI shkruan komentin vetëm me ato numra, dhe shënon qelizën pranë secilit. Arsyet i shkruan ai.
 
 <Figure n={3} caption="Udhëzimi 3 e bën kontrollin të shpejtë. Udhëzimi 4 i lë vend arsyes, pa e shpikur.">
 <AnnotatedPrompt
@@ -128,8 +128,8 @@ Financieri e ndan punën në tri. Totalet dhe përqindjet janë në tabelë, me 
     { marker: 4, text: 'Mos shkruaj arsye për ndryshimet. Aty ku duhet një arsye, shkruaj [arsyeja].' },
   ]}
   notes={[
-    { title: 'Tabela e plotë.', text: 'Me totalin dhe ndryshimet brenda, AI-ja nuk ka pse të llogarisë.' },
-    { title: 'Pa llogaritje.', text: 'Një përqindje e llogaritur nga AI-ja është një përqindje për ta kontrolluar.' },
+    { title: 'Tabela e plotë.', text: 'Me totalin dhe ndryshimet brenda, AI nuk ka pse të llogarisë.' },
+    { title: 'Pa llogaritje.', text: 'Një përqindje e llogaritur nga AI është një përqindje për ta kontrolluar.' },
     { title: 'Qeliza.', text: 'Me qelizën pranë, kontrolli zgjat sekonda: e hapni dhe e shikoni.' },
     { title: '[arsyeja]', text: 'Vendi bosh tregon ku duhet njohja juaj për punën.' },
   ]}
@@ -144,7 +144,7 @@ Ky është komenti i ri. Grafiku është bërë në Excel, nga kolona J.
 
 <Row>
 
-Komenti i ri ka më pak fjali dhe një vend bosh. Financieri e plotëson me atë që di nga puna, ose e pyet kolegun që e di. Arsyeja nuk është në tabelë, prandaj nuk vjen nga AI-ja.
+Komenti i ri ka më pak fjali dhe një vend bosh. Financieri e plotëson me atë që di nga puna, ose e pyet kolegun që e di. Arsyeja nuk është në tabelë, prandaj nuk vjen nga AI.
 
 <Note slot="note">Te aktivitetet me partnerët, rritja është 41,5% dhe 130.084 lekë mbi buxhet. Asnjë dokument i dosjes nuk thotë pse.</Note>
 </Row>
@@ -208,7 +208,7 @@ Ju duhen njëzet minuta dhe dosja e ushtrimeve. Dokumentet janë fiktive, të gj
 1. **Hapni «shpenzimet-tremujori.xlsx».** Klikoni qelizën F15 dhe shikoni formulën. Kështu janë llogaritur totalet dhe ndryshimet.
 2. **Jepjani tabelën mjetit tuaj AI dhe ngjitni prompt-in e figurës 3.** Copilot në Excel e lexon tabelën aty ku është, kur licenca e lejon. Çdo mjet tjetër që pranon skedarë bën punë.
 3. **Kontrolloni çdo numër me qelizën e vet.** Ndryshimi i totalit duhet të jetë 8,0%, jo 12%.
-4. **Shikoni vendet [arsyeja].** A shtoi AI-ja ndonjë arsye gjithsesi?
+4. **Shikoni vendet [arsyeja].** A shtoi AI ndonjë arsye gjithsesi?
 5. **Bëni grafikun në Excel, nga kolona J.** Mos ia kërkoni AI-t. Grafiku vjen nga e njëjta qelizë si komenti.
 
 </Section>
@@ -248,7 +248,7 @@ Provojeni tani me një koment që ka tri gabime.
 
 <RuleCard
   eyebrow="Rregulli i njësisë"
-  rule="«Numrat i llogarit tabela, fjalët AI-ja.»"
+  rule="«Numrat i llogarit tabela, fjalët AI.»"
   text="Qeliza pranë çdo numri, dhe arsyet nga ju."
 />
 
@@ -271,7 +271,7 @@ Provojeni tani me një koment që ka tri gabime.
       },
     ]}
   />
-  <Note slot="note">Formulat i kontrolloni një herë. Pastaj tabela llogarit çdo muaj, dhe AI-ja shkruan vetëm komentin.</Note>
+  <Note slot="note">Formulat i kontrolloni një herë. Pastaj tabela llogarit çdo muaj, dhe AI shkruan vetëm komentin.</Note>
 </Row>
 
 ### Çfarë mbetet

@@ -22,7 +22,7 @@ outcomes:
   - të matni kohën para dhe pas, me kontrollin brenda saj.
 summary:
   - Koha e kursyer matet, nuk hamendësohet. Kontrolli hyn brenda kohës «pas».
-  - Karta e detyrës tregon ku hyn AI-ja. Miratimi dhe vendimet mbeten te një person.
+  - Karta e detyrës tregon ku hyn AI. Miratimi dhe vendimet mbeten te një person.
   - Mbani kartën dhe prompt-et. Muajin tjetër, e njëjta detyrë zakonisht merr më pak kohë.
 ---
 import Section from '../../../components/unit/Section.astro';
@@ -64,9 +64,9 @@ Merrni një nga tri detyrat e hartës së javës suaj. E bëni me AI, hap pas ha
 
 <Row>
 
-Është e lehtë të thuash që AI-ja kursen kohë. Është më e vështirë ta tregosh. Një draft që del në një minutë nuk do të thotë një detyrë që mbaron në një minutë: numrat duhen kontrolluar, burimet duhen hapur, dhe miratimi mbetet aty ku ishte.
+Është e lehtë të thuash që AI kursen kohë. Është më e vështirë ta tregosh. Një draft që del në një minutë nuk do të thotë një detyrë që mbaron në një minutë: numrat duhen kontrolluar, burimet duhen hapur, dhe miratimi mbetet aty ku ishte.
 
-Prandaj në këtë detyrë koha «pas» është e gjithë koha, nga hapi i parë te rezultati i kontrolluar. Nëse kontrolli merr më shumë se sa kurseu AI-ja, edhe kjo është një përgjigje e vlefshme. Do të thotë që kjo detyrë, ose ky hap, nuk është për AI-n.
+Prandaj në këtë detyrë koha «pas» është e gjithë koha, nga hapi i parë te rezultati i kontrolluar. Nëse kontrolli merr më shumë se sa kurseu AI, edhe kjo është një përgjigje e vlefshme. Do të thotë që kjo detyrë, ose ky hap, nuk është për AI-n.
 
 <Note slot="note">Minutat «para» i shkruat në kartën e detyrës, te njësia 02. Nëse nuk i keni, matini herën tjetër që e bëni detyrën pa AI.</Note>
 </Row>
@@ -145,7 +145,7 @@ Ja një dorëzim me tre probleme. Klikoni fjalitë që nuk qëndrojnë.
   sentences={[
     { id: 'r1', text: 'Detyra: pagesa e faturave të furnitorëve, sipas kartës së detyrës.', note: 'n1', why: 'Detyra vjen nga karta, me hapat dhe minutat para.' },
     { id: 'r2', text: 'Minutat pas nuk e përfshijnë kontrollin, sepse kontrolli nuk është punë e AI-t.', error: 'Koha pa kontroll', note: 'n3', why: 'Kontrolli është pjesë e detyrës. Pa të, koha «pas» duket më e shkurtër se ç’është.' },
-    { id: 'r3', text: 'Si rezultat, bashkëngjita tabelën ashtu siç doli nga AI-ja.', error: 'Rezultat i pakontrolluar', note: 'n2', why: 'Si në njësinë 03: një tabelë pa boshllëqe mund të ketë numra të shpikur. Dorëzohet tabela e kontrolluar.' },
+    { id: 'r3', text: 'Si rezultat, bashkëngjita tabelën ashtu siç doli nga AI.', error: 'Rezultat i pakontrolluar', note: 'n2', why: 'Si në njësinë 03: një tabelë pa boshllëqe mund të ketë numra të shpikur. Dorëzohet tabela e kontrolluar.' },
     { id: 'r4', text: 'Faturat ia dhashë AI-t në llogarinë time personale, sepse ishte më shpejt.', error: 'Llogaria e gabuar', note: 'n4', why: 'Faturat e vërteta janë dokumente pune. Si në njësinë 09: vetëm me llogarinë e punës.' },
     { id: 'r5', text: 'Miratimi i pagesës mbeti te drejtori.', note: 'n1', why: 'Miratimi është hap «ju» në kartë. Nuk i jepet AI-t.' },
   ]}
