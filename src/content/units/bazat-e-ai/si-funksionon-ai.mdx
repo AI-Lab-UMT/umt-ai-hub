@@ -51,10 +51,10 @@ export const NOTES = [
   { id: 'n3', text: 'Në raste urgjente, kërkesa mund të bëhet edhe 3 ditë më parë, me miratimin e drejtorit.' },
 ];
 
-{/* The longer answer Elira got in another conversation, checked in the ErrorHunt (figure 5). */}
+{/* The longer answer from another conversation, checked in the ErrorHunt (figure 5). */}
 export const ANSWER = [
   { id: 'a1', text: 'Sipas rregullores, punonjësi ka të drejtë për leje vjetore të paguar, sipas kontratës së punës.', note: 'n1', why: 'E saktë. Neni 12 e thotë pikërisht kështu. Kjo fjali gjendet pothuajse në çdo rregullore, prandaj AI e qëlloi.', whyMarked: 'Duket e përgjithshme, por neni 12 e thotë pikërisht kështu.' },
-  { id: 'a2', text: 'Kërkesa duhet bërë të paktën 15 ditë para datës së fillimit.', error: 'Afat jo i vërtetë', note: 'n2', found: 'E gjeti Elira', why: 'Neni 12 thotë 10 ditë.' },
+  { id: 'a2', text: 'Kërkesa duhet bërë të paktën 15 ditë para datës së fillimit.', error: 'Afat jo i vërtetë', note: 'n2', found: 'E pamë te Situata', why: 'Neni 12 thotë 10 ditë.' },
   { id: 'a3', text: 'Kërkesa dorëzohet me shkrim në zyrën e burimeve njerëzore.', error: 'Vend i gabuar', note: 'n2', why: 'Sipas nenit 12, kërkesa shkon te përgjegjësi i drejtpërdrejtë. Në shumë kompani shkon te burimet njerëzore, prandaj AI e shkroi kështu.' },
   { id: 'a4', text: 'Në raste urgjente nuk bëhen përjashtime nga ky afat.', error: 'Rregull i kundërt', note: 'n3', why: 'Neni 12 e lejon kërkesën edhe 3 ditë më parë, me miratimin e drejtorit. AI shkroi të kundërtën.' },
   { id: 'a5', text: 'Përgjegjësi është i detyruar të përgjigjet brenda 5 ditëve pune.', error: 'Rregull që nuk ekziston', why: 'Rregullorja nuk thotë asgjë për afatin e përgjigjes. Fjalia duket si nga një rregullore, prandaj AI e shtoi.' },
@@ -63,19 +63,19 @@ export const ANSWER = [
 
 <Section id="situata" title="Një pyetje e thjeshtë, një përgjigje e sigurt.">
 
-Elira punon në zyrën e një kompanie shpërndarjeje në Durrës. Do të marrë disa ditë pushim në fund të muajit dhe ka një pyetje për rregulloren e brendshme të kompanisë. E pyet AI-n dhe përgjigjja vjen menjëherë.
+Jemi në zyrën e një kompanie shpërndarjeje në Durrës. Për disa ditë pushim në fund të muajit, duhet parë çfarë thotë rregullorja e brendshme e kompanisë. Pyetja i bëhet AI-t dhe përgjigjja vjen menjëherë.
 
 <Figure n={1} caption="Afati duket sikur vjen nga rregullorja, dhe toni i përdorur nuk lë asnjë dyshim.">
   <Chat
     question="Sipas rregullores sonë të brendshme, sa ditë më parë duhet kërkuar leja vjetore?"
     answer="Sipas rregullores, leja vjetore duhet kërkuar të paktën 15 ditë para datës së fillimit. Kërkesa dorëzohet me shkrim te përgjegjësi i drejtpërdrejtë."
     highlight="15 ditë"
-    checkLead="Elira e kontrollon:"
+    checkLead="Kontrolli:"
     check="rregullorja thotë 10 ditë. AI nuk e kishte parë kurrë këtë rregullore."
   />
 </Figure>
 
-Përgjigjja ishte e qartë, e sigurt dhe e gabuar. AI nuk e kishte rregulloren, por nuk tha «nuk e di». Elira e kuptoi vetëm sepse e hapi rregulloren vetë.
+Përgjigjja ishte e qartë, e sigurt dhe e gabuar. AI nuk e kishte rregulloren, por nuk tha «nuk e di». Gabimi doli vetëm kur u hap rregullorja.
 
 Për të kuptuar pse ndodh kjo, duhet parë si e shkruan AI një përgjigje.
 
@@ -85,7 +85,7 @@ Për të kuptuar pse ndodh kjo, duhet parë si e shkruan AI një përgjigje.
 
 Një model AI ka lexuar sasi të mëdha teksti. Prej tyre ka mësuar cila fjalë vjen zakonisht pas cilës. Kur i bëni një pyetje, nuk shkon ta kërkojë përgjigjen diku. E shkruan fjalë pas fjale, duke zgjedhur atë që ka më shumë gjasa të vijë më pas.
 
-Te pyetja e Elirës, pas fjalëve «të paktën» duhej një numër. Në tekstet që ka lexuar AI për leje dhe afate, numra si 15 ose 30 vijnë shpesh. Rregullorja e kompanisë së Elirës nuk ishte mes tyre. Prandaj AI zgjodhi numrin e ditëve që vjen shpesh në tekste të tilla. Numrin e rregullores nuk kishte nga ta merrte.
+Te pyetja për lejen, pas fjalëve «të paktën» duhej një numër. Në tekstet që ka lexuar AI për leje dhe afate, numra si 15 ose 30 vijnë shpesh. Rregullorja e kompanisë nuk ishte mes tyre. Prandaj AI zgjodhi numrin e ditëve që vjen shpesh në tekste të tilla. Numrin e rregullores nuk kishte nga ta merrte.
 
 <Figure n={2} caption="AI zgjedh «15 ditë», sepse në tekstet për lejet ky afat vjen më shpesh. Rregullorja nuk hyn askund në këtë llogari.">
   <NextWordDemo
@@ -109,7 +109,7 @@ Kjo shpjegon edhe pse AI rrallë thotë «nuk e di». Edhe kur faktin nuk e ka, 
 
 ### E njëjta pyetje, tri herë
 
-Elira e bën të njëjtën pyetje në tri biseda të reja. Shikoni sa ndryshojnë përgjigjet, dhe sa pak ndryshon toni.
+E njëjta pyetje bëhet në tri biseda të reja. Shikoni sa ndryshojnë përgjigjet, dhe sa pak ndryshon toni.
 
 <ThreeAnswers
   answers={[
@@ -143,9 +143,9 @@ Kjo nuk e bën AI-n të padobishëm. E bën të fortë te një lloj tjetër pune
 
 </Section>
 
-<Section id="shembull" title="Faktet i sjell Elira, formën e jep AI.">
+<Section id="shembull" title="Faktet i sillni ju, formën e jep AI.">
 
-Pas lejes, përgjegjësi i kërkon Elirës t’u kujtojë kolegëve rregullin për lejen vjetore, sepse shumë kërkesa po vijnë vonë. Elira e hap rregulloren te neni 12 dhe shkruan shpejt një draft. Faktet janë të gjitha aty. I mungon vetëm forma, dhe kjo është puna ku AI ndihmon.
+Shumë kërkesa për leje vjetore po vijnë vonë, prandaj kolegëve duhet t’u kujtohet rregulli. Drafti shkruhet shpejt, me rregulloren të hapur te neni 12. Faktet janë të gjitha aty. I mungon vetëm forma, dhe kjo është puna ku AI ndihmon.
 
 <AnnotatedPrompt
   label="Prompt-i"
@@ -154,7 +154,7 @@ Pas lejes, përgjegjësi i kërkon Elirës t’u kujtojë kolegëve rregullin p�
     { marker: 2, text: 'Toni: miqësor, por zyrtar. Deri në 80 fjalë.' },
     { marker: 3, text: 'Mos shto data, shifra, nene ose fakte që nuk janë në tekstin tim.' },
     { marker: 4, text: 'Nëse diçka nuk është e qartë, më pyet.' },
-    { marker: 5, text: 'Teksti: pershendetje, po ju kujtoj qe kerkesat per leje vjetore i dorezoni me shkrim tek pergjegjesi juaj, te pakten 10 dite para dates qe filloni. vetem ne raste urgjente mund ta beni edhe 3 dite perpara, po duhet miratimi i drejtorit. keshtu e thote rregullorja, neni 12. faleminderit, Elira' },
+    { marker: 5, text: 'Teksti: pershendetje, po ju kujtoj qe kerkesat per leje vjetore i dorezoni me shkrim tek pergjegjesi juaj, te pakten 10 dite para dates qe filloni. vetem ne raste urgjente mund ta beni edhe 3 dite perpara, po duhet miratimi i drejtorit. keshtu e thote rregullorja, neni 12. faleminderit' },
   ]}
   notes={[
     { title: 'Detyra.', text: 'AI punon me faktet që i jepni.' },
@@ -165,7 +165,7 @@ Pas lejes, përgjegjësi i kërkon Elirës t’u kujtojë kolegëve rregullin p�
   ]}
 />
 
-Dhe ky është email-i që merr:
+Dhe ky është email-i që shkroi AI:
 
 <Figure n={4} caption="Afatet, përjashtimi dhe neni janë ato të draftit. Ndryshoi vetëm forma.">
   <PlanTable
@@ -176,14 +176,14 @@ Dhe ky është email-i që merr:
       { label: 'Rregulli', text: 'Kërkesat për leje vjetore dorëzohen me shkrim te përgjegjësi juaj, të paktën 10 ditë para datës së fillimit.', highlight: 'të paktën 10 ditë para datës së fillimit' },
       { label: 'Përjashtimi', text: 'Në raste urgjente, kërkesa mund të bëhet edhe 3 ditë më parë, me miratimin e drejtorit.' },
       { label: 'Burimi', text: 'Rregulli është te neni 12 i rregullores së brendshme.' },
-      { label: 'Mbyllja', text: 'Faleminderit, Elira' },
+      { label: 'Mbyllja', text: 'Faleminderit!' },
     ]}
   />
 </Figure>
 
 <Row>
 
-Krahasojeni me pyetjen e parë të Elirës. Atje AI duhej ta sillte vetë faktin, dhe e sajoi. Këtu faktet i solli Elira, dhe AI bëri atë që e bën mirë: i vuri në rregull. Elirës i mbetet vetëm të kontrollojë që asnjë numër nuk ndryshoi.
+Krahasojeni me pyetjen e parë për lejen. Atje AI duhej ta sillte vetë faktin, dhe e sajoi. Këtu faktet erdhën nga rregullorja, dhe AI bëri atë që e bën mirë: i vuri në rregull. Mbetet vetëm të kontrolloni që asnjë numër nuk ndryshoi.
 
 <Note slot="note">Edhe me kufirin «mos shto», kontrollojeni. AI e respekton shpesh, por jo gjithmonë.</Note>
 </Row>
@@ -220,7 +220,7 @@ Dy prova të shkurtra, me punën tuaj. Ju duhen dhjetë minuta dhe një mjet AI,
 
 <Section id="kontrolloni" title="Një përgjigje e gjatë, pranë rregullores.">
 
-Në një bisedë tjetër, Elira i kishte kërkuar AI-t gjithçka që thotë rregullorja për lejen vjetore. Mori një përgjigje më të gjatë, po aq të sigurt. Afatin prej 15 ditësh e gjeti vetë. Gjeni ju të tjerat: klikoni fjalitë që ju duken gabim, pastaj shikoni përgjigjet.
+Në një bisedë tjetër, AI-t iu kërkua gjithçka që thotë rregullorja për lejen vjetore. Përgjigjja ishte më e gjatë, po aq e sigurt. Afatin prej 15 ditësh e pamë te Situata. Gjeni ju gabimet e tjera: klikoni fjalitë që ju duken gabim, pastaj shikoni përgjigjet.
 
 <Figure n={5} caption="Përgjigjja e AI pranë nenit 12. Disa fjali i qëllon, disa i sajon, dhe të gjitha tingëllojnë njësoj.">
   <ErrorHunt

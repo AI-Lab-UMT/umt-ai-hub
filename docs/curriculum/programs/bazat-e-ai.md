@@ -24,9 +24,9 @@ model (decision 0006), so that the units follow the same rules as AI për Mësue
 
 ## Running example
 
-- **name**: Elira
-- **role**: Specialiste në administratë
-- **situation**: Elira punon në zyrën e një kompanie shpërndarjeje në Durrës. Në çdo njësi ndjekim një detyrë të saj, nga një email i vështirë te raporti i muajit.
+- **name**: Zyra (no named character; text is impersonal or addresses the reader as "ju")
+- **role**: Një kompani shpërndarjeje në Durrës
+- **situation**: Shembujt vijnë nga zyra e një kompanie shpërndarjeje në Durrës. Në çdo njësi ndjekim një detyrë të zakonshme të saj, nga një email i vështirë te raporti i muajit.
 
 ## Stages
 
@@ -69,13 +69,13 @@ From the program page: kuptoni, perdorni, kontrolloni (key), zbatoni.
 
 ### 01 Si funksionon AI (moved, the reference unit for this program)
 - **Key figure:** `NextWordDemo`, the next word chosen by its chances, not checked against a source.
-- Situata: Elira asks the leave deadline, gets 15 days; the regulation says 10.
-- Worked example: Elira's own reminder (article 12), rewritten for form with facts kept.
+- Situata: the AI is asked the leave deadline and answers 15 days; the regulation says 10.
+- Worked example: a reminder to colleagues (article 12), rewritten for form with facts kept.
 - Kontrolloni: a longer AI answer next to article 12 of the sample regulation.
 
 ### 02 Ku ndihmon, ku gabon
 - **Key figure:** `AnswerLayers`, form and facts in one answer (the October email, «8% më shumë se në shtator»).
-- Also: `TaskSorter` (Elira's working day), `TaskMap` (the reader's own tasks, in Provojeni).
+- Also: `TaskSorter` (a working day in the office), `TaskMap` (the reader's own tasks, in Provojeni).
 
 ### 03 Prompt-i i mirë
 - **Key figure:** `PromptLayers`, the four parts (kontekst, detyrë, format, shembull) added one by one to the holiday notice.

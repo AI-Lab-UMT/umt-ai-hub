@@ -45,7 +45,7 @@ import PromptList from '../../../components/unit/PromptList.astro';
 
 export const FIRST_ANSWER = 'Të nderuar klientë, me rastin e festave të fundvitit, ju urojmë gëzim dhe mbarësi! Ju njoftojmë se zyrat tona do të jenë të mbyllura nga 24 dhjetori deri më 1 janar. Faleminderit për besimin tuaj gjatë gjithë vitit dhe ju presim me kënaqësi në vitin e ri!';
 
-{/* What Elira's prompt asked for, next to the AI notice in the ErrorHunt (figure 6). */}
+{/* What the prompt asked for, next to the AI notice in the ErrorHunt (figure 6). */}
 export const NOTES = [
   { id: 'k1', text: 'Detyra: nuk ka dërgesa nga 31 dhjetori deri më 2 janar.' },
   { id: 'k2', text: 'Detyra: porositë e këtyre ditëve dorëzohen më 3 janar.' },
@@ -65,15 +65,15 @@ export const NOTICE = [
 
 <Section id="situata" title="Një kërkesë e shkurtër, një njoftim që nuk vlen.">
 
-Fundviti po afron dhe Elira duhet t’i njoftojë klientët se për disa ditë nuk do të ketë dërgesa. I shkruan AI-t një rresht të shkurtër.
+Fundviti po afron dhe klientët duhet të njoftohen se për disa ditë nuk do të ketë dërgesa. AI-t i shkruhet një rresht i shkurtër.
 
 <Figure n={1} caption="Një njoftim festash i rregullt, për një kompani të çfarëdoshme.">
   <Chat
     question="Shkruaj një njoftim për klientët për festat."
     answer={FIRST_ANSWER}
     highlight="nga 24 dhjetori deri më 1 janar"
-    checkLead="Elira e kontrollon:"
-    check="datat nuk ishin të vërteta dhe për porositë nuk thoshte asgjë. U desh ta rishkruante krejt."
+    checkLead="Kontrolli:"
+    check="datat nuk ishin të vërteta dhe për porositë nuk thoshte asgjë. Njoftimi u desh të rishkruhej krejt."
   />
 </Figure>
 
@@ -129,7 +129,7 @@ Mendoni sikur ia jepni këtë detyrë një kolegu që nisi punë sot. Do t’i t
       action: 'Shtoni shembullin',
       text: 'Ja si e shkruam njoftimin për festat e nëntorit: «Të nderuar klientë, më 28 dhe 29 nëntor nuk do të ketë dërgesa. Porositë e këtyre ditëve do t’i merrni më 30 nëntor. Faleminderit për mirëkuptimin. Shërbimi i klientëve»',
       answer: 'Të nderuar klientë, nga 31 dhjetori deri më 2 janar nuk do të ketë dërgesa. Porositë e këtyre ditëve do t’i merrni më 3 janar. Gëzuar festat dhe faleminderit për mirëkuptimin. Shërbimi i klientëve',
-      caption: 'Me shembullin, tingëllon si kompania e Elirës, sepse pa si shkruan ajo.',
+      caption: 'Me shembullin, tingëllon si kompania, sepse AI pa si shkruan ajo.',
     },
   ]}
 />
@@ -178,11 +178,11 @@ Kjo ka dy pasoja të dobishme. Kur nuk e dini çfarë t’i jepni, mund ta lini 
 <Figure n={4} caption="AI pyet për tri gjërat që i mungojnë, pastaj përmirëson në të njëjtën bisedë.">
 <Conversation
   turns={[
-    { who: 'person', name: 'Elira', tag: 'Le t’ju pyesë', text: 'Duhet t’u shkruaj klientëve se për festat nuk ka dërgesa. Para se të shkruash, më bëj pyetjet që të duhen.' },
+    { who: 'person', name: 'Ju', tag: 'Le t’ju pyesë', text: 'Duhet t’u shkruaj klientëve se për festat nuk ka dërgesa. Para se të shkruash, më bëj pyetjet që të duhen.' },
     { who: 'ai', name: 'AI', text: 'Sigurisht. Kam tri pyetje. Cilat ditë saktësisht nuk ka dërgesa? Çfarë ndodh me porositë që bëhen në ato ditë? Si do ta dërgoni njoftimin: me email, me SMS apo në rrjete sociale?' },
-    { who: 'person', name: 'Elira', text: 'Nga 31 dhjetori deri më 2 janar. Porositë dorëzohen më 3 janar. Me email.' },
+    { who: 'person', name: 'Ju', text: 'Nga 31 dhjetori deri më 2 janar. Porositë dorëzohen më 3 janar. Me email.' },
     { who: 'ai', name: 'AI', text: 'Të nderuar klientë, me rastin e festave të fundvitit, ju njoftojmë se nga 31 dhjetori deri më 2 janar nuk do të ketë dërgesa. Porositë e bëra në këto ditë do të dorëzohen më 3 janar. Ju falënderojmë për bashkëpunimin gjatë këtij viti dhe ju urojmë festa të gëzuara e një vit të mbarë!' },
-    { who: 'person', name: 'Elira', tag: 'E përmirësoni në të njëjtën bisedë', text: 'Më shkurt, dhe hiqe urimin e gjatë në fund.' },
+    { who: 'person', name: 'Ju', tag: 'E përmirësoni në të njëjtën bisedë', text: 'Më shkurt, dhe hiqe urimin e gjatë në fund.' },
     { who: 'ai', name: 'AI', text: 'Të nderuar klientë, nga 31 dhjetori deri më 2 janar nuk do të ketë dërgesa. Porositë e këtyre ditëve do të dorëzohen më 3 janar. Gëzuar festat!' },
   ]}
 />
@@ -199,7 +199,7 @@ Në bisedë, çdo mesazh i ri lexohet bashkë me të gjithë të mëparshmit. Pr
 
 <Section id="shembull" title="Një email i vështirë, me të katër pjesët.">
 
-Një dyqan i mërzitur, që porosit çdo javë, i shkruan kompanisë: dërgesa e së martës erdhi me dy ditë vonesë, pikërisht para fundjavës. Elira e di çfarë ndodhi. Kësaj radhe e shkruan prompt-in me të katër pjesët që në fillim.
+Një dyqan i mërzitur, që porosit çdo javë, i shkruan kompanisë: dërgesa e së martës erdhi me dy ditë vonesë, pikërisht para fundjavës. Shkaku i vonesës dihet. Kësaj radhe prompt-i shkruhet me të katër pjesët që në fillim.
 
 <AnnotatedPrompt
   label="Prompt-i"
@@ -220,9 +220,9 @@ Një dyqan i mërzitur, që porosit çdo javë, i shkruan kompanisë: dërgesa e
   ]}
 />
 
-Dhe kjo është përgjigjja që merr:
+Dhe kjo është përgjigjja e AI:
 
-<Figure n={5} caption="Çdo fakt vjen nga prompt-i. Asnjë zbritje dhe asnjë premtim që Elira nuk e përmendi.">
+<Figure n={5} caption="Çdo fakt vjen nga prompt-i. Asnjë zbritje dhe asnjë premtim i shtuar nga AI.">
   <PlanTable
     label="Përgjigjja e AI"
     rows={[
@@ -237,7 +237,7 @@ Dhe kjo është përgjigjja që merr:
 
 <Row>
 
-Përgjigjja është e thjeshtë dhe konkrete, dhe tingëllon si kompania e Elirës. Pjesa më e vështirë e një ankese, premtimi, është vetëm ai që Elira i dha. Pa rreshtin e formatit, AI shton shpesh një zbritje ose një «nuk do të ndodhë më», sepse në shumë përgjigje ankesash janë aty.
+Përgjigjja është e thjeshtë dhe konkrete, dhe tingëllon si kompania. Pjesa më e vështirë e një ankese, premtimi, është vetëm ai që ishte në prompt. Pa rreshtin e formatit, AI shton shpesh një zbritje ose një «nuk do të ndodhë më», sepse në shumë përgjigje ankesash janë aty.
 
 <Note slot="note">Shembulli jep zërin. Hiqni prej tij emrat dhe të dhënat e klientit të mëparshëm para se ta ngjitni.</Note>
 </Row>
@@ -282,12 +282,12 @@ Prompt-i që ju doli më mirë ruhet në këtë shfletues. Modelin bosh me katë
 
 <Section id="kontrolloni" title="Çfarë mori AI nga shembulli.">
 
-Elira i shtoi njoftimit të festave edhe shembullin e nëntorit, që të tingëllonte si kompania. Njoftimi që mori ishte i shkurtër dhe me zërin e duhur. Por shembulli dha më shumë sesa zërin. Krahasojeni me atë që kërkonte prompt-i, klikoni fjalitë që ju duken gabim, pastaj shikoni përgjigjet.
+Prompt-it për njoftimin e festave iu shtua edhe shembulli i nëntorit, që teksti të tingëllonte si kompania. Njoftimi i AI ishte i shkurtër dhe me zërin e duhur. Por shembulli dha më shumë sesa zërin. Krahasojeni me atë që kërkonte prompt-i, klikoni fjalitë që ju duken gabim, pastaj shikoni përgjigjet.
 
 <Figure n={6} caption="Njoftimi pranë prompt-it. Një datë erdhi nga shembulli, një fakt nga askund, dhe një udhëzim u shkel.">
   <ErrorHunt
     reportTitle="Njoftimi i AI"
-    notesTitle="Prompt-i i Elirës"
+    notesTitle="Prompt-i"
     notesCaption="Shembull i trilluar për këtë njësi"
     notes={NOTES}
     sentences={NOTICE}

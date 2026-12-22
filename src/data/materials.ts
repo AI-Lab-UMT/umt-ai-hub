@@ -76,7 +76,7 @@ export interface ProgramMaterials {
   /** Heading of the overview's unit map. */
   mapHeading?: string;
   makes: { title: string; text: string; icon: IconName; tone: 'ai' | 'check' | 'data' | 'decision' }[];
-  /** The running example; `people` is how many invented people it follows. */
+  /** The running example; `people` is how many invented people it follows (0: an office, no character). */
   example: { name: string; role: string; people: number; text: string };
   units: PlannedUnit[];
   /** The overview's resources section; not shown when empty. */
@@ -105,10 +105,10 @@ export const MATERIALS: Record<string, ProgramMaterials> = {
       { title: 'Një detyrë e përfunduar', text: 'Nga puna juaj, me AI, e kontrolluar', icon: 'briefcase', tone: 'decision' },
     ],
     example: {
-      name: 'Elira',
-      role: 'Specialiste në administratë',
-      people: 1,
-      text: 'Elira punon në zyrën e një kompanie shpërndarjeje në Durrës. Në çdo njësi ndjekim një detyrë të saj, nga një email i vështirë te raporti i muajit.',
+      name: 'Zyra',
+      role: 'Një kompani shpërndarjeje në Durrës',
+      people: 0,
+      text: 'Shembujt vijnë nga zyra e një kompanie shpërndarjeje në Durrës. Në çdo njësi ndjekim një detyrë të zakonshme të saj, nga një email i vështirë te raporti i muajit.',
     },
     units: [
       { number: '01', slug: 'si-funksionon-ai', title: 'Si funksionon AI', idea: 'Parashikon fjalën tjetër. Nuk e kërkon faktin.', stage: 'kuptoni', minutes: 50 },

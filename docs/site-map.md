@@ -85,7 +85,7 @@ placeholder is shown.
 
 ## Content model: learning materials
 **Plan:** `src/data/materials.ts`, one entry per program: lead text, what you make,
-the running example (Elira, an invented character), and the ordered list of units with
+the running example (an invented office or character; Bazat e AI has no named character), and the ordered list of units with
 `number`, `slug`, `title`, `idea`, `stage`, `minutes`.
 
 **Stages:** the materials use the four stages of the program page (`page.path.stages`), so

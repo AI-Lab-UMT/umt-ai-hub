@@ -39,7 +39,7 @@ export const METHOD_STEPS: MethodStep[] = [
     icon: 'briefcase',
     preview: {
       title: 'Një kërkesë e shkurtër, një njoftim që nuk vlen.',
-      text: 'Elira duhet t’u njoftojë klientëve se për disa ditë nuk do të ketë dërgesa. I shkruan AI-t një rresht të shkurtër dhe merr një njoftim të rregullt, por me data jo të vërteta.',
+      text: 'Klientët duhet të njoftohen se për disa ditë nuk do të ketë dërgesa. AI-t i shkruhet një rresht i shkurtër dhe njoftimi del i rregullt, por me data jo të vërteta.',
       card: {
         kind: 'chat',
         title: 'Biseda',
@@ -64,7 +64,7 @@ export const METHOD_STEPS: MethodStep[] = [
           { label: 'Kontekst', text: 'E di për kë shkruan. Datat i sajon ende, sepse nuk ia keni dhënë.' },
           { label: 'Detyrë', text: 'Ka faktet e sakta. Por është e gjatë dhe me ton kartoline.' },
           { label: 'Format', text: 'Gjatësia dhe toni janë ato që duhen.' },
-          { label: 'Shembull', text: 'Tingëllon si kompania e Elirës, sepse pa si shkruan ajo.' },
+          { label: 'Shembull', text: 'Tingëllon si kompania, sepse AI pa si shkruan ajo.' },
         ],
       },
     },
@@ -75,7 +75,7 @@ export const METHOD_STEPS: MethodStep[] = [
     icon: 'screen',
     preview: {
       title: 'Një email i vështirë, me të katër pjesët.',
-      text: 'Një dyqan i mërzitur shkruan se dërgesa e së martës erdhi me dy ditë vonesë. Elira e shkruan prompt-in me të katër pjesët që në fillim.',
+      text: 'Një dyqan i mërzitur shkruan se dërgesa e së martës erdhi me dy ditë vonesë. Prompt-i shkruhet me të katër pjesët që në fillim.',
       card: {
         kind: 'prompt',
         title: 'Prompt-i, me shënime',
