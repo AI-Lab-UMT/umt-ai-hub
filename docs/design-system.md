@@ -208,7 +208,8 @@ sky #00ACFD inside.
       facts with icons and hairlines, each value on one line; after a hairline, the
       secondary button "Hapni materialet" and the primary "Shprehni interesin". For programs
       without materials yet, the first one opens the materials index. Below
-      1120px the facts form a 2×2 grid; on phones the button takes the full width.
+      1120px the facts form a 2×2 grid; below 860px the buttons go under the facts, side by
+      side; on phones they stack at full width. Both buttons always have the same width.
     - **Për kë është** (`Audience`): audience tiles with a program-colour line drawn across the
       top on reveal, then the **path strip** (`PathStrip`) on the pale colour: program chips
       (42px emblem tile, name, muted duration) and one line of text with its first sentence in

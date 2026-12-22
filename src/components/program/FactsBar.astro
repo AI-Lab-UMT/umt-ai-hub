@@ -3,8 +3,8 @@
  * The facts bar under the program header: a white card with the four facts on the left, each
  * value on one line, and on the right "Hapni materialet" and "Shprehni interesin". A program
  * without materials yet links to the materials index, which lists it under "Së shpejti".
- * When the facts don't fit on one line beside the action they form a 2×2 grid; on phones
- * everything stacks and the button takes the full width.
+ * When the facts don't fit on one line beside the actions they form a 2×2 grid. On tablets the
+ * actions move under the facts, side by side; on phones they stack at full width.
  */
 import type { CollectionEntry } from 'astro:content';
 import Icon from '../Icon.astro';
@@ -85,15 +85,21 @@ const materialsHref = url(program.id in MATERIALS ? `/materiale/${program.id}/` 
     .facts { grid-template-columns: repeat(2, auto); justify-content: start; gap: 18px 36px; }
     .fact:nth-child(odd) { padding-left: 0; border-left: 0; }
   }
+  /* Tablets and narrow windows: the actions go under the facts, side by side. */
+  @media (max-width: 860px) {
+    .facts-bar { flex-direction: column; align-items: stretch; gap: 20px; }
+    .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); justify-content: stretch; gap: 18px 12px; }
+    .action { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 20px 0 0; border-left: 0; border-top: 1px solid var(--color-border); }
+  }
   @media (max-width: 640px) {
-    .facts-bar { flex-direction: column; align-items: stretch; gap: 20px; padding: 20px 18px; }
-    .facts { gap: 18px 16px; justify-content: space-between; }
+    .facts-bar { padding: 20px 18px; }
+    .facts { grid-template-columns: repeat(2, auto); gap: 18px 16px; justify-content: space-between; }
     .fact { padding-left: 16px; }
     .fact dd { font-size: 15px; }
-    .action { gap: 14px; padding: 18px 0 0; border-left: 0; border-top: 1px solid var(--color-border); }
+    .action { grid-template-columns: minmax(0, 1fr); gap: 14px; padding-top: 18px; }
   }
-  /* Very small phones: a long value may wrap rather than leave the card. */
-  @media (max-width: 374px) {
+  /* Small phones: a long value may wrap rather than leave the card. */
+  @media (max-width: 400px) {
     .fact dd { white-space: normal; }
   }
 </style>
