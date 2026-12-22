@@ -122,7 +122,7 @@ export const MATERIALS: Record<string, ProgramMaterials> = {
     resources: [
       { icon: 'book', tone: 'ai', title: 'Fjalorth', text: 'Termat e AI të shpjeguar thjesht, me një shembull për secilin.' },
       { icon: 'calendar', tone: 'done', title: 'Pas trajnimit', text: 'Tri detyra të vogla në dy javë, që AI të bëhet pjesë e punës.' },
-      { icon: 'doc', tone: 'source', title: 'Rregullorja shembull', text: 'Dokument i shpikur për ushtrimet me dokumente.', href: '/materiale/bazat-e-ai/rregullorja-shembull/' },
+      { icon: 'doc', tone: 'source', title: 'Rregullorja shembull', text: 'Dokument jo real për ushtrimet me dokumente.', href: '/materiale/bazat-e-ai/rregullorja-shembull/' },
       { icon: 'copy', tone: 'ai', title: 'Prompt-et kryesore', text: 'Prompt-et për punën e përditshme, sipas detyrës, gati për t’i kopjuar.', href: '/materiale/bazat-e-ai/prompte/' },
     ],
     promptTasks: [
