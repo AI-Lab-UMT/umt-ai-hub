@@ -1,13 +1,16 @@
 ---
 /**
  * The facts bar under the program header: a white card with the four facts on the left, each
- * value on one line, and on the right the next group and the one action, "Shprehni interesin".
+ * value on one line, and on the right "Hapni materialet" and "Shprehni interesin". Programs
+ * without materials yet show the next group (nextCohort) in place of the materials link.
  * When the facts don't fit on one line beside the action they form a 2×2 grid; on phones
  * everything stacks and the button takes the full width.
  */
 import type { CollectionEntry } from 'astro:content';
 import Icon from '../Icon.astro';
 import { interestHref } from '../../lib/site';
+import { url } from '../../lib/url';
+import { MATERIALS } from '../../data/materials';
 
 interface Props {
   program: CollectionEntry<'programs'>;
@@ -16,13 +19,14 @@ interface Props {
 const { program } = Astro.props;
 const d = program.data;
 const p = d.page;
-const FORMAT_LABEL = { 'in-person': 'Fizikisht' } as const;
+const FORMAT_LABEL = { 'in-person': 'Prani fizike' } as const;
 const facts = [
   { icon: 'clock', label: 'Kohëzgjatja', value: p.ticket.duration },
   { icon: 'pin', label: 'Formati', value: FORMAT_LABEL[d.format] },
   { icon: 'users', label: 'Grupi', value: d.groupSize },
   { icon: 'award', label: 'Certifikata', value: p.ticket.certificate },
 ] as const;
+const hasMaterials = program.id in MATERIALS;
 const cohort = d.nextCohort.charAt(0).toLowerCase() + d.nextCohort.slice(1);
 ---
 <div class="container">
@@ -36,7 +40,11 @@ const cohort = d.nextCohort.charAt(0).toLowerCase() + d.nextCohort.slice(1);
       ))}
     </dl>
     <div class="action">
-      <p class="status"><span class="pulse" aria-hidden="true"></span>Grupi i radhës: {cohort}</p>
+      {hasMaterials ? (
+        <a class="btn-secondary" href={url(`/materiale/${program.id}/`)}>Hapni materialet <span class="arrow" aria-hidden="true">→</span></a>
+      ) : (
+        <p class="status"><span class="pulse" aria-hidden="true"></span>Grupi i radhës: {cohort}</p>
+      )}
       <a class="btn-primary" href={interestHref(d.name)}>Shprehni interesin <span class="arrow" aria-hidden="true">→</span></a>
     </div>
   </aside>
