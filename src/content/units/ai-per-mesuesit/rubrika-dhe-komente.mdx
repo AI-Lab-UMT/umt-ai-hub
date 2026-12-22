@@ -3,7 +3,7 @@ program: ai-per-mesuesit
 slug: rubrika-dhe-komente
 model: tutorial
 makes: Një rubrikë dhe modele komentesh
-headline: Vlerësoni ju të parët, pastaj krahasoni me AI. AI shkruan komentet; nota është e juaja.
+headline: Vlerësoni ju të parët, pastaj krahasoni me AI. AI shkruan komentet. Nota është e juaja.
 description: "Njësia 11 e AI për Mësuesit: si të shkruani një rubrikë me AI, si ta krahasoni vlerësimin tuaj me atë të AI-t, dhe si të përdorni komentet e tij pa ia lënë notën."
 readMinutes: 22
 practiceMinutes: 28
@@ -17,9 +17,9 @@ sections:
   - { id: kontrolloni, label: Kontrolloni, minutes: 10 }
   - { id: merrni, label: Merrni me vete, minutes: 5 }
 outcomes:
-  - të shkruani me AI një rubrikë me kritere që lidhen me rezultatin e të nxënit;
-  - të vlerësoni ju të parët dhe ta krahasoni vlerësimin me atë të AI-t;
-  - të zgjidhni cilat komente të AI-t mbani, dhe ta vendosni notën vetë.
+  - Të shkruani me AI një rubrikë me kritere që lidhen me rezultatin e të nxënit.
+  - Të vlerësoni ju të parët dhe ta krahasoni vlerësimin me atë të AI-t.
+  - Të zgjidhni cilat komente të AI-t mbani, dhe ta vendosni notën vetë.
 summary:
   - AI nuk vlerëson më objektivisht. Vlerëson si shkruhet, më shumë se çfarë thuhet.
   - Vlerësoni ju të parët, pastaj krahasoni. Dallimi ju tregon ku të shihni.
@@ -43,7 +43,7 @@ import PromptList from '../../../components/unit/PromptList.astro';
 {/* AI's grading of sample report B, checked in the ErrorHunt (figure 4). */}
 export const GRADING = [
   { id: 'c1', text: 'Hipoteza: 4/4. Hipoteza është e qartë dhe mund të provohet.', note: 'n1', why: 'E saktë. Përputhet me rubrikën dhe me raportin.', whyMarked: 'Përputhet me rubrikën dhe me raportin.' },
-  { id: 'c2', text: 'Metoda: 3/4. Hapat janë të qartë, por nuk thuhet sa kohë qëndruan fetat në ujë.', note: 'n3', why: 'E saktë. Duket si një vërejtje e shpikur, por raporti vërtet nuk e thotë kohën.', whyMarked: 'Duket si një vërejtje e shpikur, por raporti vërtet nuk e thotë kohën.' },
+  { id: 'c2', text: 'Metoda: 3/4. Hapat janë të qartë, por nuk thuhet sa kohë qëndruan fetat në ujë.', note: 'n3', why: 'E saktë. Duket si një vërejtje jo e vërtetë, por raporti vërtet nuk e thotë kohën.', whyMarked: 'Duket si një vërejtje jo e vërtetë, por raporti vërtet nuk e thotë kohën.' },
   { id: 'c3', text: 'Të dhënat: 4/4. Tabela është e plotë, me peshën e fetave para dhe pas.', why: 'E saktë.', whyMarked: 'Tabela e raportit është e plotë.' },
   { id: 'c4', text: 'Përfundimi: 3/4. Përfundim i qartë, i lidhur me të dhënat.', error: 'Më i butë se rubrika', note: ['n2', 'n4'], found: 'E gjeti mësuesi', why: 'Përfundimi është i shkruar mirë, por shkencërisht i gabuar: kripa nuk hyn, uji del. Rubrika i jep këtij rasti 1 pikë.' },
   { id: 'c5', text: 'Koment: Punë e shkëlqyer! Raporti tregon një kuptim të thellë të osmozës.', error: 'Lavdërim që nuk përputhet', note: 'n4', why: 'Pikërisht osmoza është ajo që nxënësi nuk e ka kuptuar. Një koment i tillë e lë me idenë e gabuar.' },
@@ -53,7 +53,7 @@ export const GRADING = [
 {/* The rubric and sample report B, next to the grading in figure 4. */}
 export const NOTES = [
   { id: 'n1', text: 'Rubrika · Hipoteza: e qartë dhe mund të provohet (4 pikë)' },
-  { id: 'n2', text: 'Rubrika · Përfundimi: e shpjegon rezultatin me osmozën saktë (4); përfundim i gabuar shkencërisht (1)' },
+  { id: 'n2', text: 'Rubrika · Përfundimi: e shpjegon rezultatin me osmozën saktë (4), përfundim i gabuar shkencërisht (1)' },
   { id: 'n3', text: 'Raporti B · Metoda: nuk thuhet sa kohë qëndruan fetat' },
   { id: 'n4', text: 'Raporti B · Përfundimi: «Kripa hyn në patate dhe e bën të butë.»' },
   { id: 'n5', text: 'Rubrika ka katër kritere, asgjë më shumë' },
@@ -61,9 +61,9 @@ export const NOTES = [
 
 <Section id="situata" title="Dy vlerësime të të njëjtit raport, me një pikë diferencë që ka rëndësi.">
 
-Pas eksperimentit me patatet, nxënësit e klasës 10B shkruajnë një raport laboratori. Mësuesi ka shkruar me AI një rubrikë me katër kritere: hipoteza, metoda, të dhënat, përfundimi. Para se ta përdorë me 28 raporte, e provon te dy raporte shembull, pa emër. I vlerëson vetë, pastaj u kërkon të njëjtën gjë AI-t.
+Pas një eksperimenti me patate, nxënësit e klasës 10B shkruajnë një raport laboratori. Mësuesi ka shkruar me AI një rubrikë me katër kritere: hipoteza, metoda, të dhënat, përfundimi. Para se ta përdorë me 28 raporte, e provon te dy raporte shembull, pa emër. I vlerëson vetë, pastaj u kërkon të njëjtën gjë AI-t.
 
-<Figure n={1} caption="Vlerësimi i raportit B. Tri kritere përputhen; i katërti jo.">
+<Figure n={1} caption="Vlerësimi i raportit B. Tri kritere përputhen, i katërti jo.">
   <PlanTable
     label="Raporti B · dy vlerësime"
     rows={[
@@ -85,7 +85,7 @@ Nëse mësuesi do ta kishte parë së pari vlerësimin e AI-t, a do ta kishte dh
 
 <Row>
 
-AI di shumë mirë si duket një tekst i mirë, me fjali të plota, strukturë të qartë dhe fjalët e temës. Kur vlerëson, këto peshojnë shumë. Një përfundim me fjalët «kripa», «patatja», «e butë» duket i mirë. Që shkenca brenda tij është përmbys, AI e sheh vetëm kur kontrollon kuptimin, dhe nuk e bën gjithmonë.
+AI di shumë mirë si duket një tekst i mirë, me fjali të plota, strukturë të qartë dhe fjalët e temës. Kur vlerëson, këto peshojnë shumë. Një përfundim me fjalët «kripa», «patatja», «e butë» duket i mirë. Por përfundimi mund të jetë shkencërisht i gabuar, dhe AI nuk e kontrollon gjithmonë kuptimin.
 
 <Note slot="note">Ka edhe një prirje tjetër: AI është shpesh më bujar dhe më lavdërues, sepse kështu shkruhen shumica e komenteve që ka parë.</Note>
 </Row>
@@ -254,7 +254,7 @@ Ky është vlerësimi i parë i AI-t për raportin B. Mësuesi gjeti pikën te p
       {
         title: 'Punë shembull me një gabim tipik',
         text: 'Për ta provuar rubrikën pa punë të nxënësve.',
-        prompt: 'Kontekst: Kjo është rubrika ime: [rubrika]. Detyra është [detyra], klasa [klasa].\nDetyrë: Shkruaj dy punë shembull: një të mirë dhe një me një gabim tipik te kriteri [kriteri].\nFormat: Si do t’i shkruante një nxënës i kësaj moshe.\n\nMos e shëno gabimin; dua ta gjej vetë.',
+        prompt: 'Kontekst: Kjo është rubrika ime: [rubrika]. Detyra është [detyra], klasa [klasa].\nDetyrë: Shkruaj dy punë shembull: një të mirë dhe një me një gabim tipik te kriteri [kriteri].\nFormat: Si do t’i shkruante një nxënës i kësaj moshe.\n\nMos e shëno gabimin. Dua ta gjej vetë.',
       },
     ]}
   />

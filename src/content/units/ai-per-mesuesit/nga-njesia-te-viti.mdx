@@ -4,11 +4,11 @@ slug: nga-njesia-te-viti
 model: tutorial
 makes: Planin e një kapitulli për klasën tuaj
 headline: AI e harton strukturën e kapitullit shpejt. Orët i vendos programi.
-description: "Njësia 02 e AI për Mësuesit: si të merrni nga AI planin e një kapitulli ose të një periudhe, me orët dhe temat që jep programi i lëndës."
+description: "Njësia 02 e AI për Mësuesit: si të merrni nga AI planin e një kapitulli ose të një semestri, me orët dhe temat që jep programi i lëndës."
 readMinutes: 22
 practiceMinutes: 28
 needs: programi i lëndës, me tabelën e orëve
-openerNote: "Kjo njësi vazhdon njësinë 01. Atje planifikuam një orë; këtu planifikojmë disa orë bashkë."
+openerNote: "Kjo njësi vazhdon njësinë 01. Atje planifikuam një orë. Këtu planifikojmë disa orë bashkë."
 sections:
   - { id: situata, label: Situata, minutes: 3 }
   - { id: pse, label: Pse ndodh, minutes: 8 }
@@ -17,9 +17,9 @@ sections:
   - { id: kontrolloni, label: Kontrolloni, minutes: 10 }
   - { id: merrni, label: Merrni me vete, minutes: 5 }
 outcomes:
-  - t’i jepni AI-t tabelën e orëve dhe temat e programit, që plani të qëndrojë brenda tyre;
-  - të merrni nga AI planin e një kapitulli, orë pas ore, me një detyrë përfundimtare;
-  - ta kontrolloni planin me katër pyetje, duke filluar nga shuma e orëve.
+  - T’i jepni AI-t tabelën e orëve dhe temat e programit, që plani të qëndrojë brenda tyre.
+  - Të merrni nga AI planin e një kapitulli, orë pas ore, me një detyrë përfundimtare.
+  - Ta kontrolloni planin me katër pyetje, duke filluar nga shuma e orëve.
 summary:
   - AI ju jep strukturën shpejt, por orët dhe temat i merr nga programi vetëm nëse ia jepni.
   - Ngjitni tabelën e orëve në prompt dhe kërkoni që shuma të shkruhet në fund.
@@ -65,14 +65,14 @@ export const NOTES = [
 
 Është fundi i dhjetorit. Pas pushimeve, mësuesi fillon me klasën 10B kapitullin për qelizën dhe do ta ketë planin gati para se të nisë. I shkruan AI-t: «Bëj planin e kapitullit Qeliza për biologjinë e klasës 10, me orët dhe një test në fund.» Pas pak sekondash ka një plan të gjatë, orë pas ore.
 
-<Figure n={1} caption="Plani që mori mësuesi. Çdo rresht duket i arsyeshëm; problemi duket vetëm kur mblidhen orët.">
+<Figure n={1} caption="Plani që mori mësuesi. Çdo rresht duket i arsyeshëm. Problemi duket vetëm kur mblidhen orët.">
   <PlanTable
     label="Plani i AI për kapitullin"
     rows={PLAN.map((p) => ({ label: p.label, text: p.text, highlight: p.id === 'p8' }))}
   />
 </Figure>
 
-Kur mësuesi hap programin e lëndës, sheh se kapitulli ka 8 orë. Plani i AI ka 12. Me dy orë biologji në javë, katër orë më shumë janë dy javë që i merren kapitullit tjetër.
+Mësuesi e krahason me programin e lëndës: kapitulli ka 8 orë, plani i AI ka 12. Me dy orë biologji në javë, katër orët e tepërta zënë dy javë nga kapitulli tjetër. AI nuk di për pushimet, testet e shkollës dhe orët që humbasin.
 
 </Section>
 
@@ -80,9 +80,9 @@ Kur mësuesi hap programin e lëndës, sheh se kapitulli ka 8 orë. Plani i AI k
 
 <Row>
 
-AI e shkruan planin e kapitullit si planin e një ore, me tekstin më të mundshëm pas kërkesës. Ka parë mijëra plane kapitujsh, me numra të ndryshëm orësh. Kur nuk i jepni tabelën e orëve, zgjedh një gjatësi që duket e zakonshme dhe temat që shfaqen më shpesh pranë qelizës. Kështu hyjnë qelizat staminale, që janë në shumë tekste, por jo në kapitullin e mësuesit. As shumën nuk e kontrollon. «Gjithsej: 12» është për AI-n një rresht teksti, jo një llogari.
+AI e shkruan planin e kapitullit si planin e një ore, me tekstin më të mundshëm pas kërkesës. Ka parë mijëra plane kapitujsh, me numra të ndryshëm orësh. Kur nuk i jepni tabelën e orëve, zgjedh një gjatësi që duket e zakonshme dhe temat që shfaqen më shpesh pranë qelizës. Kështu hyjnë temat e qelizave staminale, që janë në shumë tekste, por jo në kapitullin e mësuesit. As shumën nuk e kontrollon. «Gjithsej: 12» është për AI-n një rresht teksti, jo një llogari.
 
-<Note slot="note">Si në njësinë 01: AI ju jep planin mesatar. Te një kapitull, gabimi i një ore bëhet gabim javësh.</Note>
+<Note slot="note">Si në njësinë 01: AI ju jep një plan të përgjithshëm. Te një kapitull, gabimi i një ore bëhet gabim javësh.</Note>
 </Row>
 
 <Figure n={2} caption="I njëjti kapitull, me tri prompt-e. Shtoni pjesët një nga një dhe shikoni si ndryshon plani.">
@@ -134,9 +134,9 @@ Këtë herë mësuesi përdor modelin që gjeni te «Provojeni». Ngjit temat dh
   <PlanTable
     label="Plani i AI për kapitullin"
     rows={[
-      { label: 'Ora 1', text: 'Teoria qelizore dhe mikroskopi. Rezultati: shpjegon tri pikat e teorisë qelizore. Veprimtaria: pjesët e mikroskopit, në çifte.' },
+      { label: 'Ora 1', text: 'Teoria qelizore dhe mikroskopi. Rezultati: shpjegon tri pikat e teorisë qelizore. Veprimtaria: pjesët e mikroskopit, në grupe.' },
       { label: 'Ora 2', text: 'Struktura e qelizës. Rezultati: përshkruan funksionin e organeleve kryesore. Veprimtaria: skemë në tabelë.' },
-      { label: 'Ora 3', text: 'Qeliza bimore dhe shtazore. Rezultati: dallon qelizën bimore nga ajo shtazore. Veprimtaria: stacione me mikroskop dhe fotografi.' },
+      { label: 'Ora 3', text: 'Qeliza bimore dhe shtazore. Rezultati: dallon qelizën bimore nga ajo shtazore. Veprimtaria: punë në grupe me mikroskop dhe fotografi.' },
       { label: 'Ora 4', text: 'Membrana qelizore. Rezultati: përshkruan ndërtimin e membranës. Veprimtaria: model me letër.' },
       { label: 'Ora 5', text: 'Transporti përmes membranës. Rezultati: krahason difuzionin me osmozën. Veprimtaria: eksperiment me patate në ujë me kripë.' },
       { label: 'Ora 6', text: 'Mitoza. Rezultati: rendit fazat e mitozës. Veprimtaria: kartela me fazat, në grupe.' },
@@ -162,7 +162,7 @@ Tani me kapitullin tuaj. Ju duhen pesëmbëdhjetë minuta dhe programi i lëndë
 
 <Row>
 
-1. Zgjidhni kapitullin që do të filloni pas pushimeve, ose një periudhë prej disa javësh.
+1. Zgjidhni kapitullin që do të filloni pas pushimeve, ose disa javë të semestrit.
 2. Kopjoni nga programi temat dhe orët e secilës, dhe shkruani shumën.
 3. Vendosni vetë detyrën përfundimtare të kapitullit: një projekt, një test ose një prezantim.
 4. Plotësoni kllapat në modelin më poshtë dhe dërgojeni te mjeti juaj i AI.
@@ -173,20 +173,20 @@ Tani me kapitullin tuaj. Ju duhen pesëmbëdhjetë minuta dhe programi i lëndë
 <Row>
   <CopyPrompt
     label="Modeli · Plan për një kapitull"
-    prompt={'Jap [lënda] në klasën [klasa], [numri] orë në javë.\nBëj planin e kapitullit [kapitulli], orë pas ore.\nSipas programit, kapitulli ka [numri] orë: [tema 1, orët; tema 2, orët; ...]. Mos shto tema të tjera.\nDetyra përfundimtare: [detyra që keni zgjedhur].\nFormat: tabelë me ora, tema, rezultati i të nxënit, veprimtaria kryesore, vlerësimi.\nNë fund shkruaj shumën e orëve. Nëse diçka nuk hyn, më thuaj çfarë do të hiqje, mos shto orë.'}
+    prompt={'Jap [lënda] në klasën [klasa], [numri] orë në javë.\nBëj planin e kapitullit [kapitulli], orë pas ore.\nSipas programit, kapitulli ka [numri] orë: [tema 1: orët, tema 2: orët, ...]. Mos shto tema të tjera.\nDetyra përfundimtare: [detyra që keni zgjedhur].\nFormat: tabelë me ora, tema, rezultati i të nxënit, veprimtaria kryesore, vlerësimi.\nNë fund shkruaj shumën e orëve. Nëse diçka nuk hyn, më thuaj çfarë do të hiqje, mos shto orë.'}
     core
     task="planifiko"
     when="Kur planifikoni një kapitull, orë pas ore."
     check="shuma e orëve është sa ajo e programit."
   />
-  <Note slot="note">Në trajnim: shkëmbejeni planin me partnerin. Secili mbledh orët e planit të tjetrit, pa parë shumën që shkroi AI.</Note>
+  <Note slot="note">Në trajnim: shkëmbeni planet me njëri-tjetrin. Secili mbledh orët e planit të tjetrit, pa parë shumën që shkroi AI.</Note>
 </Row>
 
 </Section>
 
 <Section id="kontrolloni" title="Katër pyetje para se ta vendosni planin në kalendar.">
 
-Te plani i parë, mësuesi e pa menjëherë shumën: 12 orë në vend të 8. Por shuma tregon vetëm se diçka nuk shkon, jo ku. Në plan ka edhe tri probleme të tjera. Klikoni rreshtat që ju duken gabim, pastaj shikoni përgjigjet.
+Te plani i parë, mësuesi e pa menjëherë shumën: 12 orë në vend të 8. Por shuma tregon vetëm se diçka nuk shkon. Ku, e gjeni rresht për rresht. Në plan ka edhe tri probleme të tjera. Klikoni rreshtat që ju duken gabim, pastaj shikoni përgjigjet.
 
 <Figure n={4} caption="Asnjë problem nuk është brenda një rreshti. Dalin kur plani krahasohet me programin, temë për temë.">
   <ErrorHunt
@@ -226,14 +226,14 @@ Te plani i parë, mësuesi e pa menjëherë shumën: 12 orë në vend të 8. Por
   <PromptList
     items={[
       {
-        title: 'Plan për një periudhë',
+        title: 'Plan për një semestër',
         text: 'Kapitujt e disa javëve, me orët e secilit, në një tabelë.',
-        prompt: 'Kontekst: Jap [lënda] në klasën [klasa], [numri] orë në javë. Periudha nis më [data] dhe mbaron më [data], me këto pushime: [pushimet].\nDetyrë: Shpërndaj kapitujt e programit në javët e periudhës.\nFormat: Tabelë me javën, kapitullin dhe orët. Në fund, shuma e orëve.\n\nKapitujt dhe orët sipas programit: [ngjitni tabelën]. Mos ndrysho orët e asnjë kapitulli.',
+        prompt: 'Kontekst: Jap [lënda] në klasën [klasa], [numri] orë në javë. Semestri nis më [data] dhe mbaron më [data], me këto pushime: [pushimet].\nDetyrë: Shpërndaj kapitujt e programit në javët e semestrit.\nFormat: Tabelë me javën, kapitullin dhe orët. Në fund, shuma e orëve.\n\nKapitujt dhe orët sipas programit: [ngjitni tabelën]. Mos ndrysho orët e asnjë kapitulli.',
       },
       {
         title: 'Projekt me temë lokale',
         text: 'Tri ide për detyrën përfundimtare, të lidhura me qytetin tuaj.',
-        prompt: 'Kontekst: Jap [lënda] në klasën [klasa], në [qyteti]. Kapitulli është [kapitulli], me këto rezultate të të nxënit: [rezultatet].\nDetyrë: Më jep tri ide për një projekt të shkurtër që i lidh rezultatet me qytetin ose zonën tonë.\nFormat: Për secilën: çfarë bëjnë nxënësit, sa kohë u duhet jashtë orës, si e prezantojnë.\n\nProjekti nuk merr orë mësimi; prezantohet në orën e përsëritjes.',
+        prompt: 'Kontekst: Jap [lënda] në klasën [klasa], në [qyteti]. Kapitulli është [kapitulli], me këto rezultate të të nxënit: [rezultatet].\nDetyrë: Më jep tri ide për një projekt të shkurtër që i lidh rezultatet me qytetin ose zonën tonë.\nFormat: Për secilën: çfarë bëjnë nxënësit, sa kohë u duhet jashtë orës, si e prezantojnë.\n\nProjekti nuk merr orë mësimi. Prezantohet në orën e përsëritjes.',
       },
       {
         title: 'Çfarë të heq kur nuk më mjaftojnë orët',

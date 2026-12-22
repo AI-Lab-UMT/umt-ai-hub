@@ -17,9 +17,9 @@ sections:
   - { id: kontrolloni, label: Kontrolloni, minutes: 8 }
   - { id: merrni, label: Merrni me vete, minutes: 2 }
 outcomes:
-  - të ndërtoni një notebook me procedurat tuaja dhe me udhëzime për përgjigjet;
-  - të mbani në notebook vetëm versionet në fuqi, dhe të dini çfarë bën AI kur dy dokumente nuk përputhen;
-  - "ta kontrolloni një përgjigje me nenin e plotë pranë, jo vetëm me fjalinë e cituar."
+  - Të ndërtoni një notebook me procedurat tuaja dhe me udhëzime për përgjigjet.
+  - Të mbani në notebook vetëm versionet në fuqi, dhe të dini çfarë bën AI kur dy dokumente nuk përputhen.
+  - "Ta kontrolloni një përgjigje me nenin e plotë pranë, jo vetëm me fjalinë e cituar."
 summary:
   - Citimi tregon nga erdhi fjalia. Nuk tregon që dokumenti është ende në fuqi.
   - "Një version për çdo dokument, dhe udhëzime: neni, versioni, «nuk e gjej»."
@@ -103,10 +103,10 @@ Specialistja bën dy ndryshime. Heq versionin 1 nga notebook-u, sepse nuk vlen m
     { marker: 4, text: 'Shkruaj për një koleg: përgjigjja në një fjali, pastaj dokumenti dhe neni.' },
   ]}
   notes={[
-    { title: 'Versioni.', text: 'Me versionin pranë nenit, një citim i vjetër bie në sy menjëherë.' },
-    { title: 'Mos zgjidh vetë.', text: 'Kur dokumentet nuk përputhen, vendos një person, jo notebook-u.' },
-    { title: '«Nuk e gjej».', text: 'Përgjigjja e saktë kur dokumentet heshtin. Pa këtë, AI shtrin nenin më të afërt.' },
-    { title: 'Për një koleg.', text: 'E shkurtër, me nenin në fund, gati për ta ngjitur në një email.' },
+    { title: 'Versioni.', text: 'Një citim i vjetër bie në sy menjëherë.' },
+    { title: 'Mos zgjidh vetë.', text: 'Vendos një person.' },
+    { title: '«Nuk e gjej».', text: 'Pa këtë, AI merr nenin më të afërt.' },
+    { title: 'Për një koleg.', text: 'E shkurtër, me nenin në fund.' },
   ]}
 />
 </Figure>
@@ -148,7 +148,7 @@ Me këto udhëzime, notebook-u sillet ndryshe. Provojeni vetë: hiqni versionin 
 
 <Row>
 
-Pyetja e dytë është më e rëndësishmja. Pa udhëzime, notebook-u mori nenin më të afërt dhe e shtriu. Me udhëzime, tha që nuk e gjen, dhe pyetja i kalon një personi.
+Pyetja e dytë është më e rëndësishmja. Pa udhëzime, notebook-u mori nenin më të afërt dhe e zbatoi edhe aty ku nuk vlen. Me udhëzime, tha që nuk e gjen, dhe pyetja i kalon një personi.
 
 <Note slot="note">«Nuk e gjej» nuk është dështim. Është përgjigjja e saktë kur dokumentet heshtin.</Note>
 </Row>
@@ -219,7 +219,7 @@ Donatori dërgon një version të ri të rregullave. Versioni i vjetër mbetet n
 
 <Row>
 
-Ju duhen njëzet minuta dhe dosja e ushtrimeve. Dokumentet janë fiktive, të gjitha nga një organizatë e shpikur, Rivergate.
+Ju duhen njëzet minuta dhe dosja e ushtrimeve. Dokumentet janë fiktive, të gjitha nga një organizatë jo reale, Rivergate.
 
 <DownloadLink href="/materiale/profesionet-e-zyres/dosja-e-ushtrimeve.zip">Shkarkoni dosjen e ushtrimeve (.zip)</DownloadLink>
 
@@ -228,7 +228,7 @@ Ju duhen njëzet minuta dhe dosja e ushtrimeve. Dokumentet janë fiktive, të gj
 
 1. **Krijoni një notebook me tri burime.** Rregullorja e personelit dhe të dy versionet e procedurës së rimbursimit. Në Gemini Notebook, me «Shto burime».
 2. **Bëni pyetjen e financierit.** «Brenda sa ditësh e dorëzoj kërkesën për rimbursim?» Hapni citimin. Cilin version citoi?
-3. **Hiqni versionin 1 dhe ngjitni udhëzimet e figurës 3.** Në Gemini Notebook, udhëzimet shkojnë te «Konfiguro bisedën», «I personalizuar».
+3. **Hiqni versionin 1 dhe vendosni udhëzimet e figurës 3.** Në Gemini Notebook, udhëzimet shkojnë te «Konfiguro bisedën», «I personalizuar».
 4. **Bëni sërish pyetjen, pastaj pyetjen për punën nga jashtë vendit.** Përgjigjja e dytë duhet të jetë «Nuk e gjej në dokumente».
 5. **Shkruani tri pyetjet që ju bëjnë më shpesh kolegët.** Pa emra. Bëjini te notebook-u dhe hapni nenin e çdo përgjigjeje.
 
@@ -240,7 +240,7 @@ Notebook-u ju jep nenin. Kontrolli zgjat sa leximi i një neni: hapeni dhe lexoj
 
 Provojeni tani me katër përgjigje nga i njëjti notebook.
 
-<Figure n={6} caption="Tre gabime, tri mënyra: një përjashtim i harruar, një kusht i harruar, një nen i shtrirë aty ku nuk thotë asgjë.">
+<Figure n={6} caption="Tri gabime, tri mënyra: një përjashtim i harruar, një kusht i harruar, një nen i shtrirë aty ku nuk thotë asgjë.">
 <ErrorHunt
   table={{
     lead: 'Këto përgjigje erdhën nga notebook-u me rregulloren e personelit.',

@@ -32,13 +32,13 @@ page:
     - "Vendimi mbetet i juaji"
   ticket:
     duration: "Bazat + 2 ditë"
-    certificate: "Pjesëmarrjeje ose aftësie profesionale"
-  pathNote: "Nis pas Bazave të AI. Nëse i keni ndjekur, vazhdoni drejtpërdrejt këtu."
+    certificate: "Pjesëmarrjeje ose aftësie"
+  pathNote: "Programi fillon pas Bazave të AI. Nëse i keni ndjekur, vazhdoni drejtpërdrejt këtu."
   audience:
     heading: "Për mësues që duan më shumë kohë për nxënësit."
     text: "Për mësues të çdo lënde dhe niveli. Ushtrimet bëhen me temat dhe klasat tuaja."
     tiles:
-      - { label: "Arsimi bazë", icon: "book", text: "Veprimtari të thjeshta, për çdo nivel në klasë." }
+      - { label: "Arsimi bazë", icon: "book", text: "Materiale dhe ushtrime për çdo nivel në klasë." }
       - { label: "Arsimi i mesëm", icon: "school", text: "Ushtrime, teste dhe projekte për lëndën tuaj." }
       - { label: "Drejtues shkollash", icon: "compass", text: "Rregulla të qarta për AI në shkollë." }
       - { label: "Specialistë kurrikule", icon: "doc", text: "Programe dhe materiale të përshtatura më shpejt." }

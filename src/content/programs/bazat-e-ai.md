@@ -36,7 +36,7 @@ page:
   pathNote: "Filloni këtu. Bazat i ndiqni një herë dhe vlejnë për çdo program që ndërtohet mbi to."
   audience:
     heading: "Për këdo që do ta bëjë AI pjesë të punës së përditshme."
-    text: "Nuk ju duhen njohuri teknike. Mjafton të punoni rregullisht me kompjuter, email dhe dokumente."
+    text: "Nuk ju duhen njohuri teknike. Mjafton të punoni çdo ditë me kompjuter, email dhe dokumente."
     tiles:
       - { label: "Administratë", icon: "doc", text: "Shkresa, email dhe raporte, më shpejt." }
       - { label: "Mësues", icon: "book", text: "Materiale mësimi dhe komente për nxënësit." }
@@ -46,7 +46,7 @@ page:
     heading: "Nga të kuptuarit, te zbatimi."
     text: "Hapat vijnë njëri pas tjetrit dhe secili mbyllet me diçka që e përdorni në punë."
     stages:
-      - { verb: "Kuptoni", icon: "bulb", text: "Çfarë është AI dhe pse duket e bindur edhe kur gabon." }
+      - { verb: "Kuptoni", icon: "bulb", text: "Çfarë është AI dhe pse duket i bindur edhe kur gabon." }
       - { verb: "Përdorni", icon: "pen", text: "Si shkruhet një prompt i mirë dhe si punohet me dokumentet tuaja." }
       - { verb: "Kontrolloni", icon: "shield", key: true, text: "Si kontrollohet një përgjigje dhe çfarë nuk duhet ndarë kurrë me AI." }
       - { verb: "Zbatoni", icon: "briefcase", text: "Një detyrë reale nga puna juaj, nga fillimi deri në fund." }

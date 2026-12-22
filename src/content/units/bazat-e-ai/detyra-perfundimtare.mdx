@@ -3,7 +3,7 @@ program: bazat-e-ai
 slug: detyra-perfundimtare
 model: tutorial
 makes: Një detyrë e përfunduar nga puna juaj
-headline: Një detyrë reale nga puna juaj, nga fillimi deri në fund. AI ndihmon me formën; faktet dhe kontrolli janë tuajat.
+headline: Një detyrë reale nga puna juaj, nga fillimi deri në fund. AI ndihmon me formën. Faktet dhe kontrolli janë tuajat.
 description: "Detyra përfundimtare e Bazave të AI: bëni një detyrë reale nga puna juaj me atë që mësuat në gjashtë njësitë, dhe paraqiteni te një koleg."
 readMinutes: 20
 practiceMinutes: 70
@@ -12,14 +12,14 @@ openerNote: "Kjo detyrë përdor të gjashtë njësitë. Në krah të çdo pjese
 sections:
   - { id: situata, label: Detyra, minutes: 5 }
   - { id: pse, label: Si lidhen pjesët, minutes: 8 }
-  - { id: shembull, label: Detyra e Elirës, minutes: 7 }
+  - { id: shembull, label: Detyra shembull, minutes: 7 }
   - { id: provojeni, label: Bëni tuajën, minutes: 50 }
   - { id: kontrolloni, label: Kontrolloni, minutes: 12 }
   - { id: merrni, label: Paraqiteni, minutes: 8 }
 outcomes:
-  - të bëni një detyrë reale nga puna juaj me AI, nga fillimi deri në fund;
-  - ta kontrolloni tekstin me rutinën dhe rregullat e programit, para se ta dërgoni;
-  - ta paraqisni detyrën te një koleg në dy minuta, me atë që ndryshuat pas AI-t.
+  - Të bëni një detyrë reale nga puna juaj me AI, nga fillimi deri në fund.
+  - Ta kontrolloni tekstin me rutinën dhe rregullat e programit, para se ta dërgoni.
+  - Ta paraqisni detyrën te një koleg në dy minuta, me atë që ndryshuat pas AI-t.
 summary:
   - Një pyetje i lidh të gjitha hapat. Kush i sjell faktet?
   - AI ndihmon me formën në çdo hap, por çdo fakt dhe çdo e dhënë kalon nga ju.
@@ -41,7 +41,7 @@ import PromptList from '../../../components/unit/PromptList.astro';
 
 <Section id="situata" title="Një detyrë reale, nga fillimi deri në fund.">
 
-Në gjashtë njësi ndoqëm Elirën në një detyrë pas tjetrës. Secila ishte një hap. Në këtë detyrë i bashkoni.
+Në gjashtë njësi ndoqëm punën e një zyre, një detyrë pas tjetrës. Secila ishte një hap. Në këtë detyrë i bashkoni të gjithë hapat e mëparshëm.
 
 <Row>
 
@@ -74,7 +74,7 @@ Pesë hapat nuk janë pesë detyra të ndara. Pyetja e njësisë 02 vendos çdo 
 <Note slot="note">Rregulli i njësisë 01 vlen në çdo hap: AI për formën, burimi për faktet.</Note>
 </Row>
 
-<Figure n={2} caption="Rruga e detyrës suaj. Faktet dhe të dhënat i përgatitni para AI-t; kontrolli dhe vendimi janë pas tij, dhe janë tuajat.">
+<Figure n={2} caption="Rruga e detyrës suaj. Faktet dhe të dhënat i përgatitni para AI-t. Kontrolli dhe vendimi vijnë pas tij, dhe janë tuajat.">
   <FlowDiagram
     lanes={[
       {
@@ -105,18 +105,18 @@ Pesë hapat nuk janë pesë detyra të ndara. Pyetja e njësisë 02 vendos çdo 
 
 </Section>
 
-<Section id="shembull" title="Raporti i nëntorit i Elirës.">
+<Section id="shembull" title="Raporti i nëntorit, me pesë hapat.">
 
-Në fund të nëntorit, Elira e bëri raportin e muajit me pesë hapat. Kështu duket detyra e saj, me atë që ndryshoi pas AI-t në secilin hap.
+Në fund të nëntorit, raporti i muajit u bë me të njëjtët hapa. Kështu duket detyra e përfunduar, me atë që ndryshoi pas AI-t në secilin hap.
 
-<Figure n={3} caption="Detyra e Elirës. Pas çdo «Ndryshoi» është ajo që e bën raportin të sajin.">
+<Figure n={3} caption="Detyra shembull. Pas çdo «Ndryshoi» është ajo që u rregullua pas AI-t.">
   <PlanTable
     label="Raporti i nëntorit · Për drejtoreshën"
     rows={[
-      { label: '1 · Faktet', text: 'Shifrat nga shënimet e saj, grupi «Me AI, por kontrolloni faktet». Ndryshoi: hoqi kërkesën për krahasim me tetorin, që AI të mos e shpikte.' },
-      { label: '2 · Të dhënat', text: 'Pesë ankesat me Klienti 1 deri 5, pa telefona. Ndryshoi: hoqi nga shënimet emrin e një kolegu.' },
+      { label: '1 · Faktet', text: 'Shifrat nga shënimet, grupi «Me AI, por kontrolloni faktet». Ndryshoi: u hoq kërkesa për krahasim me tetorin, që AI të mos e krijonte vetë.' },
+      { label: '2 · Të dhënat', text: 'Pesë ankesat me Klienti 1 deri 5, pa telefona. Ndryshoi: u hoq nga shënimet emri i një kolegu.' },
       { label: '3 · Prompt-i', text: 'Kontekst, detyrë, format dhe raporti i tetorit si shembull. Ndryshoi: AI mori nga shembulli muajin «tetor» në një fjali.' },
-      { label: '4 · Dokumenti', text: 'Neni 6 i rregullores për orët jashtë orarit, me citim. Ndryshoi: AI shkroi «paguhen»; neni thotë «me pagesë ose me pushim».' },
+      { label: '4 · Dokumenti', text: 'Neni 6 i rregullores për orët jashtë orarit, me citim. Ndryshoi: AI shkroi «paguhen», ndërsa neni thotë «me pagesë ose me pushim».' },
       { label: '5 · Kontrolli', text: 'Rutina e plotë, sepse gabimi bie në sy. Ndryshoi: «të gjitha ankesat u zgjidhën» ishte «4 nga 5».', highlight: '«të gjitha ankesat u zgjidhën» ishte «4 nga 5»' },
     ]}
   />
@@ -124,7 +124,7 @@ Në fund të nëntorit, Elira e bëri raportin e muajit me pesë hapat. Kështu 
 
 <Row>
 
-Në çdo hap, AI dha një draft të shpejtë, dhe në çdo hap kishte diçka për të ndryshuar. Asnjë ndryshim nuk kërkoi shumë kohë, por të gjitha kërkuan që Elira ta dinte ku të shihte. Pa hapat, raporti do të ishte dërguar me të njëjtat gabime si raporti i tetorit.
+Në çdo hap, AI dha një draft të shpejtë, dhe në çdo hap kishte diçka për të ndryshuar. Asnjë ndryshim nuk kërkoi shumë kohë, por për secilin duhej ditur ku të shihej. Pa hapat, raporti do të ishte dërguar me të njëjtat gabime si raporti i tetorit.
 
 <Note slot="note">Këtë kolonë e tregoni edhe në paraqitje. Është prova që teksti është i juaji.</Note>
 </Row>
@@ -188,7 +188,7 @@ Kartat e programit i keni për çdo hap. Kjo kartë e fundit kontrollon që hapa
 
 Paraqiteni detyrën te një koleg, në dy minuta. Mos e lexoni gjithë tekstin. Thoni çfarë detyre ishte dhe kush i solli faktet, tregoni një hap ku AI ju kurseu kohë, dhe lexoni nga lista një ndryshim që bëtë pas AI-t, dhe pse. Kolegu ju bën një pyetje. Pastaj ndërroni.
 
-<Note slot="note">Në trajnim paraqitjet bëhen në çifte. Pas trajnimit, bëni të njëjtën gjë me një detyrë tjetër, këtë herë vetëm.</Note>
+<Note slot="note">Në trajnim paraqitjet bëhen në grupe. Pas trajnimit, bëni të njëjtën gjë me një detyrë tjetër, këtë herë vetëm.</Note>
 </Row>
 
 <RuleCard eyebrow="Rregulli" rule={'Faktet nga ju ose nga burimi.\nKontrolli gjithmonë nga ju.'} />
@@ -204,7 +204,7 @@ Paraqiteni detyrën te një koleg, në dy minuta. Mos e lexoni gjithë tekstin. 
     items={[
       {
         title: 'Prompt i gatshëm për një detyrë që përsëritet',
-        text: 'Për raportin e çdo muaji ose emailin e çdo jave.',
+        text: 'Për raportin e çdo muaji ose email-in e çdo jave.',
         prompt: 'Kjo është një detyrë që e bëj çdo [javë ose muaj]: [detyra].\nMë ndihmo të shkruaj një prompt të gatshëm, me kontekst, detyrë, format dhe vend për një shembull, që ta përdor çdo herë.\nLër në [kllapa] gjithçka që ndryshon nga një herë te tjetra.\n\nMos shto fakte. Faktet do t’i jap unë çdo herë.',
       },
       {

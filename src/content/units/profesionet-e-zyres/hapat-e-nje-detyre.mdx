@@ -17,11 +17,11 @@ sections:
   - { id: kontrolloni, label: Kontrolloni, minutes: 8 }
   - { id: merrni, label: Merrni me vete, minutes: 2 }
 outcomes:
-  - ta ndani një detyrë të përsëritur në hapa të vegjël, me atë që hyn dhe atë që del nga secili;
-  - të shënoni për çdo hap kush e bën, AI, AI me kontroll apo ju;
-  - ta mbani miratimin dhe çdo vendim për para ose për njerëz te një person.
+  - Ta ndani një detyrë të përsëritur në hapa të vegjël, me atë që hyn dhe atë që del nga secili.
+  - Të shënoni për çdo hap kush e bën, AI, AI me kontroll apo ju.
+  - Ta mbani miratimin dhe çdo vendim për para ose për njerëz te një person.
 summary:
-  - Një rezultat i përgjithshëm vjen shpesh nga një detyrë e madhe, jo nga një prompt i dobët.
+  - Një rezultat i përgjithshëm vjen shpesh nga një detyrë shumë e madhe, edhe kur prompt-i është i mirë.
   - Në hapa të vegjël, AI merr një hyrje të qartë dhe ju e kontrolloni para hapit tjetër.
   - Miratimi nuk është hap i AI-t. As kur gjithçka tjetër përputhet.
 ---
@@ -60,7 +60,7 @@ export const GROUPS = [
 
 Këtë muaj provon me AI: **«Bëj raportin mujor të projektit.»**
 
-<Figure n={1} caption="Një kërkesë e madhe dhe një draft i rregullt. Asnjë fjali nuk thotë diçka për këtë projekt.">
+<Figure n={1} caption="Një kërkesë e madhe dhe një draft i rregullt, por konteksti i projektit mungon.">
   <Drawing svg={fig1} wide />
 </Figure>
 
@@ -70,7 +70,6 @@ Drafti është i rregullt dhe i sjellshëm. Por mund të jetë për çdo projekt
 
 Koordinatorja mendon që i duhet një prompt më i mirë. E shkruan më gjatë, me ton më zyrtar. Drafti i ri është më i gjatë, dhe po aq i përgjithshëm.
 
-<Note slot="note">Në zyrën tuaj mund të jetë Copilot, ChatGPT, Claude ose Gemini. Gjithçka në këtë njësi vlen për të gjithë.</Note>
 </Row>
 
 </Section>
@@ -87,7 +86,7 @@ Kur detyra shkruhet në hapa, duket ku hyn AI dhe ku jo.
 
 <Row>
 
-Në hapin 2, AI ka një hyrje të qartë: përditësimet e partnerëve. Nxjerr numrat, dhe ju i kontrolloni me email-et para se t’i përdorni. Në hapin 4, shkruan nga numrat që keni kontrolluar, jo nga asgjëja. Krahasimin me planin e bën tabela, si në njësinë 07.
+Në hapin 2, AI ka një hyrje të qartë: përditësimet e partnerëve. Nxjerr numrat, dhe ju i kontrolloni me email-et para se t’i përdorni. Në hapin 4, shkruan nga numrat që keni kontrolluar ju. Krahasimin me planin e bën tabela, si në njësinë 07.
 
 <Note slot="note">Si në Bazat e AI, njësia 02: tri grupet e detyrave. Këtu grupet u jepen hapave, një nga një.</Note>
 </Row>
@@ -110,10 +109,10 @@ Koordinatorja nuk kërkon më raportin. Kërkon hapat e tij.
     { marker: 4, text: 'Çdo miratim, dhe çdo vendim për para ose për njerëz, shënoje «ju».' },
   ]}
   notes={[
-    { title: 'Detyra dhe koha.', text: 'Sa shpesh e bëni dhe sa ju merr tani. Kjo është koha «para» për detyrën përfundimtare.' },
-    { title: 'Hyrja dhe dalja.', text: 'Një hap pa hyrje të qartë është vendi ku AI shpik.' },
-    { title: 'Tri fjalë.', text: 'Të njëjtat tri grupe si në Bazat e AI, njësia 02, për çdo hap.' },
-    { title: 'Miratimi.', text: 'AI mund ta propozojë si hap të vetin. Ky rresht e mban te ju.' },
+    { title: 'Detyra dhe koha.', text: 'Sa ju merr sot. Kjo është koha «para».' },
+    { title: 'Hyrja dhe dalja.', text: 'Pa hyrje të qartë, AI i krijon vetë faktet.' },
+    { title: 'Tri fjalë.', text: 'Të njëjtat grupe si në Bazat e AI, njësia 02.' },
+    { title: 'Miratimi.', text: 'Ky rresht e mban miratimin te ju.' },
   ]}
 />
 </Figure>
@@ -193,11 +192,11 @@ Rendi i ditës dhe procesverbali janë hapa të AI-t, me kontroll, si në njësi
 
 Ju duhen njëzet minuta dhe një detyrë që e bëni çdo javë ose çdo muaj. Ndonjë që ju merr kohë dhe që e njihni mirë.
 
-<Note slot="note">Për hapat mjafton të përshkruani detyrën. Mos ngjitni dokumente të punës, emra kolegësh apo të dhëna personale. Dokumentet e punës, vetëm me mjetin dhe llogarinë e punës që ka miratuar organizata juaj.</Note>
+<Note slot="note">Për hapat mjafton të përshkruani detyrën. Mos vendosni dokumente të punës, emra kolegësh apo të dhëna personale. Dokumentet e punës, vetëm me mjetin dhe llogarinë e punës që ka miratuar organizata juaj.</Note>
 </Row>
 
-1. **Shkruani detyrën dhe kohën.** Sa shpesh e bëni dhe sa minuta ju merr tani. Një vlerësim i ndershëm mjafton.
-2. **Ngjitni prompt-in e figurës 3.** Me detyrën tuaj në rreshtin e parë, në Copilot Chat ose në çdo mjet tjetër AI.
+1. **Shkruani detyrën dhe kohën.** Sa shpesh e bëni dhe sa minuta ju merr tani. Një vlerësim i përafërt mjafton.
+2. **Përdorni prompt-in e figurës 3.** Me detyrën tuaj në rreshtin e parë, në Copilot Chat ose në çdo mjet tjetër AI.
 3. **Rregulloni hapat.** AI nuk e njeh zyrën tuaj. Shtoni hapin që harroi, hiqni atë që nuk e bëni.
 4. **Shënoni çdo hap më poshtë.** AI, AI + kontroll ose ju. Lista ruhet vetëm në këtë shfletues.
 5. **Plotësoni kartën e detyrës.** Te «Merrni me vete». Do t’ju duhet në detyrën përfundimtare.
@@ -219,7 +218,7 @@ Kontrolli i një karte është i shkurtër. Për çdo hap pyesni: a ka AI një h
 
 Financieri e kërkoi kartën për pagesën e faturave. Tri gjëra në të nuk qëndrojnë.
 
-<Figure n={6} caption="Tre gabime: një hap pa kontroll, një kontroll që ia la AI-t vetë krahasimin, dhe një miratim i dhënë AI-t.">
+<Figure n={6} caption="Tri gabime: një hap pa kontroll, një kontroll që ia la AI-t vetë krahasimin, dhe një miratim i dhënë AI-t.">
 <ErrorHunt
   table={{
     lead: 'Kjo kartë erdhi nga prompt-i i figurës 3, për pagesën e faturave të nëntorit.',
@@ -237,7 +236,7 @@ Financieri e kërkoi kartën për pagesën e faturave. Tri gjëra në të nuk q�
       ['5 Miratoni pagesën', { text: 'AI, kur shumat përputhen', error: 'miratimi' }, 'asgjë'],
     ],
     errors: [
-      { id: 'nxjerrja', title: 'Nxjerrja.', why: 'Si në njësinë 03: te fatura-07 mungon numri dhe AI shpik një. Hapi është AI + kontroll, me disa rreshta të krahasuar me PDF-të.' },
+      { id: 'nxjerrja', title: 'Nxjerrja.', why: 'Si në njësinë 03: te fatura-07 mungon numri dhe AI krijon vetë një. Hapi është AI + kontroll, me disa rreshta të krahasuar me PDF-të.' },
       { id: 'krahasimi', title: 'Krahasimi.', why: 'Si në njësinë 08: licenca e antivirusit, 54.000 lekë, kërkon ofertën e pranuar, që nuk gjendet. Ju e kontrolloni çdo rregull me citim.' },
       { id: 'miratimi', title: 'Miratimi.', why: 'Miratimi i një pagese është vendim për para. Mbetet te një person, edhe kur çdo shumë përputhet.' },
     ],
@@ -280,12 +279,12 @@ Financieri e kërkoi kartën për pagesën e faturave. Tri gjëra në të nuk q�
         core: true,
         task: 'hartezo',
         when: 'Para se ta nisni me AI një detyrë që përsëritet.',
-        check: 'çdo hap ka hyrje dhe dalje; miratimi dhe vendimet janë «ju».',
+        check: 'çdo hap ka hyrje dhe dalje, ndërsa miratimi dhe vendimet janë «ju».',
       },
       {
         title: 'Një hap, me hyrjen e vet',
         text: 'Kur e bëni hapin e AI-t, një nga një.',
-        prompt: 'Ky është hapi [numri] i detyrës [detyra]: [çfarë bën hapi].\nHyrja: [ngjitni vetëm atë që i duhet këtij hapi].\nMë jep vetëm daljen e këtij hapi: [çfarë duhet të dalë]. Mos shto asgjë që nuk është në hyrje. Nëse diçka mungon, shkruaj «mungon».',
+        prompt: 'Ky është hapi [numri] i detyrës [detyra]: [çfarë bën hapi].\nHyrja: [vendosni vetëm atë që i duhet këtij hapi].\nMë jep vetëm daljen e këtij hapi: [çfarë duhet të dalë]. Mos shto asgjë që nuk është në hyrje. Nëse diçka mungon, shkruaj «mungon».',
       },
     ]}
   />

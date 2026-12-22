@@ -17,9 +17,9 @@ sections:
   - { id: kontrolloni, label: Kontrolloni, minutes: 9 }
   - { id: merrni, label: Merrni me vete, minutes: 5 }
 outcomes:
-  - t’i jepni AI-t kontekstin, detyrën, formatin dhe një shembull;
-  - ta përmirësoni një përgjigje në të njëjtën bisedë, ose ta lini AI-n t’ju pyesë;
-  - të kontrolloni çfarë mori AI nga shembulli dhe cilat udhëzime nuk i ndoqi.
+  - T’i jepni AI-t kontekstin, detyrën, formatin dhe një shembull.
+  - Ta përmirësoni një përgjigje në të njëjtën bisedë, ose ta lini AI-n t’ju pyesë.
+  - Të kontrolloni çfarë mori AI nga shembulli dhe cilat udhëzime nuk i ndoqi.
 summary:
   - AI sheh vetëm atë që është në bisedë. Atë që nuk ia jepni, e plotëson vetë.
   - Shkruajeni prompt-in si për një koleg të ri, me kontekst, detyrë, format dhe një shembull.
@@ -45,7 +45,7 @@ import PromptList from '../../../components/unit/PromptList.astro';
 
 export const FIRST_ANSWER = 'Të nderuar klientë, me rastin e festave të fundvitit, ju urojmë gëzim dhe mbarësi! Ju njoftojmë se zyrat tona do të jenë të mbyllura nga 24 dhjetori deri më 1 janar. Faleminderit për besimin tuaj gjatë gjithë vitit dhe ju presim me kënaqësi në vitin e ri!';
 
-{/* What Elira's prompt asked for, next to the AI notice in the ErrorHunt (figure 6). */}
+{/* What the prompt asked for, next to the AI notice in the ErrorHunt (figure 6). */}
 export const NOTES = [
   { id: 'k1', text: 'Detyra: nuk ka dërgesa nga 31 dhjetori deri më 2 janar.' },
   { id: 'k2', text: 'Detyra: porositë e këtyre ditëve dorëzohen më 3 janar.' },
@@ -65,19 +65,19 @@ export const NOTICE = [
 
 <Section id="situata" title="Një kërkesë e shkurtër, një njoftim që nuk vlen.">
 
-Fundviti po afron dhe Elira duhet t’u njoftojë klientëve se për disa ditë nuk do të ketë dërgesa. I shkruan AI-t një rresht të shkurtër.
+Fundviti po afron dhe klientët duhet të njoftohen se për disa ditë nuk do të ketë dërgesa. AI-t i shkruhet një rresht i shkurtër.
 
 <Figure n={1} caption="Një njoftim festash i rregullt, për një kompani të çfarëdoshme.">
   <Chat
     question="Shkruaj një njoftim për klientët për festat."
     answer={FIRST_ANSWER}
     highlight="nga 24 dhjetori deri më 1 janar"
-    checkLead="Elira e kontrollon:"
-    check="datat ishin të shpikura dhe për porositë nuk thoshte asgjë. U desh ta rishkruante krejt."
+    checkLead="Kontrolli:"
+    check="datat nuk ishin të vërteta dhe për porositë nuk thoshte asgjë. Njoftimi u desh të rishkruhej krejt."
   />
 </Figure>
 
-AI nuk gaboi nga pakujdesia. Thjesht nuk dinte asgjë: as kush janë klientët, as cilat ditë, as çfarë ndodh me porositë. I mbushi boshllëqet me atë që tingëllon si një njoftim festash.
+AI nuk gaboi nga pakujdesia. Nuk dinte kush janë klientët, cilat ditë nuk ka dërgesa dhe çfarë ndodh me porositë. I mbushi boshllëqet me atë që zakonisht shkruhet në një njoftim festash.
 
 </Section>
 
@@ -93,11 +93,12 @@ Mendoni sikur ia jepni këtë detyrë një kolegu që nisi punë sot. Do t’i t
 
 <Figure n={2} caption="Çdo pjesë mbyll një boshllëk. Datat e sakta vijnë vetëm kur i jepni ju, me detyrën.">
 <PromptLayers
+  fitHeight
   start={{
     prompt: 'Shkruaj një njoftim për klientët për festat.',
     answer: FIRST_ANSWER,
     highlight: 'nga 24 dhjetori deri më 1 janar',
-    caption: 'Një rresht i vetëm. AI nuk di asgjë, prandaj plotëson me atë që tingëllon si njoftim festash.',
+    caption: 'Një rresht i vetëm. AI nuk di asgjë, prandaj plotëson me atë që zakonisht shkruhet në një njoftim festash.',
   }}
   pieces={[
     {
@@ -106,7 +107,7 @@ Mendoni sikur ia jepni këtë detyrë një kolegu që nisi punë sot. Do t’i t
       text: 'Punoj në zyrën e një kompanie shpërndarjeje në Durrës. Klientët tanë janë dyqane të vogla që porosisin çdo javë.',
       answer: 'Të nderuar partnerë, me rastin e festave të fundvitit, ju njoftojmë se dërgesat do të pezullohen nga 24 dhjetori deri më 1 janar. Ju lutemi t’i planifikoni porositë tuaja me kohë. Ju urojmë festa të gëzuara dhe një vit të mbarë plot suksese për biznesin tuaj!',
       highlight: 'nga 24 dhjetori deri më 1 janar',
-      caption: 'Me kontekstin, e di për kë shkruan. Datat i shpik ende, sepse nuk ia keni dhënë.',
+      caption: 'Me kontekstin, e di për kë shkruan. Datat i sajon ende, sepse nuk ia keni dhënë.',
     },
     {
       label: 'Detyrë',
@@ -114,13 +115,13 @@ Mendoni sikur ia jepni këtë detyrë një kolegu që nisi punë sot. Do t’i t
       replacesStart: true,
       text: 'Shkruaj një njoftim që u tregon se nga 31 dhjetori deri më 2 janar nuk ka dërgesa dhe se porositë e këtyre ditëve dorëzohen më 3 janar.',
       answer: 'Të nderuar partnerë! 🎄 Me rastin e festave të fundvitit, dëshirojmë t’ju njoftojmë se nga 31 dhjetori deri më 2 janar nuk do të kryhen dërgesa. Porositë e bëra gjatë këtyre ditëve do të dorëzohen më 3 janar. Ju falënderojmë përzemërsisht për bashkëpunimin e frytshëm gjatë gjithë vitit dhe ju urojmë që viti i ri t’ju sjellë shëndet, lumturi dhe suksese të reja! 🎉',
-      caption: 'Me detyrën, ka faktet e sakta. Por është e gjatë dhe me ton kartoline.',
+      caption: 'Me detyrën, ka faktet e sakta. Por është e gjatë dhe i ngjason një kartoline.',
     },
     {
       label: 'Format',
       action: 'Shtoni formatin',
       text: 'Email i shkurtër, deri në 80 fjalë. Ton i sjellshëm dhe i thjeshtë, pa emoji.',
-      answer: 'Të nderuar klientë, nga 31 dhjetori deri më 2 janar nuk do të ketë dërgesa. Porositë e bëra në këto ditë do të dorëzohen më 3 janar. Ju faleminderit për bashkëpunimin gjatë këtij viti dhe ju urojmë festa të gëzuara.',
+      answer: 'Të nderuar klientë, nga 31 dhjetori deri më 2 janar nuk do të ketë dërgesa. Porositë e bëra në këto ditë do të dorëzohen më 3 janar. Ju faleminderit për bashkëpunimin gjatë këtij viti dhe ju urojmë festa të gëzuara!',
       caption: 'Me formatin, gjatësia dhe toni janë ato që duhen.',
     },
     {
@@ -128,7 +129,7 @@ Mendoni sikur ia jepni këtë detyrë një kolegu që nisi punë sot. Do t’i t
       action: 'Shtoni shembullin',
       text: 'Ja si e shkruam njoftimin për festat e nëntorit: «Të nderuar klientë, më 28 dhe 29 nëntor nuk do të ketë dërgesa. Porositë e këtyre ditëve do t’i merrni më 30 nëntor. Faleminderit për mirëkuptimin. Shërbimi i klientëve»',
       answer: 'Të nderuar klientë, nga 31 dhjetori deri më 2 janar nuk do të ketë dërgesa. Porositë e këtyre ditëve do t’i merrni më 3 janar. Gëzuar festat dhe faleminderit për mirëkuptimin. Shërbimi i klientëve',
-      caption: 'Me shembullin, tingëllon si kompania e Elirës, sepse pa si shkruan ajo.',
+      caption: 'Me shembullin, tingëllon si kompania, sepse AI pa si shkruan ajo.',
     },
   ]}
 />
@@ -160,13 +161,13 @@ Pse duhen këto katër gjëra? Sepse AI nuk e sheh punën tuaj. Sheh vetëm atë
   outside={{
     title: 'Çfarë nuk sheh',
     items: [
-      { icon: 'mail', text: 'Emailet tuaja' },
+      { icon: 'mail', text: 'Email-et tuaja' },
       { icon: 'book', text: 'Rregulloret e kompanisë' },
       { icon: 'calendar', text: 'Biseda e djeshme' },
       { icon: 'bulb', text: 'Çfarë keni në mendje' },
     ],
   }}
-  note="Disa mjete mbajnë shënime nga bisedat e mëparshme ose lidhen me emailin. Edhe atëherë, mos supozoni. Jepjani kontekstin."
+  note="Disa mjete mbajnë shënime nga bisedat e mëparshme ose lidhen me email-in. Edhe atëherë, mos supozoni. Jepjani kontekstin."
 />
 </Figure>
 
@@ -177,11 +178,11 @@ Kjo ka dy pasoja të dobishme. Kur nuk e dini çfarë t’i jepni, mund ta lini 
 <Figure n={4} caption="AI pyet për tri gjërat që i mungojnë, pastaj përmirëson në të njëjtën bisedë.">
 <Conversation
   turns={[
-    { who: 'person', name: 'Elira', tag: 'Le t’ju pyesë', text: 'Duhet t’u shkruaj klientëve se për festat nuk ka dërgesa. Para se të shkruash, më bëj pyetjet që të duhen.' },
+    { who: 'person', name: 'Ju', tag: 'Le t’ju pyesë', text: 'Duhet t’u shkruaj klientëve se për festat nuk ka dërgesa. Para se të shkruash, më bëj pyetjet që të duhen.' },
     { who: 'ai', name: 'AI', text: 'Sigurisht. Kam tri pyetje. Cilat ditë saktësisht nuk ka dërgesa? Çfarë ndodh me porositë që bëhen në ato ditë? Si do ta dërgoni njoftimin: me email, me SMS apo në rrjete sociale?' },
-    { who: 'person', name: 'Elira', text: 'Nga 31 dhjetori deri më 2 janar. Porositë dorëzohen më 3 janar. Me email.' },
+    { who: 'person', name: 'Ju', text: 'Nga 31 dhjetori deri më 2 janar. Porositë dorëzohen më 3 janar. Me email.' },
     { who: 'ai', name: 'AI', text: 'Të nderuar klientë, me rastin e festave të fundvitit, ju njoftojmë se nga 31 dhjetori deri më 2 janar nuk do të ketë dërgesa. Porositë e bëra në këto ditë do të dorëzohen më 3 janar. Ju falënderojmë për bashkëpunimin gjatë këtij viti dhe ju urojmë festa të gëzuara e një vit të mbarë!' },
-    { who: 'person', name: 'Elira', tag: 'E përmirësoni në të njëjtën bisedë', text: 'Më shkurt, dhe hiqe urimin e gjatë në fund.' },
+    { who: 'person', name: 'Ju', tag: 'E përmirësoni në të njëjtën bisedë', text: 'Më shkurt, dhe hiqe urimin e gjatë në fund.' },
     { who: 'ai', name: 'AI', text: 'Të nderuar klientë, nga 31 dhjetori deri më 2 janar nuk do të ketë dërgesa. Porositë e këtyre ditëve do të dorëzohen më 3 janar. Gëzuar festat!' },
   ]}
 />
@@ -198,7 +199,7 @@ Në bisedë, çdo mesazh i ri lexohet bashkë me të gjithë të mëparshmit. Pr
 
 <Section id="shembull" title="Një email i vështirë, me të katër pjesët.">
 
-Një dyqan i mërzitur, që porosit çdo javë, i shkruan kompanisë: dërgesa e së martës erdhi me dy ditë vonesë, pikërisht para fundjavës. Elira e di çfarë ndodhi. Kësaj radhe e shkruan prompt-in me të katër pjesët që në fillim.
+Një dyqan i mërzitur, që porosit çdo javë, i shkruan kompanisë: dërgesa e së martës erdhi me dy ditë vonesë, pikërisht para fundjavës. Shkaku i vonesës dihet. Kësaj radhe prompt-i shkruhet me të katër pjesët që në fillim.
 
 <AnnotatedPrompt
   label="Prompt-i"
@@ -206,7 +207,7 @@ Një dyqan i mërzitur, që porosit çdo javë, i shkruan kompanisë: dërgesa e
     { marker: 1, text: 'Punoj në shërbimin e klientëve të një kompanie shpërndarjeje në Durrës. Një dyqan që porosit çdo javë na shkruan se dërgesa e së martës erdhi me dy ditë vonesë, para fundjavës.' },
     { text: 'Çfarë ndodhi: kamioni u prish gjatë rrugës. Nga java e ardhshme kemi një kamion rezervë.' },
     { marker: 2, text: 'Shkruaj një përgjigje që e kupton shqetësimin e tyre dhe u thotë qartë çfarë ndryshon.' },
-    { marker: 3, text: 'Deri në 100 fjalë, ton i qetë dhe i sjellshëm, pa premtime që nuk i kam përmendur.' },
+    { marker: 3, text: 'Deri në 100 fjalë, ton i thjeshtë, konkret dhe i sjellshëm, pa premtime që nuk i kam përmendur.' },
     { marker: 4, text: 'Ja si u përgjigjemi zakonisht: «Faleminderit që na shkruat. E kemi parë çfarë ndodhi me porosinë tuaj. [...] Shërbimi i klientëve»' },
     { marker: 5, text: 'Përdor vetëm faktet që të kam dhënë. Nëse të mungon diçka, më pyet.' },
   ]}
@@ -219,16 +220,16 @@ Një dyqan i mërzitur, që porosit çdo javë, i shkruan kompanisë: dërgesa e
   ]}
 />
 
-Dhe kjo është përgjigjja që merr:
+Dhe kjo është përgjigjja e AI:
 
-<Figure n={5} caption="Çdo fakt vjen nga prompt-i. Asnjë zbritje dhe asnjë premtim që Elira nuk e përmendi.">
+<Figure n={5} caption="Çdo fakt vjen nga prompt-i. Asnjë zbritje dhe asnjë premtim i shtuar nga AI.">
   <PlanTable
     label="Përgjigjja e AI"
     rows={[
       { label: 'Hyrja', text: 'Faleminderit që na shkruat. E kemi parë çfarë ndodhi me porosinë tuaj.' },
       { label: 'Shqetësimi', text: 'Na vjen keq që dërgesa e së martës erdhi me dy ditë vonesë, pikërisht para fundjavës.' },
       { label: 'Çfarë ndodhi', text: 'Kamioni u prish gjatë rrugës.' },
-      { label: 'Çfarë ndryshon', text: 'Nga java e ardhshme kemi një kamion rezervë, që një prishje të mos e vonojë më dërgesën tuaj.', highlight: 'Nga java e ardhshme kemi një kamion rezervë' },
+      { label: 'Çfarë ndryshon', text: 'Nga java e ardhshme kemi një kamion rezervë, që një dëmtim të mos e vonojë dërgesën tuaj.', highlight: 'Nga java e ardhshme kemi një kamion rezervë' },
       { label: 'Mbyllja', text: 'Faleminderit për durimin. Shërbimi i klientëve' },
     ]}
   />
@@ -236,7 +237,7 @@ Dhe kjo është përgjigjja që merr:
 
 <Row>
 
-Përgjigjja është e qetë dhe konkrete, dhe tingëllon si kompania e Elirës. Pjesa më e vështirë e një ankese, premtimi, është vetëm ai që Elira i dha. Pa rreshtin e formatit, AI shton shpesh një zbritje ose një «nuk do të ndodhë më», sepse në shumë përgjigje ankesash janë aty.
+Përgjigjja është e thjeshtë dhe konkrete, dhe tingëllon si kompania. Pjesa më e vështirë e një ankese, premtimi, është vetëm ai që ishte në prompt. Pa rreshtin e formatit, AI shton shpesh një zbritje ose një «nuk do të ndodhë më», sepse në shumë përgjigje ankesash janë aty.
 
 <Note slot="note">Shembulli jep zërin. Hiqni prej tij emrat dhe të dhënat e klientit të mëparshëm para se ta ngjitni.</Note>
 </Row>
@@ -274,26 +275,26 @@ Tani me një detyrë tuajën. Ju duhen dhjetë minuta.
 
 Prompt-i që ju doli më mirë ruhet në këtë shfletues. Modelin bosh me katër pjesët e gjeni edhe në fund të njësisë, te prompt-et e gatshme.
 
-<Note slot="note">Në trajnim: punoni vetëm, pastaj shkëmbeni prompt-et me partnerin dhe provoni prompt-in e tij.</Note>
+<Note slot="note">Në trajnim: punoni vetëm, pastaj shkëmbeni prompt-et në grup dhe provoni prompt-et e të tjerëve.</Note>
 </Row>
 
 </Section>
 
 <Section id="kontrolloni" title="Çfarë mori AI nga shembulli.">
 
-Elira i shtoi njoftimit të festave edhe shembullin e nëntorit, që të tingëllonte si kompania. Njoftimi që mori ishte i shkurtër dhe me zërin e duhur. Por shembulli dha më shumë sesa zërin. Krahasojeni me atë që kërkonte prompt-i, klikoni fjalitë që ju duken gabim, pastaj shikoni përgjigjet.
+Prompt-it për njoftimin e festave iu shtua edhe shembulli i nëntorit, që teksti të tingëllonte si kompania. Njoftimi i AI ishte i shkurtër dhe me zërin e duhur. Por shembulli dha më shumë sesa zërin. Krahasojeni me atë që kërkonte prompt-i, klikoni fjalitë që ju duken gabim, pastaj shikoni përgjigjet.
 
 <Figure n={6} caption="Njoftimi pranë prompt-it. Një datë erdhi nga shembulli, një fakt nga askund, dhe një udhëzim u shkel.">
   <ErrorHunt
     reportTitle="Njoftimi i AI"
-    notesTitle="Prompt-i i Elirës"
+    notesTitle="Prompt-i"
     notesCaption="Shembull i trilluar për këtë njësi"
     notes={NOTES}
     sentences={NOTICE}
   />
 </Figure>
 
-Me një prompt të mirë, gabimet janë më të pakta dhe më të vështira për t’u parë. Data e nëntorit ishte në një fjali të shkruar bukur, me zërin e saktë të kompanisë. Këto janë katër pyetjet për çdo përgjigje që merrni nga një prompt i plotë:
+Me një prompt të mirë, gabimet janë më të pakta dhe më të vështira për t’u parë. Data e nëntorit ishte në një fjali të mirëstrukturuar dhe me një ton të qartë. Këto janë katër pyetjet për çdo përgjigje që merrni nga një prompt i plotë:
 
 <ChecklistCard
   title="Para se ta përdorni përgjigjen"
@@ -338,7 +339,7 @@ I pari është modeli bosh. Të tjerët janë për detyrat që bëni më shpesh.
       {
         title: 'Rishkrim më i qartë',
         text: 'Një email tuajin, pa ndryshuar kuptimin.',
-        prompt: 'Kontekst: Ky është një email që e kam shkruar vetë për [kujt i drejtohet].\nDetyrë: Rishkruaje më qartë dhe më shkurt, pa ndryshuar kuptimin.\nFormat: Të njëjtët paragrafë, ton i sjellshëm, jo më i gjatë se origjinali.\n\nMos shto data, shifra ose fakte që nuk janë në tekstin tim.\n\nTeksti: [ngjitni emailin tuaj]',
+        prompt: 'Kontekst: Ky është një email që e kam shkruar vetë për [kujt i drejtohet].\nDetyrë: Rishkruaje më qartë dhe më shkurt, pa ndryshuar kuptimin.\nFormat: Të njëjtët paragrafë, ton i sjellshëm, jo më i gjatë se origjinali.\n\nMos shto data, shifra ose fakte që nuk janë në tekstin tim.\n\nTeksti: [ngjitni email-in tuaj]',
       },
       {
         title: 'Përmbledhje e shënimeve',
@@ -352,8 +353,8 @@ I pari është modeli bosh. Të tjerët janë për detyrat që bëni më shpesh.
       },
       {
         title: 'Përgjigje për një email të vështirë',
-        text: 'E qetë, e qartë dhe pa premtime të reja.',
-        prompt: 'Kontekst: Një klient më ka shkruar emailin më poshtë. [Shkruani shkurt çfarë ka ndodhur në të vërtetë.]\nDetyrë: Shkruaj një përgjigje që e kupton shqetësimin e tij dhe i thotë qartë çfarë do të bëjmë.\nFormat: Deri në 120 fjalë, ton i qetë dhe i sjellshëm, pa premtime që nuk i kam përmendur.\n\nPërdor vetëm faktet që të kam dhënë. Nëse të mungon diçka, më pyet.\n\nEmaili i klientit: [ngjitni emailin, pa të dhëna personale]',
+        text: 'E thjeshtë, konkrete dhe pa premtime të reja.',
+        prompt: 'Kontekst: Një klient më ka shkruar email-in më poshtë. [Shkruani shkurt çfarë ka ndodhur në të vërtetë.]\nDetyrë: Shkruaj një përgjigje që e kupton shqetësimin e tij dhe i thotë qartë çfarë do të bëjmë.\nFormat: Deri në 120 fjalë, ton i thjeshtë, konkret dhe i sjellshëm, pa premtime që nuk i kam përmendur.\n\nPërdor vetëm faktet që të kam dhënë. Nëse të mungon diçka, më pyet.\n\nEmaili i klientit: [ngjitni email-in, pa të dhëna personale]',
         core: true,
         task: 'shkruaj',
         when: 'Kur një klient ju shkruan i pakënaqur.',

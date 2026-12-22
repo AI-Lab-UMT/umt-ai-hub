@@ -17,9 +17,9 @@ sections:
   - { id: kontrolloni, label: Kontrolloni, minutes: 10 }
   - { id: merrni, label: Merrni me vete, minutes: 5 }
 outcomes:
-  - të krijoni nga notebook-u një kuiz dhe kartela me termat e tekstit tuaj;
-  - të kërkoni që çdo alternativë e gabuar të shpjegohet me citim;
-  - ta zgjidhni kuizin vetë, pa çelës, dhe të gjeni pyetjet me dy përgjigje të sakta.
+  - Të krijoni nga notebook-u një kuiz dhe kartela me termat e tekstit tuaj.
+  - Të kërkoni që çdo alternativë e gabuar të shpjegohet me citim.
+  - Ta zgjidhni kuizin vetë, pa çelës, dhe të gjeni pyetjet me dy përgjigje të sakta.
 summary:
   - Kuizi nga teksti juaj nuk ka domosdoshmërisht përgjigje të sakta. Pyetjet i shkruan AI.
   - Kërkoni një përgjigje të saktë për pyetje, termat e tekstit dhe arsyen për çdo alternativë.
@@ -51,7 +51,7 @@ export const QUIZ = [
   { id: 'q2', text: '2. Cila strukturë gjendet vetëm te qeliza bimore? a) membrana qelizore · b) muri qelizor · c) kloroplasti. Çelësi: b', error: 'Dy përgjigje të sakta', note: 'n2', found: 'E gjeti mësuesi', why: 'Edhe kloroplasti gjendet vetëm te qeliza bimore. Nxënësi që zgjedh c) ka të drejtë, por kuizi ia numëron gabim.' },
   { id: 'q3', text: '3. Si quhet lëvizja e ujit përmes membranës? a) difuzion · b) osmozë · c) transport aktiv. Çelësi: b', note: 'n3', why: 'E saktë. Difuzioni është alternativë e mirë, sepse ngjan, por teksti i dallon qartë.', whyMarked: 'Difuzioni është alternativë e mirë, sepse ngjan, por teksti i dallon qartë.' },
   { id: 'q4', text: '4. Cila strukturë kontrollon çfarë hyn dhe del nga qeliza? a) membrana plazmatike · b) muri qelizor · c) vakuola. Çelësi: a', error: 'Term ndryshe nga teksti', note: 'n4', why: 'Teksti thotë «membrana qelizore». Nxënësi që ka mësuar nga teksti mund të mendojë se «plazmatike» është diçka tjetër.' },
-  { id: 'q5', text: '5. E vërtetë apo e gabuar: Qeliza shtazore ka mur qelizor. Çelësi: E vërtetë', error: 'Çelës i gabuar', note: 'n2', why: 'Teksti thotë që qeliza shtazore nuk ka mur qelizor. Pyetja është e mirë; çelësi është gabim.' },
+  { id: 'q5', text: '5. E vërtetë apo e gabuar: Qeliza shtazore ka mur qelizor. Çelësi: E vërtetë', error: 'Çelës i gabuar', note: 'n2', why: 'Teksti thotë që qeliza shtazore nuk ka mur qelizor. Pyetja është e mirë, por çelësi është gabim.' },
   { id: 'q6', text: '6. Cila nga këto nuk është organel? a) mitokondria · b) bërthama · c) citoplazma. Çelësi: c', note: 'n5', why: 'E saktë. Duket si pyetje me hile, por teksti e quan citoplazmën lëng, jo organel.', whyMarked: 'Duket si pyetje me hile, por teksti e quan citoplazmën lëng, jo organel.' },
   { id: 'q7', text: '7. Përshkruani me dy fjali funksionin e ribozomeve.', note: 'n6', why: 'E saktë. Pyetje e hapur, që kontrollon rezultatin e të nxënit.', whyMarked: 'Pyetje e hapur, që kontrollon rezultatin e të nxënit.' },
 ];
@@ -93,7 +93,7 @@ Një nxënës që e ka mësuar mirë kapitullin mund të zgjedhë c), dhe kuizi 
 
 Një pyetje me alternativa ka nevojë për dy ose tri alternativa të gabuara që duken të besueshme. AI i merr nga i njëjti kapitull, sepse aty janë fjalët e temës. Kjo e bën kuizin të mirë, sepse nxënësi duhet të mendojë. Por AI nuk e kontrollon çdo alternativë kundër tekstit. Shkruan pyetjen, alternativat dhe çelësin si një tekst të vetëm, dhe ndonjëherë alternativa «e gabuar» është gjithashtu e vërtetë.
 
-<Note slot="note">Si në njësinë 05: citimi tregon nga erdhi pyetja, jo që alternativat janë kontrolluar.</Note>
+<Note slot="note">Si në njësinë 05: citimi tregon nga erdhi pyetja, por alternativat i kontrolloni gjithsesi.</Note>
 </Row>
 
 <Row>
@@ -227,7 +227,7 @@ Tani me notebook-un e njësisë 05. Kuizin për nxënësit e bëni në bisedë, 
     check="çdo përgjigje e saktë ka citim nga teksti."
     featured
   />
-  <Note slot="note">Në trajnim: shkëmbeni kuizet me partnerin dhe zgjidhni kuizin e tij pa çelës. Pyetja ku mendoni ndryshe nga çelësi është ajo që duhet parë.</Note>
+  <Note slot="note">Në trajnim: shkëmbeni kuizet në grup dhe zgjidhni kuizin e një kolegu pa çelës. Pyetja ku mendoni ndryshe nga çelësi është ajo që duhet parë.</Note>
 </Row>
 
 <Row>

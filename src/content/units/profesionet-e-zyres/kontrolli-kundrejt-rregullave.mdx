@@ -2,7 +2,7 @@
 program: profesionet-e-zyres
 slug: kontrolli-kundrejt-rregullave
 model: tutorial
-makes: Një listë kontrolli me rregullat tuaja, gati për ta ngjitur
+makes: Një listë kontrolli me rregullat tuaja, gati për ta përdorur në prompt
 headline: «Po, në përgjithësi» nuk është kontroll.
 description: "Njësia 08 e AI për Profesionet e Zyrës: si ta kontrolloni një dokument kundrejt rregullave tuaja, rregull pas rregulli, me citim nga dokumenti ose «nuk gjendet»."
 readMinutes: 25
@@ -17,9 +17,9 @@ sections:
   - { id: kontrolloni, label: Kontrolloni, minutes: 8 }
   - { id: merrni, label: Merrni me vete, minutes: 2 }
 outcomes:
-  - ta kërkoni kontrollin rregull pas rregulli, jo me një pyetje të përgjithshme;
-  - të kërkoni për çdo rregull një citim nga dokumenti, ose «nuk gjendet»;
-  - ta lexoni citimin kundrejt rregullit, sepse citimi mund të jetë i saktë dhe përgjigjja e gabuar.
+  - Ta kërkoni kontrollin rregull pas rregulli, jo me një pyetje të përgjithshme.
+  - Të kërkoni për çdo rregull një citim nga dokumenti, ose «nuk gjendet».
+  - Ta lexoni citimin kundrejt rregullit, sepse citimi mund të jetë i saktë dhe përgjigjja e gabuar.
 summary:
   - Një pyetje e përgjithshme merr një «po» të përgjithshme. Rregullat që nuk mbahen humbasin brenda saj.
   - Një rregull, një përgjigje, një citim. Ose «nuk gjendet».
@@ -67,14 +67,13 @@ Ai i jep AI-t kontratën dhe rregullat, dhe pyet:
 
 Përgjigjja nuk thotë asgjë të pasaktë. Gjashtë pikat që përmend janë vërtet në kontratë. Por dy pikat për të cilat hesht janë pikërisht ato që nuk mbahen.
 
-<Note slot="note">Në zyrën tuaj mund të jetë Copilot, ChatGPT, Claude ose Gemini. Gjithçka në këtë njësi vlen për të gjithë.</Note>
 </Row>
 
 </Section>
 
 <Section id="pse" title="Një pyetje e përgjithshme, një përgjigje e përgjithshme.">
 
-Si në Bazat e AI, njësia 05: një përgjigje kontrollohet pjesë pas pjese. Këtu, pjesët janë rregullat. Me një pyetje të vetme, AI shikon nëse kontrata i ngjan një kontrate shërbimi, dhe i ngjan. Një pikë që mungon nuk ka asnjë fjali për t’u lexuar, prandaj nuk bie në sy. Një pikë me numër tjetër, 60 në vend të 30, humbet brenda një «po» të përgjithshme.
+Si në Bazat e AI, njësia 05: një përgjigje kontrollohet pjesë pas pjese. Këtu, pjesët janë rregullat. Me një pyetje të vetme, AI shikon nëse kontrata i ngjan një kontrate shërbimi, dhe ngjashmëria vërtetohet. Një pikë që mungon nuk ka asnjë fjali për t’u lexuar, prandaj nuk bie në sy. Një pikë me numër tjetër, 60 në vend të 30, humbet brenda një «po» të përgjithshme.
 
 <Figure n={2} caption="Një «po» për tetë pika. Pikë për pikë, gjashtë mbahen, pika d nuk mbahet dhe pika g nuk gjendet.">
   <Drawing svg={fig2} wide />
@@ -105,10 +104,10 @@ Financieri e bën sërish, me rregullat të numëruara dhe një kërkesë të qa
     { marker: 4, text: 'Mos jep vlerësim të përgjithshëm në fund.' },
   ]}
   notes={[
-    { title: 'Veç e veç.', text: 'Një pyetje për çdo rregull. Asnjë pikë nuk humbet brenda të tjerave.' },
+    { title: 'Veç e veç.', text: 'Një pyetje për çdo rregull. Asnjë pikë nuk humbet.' },
     { title: 'Tri përgjigje.', text: '«Nuk gjendet» ka vendin e vet, ndaj AI nuk e kthen në «po».' },
-    { title: 'Citimi.', text: 'Me fjalinë dhe nenin pranë, kontrolli juaj zgjat sa një kërkim në PDF.' },
-    { title: 'Pa vlerësim.', text: 'Përfundimin e nxirrni ju, nga tetë rreshtat. Jo AI, nga përshtypja.' },
+    { title: 'Citimi.', text: 'Me fjalinë dhe nenin pranë, kontrolli zgjat pak.' },
+    { title: 'Pa vlerësim.', text: 'Përfundimin e nxirrni ju, nga tetë rreshtat.' },
   ]}
 />
 </Figure>
@@ -196,7 +195,7 @@ Kërkesat e donatorit janë lista. Raporti i partnerit është dokumenti. Një k
 
 <Row>
 
-Ju duhen njëzet minuta dhe dosja e ushtrimeve. Dokumentet janë fiktive, të gjitha nga një organizatë e shpikur, Rivergate.
+Ju duhen njëzet minuta dhe dosja e ushtrimeve. Dokumentet janë fiktive, të gjitha nga një organizatë jo reale, Rivergate.
 
 <DownloadLink href="/materiale/profesionet-e-zyres/dosja-e-ushtrimeve.zip">Shkarkoni dosjen e ushtrimeve (.zip)</DownloadLink>
 
@@ -205,7 +204,7 @@ Ju duhen njëzet minuta dhe dosja e ushtrimeve. Dokumentet janë fiktive, të gj
 
 1. **Jepjani AI-t «kontrata-sherbimi.pdf» dhe «rregullat-e-blerjeve.pdf».** Në Copilot Chat, ose në çdo mjet që pranon skedarë.
 2. **Bëni fillimisht pyetjen e përgjithshme.** «A e plotëson kontrata rregullat tona të blerjeve?» Shikoni cilat pika përmend.
-3. **Ngjitni prompt-in e figurës 3, me pikat a deri në h të nenit 4.** Kërkoni përgjigjen si tabelë: Pika, Përgjigjja, Citimi, Neni.
+3. **Bashkojini prompt-in e figurës 3 me pikat a deri në h të nenit 4.** Kërkoni përgjigjen si tabelë: Pika, Përgjigjja, Citimi, Neni.
 4. **Kërkoni çdo citim në PDF.** Me Ctrl+F, ose Cmd+F. Lexoni citimin pranë pikës, jo vetëm përgjigjen.
 5. **Provojeni me një dokument tuajin dhe rregullat që i takojnë.** Një kontratë, një faturë ose një raport, me mjetin e punës.
 
@@ -217,7 +216,7 @@ Kontrolli ka dy hapa. Gjeni citimin në dokument: a është aty, fjalë për fja
 
 Provojeni tani me një kontroll që ka tri gabime.
 
-<Figure n={6} caption="Tre gabime: një citim që thotë të kundërtën e përgjigjes, një citim i ndryshuar dhe një citim që flet për diçka tjetër.">
+<Figure n={6} caption="Tri gabime: një citim që thotë të kundërtën e përgjigjes, një citim i ndryshuar dhe një citim që flet për diçka tjetër.">
 <ErrorHunt
   table={{
     lead: 'Ky kontroll erdhi nga prompt-i i figurës 3. Ka citim për çdo pikë.',
@@ -272,13 +271,13 @@ Provojeni tani me një kontroll që ka tri gabime.
       },
     ]}
   />
-  <Note slot="note">Listën e rregullave e kontrolloni një herë, me dokumentin pranë. Pastaj e ngjitni te prompt-i i parë sa herë ju duhet.</Note>
+  <Note slot="note">Listën e rregullave e kontrolloni një herë, me dokumentin pranë. Pastaj e vendosni te prompt-i i parë sa herë ju duhet.</Note>
 </Row>
 
 ### Çfarë mbetet
 
 <Summary />
 
-Çfarë merrni: **një listë kontrolli me rregullat tuaja, gati për ta ngjitur.**
+Çfarë merrni: **një listë kontrolli me rregullat tuaja, gati për ta përdorur në prompt.**
 
 </Section>

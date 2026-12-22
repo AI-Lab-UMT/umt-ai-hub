@@ -17,9 +17,9 @@ sections:
   - { id: kontrolloni, label: Kontrolloni, minutes: 10 }
   - { id: merrni, label: Merrni me vete, minutes: 5 }
 outcomes:
-  - të krijoni nga notebook-u një prezantim, një hartë mendore ose një video për kapitullin;
-  - t’i kontrolloni me radhë etiketat, shigjetat, shqipen dhe burimin;
-  - të planifikoni kohën, sepse një video mund të kërkojë gjysmë ore ose më shumë, dhe mjetet kanë kufij.
+  - Të krijoni nga notebook-u një prezantim, një hartë mendore ose një video për kapitullin.
+  - T’i kontrolloni me radhë etiketat, shigjetat, shqipen dhe burimin.
+  - Të planifikoni kohën, sepse një video mund të kërkojë gjysmë ore ose më shumë, dhe mjetet kanë kufij.
 summary:
   - Një material që duket profesional nuk është domosdoshmërisht i saktë.
   - Kontrollojeni element për element, me tekstin pranë.
@@ -51,7 +51,7 @@ export const ITEMS = [
   { id: 'e4', text: 'Slajdi 5 · Teksti: «Membrana qelizore lejon kalimin selektiv të substancave».', error: 'Shqip i përkthyer', note: 'n4', why: 'Fjalia tingëllon e përkthyer dhe përdor fjalë që teksti nuk i ka. Teksti thotë: «lejon të kalojnë disa lëndë, të tjerat jo».' },
   { id: 'e5', text: 'Harta mendore · Dega «Qeliza bimore»: mur qelizor, kloroplaste, vakuolë e madhe.', note: 'n5', why: 'E saktë. Të tria degët janë te teksti.', whyMarked: 'Të tria degët janë te teksti.' },
   { id: 'e6', text: 'Harta mendore · Dega «Transporti»: difuzioni, osmoza, transporti aktiv.', why: 'E saktë.', whyMarked: 'Të tria janë temat e orëve 4 dhe 5.' },
-  { id: 'e7', text: 'Slajdi 6 · Burimi: «Teksti i biologjisë 10, kapitulli Qeliza».', note: 'n6', why: 'E saktë. Duket si burim i shpikur, por është vetë burimi i notebook-ut.', whyMarked: 'Duket si burim i shpikur, por është vetë burimi i notebook-ut.' },
+  { id: 'e7', text: 'Slajdi 6 · Burimi: «Teksti i biologjisë 10, kapitulli Qeliza».', note: 'n6', why: 'E saktë. Duket si burim jo i vërtetë, por është vetë burimi i notebook-ut.', whyMarked: 'Duket si burim jo i vërtetë, por është vetë burimi i notebook-ut.' },
 ];
 
 {/* What the textbook says, next to the elements in figure 4. */}
@@ -221,7 +221,7 @@ Tani me notebook-un tuaj dhe një orë nga kapitulli. Të tria materialet krijoh
     when="Kur ju duhen slajde për një orë mësimi."
     check="etiketat e skemave, me faqen e tekstit."
   />
-  <Note slot="note">Në trajnim: shikoni prezantimin e partnerit për dy minuta dhe shënoni çdo etiketë dhe çdo shigjetë që nuk e keni kontrolluar.</Note>
+  <Note slot="note">Në trajnim: shikoni prezantimet e njëri-tjetrit për dy minuta dhe shënoni çdo etiketë dhe çdo shigjetë që nuk është kontrolluar.</Note>
 </Row>
 
 <Row>
@@ -253,7 +253,7 @@ Këto janë elementet e prezantimit të parë dhe të hartës mendore. Mësuesi 
   steps={[
     { q: 'Etiketat: a është secila te pjesa e duhur?', text: 'Krahasojini një nga një me skemën e tekstit.' },
     { q: 'Shigjetat: a tregojnë drejtimin e saktë?', text: 'Lëvizja, rendi, shkaku dhe pasoja.' },
-    { q: 'Shqipja: a tingëllon si e tekstit?', text: 'Lexojeni me zë; ndryshoni çdo fjali që duket e përkthyer.' },
+    { q: 'Shqipja: a tingëllon si e tekstit?', text: 'Lexojeni me zë. Ndryshoni çdo fjali që duket e përkthyer.' },
     { q: 'Burimi: a është i saktë dhe i plotë?', text: 'Te videot: a e keni parë deri në fund?' },
   ]}
   note="Sa më i bukur materiali, aq më ngadalë e kontrolloni."

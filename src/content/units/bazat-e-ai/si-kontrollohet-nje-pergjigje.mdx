@@ -3,7 +3,7 @@ program: bazat-e-ai
 slug: si-kontrollohet-nje-pergjigje
 model: tutorial
 makes: Listën tuaj të kontrollit
-headline: Një përgjigje që tingëllon mirë nuk është ende e kontrolluar.
+headline: Një përgjigje që duket e mirë nuk është ende e kontrolluar.
 description: "Njësia 05 e Bazave të AI: një rutinë me katër pyetje për të kontrolluar çdo përgjigje të AI, dhe si ta dini sa thellë të kontrolloni."
 readMinutes: 25
 practiceMinutes: 25
@@ -17,9 +17,9 @@ sections:
   - { id: kontrolloni, label: Kontrolloni, minutes: 10 }
   - { id: merrni, label: Merrni me vete, minutes: 5 }
 outcomes:
-  - të kontrolloni një përgjigje të AI me katër pyetje, në të njëjtin rend çdo herë;
-  - të vendosni sa thellë ta kontrolloni, sipas asaj që kushton një gabim;
-  - t’i kërkoni AI-t listën e fakteve, që kontrolli t’ju zërë pak minuta.
+  - Të kontrolloni një përgjigje të AI me katër pyetje, në të njëjtin rend çdo herë.
+  - Të vendosni sa thellë ta kontrolloni, sipas asaj që kushton një gabim.
+  - T’i kërkoni AI-t listën e fakteve, që kontrolli t’ju zërë pak minuta.
 summary:
   - Rileximi kontrollon formën. Faktet i kontrollon vetëm burimi.
   - Katër pyetje, çdo herë në të njëjtin rend, nga faktet te ajo që mungon.
@@ -52,42 +52,42 @@ export const NOTES = [
 
 export const REPORT = [
   { id: 'r1', text: 'Në tetor realizuam 1.420 dërgesa.', error: 'Shifër e gabuar', note: 'n1', why: 'Shënimet thonë 1.240. Dy shifra të ndërruara, në një raport që duket i saktë.' },
-  { id: 'r2', text: 'Krahasuar me shtatorin, kjo është një rritje prej rreth 5%.', note: 'n1', why: 'E saktë. Shtatori është në shënime: nga 1.180 në 1.240 është rreth 5%. Këtë herë faktin e dha Elira.', whyMarked: 'Shtatori është në shënime: nga 1.180 në 1.240 është rreth 5%. Këtë herë faktin e dha Elira.' },
+  { id: 'r2', text: 'Krahasuar me shtatorin, kjo është një rritje prej rreth 5%.', note: 'n1', why: 'E saktë. Shtatori është në shënime: nga 1.180 në 1.240 është rreth 5%. Këtë herë AI nuk e shtoi vetë.', whyMarked: 'Shtatori është në shënime: nga 1.180 në 1.240 është rreth 5%. Këtë herë AI nuk e shtoi vetë.' },
   { id: 'r3', text: 'Vetëm 38 dërgesa patën vonesë.', note: 'n2', why: 'Përputhet me shënimet.' },
-  { id: 'r4', text: 'Të 6 ankesat e klientëve u zgjidhën brenda muajit.', error: 'Pohim i tepruar', note: 'n3', found: 'E gjeti drejtoresha', why: 'Shënimet thonë 5 nga 6. “Të gjitha” tingëllon më mirë, por nuk është e vërtetë.' },
+  { id: 'r4', text: 'Të 6 ankesat e klientëve u zgjidhën brenda muajit.', error: 'Pohim i tepruar', note: 'n3', found: 'E gjeti drejtoresha', why: 'Shënimet thonë 5 nga 6. «Të gjitha» duket më mirë, por nuk është e vërtetë.' },
   { id: 'r5', text: 'Klientët e vlerësuan shërbimin me 4,6 nga 5.', error: 'Fakt i shtuar', why: 'Në shënime nuk ka asnjë vlerësim nga klientët. AI e shtoi sepse raportet shpesh kanë një të tillë.' },
   { id: 'r6', text: 'Magazina qëndroi e mbyllur 2 ditë për inventar.', note: 'n4', why: 'Përputhet me shënimet.' },
-  { id: 'r7', text: 'Nga 1 nëntori nis punë kamioni i ri.', error: 'Kusht që mungon', note: 'n5', why: 'Shënimet thonë “nëse miratohet buxheti”. Pa kushtin, një plan bëhet premtim.' },
+  { id: 'r7', text: 'Nga 1 nëntori nis punë kamioni i ri.', error: 'Kusht që mungon', note: 'n5', why: 'Shënimet thonë «nëse miratohet buxheti». Pa kushtin, një plan bëhet premtim.' },
 ];
 
 export const CHECKS = [
   { q: 'Çfarë faktesh ka?', text: 'Shënoni çdo shifër, datë, emër dhe pohim.' },
   { q: 'Nga vjen secili?', text: 'Nga ju, nga dokumenti, apo e shtoi AI?' },
   { q: 'A përputhet me burimin?', text: 'Krahasoni një nga një, dhe lexoni fjalinë para dhe pas.' },
-  { q: 'Çfarë mungon?', text: 'Një kusht, një përjashtim, një “por” që ishte në burim.' },
+  { q: 'Çfarë mungon?', text: 'Një kusht, një përjashtim, një «por» që ishte në burim.' },
 ];
 
 export const LEVELS = [
   { title: 'Gabimi kushton pak', examples: 'Ide, tituj, një draft për veten.', action: 'Mjafton një lexim.' },
-  { title: 'Gabimi bie në sy', examples: 'Emaile për klientë, raporte, njoftime.', action: 'Rutina e plotë.' },
+  { title: 'Gabimi bie në sy', examples: 'Email-e për klientë, raporte, njoftime.', action: 'Rutina e plotë.' },
   { title: 'Gabimi kushton shumë', examples: 'Kontrata, paga, afate ligjore.', action: 'Rutina e plotë, te burimi zyrtar, dhe një sy i dytë.' },
 ];
 
-<Section id="situata" title="E rilexoi. Tingëllonte mirë. E dërgoi.">
+<Section id="situata" title="Raporti dukej i rregullt, prandaj u dërgua.">
 
-Elira i jep AI-t shënimet e tetorit dhe i kërkon raportin e muajit. E rilexon, i pëlqen dhe ia dërgon drejtoreshës.
+AI-t i jepen shënimet e tetorit dhe i kërkohet raporti i muajit. Raporti rilexohet, duket mirë dhe i dërgohet drejtoreshës.
 
-<Figure n={1} caption="Raporti që dërgoi Elira. Drejtoresha gjeti një gabim, por nuk ishte i vetmi.">
+<Figure n={1} caption="Raporti që u dërgua. Drejtoresha gjeti një gabim, por nuk ishte i vetmi.">
 <Chat
   question="Shkruaj raportin e tetorit për drejtoreshën, vetëm nga shënimet e mia. Shënimet: 1.240 dërgesa (shtator 1.180), 38 me vonesë, 6 ankesa, 5 të zgjidhura dhe 1 ende e hapur, magazina e mbyllur 2 ditë për inventar, kamioni i ri nis punë më 1 nëntor nëse miratohet buxheti."
   answer={REPORT.map((r) => r.text).join(' ')}
   highlight="Të 6 ankesat e klientëve u zgjidhën brenda muajit"
   checkLead="Përgjigjja e drejtoreshës:"
-  check="“Kujdes, një ankesë është ende e hapur.” Shënimet e Elirës thoshin 5 nga 6."
+  check="«Kujdes, një ankesë është ende e hapur.» Shënimet thoshin 5 nga 6."
 />
 </Figure>
 
-Raporti lexohej mirë, prandaj Elira nuk pa asgjë të gabuar. Rileximi i tregoi që forma ishte në rregull. Për faktet nuk i tregoi asgjë. Drejtoresha gjeti një gabim. Te Kontrolloni do të shihni që nuk ishte i vetmi.
+Raporti lexohej mirë, prandaj askush nuk pa asgjë të gabuar. Rileximi tregoi që forma ishte në rregull. Për faktet nuk tregoi asgjë. Drejtoresha gjeti një gabim. Te Kontrolloni do të shihni që nuk ishte i vetmi.
 
 </Section>
 
@@ -95,12 +95,12 @@ Raporti lexohej mirë, prandaj Elira nuk pa asgjë të gabuar. Rileximi i tregoi
 
 <Row>
 
-Në njësinë 02 pamë që çdo përgjigje ka dy pjesë: formën dhe faktet. Rileximi kontrollon mirë formën: një fjali e çalë ose një ton i gabuar bien menjëherë në sy. Një fakt i gabuar nuk bie në sy, sepse AI e shkruan me të njëjtën siguri si një fakt të saktë. Në raportin e Elirës, «të 6 ankesat» tingëllonte më mirë se «5 nga 6», dhe AI zgjodhi atë që tingëllon më mirë.
+Në njësinë 02 pamë që çdo përgjigje ka dy pjesë: formën dhe faktet. Rileximi kontrollon mirë formën: një fjali e ngatërruar ose një ton i gabuar bien menjëherë në sy. Një fakt i gabuar nuk bie në sy, sepse AI e shkruan me të njëjtën siguri si një fakt të saktë. Në raportin e tetorit, «të 6 ankesat» tingëllonte më mirë se «5 nga 6», dhe AI zgjodhi atë që tingëllon më mirë.
 
 <Note slot="note">Njësia 02: forma lexohet, faktet krahasohen me burimin.</Note>
 </Row>
 
-Ka edhe një arsye tjetër. Kur e rilexojmë një tekst, lexojmë atë që presim të shohim. Elira i dinte shifrat e tetorit, prandaj sytë e saj e lexuan 1.420 si 1.240. Dhe atë që mungon nuk e sheh askush duke lexuar: një «nëse» që u humb nuk lë asnjë gjurmë në tekst.
+Ka edhe një arsye tjetër. Kur e rilexojmë një tekst, lexojmë atë që presim të shohim. Kush i di shifrat e tetorit, e lexon lehtë 1.420 si 1.240. Dhe atë që mungon nuk e sheh askush duke lexuar: një «nëse» që u humb nuk lë asnjë gjurmë në tekst.
 
 ### Katër pyetje para se t’i besoni
 
@@ -122,9 +122,9 @@ Jo çdo tekst kërkon të njëjtin kontroll. Një ide për një titull nuk ka ne
 
 </Section>
 
-<Section id="shembull" title="AI përgatit listën, Elira kontrollon.">
+<Section id="shembull" title="AI përgatit listën, ju kontrolloni.">
 
-Para fundit të muajit, Elira duhet t’u dërgojë klientëve njoftimin për orarin e ri të dërgesave. Gabimi këtu bie në sy, prandaj i duhet rutina e plotë. Për ta bërë më shpejt, i kërkon AI-t të nxjerrë faktet e tekstit në një listë. Kontrollin e bën vetë.
+Para fundit të muajit, klientëve duhet t’u dërgohet njoftimi për orarin e ri të dërgesave. Gabimi këtu bie në sy, prandaj duhet rutina e plotë. Për ta bërë më shpejt, AI-t i kërkohet të nxjerrë faktet e tekstit në një listë. Kontrollin e bëni ju.
 
 <AnnotatedPrompt
   label="Prompt-i"
@@ -138,13 +138,13 @@ Para fundit të muajit, Elira duhet t’u dërgojë klientëve njoftimin për or
     { title: 'Pyetja e parë.', text: 'AI bën pjesën e mërzitshme: gjen çdo fakt.' },
     { title: 'Vendi.', text: 'Me fjalinë para, e gjeni çdo fakt në tekst menjëherë.' },
     { title: 'Kufiri.', text: 'AI nuk vendos nëse fakti është i saktë. Këtë e bën burimi.' },
-    { title: 'Teksti.', text: 'Njoftimi i Elirës, para se ta dërgojë.' },
+    { title: 'Teksti.', text: 'Njoftimi, para se të dërgohet.' },
   ]}
 />
 
-Dhe kjo është lista që merr:
+Dhe kjo është lista që bëri AI:
 
-<Figure n={4} caption="Katër fakte, secili me vendin e vet. Tre përputhen me vendimin e mbledhjes; i katërti nuk ishte aty.">
+<Figure n={4} caption="Katër fakte, secili me vendin e vet. Tre përputhen me vendimin e mbledhjes. I katërti nuk ishte aty.">
   <PlanTable
     label="Faktet për kontroll"
     rows={[
@@ -158,7 +158,7 @@ Dhe kjo është lista që merr:
 
 <Row>
 
-Elira i krahason katër rreshtat me vendimin e mbledhjes. Tre përputhen. Ora 16:00 nuk ishte në vendim: Elira e kishte shkruar vetë, nga kujtesa, sipas orarit të vjetër. E pyet magazinën para se ta dërgojë njoftimin. Rutina gjen gabime, nga kushdo qofshin.
+Katër rreshtat krahasohen me vendimin e mbledhjes. Tre përputhen. Ora 16:00 nuk ishte në vendim. Këtë gabim nuk e bëri AI: ora ishte shkruar nga kujtesa, sipas orarit të vjetër. Para se të dërgohet njoftimi, pyetet magazina. Rutina gjen gabime, nga kushdo qofshin.
 
 <Note slot="note">AI përgatit kontrollin. Fjalën e fundit e ka burimi.</Note>
 </Row>
@@ -189,19 +189,19 @@ Tani me një përgjigje tuajën. Ju duhen dhjetë minuta.
     check="çdo fakt të listës e krahasoni vetë me burimin."
     featured
   />
-  <Note slot="note">Në trajnim: shkëmbejeni tekstin me partnerin dhe kontrolloni atë të njëri-tjetrit. Çfarë gjeti partneri që ju kishte shpëtuar?</Note>
+  <Note slot="note">Në trajnim: shkëmbeni tekstet në grup dhe kontrolloni tekstet e njëri-tjetrit. Çfarë gjeti grupi që ju kishte shpëtuar?</Note>
 </Row>
 
 </Section>
 
-<Section id="kontrolloni" title="Gjeni gabimet në raportin e Elirës.">
+<Section id="kontrolloni" title="Gjeni gabimet në raportin e tetorit.">
 
-Ky është raporti që Elira dërgoi, me shënimet e saj në krah. Drejtoresha gjeti një gabim. Përdorni katër pyetjet dhe shënoni fjalitë që nuk përputhen me shënimet. Kujdes: jo çdo fjali që duket e dyshimtë është e gabuar.
+Ky është raporti që u dërgua, me shënimet në krah. Drejtoresha gjeti një gabim. Përdorni katër pyetjet dhe shënoni fjalitë që nuk përputhen me shënimet. Kujdes: jo çdo fjali që duket e dyshimtë është e gabuar.
 
 <Figure n={5} caption="Raporti pranë shënimeve. Çdo gabim i përgjigjet njërës nga katër pyetjet.">
   <ErrorHunt
     reportTitle="Raporti"
-    notesTitle="Shënimet e Elirës · Tetor"
+    notesTitle="Shënimet · Tetor"
     notes={NOTES}
     sentences={REPORT}
   />
@@ -256,8 +256,8 @@ AI mund ta përgatisë kontrollin, por fjalën e fundit e ka burimi. Çdo gjë q
       },
       {
         title: 'Lexoje si marrësi',
-        text: 'Çfarë mund të keqkuptohet dhe çfarë tingëllon si premtim.',
-        prompt: 'Kontekst: Ky tekst do t’i shkojë [kujt: një klienti, drejtueses, prindërve].\nDetyrë: Lexoje si ai dhe trego çfarë mund të keqkuptohet, çfarë pyetjesh do të bënte dhe çfarë tingëllon si premtim.\nFormat: Deri në pesë pika, secila me fjalinë përkatëse.\n\nMos e rishkruaj tekstin.\n\nTeksti: [ngjitni tekstin]',
+        text: 'Çfarë mund të keqkuptohet dhe çfarë mund të lexohet si premtim.',
+        prompt: 'Kontekst: Ky tekst do t’i shkojë [kujt: një klienti, drejtueses, prindërve].\nDetyrë: Lexoje si ai dhe trego çfarë mund të keqkuptohet, çfarë pyetjesh do të bënte dhe çfarë mund të lexohet si premtim.\nFormat: Deri në pesë pika, secila me fjalinë përkatëse.\n\nMos e rishkruaj tekstin.\n\nTeksti: [ngjitni tekstin]',
       },
       {
         title: 'Kontrollo një përkthim',

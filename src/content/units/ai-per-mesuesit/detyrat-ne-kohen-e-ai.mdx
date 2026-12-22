@@ -17,9 +17,9 @@ sections:
   - { id: kontrolloni, label: Kontrolloni, minutes: 10 }
   - { id: merrni, label: Merrni me vete, minutes: 5 }
 outcomes:
-  - të zgjidhni për çdo detyrë një nivel në shkallën 0–4 të përdorimit të AI-t;
-  - të rishkruani një detyrë që të kërkojë diçka nga klasa, nga vendi ose nga vetë nxënësi;
-  - të shkruani rregullat për AI në klasën tuaj, pa ndalime që nuk zbatohen dhe pa detektorë.
+  - Të zgjidhni për çdo detyrë një nivel në shkallën 0–4 të përdorimit të AI-t.
+  - Të rishkruani një detyrë që të kërkojë diçka nga klasa, nga vendi ose nga vetë nxënësi.
+  - Të shkruani rregullat për AI në klasën tuaj, pa ndalime që nuk zbatohen dhe pa detektorë.
 summary:
   - Nëse AI e bën detyrën në një minutë, rishkruajeni detyrën në vend që ta ndaloni AI-n.
   - Zgjidhni një nivel të AI-t për çdo detyrë dhe thuajeni qartë.
@@ -43,7 +43,7 @@ import PromptList from '../../../components/unit/PromptList.astro';
 {/* The rewritten assignment and the class rules AI drafted, checked in the ErrorHunt (figure 5). */}
 export const RULES = [
   { id: 'r1', text: 'Niveli i AI-t për këtë detyrë: 1. AI vetëm për ide, para eksperimentit.', note: 'n1', why: 'E saktë. Niveli është i qartë dhe thuhet në fillim.', whyMarked: 'Niveli është i qartë dhe thuhet në fillim.' },
-  { id: 'r2', text: 'Matni në klasë peshën e tri fetave të patates, para dhe pas 30 minutash në ujë me kripë.', note: 'n4', why: 'E saktë. Të dhënat vijnë nga klasa; AI nuk i ka.', whyMarked: 'Të dhënat vijnë nga klasa; AI nuk i ka.' },
+  { id: 'r2', text: 'Matni në klasë peshën e tri fetave të patates, para dhe pas 30 minutash në ujë me kripë.', note: 'n4', why: 'E saktë. Të dhënat vijnë nga klasa, dhe AI nuk i ka.', whyMarked: 'Të dhënat vijnë nga klasa, dhe AI nuk i ka.' },
   { id: 'r3', text: 'Shkruani përfundimin me të dhënat tuaja dhe tregoni një gjë që ju befasoi.', note: 'n4', why: 'E saktë. Duket si fjali e tepërt, por është pjesa që vetëm nxënësi mund ta shkruajë.', whyMarked: 'Duket si fjali e tepërt, por është pjesa që vetëm nxënësi mund ta shkruajë.' },
   { id: 'r4', text: 'Rregulli 1: Kush përdor AI në këtë detyrë merr notën 4.', error: 'Ndalim që nuk përputhet me nivelin', note: 'n1', why: 'Niveli 1 e lejon AI-n për ide. Rregulli i ndëshkon pikërisht ata që e përdorin siç u tha, dhe i shtyn të tjerët ta fshehin.' },
   { id: 'r5', text: 'Rregulli 2: Mësuesi e kontrollon çdo detyrë me një detektor AI.', error: 'Detektori nuk është provë', note: 'n2', found: 'E gjeti mësuesi', why: 'Detektorët gabojnë shpesh, sidomos me tekste në shqip, dhe mund të akuzojnë një nxënës që e ka shkruar vetë.' },
@@ -54,7 +54,7 @@ export const RULES = [
 {/* The level, the facts about detectors and the school rules, next to the rules in figure 5. */}
 export const NOTES = [
   { id: 'n1', text: 'Niveli 1: AI vetëm për ide, jo për tekstin' },
-  { id: 'n2', text: 'Detektorët e AI-t gabojnë shpesh; nuk janë provë' },
+  { id: 'n2', text: 'Detektorët e AI-t gabojnë shpesh dhe nuk janë provë' },
   { id: 'n3', text: 'Llogaritë e nxënësve: sipas rregullave të shkollës dhe moshës' },
   { id: 'n4', text: 'Detyra: me të dhëna nga klasa, që AI nuk i ka' },
 ];
@@ -123,7 +123,7 @@ Ajo që funksionon është të vendosni, për çdo detyrë, sa AI lejohet, dhe t
       { text: 'Shkruani përfundimin me të dhënat që matët në klasë.', group: 'student', why: 'AI nuk i ka matjet e klasës suaj. Pa to, përfundimi nuk shkruhet.' },
       { text: 'Krahasoni qelizën bimore me atë shtazore në një tabelë.', group: 'ai', why: 'Është tabela e zakonshme e çdo teksti. AI e bën në pak sekonda.' },
       { text: 'Gjeni një gabim në këtë përgjigje të AI-t dhe korrigjojeni me tekstin.', group: 'student', why: 'Gabimin e ka vetë AI. Duhet nxënësi, me tekstin para.' },
-      { text: 'Shkruani një ese për qelizën dhe shënoni burimet që përdorët.', group: 'ai', why: 'Burimet i shkruan edhe AI, dhe ndonjëherë i shpik. Kjo nuk e kërkon nxënësin.' },
+      { text: 'Shkruani një ese për qelizën dhe shënoni burimet që përdorët.', group: 'ai', why: 'Burimet i shkruan edhe AI, dhe ndonjëherë i krijon vetë. Kjo nuk e kërkon nxënësin.' },
       { text: 'Shpjegoni me gojë, në klasë, si e zgjidhët ushtrimin.', group: 'student', why: 'Puna bëhet para jush. Është niveli 0 i shkallës.' },
     ]}
     summary="Detyrat që kërkojnë nxënësin kanë diçka që AI nuk e ka, si të dhënat e klasës, tekstin para ose punën që bëhet para jush."
@@ -188,7 +188,7 @@ Tani me një detyrë tuajën. Ju duhen pesëmbëdhjetë minuta.
     label="Modeli · Rishkruani një detyrë"
     prompt={'Kjo është detyra ime, klasa [klasa]: [ngjitni detyrën]. AI e bën në [koha].\nRishkruaje për nivelin [0–4] të përdorimit të AI-t: [çfarë lejohet në këtë nivel].\nDetyra duhet të kërkojë [të dhëna nga klasa / një vend që nxënësit e njohin / një mendim të nxënësit / punë në klasë].\nRezultati i të nxënit: [rezultati].\nFormat: detyra në [numri] rreshta, me nivelin e AI-t në fillim, për nxënësit.'}
   />
-  <Note slot="note">Në trajnim: jepini partnerit detyrën e re dhe kërkojini ta bëjë me AI. Sa larg arriti AI vetëm?</Note>
+  <Note slot="note">Në trajnim: shkëmbeni detyrat e reja me njëri-tjetrin dhe provoni t’i bëni me AI. Sa larg arriti AI vetëm?</Note>
 </Row>
 
 </Section>
@@ -217,7 +217,7 @@ Dy nga tri problemet ishin rregulla që dukeshin të rrepta. Një rregull që nu
     { q: 'A kërkon diçka që AI nuk e ka?', text: 'Të dhëna nga klasa, një vend i njohur, një mendim i nxënësit.' },
     { q: 'A janë rregullat të drejta dhe të zbatueshme?', text: 'Pa detektorë si provë, pa ndëshkim për sinqeritetin, vetëm mjetet që lejon shkolla.' },
   ]}
-  note="Mësojini nxënësit ta kontrollojnë AI-n, jo ta fshehin."
+  note="Mësojini nxënësit ta kontrollojnë AI-n dhe ta tregojnë kur e përdorin."
   footer="UMT AI Hub · AI për Mësuesit"
 />
 

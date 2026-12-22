@@ -76,7 +76,7 @@ export interface ProgramMaterials {
   /** Heading of the overview's unit map. */
   mapHeading?: string;
   makes: { title: string; text: string; icon: IconName; tone: 'ai' | 'check' | 'data' | 'decision' }[];
-  /** The running example; `people` is how many invented people it follows. */
+  /** The running example; `people` is how many invented people it follows (0: an office, no character). */
   example: { name: string; role: string; people: number; text: string };
   units: PlannedUnit[];
   /** The overview's resources section; not shown when empty. */
@@ -93,7 +93,7 @@ export interface ProgramMaterials {
 export const MATERIALS: Record<string, ProgramMaterials> = {
   'bazat-e-ai': {
     program: 'bazat-e-ai',
-    lead: 'Gjashtë njësi dhe një detyrë përfundimtare. I përdorni në klasë gjatë trajnimit dhe i rihapni sa herë t’ju duhen në punë.',
+    lead: 'Gjashtë njësi dhe një detyrë përfundimtare. I përdorni gjatë trajnimit dhe i rihapni sa herë t’ju duhen në punë.',
     needs: 'Laptop dhe një mjet AI',
     unitNeeds: 'Laptop dhe një mjet AI, cilido qoftë',
     makesHeading: 'Në fund të ditës keni katër gjëra për punën tuaj.',
@@ -105,10 +105,10 @@ export const MATERIALS: Record<string, ProgramMaterials> = {
       { title: 'Një detyrë e përfunduar', text: 'Nga puna juaj, me AI, e kontrolluar', icon: 'briefcase', tone: 'decision' },
     ],
     example: {
-      name: 'Elira',
-      role: 'Specialiste në administratë',
-      people: 1,
-      text: 'Elira punon në zyrën e një kompanie shpërndarjeje në Durrës. Në çdo njësi ndjekim një detyrë të saj, nga një email i vështirë te raporti i muajit.',
+      name: 'Zyra',
+      role: 'Një kompani shpërndarjeje në Durrës',
+      people: 0,
+      text: 'Shembujt vijnë nga zyra e një kompanie shpërndarjeje në Durrës. Në çdo njësi ndjekim një detyrë të zakonshme të saj, nga një email i vështirë te raporti i muajit.',
     },
     units: [
       { number: '01', slug: 'si-funksionon-ai', title: 'Si funksionon AI', idea: 'Parashikon fjalën tjetër. Nuk e kërkon faktin.', stage: 'kuptoni', minutes: 50 },
@@ -122,7 +122,7 @@ export const MATERIALS: Record<string, ProgramMaterials> = {
     resources: [
       { icon: 'book', tone: 'ai', title: 'Fjalorth', text: 'Termat e AI të shpjeguar thjesht, me një shembull për secilin.' },
       { icon: 'calendar', tone: 'done', title: 'Pas trajnimit', text: 'Tri detyra të vogla në dy javë, që AI të bëhet pjesë e punës.' },
-      { icon: 'doc', tone: 'source', title: 'Rregullorja shembull', text: 'Dokument i shpikur për ushtrimet me dokumente.', href: '/materiale/bazat-e-ai/rregullorja-shembull/' },
+      { icon: 'doc', tone: 'source', title: 'Rregullorja shembull', text: 'Dokument jo real për ushtrimet me dokumente.', href: '/materiale/bazat-e-ai/rregullorja-shembull/' },
       { icon: 'copy', tone: 'ai', title: 'Prompt-et kryesore', text: 'Prompt-et për punën e përditshme, sipas detyrës, gati për t’i kopjuar.', href: '/materiale/bazat-e-ai/prompte/' },
     ],
     promptTasks: [
@@ -136,7 +136,7 @@ export const MATERIALS: Record<string, ProgramMaterials> = {
       parts: [
         { label: 'Konteksti', tone: 'sky', text: 'Punoj në shërbimin e klientëve të një kompanie shpërndarjeje në Durrës. Një dyqan që porosit çdo javë na shkruan se dërgesa e së martës erdhi me dy ditë vonesë, para fundjavës.' },
         { label: 'Detyra', tone: 'navy', text: 'Shkruaj një përgjigje që e kupton shqetësimin e tyre dhe u thotë qartë çfarë ndryshon.' },
-        { label: 'Formati', tone: 'green', text: 'Deri në 100 fjalë, ton i qetë dhe i sjellshëm, pa premtime që nuk i kam përmendur.' },
+        { label: 'Formati', tone: 'green', text: 'Deri në 100 fjalë, ton i thjeshtë, konkret dhe i sjellshëm, pa premtime që nuk i kam përmendur.' },
         { label: 'Shembulli', tone: 'indigo', text: 'Ja si u përgjigjemi zakonisht: «Faleminderit që na shkruat. E kemi parë çfarë ndodhi me porosinë tuaj. [...] Shërbimi i klientëve»' },
       ],
     },
@@ -213,7 +213,7 @@ export const MATERIALS: Record<string, ProgramMaterials> = {
   },
   'profesionet-e-zyres': {
     program: 'profesionet-e-zyres',
-    lead: 'Nëntë njësi dhe një detyrë përfundimtare, në dy ditë. Çdo njësi niset nga një detyrë e zakonshme e zyrës dhe përfundon me diçka që e përdorni të nesërmen.',
+    lead: 'Nëntë njësi dhe një detyrë përfundimtare, në dy ditë. Çdo njësi niset nga një detyrë e zakonshme e zyrës dhe përfundon me diçka që e përdorni në punën tuaj.',
     needs: 'Laptop, llogaria e punës për mjetin AI të zyrës dhe dosja e ushtrimeve',
     unitNeeds: 'Laptop, Copilot ose një mjet tjetër AI, dhe dosja e ushtrimeve',
     makesHeading: 'Detyra që i bëni më shpejt, të kontrolluara.',
@@ -222,7 +222,7 @@ export const MATERIALS: Record<string, ProgramMaterials> = {
       { title: 'Harta e javës suaj', text: 'Ku shkon koha dhe tri detyrat që i nisni me AI', icon: 'map', tone: 'ai' },
       { title: 'Prompt-e për zyrën', text: 'Tabela, përgjigje, shkresa, procesverbale dhe raporte', icon: 'pen', tone: 'check' },
       { title: 'Rregullat e zyrës për AI', text: 'Çfarë ndani, çfarë jo, dhe çfarë vendos vetëm një person', icon: 'lock', tone: 'data' },
-      { title: 'Një detyrë e matur', text: 'Një detyrë e vërtetë, me kohën para dhe pas', icon: 'chart', tone: 'decision' },
+      { title: 'Sa kohë kurseni', text: 'Një detyrë e vërtetë, me kohën para dhe pas', icon: 'chart', tone: 'decision' },
     ],
     example: {
       name: 'Zyra',
@@ -235,12 +235,12 @@ export const MATERIALS: Record<string, ProgramMaterials> = {
       { number: '02', slug: 'hapat-e-nje-detyre', title: 'Hapat e një detyre', idea: 'Një detyrë e përsëritur, e ndarë në hapa, me vendin ku ndihmon AI.', stage: 'hartezoni', minutes: 50 },
       { number: '03', slug: 'nga-dokumenti-te-tabela', title: 'Nga dokumenti te tabela', idea: 'Dhjetëra dokumente në një tabelë, pa boshllëqe të mbushura.', stage: 'perdorni', minutes: 50 },
       { number: '04', slug: 'pyetjet-qe-perseriten', title: 'Pyetjet që përsëriten', idea: 'Përgjigje për kolegët nga procedurat tuaja, me burim dhe me versionin e duhur.', stage: 'perdorni', minutes: 50 },
-      { number: '05', slug: 'shkresa-dhe-email-zyrtare', title: 'Shkresa dhe email-e zyrtare', idea: 'Toni i organizatës, pa referenca të shpikura.', stage: 'perdorni', minutes: 50 },
+      { number: '05', slug: 'shkresa-dhe-email-zyrtare', title: 'Shkresa dhe email-e zyrtare', idea: 'Toni i organizatës, pa referenca jo të vërteta.', stage: 'perdorni', minutes: 50 },
       { number: '06', slug: 'nga-mbledhja-te-detyrat', title: 'Nga mbledhja te detyrat', idea: 'Procesverbal me vendime, përgjegjës dhe afate që u thanë vërtet.', stage: 'perdorni', minutes: 50 },
       { number: '07', slug: 'raporti-qe-perseritet', title: 'Raporti që përsëritet', idea: 'Numrat i llogarit tabela, komentin e shkruan AI.', stage: 'perdorni', minutes: 50 },
       { number: '08', slug: 'kontrolli-kundrejt-rregullave', title: 'Kontrolli kundrejt rregullave', idea: 'Çdo rregull me citim nga dokumenti, ose «nuk gjendet».', stage: 'kontrolloni', minutes: 50, key: true },
       { number: '09', slug: 'te-dhenat-dhe-vendimet', title: 'Të dhënat dhe vendimet për njerëz', idea: 'Çfarë nuk hyn kurrë në AI, dhe çfarë nuk vendos kurrë AI.', stage: 'kontrolloni', minutes: 50 },
-      { number: '★', slug: 'detyra-perfundimtare', title: 'Detyra përfundimtare', idea: 'Një detyrë e vërtetë e punës suaj, e matur para dhe pas.', stage: 'matni', minutes: 90, final: true },
+      { number: '★', slug: 'detyra-perfundimtare', title: 'Detyra përfundimtare', idea: 'Një detyrë e vërtetë e punës suaj, me kohën para dhe pas.', stage: 'matni', minutes: 90, final: true },
     ],
     resources: [
       { icon: 'download', tone: 'source', title: 'Dosja e ushtrimeve', text: 'Të gjitha dokumentet në këtë dosje janë fiktive.', href: '/materiale/profesionet-e-zyres/dosja-e-ushtrimeve.zip' },

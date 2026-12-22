@@ -205,9 +205,11 @@ sky #00ACFD inside.
       dark program). The crop follows `page.photoPosition`. Below 860px the photo comes first,
       with a 16px offset and a 52px circle.
     - **Facts bar** (`FactsBar`): a white card (radius 22px) 40px below the photo frame: four
-      facts with icons and hairlines, each value on one line; after a hairline, a status pill
-      with an amber dot ("Grupi i radhës: …") and the one action, "Shprehni interesin". Below
-      1120px the facts form a 2×2 grid; on phones the button takes the full width.
+      facts with icons and hairlines, each value on one line; after a hairline, the
+      secondary button "Hapni materialet" and the primary "Shprehni interesin". For programs
+      without materials yet, the first one opens the materials index. Below
+      1120px the facts form a 2×2 grid; below 860px the buttons go under the facts, side by
+      side; on phones they stack at full width. Both buttons always have the same width.
     - **Për kë është** (`Audience`): audience tiles with a program-colour line drawn across the
       top on reveal, then the **path strip** (`PathStrip`) on the pale colour: program chips
       (42px emblem tile, name, muted duration) and one line of text with its first sentence in

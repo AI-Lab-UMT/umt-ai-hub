@@ -117,7 +117,7 @@ const vars = `--p-surface: ${colors.surface}; --p-accent: ${colors.accent}; --p-
         <div class="finish" data-finish>
           <span class="finish-text">
             <b data-finish-title>E përfunduat njësinë?</b>
-            <span data-finish-sub>Shënojeni, që ta gjeni përparimin tuaj herën tjetër.</span>
+            <span data-finish-sub>Shënojeni, që ta gjeni ecurinë tuaj herën tjetër.</span>
           </span>
           <button class="finish-btn" type="button" aria-pressed="false" data-finish-btn>Shënojeni si të përfunduar</button>
         </div>
@@ -171,8 +171,8 @@ const vars = `--p-surface: ${colors.surface}; --p-accent: ${colors.accent}; --p-
       btn.textContent = finished ? '✓ E përfunduar' : 'Shënojeni si të përfunduar';
       page.querySelector('[data-finish-title]')!.textContent = finished ? 'Njësia u përfundua.' : 'E përfunduat njësinë?';
       page.querySelector('[data-finish-sub]')!.textContent = finished
-        ? 'U shënua në përparimin tuaj. Mund ta hiqni shenjën kur të doni.'
-        : 'Shënojeni, që ta gjeni përparimin tuaj herën tjetër.';
+        ? 'U shënua në ecurinë tuaj. Mund ta hiqni shenjën kur të doni.'
+        : 'Shënojeni, që ta gjeni ecurinë tuaj herën tjetër.';
     };
     page.querySelector('[data-finish-btn]')!.addEventListener('click', () => {
       setUnitFinished(program, slug, !finishedUnits(program).has(slug));

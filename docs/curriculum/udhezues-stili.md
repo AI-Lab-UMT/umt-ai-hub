@@ -14,6 +14,10 @@ These rules come from the language pass of December 2026. They apply to every pa
 - A colon followed by a list of three ("me siguri: çfarë..., çfarë..., kur...").
 - Lists of nouns where a sentence works better.
 - Clichés: "zemra e metodës", "me njeriun gjithmonë në kontroll", "të nesërmen" everywhere.
+- "X, jo Y" as a closing line ("AI mund të jetë sy i dytë, jo i vetmi."). Keep it when it
+  corrects a fact ("deri në 20%, jo 30%"); otherwise say what is true in its own sentence.
+- Three "asnjë" or "pa" in a row ("Asnjë emër, asnjë diagnozë, asnjë detaj."). Write one sentence.
+- The same margin note in many units. Say it once, in the first unit where it matters.
 
 ## Avoid: translated phrases
 | Instead of | Write |
@@ -29,7 +33,7 @@ These rules come from the language pass of December 2026. They apply to every pa
 
 ## Fixed wording
 - University: "Universiteti Metropolitan Tirana" (never "i Tiranës").
-- Training format: "Ballë për ballë".
+- Training format: "Prani fizike"; in a sentence, "me prani fizike" (changed from "Fizikisht" in December 2026).
 - Certificates: "Certifikatë pjesëmarrjeje" and "Certifikatë aftësie profesionale".
 - The key step and its tag: "Kontrolloni" and "Hapi më i rëndësishëm".
 - English terms used as they are: AI, prompt (plural "prompt-e"), API, QA, pilot, open source.
@@ -70,6 +74,13 @@ predictable, so they can recognise the same error in another topic.
 - Curly apostrophe in "t’ju", "t’i".
 - Headlines end with a full stop when they are sentences.
 - Keep "çdo ditë" and similar short pairs together at line ends where needed (`&nbsp;`).
+- "AI" stays as it is in the nominative ("AI e bën"), never "AI-ja"; "AI-n", "AI-t" when declined.
+- English words people use take endings with a hyphen, like "prompt-in": "email-i", "email-in",
+  "email-e", "email-et".
+- "Tri" with feminine nouns, also plurals in -e or -a of nouns that are masculine in the singular:
+  "tri gabime", "tri modele", "tri probleme", "tri role", "tri fatura"; "tre" with masculine
+  plurals: "tre rreshta", "tre kolegë".
+- "Tingëllon" only for how language sounds ("tingëllon e përkthyer"). For "seems", write "duket".
 
 ## How text changes are made
 The curriculum lead receives a numbered list of the lines, with two or three options for each

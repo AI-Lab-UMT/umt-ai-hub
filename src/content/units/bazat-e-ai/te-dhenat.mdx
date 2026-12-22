@@ -17,9 +17,9 @@ sections:
   - { id: kontrolloni, label: Kontrolloni, minutes: 9 }
   - { id: merrni, label: Merrni me vete, minutes: 5 }
 outcomes:
-  - të dalloni në një tekst informacionin publik, të brendshëm dhe personal;
-  - ta pastroni një tekst me vendmbajtëse, pa humbur ndihmën e AI;
-  - të gjeni çfarë e tregon ende një person, edhe kur emri është hequr.
+  - Të dalloni në një tekst informacionin publik, të brendshëm dhe personal.
+  - Ta pastroni një tekst me vendmbajtëse, pa humbur ndihmën e AI.
+  - Të gjeni çfarë e tregon ende një person, edhe kur emri është hequr.
 summary:
   - Gabimi me të dhënat nuk duket në përgjigje. Ndodh te ajo që ngjitni.
   - Para se të ngjitni, pyesni kujt i përket informacioni dhe nëse keni të drejtë ta jepni.
@@ -51,15 +51,15 @@ export const PASTE = [
   { text: '069 123 4567', personal: true, replace: '[telefoni]' },
   { text: ', ' },
   { text: 'Lagjja 5, Durrës', personal: true, replace: '[adresa]' },
-  { text: ': “Porosia ime me faturën nr. ' },
+  { text: ': «Porosia ime me faturën nr. ' },
   { text: '2026-0418', personal: true, replace: '[numri i faturës]' },
-  { text: ' erdhi me 4 ditë vonesë dhe askush nuk më lajmëroi.”' },
+  { text: ' erdhi me 4 ditë vonesë dhe askush nuk më lajmëroi.»' },
   { text: ' Shënim nga kolegia: ', remove: true },
   { text: 'klienti ka dy fatura të papaguara që nga shtatori', personal: true, remove: true },
   { text: '.', remove: true },
 ];
 
-{/* Elira's data rules, next to the cleaned text in the ErrorHunt (figure 5). */}
+{/* The data rules, next to the cleaned text in the ErrorHunt (figure 5). */}
 export const NOTES = [
   { id: 'r1', text: 'Emrat dhe kontaktet zëvendësohen me vendmbajtëse.' },
   { id: 'r2', text: 'Edhe pa emër, pozicioni, vendi dhe një datë bashkë mund ta tregojnë personin.' },
@@ -67,7 +67,7 @@ export const NOTES = [
   { id: 'r4', text: 'Ngjitet vetëm ajo që i duhet detyrës.' },
 ];
 
-{/* The text Elira cleaned for a summary of three complaints, checked in the ErrorHunt (figure 5). */}
+{/* The text cleaned for a summary of three complaints, checked in the ErrorHunt (figure 5). */}
 export const CLEANED = [
   { id: 'c1', text: 'Klienti 1, një dyqan në Durrës: porosia erdhi me 4 ditë vonesë.', note: 'r1', why: 'E pastër. Qyteti dhe vonesa i duhen përmbledhjes dhe nuk tregojnë kush është klienti.', whyMarked: 'Qyteti është aty, por me «një dyqan» nuk tregon kush është klienti.' },
   { id: 'c2', text: 'Klienti 2, farmacia e vetme në Shkozet, telefonoi tri herë për faturën nr. 2026-0533.', error: 'E tregon pa emër', note: 'r2', why: '«Farmacia e vetme në Shkozet» e tregon klientin pa emër, dhe numri i faturës e lidh drejtpërdrejt me të. Mjafton «një farmaci».' },
@@ -77,21 +77,21 @@ export const CLEANED = [
   { id: 'c6', text: 'Të tria ankesat erdhën në tetor.', why: 'E saktë. Një muaj për tri ankesa nuk tregon asnjë person.' },
 ];
 
-<Section id="situata" title="Përgjigjja ishte e mirë. Problemi ishte te ajo që ngjiti.">
+<Section id="situata" title="Përgjigjja ishte e mirë. Problemi ishte te ajo që u ngjit.">
 
-Kujtoni ankesën që mbeti e hapur në njësinë 05. Elira duhet t’i përgjigjet klientit sot. Me nxitim, hap llogarinë e saj personale të AI dhe ngjit gjithë emailin, bashkë me shënimin e kolegës.
+Kujtoni ankesën që mbeti e hapur në njësinë 05. Klientit duhet t’i kthehet përgjigje sot. Me nxitim, hapet një llogari personale në një mjet AI dhe aty ngjitet gjithë email-i, bashkë me shënimin e kolegës.
 
-<Figure n={1} caption="Elira ngjiti gjithçka, me nxitim. Përgjigjja doli e mirë, dhe pikërisht kjo e fshehu gabimin.">
+<Figure n={1} caption="Gjithçka u ngjit me nxitim. Përgjigjja doli e mirë, dhe pikërisht kjo e fshehu gabimin.">
 <Chat
   question={PASTE.filter((s) => !s.add).map((s) => s.text).join('')}
   questionMarks={PASTE.filter((s) => s.personal).map((s) => s.text)}
   answer="I nderuar z. Lika, ju kërkojmë ndjesë për vonesën e porosisë suaj dhe për mungesën e njoftimit. E kuptojmë sa e bezdisshme është kjo. Po e shqyrtojmë rastin tuaj dhe do t’ju njoftojmë sapo të kemi përgjigje. Faleminderit për durimin."
-  checkLead="Të nesërmen, Elira e kupton:"
-  check="përgjigjja ishte e mirë, por emri, telefoni, adresa dhe borxhi i klientit përfunduan në llogarinë e saj personale. Neni 9 i rregullores së kompanisë e ndalon këtë."
+  checkLead="Problemi del të nesërmen:"
+  check="përgjigjja ishte e mirë, por emri, telefoni, adresa dhe borxhi i klientit përfunduan në një llogari personale. Neni 9 i rregullores së kompanisë e ndalon këtë."
 />
 </Figure>
 
-Në njësitë e tjera, gabimi dukej në përgjigje. Këtu përgjigjja nuk kishte asgjë të gabuar. Gabimi ishte te ajo që Elira ngjiti, dhe ai nuk rregullohet duke e rilexuar përgjigjen.
+Në njësitë e tjera, gabimi dukej në përgjigje. Këtu përgjigjja nuk kishte asgjë të gabuar. Gabimi ishte te ajo që u ngjit, dhe ai nuk rregullohet duke e rilexuar përgjigjen.
 
 </Section>
 
@@ -120,7 +120,7 @@ Para se të ngjitni diçka, mjafton një pyetje: çfarë lloj informacioni ësht
 />
 </Figure>
 
-<Callout type="kujdes">Pyetja nuk është nëse AI e ruan. Pyetja është nëse keni të drejtë ta jepni.</Callout>
+<Callout type="kujdes">Para se ta ngjitni, pyesni nëse keni të drejtë ta jepni.</Callout>
 
 Provojeni. Ku do ta vendosnit secilën?
 
@@ -147,7 +147,7 @@ Provojeni. Ku do ta vendosnit secilën?
 
 <Section id="shembull" title="E njëjta ndihmë, pa emrat.">
 
-Elira e provon sërish, këtë herë si duhet. Para se ta ngjitë, heq gjithçka që tregon kush është klienti. Ky është prompt-i që dërgon:
+E njëjta detyrë bëhet sërish, këtë herë si duhet. Para se të ngjitet teksti, hiqet gjithçka që tregon kush është klienti. Ky është prompt-i që dërgohet:
 
 <AnnotatedPrompt
   label="Prompt-i i pastruar"
@@ -157,9 +157,9 @@ Elira e provon sërish, këtë herë si duhet. Para se ta ngjitë, heq gjithçka
     { marker: 3, text: '«Porosia ime me faturën nr. [numri i faturës] erdhi me 4 ditë vonesë dhe askush nuk më lajmëroi.»' },
   ]}
   notes={[
-    { title: 'Vendmbajtëset.', text: 'Rreshti i shtuar i thotë AI-t të mos i ndryshojë dhe të mos shpikë emra.' },
-    { title: 'Kontaktet.', text: 'Emri, telefoni dhe adresa bëhen vendmbajtëse. Përgjigjja nuk ka nevojë për to.' },
-    { title: 'Ankesa.', text: 'Mbetet e plotë, sepse kjo është ajo që i duhet AI-t. Shënimi për borxhin u hoq krejt.' },
+    { title: 'Vendmbajtëset.', text: 'AI nuk i ndryshon dhe nuk krijon vetë emra.' },
+    { title: 'Kontaktet.', text: 'Emri, telefoni dhe adresa bëhen vendmbajtëse.' },
+    { title: 'Ankesa.', text: 'Mbetet e plotë. Shënimi për borxhin u hoq.' },
   ]}
 />
 
@@ -172,7 +172,7 @@ Hapat dhe përgjigjja, nga teksti i parë te ai i pastruar:
   captions={[
     'Pesë të dhëna personale. Asnjëra nuk i duhet AI-t për të shkruar përgjigjen.',
     'Emrat bëhen vendmbajtëse. Shënimi për faturat e papaguara hiqet krejt, sepse nuk ka lidhje me ankesën.',
-    'Përgjigjja është po aq e mirë. Elira e kopjon në emailin e saj dhe vendos vetë emrin e klientit.',
+    'Përgjigjja është po aq e mirë. E kopjoni në email-in tuaj dhe vendosni vetë emrin e klientit.',
   ]}
   answer="I nderuar [Klienti], ju kërkojmë ndjesë për vonesën e porosisë me faturën nr. [numri i faturës] dhe për mungesën e njoftimit. E kuptojmë sa e bezdisshme është kjo. Po e shqyrtojmë rastin tuaj dhe do t’ju njoftojmë sapo të kemi përgjigje. Faleminderit për durimin."
 />
@@ -180,7 +180,7 @@ Hapat dhe përgjigjja, nga teksti i parë te ai i pastruar:
 
 <Row>
 
-Të dhënat personale mbetën te Elira, në programin e postës së kompanisë. Në mjetin e AI shkoi vetëm ankesa.
+Të dhënat personale mbetën në programin e postës së kompanisë. Në mjetin e AI shkoi vetëm ankesa.
 
 <Note slot="note">Njësoj edhe me numrat e faturave dhe të porosive: i vendosni vetë në fund.</Note>
 </Row>
@@ -205,20 +205,20 @@ Tani me një tekst tuajin. Ju duhen dhjetë minuta.
 <Row>
   <CopyPrompt
     label="Modeli · Me vendmbajtëse"
-    prompt={'Teksti më poshtë ka vendmbajtëse si [Klienti], [Data] dhe [Numri]. Mbaji ashtu siç janë dhe mos shpik emra ose të dhëna.\n\nDetyra: [çfarë duhet të bëjë]\nTeksti: [ngjitni tekstin e pastruar]'}
+    prompt={'Teksti më poshtë ka vendmbajtëse si [Klienti], [Data] dhe [Numri]. Mbaji ashtu siç janë dhe mos krijo vetë emra ose të dhëna.\n\nDetyra: [çfarë duhet të bëjë]\nTeksti: [ngjitni tekstin e pastruar]'}
   />
-  <Note slot="note">Në trajnim: shkëmbejeni tekstin e pastruar me partnerin para se ta ngjitni. A e gjen ai kush është personi?</Note>
+  <Note slot="note">Në trajnim: shkëmbeni tekstet e pastruara në grup para se t’i ngjitni. A e gjen dikush kush është personi?</Note>
 </Row>
 
 </Section>
 
 <Section id="kontrolloni" title="Një tekst i pastruar, me emra që mbetën.">
 
-Për mbledhjen e muajit, Elira do t’i kërkojë AI-t një përmbledhje të tri ankesave të tetorit. I ka pastruar: klientët janë Klienti 1, 2 dhe 3. Por emri nuk është e vetmja gjë që tregon kush është dikush. Krahasojeni me rregullat, klikoni fjalitë që ende tregojnë një person ose që nuk duhen ngjitur, pastaj shikoni përgjigjet.
+Për mbledhjen e muajit, AI-t do t’i kërkohet një përmbledhje e tri ankesave të tetorit. Teksti është pastruar: klientët janë Klienti 1, 2 dhe 3. Por emri nuk është e vetmja gjë që tregon kush është dikush. Krahasojeni me rregullat, klikoni fjalitë që ende tregojnë një person ose që nuk duhen ngjitur, pastaj shikoni përgjigjet.
 
 <Figure n={5} caption="Asnjë emër në tekst, dhe megjithatë dy persona njihen dhe një e dhënë e ndjeshme mbeti.">
   <ErrorHunt
-    reportTitle="Teksti që do të ngjitë"
+    reportTitle="Teksti që do të ngjitet"
     notesTitle="Rregullat për të dhënat"
     notesCaption="Nga kjo njësi dhe neni 9 i rregullores shembull"
     notes={NOTES}
@@ -283,7 +283,7 @@ Pothuajse çdo detyrë mund të bëhet pa emra, kontakte dhe numra. Zëvendësoj
 
 <Row>
 
-**Emri nuk është e vetmja e dhënë.** Pozicioni, qyteti dhe një datë bashkë mund ta tregojnë personin. **Pamjet e ekranit dhe skedarët.** Mbajnë më shumë se sa shihni: adresa emaili, emra në kolona, faqe të tjera. **Llogaria personale për punë.** E shpejtë sot, problem nesër, prandaj përdorni mjetin që ka miratuar organizata. **Fshirja pas.** Fshirja e bisedës nuk ju garanton që të dhënat janë fshirë kudo. Rregulli vlen para se të ngjitni.
+**Emri nuk është e vetmja e dhënë.** Pozicioni, qyteti dhe një datë bashkë mund ta tregojnë personin. **Pamjet e ekranit dhe skedarët.** Mbajnë më shumë se sa shihni: adresa email-i, emra në kolona, faqe të tjera. **Llogaria personale për punë.** Duket më e shpejtë, por të dhënat dalin jashtë organizatës, prandaj përdorni mjetin që ka miratuar organizata. **Fshirja pas.** Fshirja e bisedës nuk ju garanton që të dhënat janë fshirë kudo. Rregulli vlen para se të ngjitni.
 
 <Note slot="note">**Në punën tuaj.** Në një shkollë, emrat e nxënësve zëvendësohen me Nxënësi 1, 2, 3 para se t’i kërkoni AI-t komente për punimet. Në një klinikë, asnjë e dhënë pacienti nuk shkon në një mjet AI pa rregullat e institucionit.</Note>
 </Row>

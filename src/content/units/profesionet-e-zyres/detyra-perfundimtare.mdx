@@ -17,9 +17,9 @@ sections:
   - { id: kontrolloni, label: Kontrolloni, minutes: 12 }
   - { id: merrni, label: Dorëzojeni, minutes: 8 }
 outcomes:
-  - të bëni me AI një detyrë të vërtetë të punës suaj, sipas kartës së detyrës;
-  - ta kontrolloni rezultatin me rregullat dhe me të dhënat, para se ta përdorni;
-  - të matni kohën para dhe pas, me kontrollin brenda saj.
+  - Të bëni me AI një detyrë të vërtetë të punës suaj, sipas kartës së detyrës.
+  - Ta kontrolloni rezultatin me rregullat dhe me të dhënat, para se ta përdorni.
+  - Të matni kohën para dhe pas, me kontrollin brenda saj.
 summary:
   - Koha e kursyer matet, nuk hamendësohet. Kontrolli hyn brenda kohës «pas».
   - Karta e detyrës tregon ku hyn AI. Miratimi dhe vendimet mbeten te një person.
@@ -54,7 +54,7 @@ Merrni një nga tri detyrat e hartës së javës suaj. E bëni me AI, hap pas ha
 <Note slot="note">Ju duhen rreth 90 minuta: 20 për të lexuar dhe për të zgjedhur detyrën, 70 për ta bërë, kontrolluar dhe dorëzuar.</Note>
 </Row>
 
-<Figure n={1} caption="Pesë stacione. Pranë secilit, njësitë ku e mësuat.">
+<Figure n={1} caption="Pesë hapa. Pranë secilit, njësitë ku e mësuat.">
   <Drawing svg={fig1} wide />
 </Figure>
 
@@ -109,7 +109,7 @@ Kursimi nuk erdhi nga drafti. Erdhi nga hapat: numrat dolën nga përditësimet 
 
 </Section>
 
-<Section id="provojeni" title="Detyra juaj, stacion pas stacioni.">
+<Section id="provojeni" title="Detyra juaj, hap pas hapi.">
 
 Tani detyra juaj. Keni rreth pesëdhjetë minuta. Nuk e nisni nga e para: keni kartën e detyrës dhe prompt-et e njësive.
 
@@ -130,9 +130,9 @@ Tani detyra juaj. Keni rreth pesëdhjetë minuta. Nuk e nisni nga e para: keni k
 
 Kontrolli i dorëzimit zgjat pak. Pyesni katër gjëra: a është karta e plotë, a është rezultati i kontrolluar, a është pa të dhëna personale, dhe a përfshin koha «pas» kontrollin?
 
-Ja një dorëzim me tre probleme. Klikoni fjalitë që nuk qëndrojnë.
+Ja një dorëzim me tri probleme. Klikoni fjalitë që nuk qëndrojnë.
 
-<Figure n={4} caption="Tre probleme: koha pa kontrollin, një rezultat i pakontrolluar dhe dokumente pune në një llogari personale.">
+<Figure n={4} caption="Tri probleme: koha pa kontrollin, një rezultat i pakontrolluar dhe dokumente pune në një llogari personale.">
 <ErrorHunt
   reportTitle="Dorëzimi i financierit"
   notesTitle="Çfarë kërkon detyra"
@@ -145,7 +145,7 @@ Ja një dorëzim me tre probleme. Klikoni fjalitë që nuk qëndrojnë.
   sentences={[
     { id: 'r1', text: 'Detyra: pagesa e faturave të furnitorëve, sipas kartës së detyrës.', note: 'n1', why: 'Detyra vjen nga karta, me hapat dhe minutat para.' },
     { id: 'r2', text: 'Minutat pas nuk e përfshijnë kontrollin, sepse kontrolli nuk është punë e AI-t.', error: 'Koha pa kontroll', note: 'n3', why: 'Kontrolli është pjesë e detyrës. Pa të, koha «pas» duket më e shkurtër se ç’është.' },
-    { id: 'r3', text: 'Si rezultat, bashkëngjita tabelën ashtu siç doli nga AI.', error: 'Rezultat i pakontrolluar', note: 'n2', why: 'Si në njësinë 03: një tabelë pa boshllëqe mund të ketë numra të shpikur. Dorëzohet tabela e kontrolluar.' },
+    { id: 'r3', text: 'Si rezultat, bashkëngjita tabelën ashtu siç doli nga AI.', error: 'Rezultat i pakontrolluar', note: 'n2', why: 'Si në njësinë 03: një tabelë pa boshllëqe mund të ketë numra jo të vërtetë. Dorëzohet tabela e kontrolluar.' },
     { id: 'r4', text: 'Faturat ia dhashë AI-t në llogarinë time personale, sepse ishte më shpejt.', error: 'Llogaria e gabuar', note: 'n4', why: 'Faturat e vërteta janë dokumente pune. Si në njësinë 09: vetëm me llogarinë e punës.' },
     { id: 'r5', text: 'Miratimi i pagesës mbeti te drejtori.', note: 'n1', why: 'Miratimi është hap «ju» në kartë. Nuk i jepet AI-t.' },
   ]}
@@ -170,7 +170,7 @@ Ja një dorëzim me tre probleme. Klikoni fjalitë që nuk qëndrojnë.
 
 <Row>
 
-Dorëzoni katër pjesët e listës: kartën e detyrës, prompt-in, rezultatin e kontrolluar dhe minutat para dhe pas. Rezultati dorëzohet pa të dhëna personale. Me dorëzimin merrni certifikatë aftësie profesionale; pa të, certifikatë pjesëmarrjeje.
+Dorëzoni katër pjesët e listës: kartën e detyrës, prompt-in, rezultatin e kontrolluar dhe minutat para dhe pas. Rezultati dorëzohet pa të dhëna personale. Me dorëzimin merrni certifikatë aftësie profesionale. Pa të, merrni certifikatë pjesëmarrjeje.
 
 <Note slot="note">Në trajnim, tregojeni dorëzimin te një koleg në dy minuta: detyra, minutat, dhe një gjë që ndryshuat pas AI-t.</Note>
 </Row>

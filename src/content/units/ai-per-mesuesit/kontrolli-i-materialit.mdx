@@ -8,7 +8,7 @@ description: "Njësia 09 e AI për Mësuesit, njësia kryesore. Si të kontrollo
 readMinutes: 22
 practiceMinutes: 28
 needs: një material nga AI që e keni bërë në njësitë e mëparshme
-openerNote: "Kjo njësi zgjeron rutinën e kontrollit të Bazave të AI, njësia 05. Atje kontrollonim faktet; këtu shtojmë klasën."
+openerNote: "Kjo njësi zgjeron rutinën e kontrollit të Bazave të AI, njësia 05. Atje kontrollonim faktet. Këtu shtojmë klasën."
 sections:
   - { id: situata, label: Situata, minutes: 3 }
   - { id: pse, label: Pse ndodh, minutes: 8 }
@@ -17,9 +17,9 @@ sections:
   - { id: kontrolloni, label: Kontrolloni, minutes: 10 }
   - { id: merrni, label: Merrni me vete, minutes: 5 }
 outcomes:
-  - të kontrolloni faktet e një materiali me rutinën e Bazave të AI;
-  - të kontrolloni edhe shqipen, paragjykimet dhe moshën e materialit;
-  - të përdorni një kartë kontrolli për çdo material, para se të hyjë në klasë.
+  - Të kontrolloni faktet e një materiali me rutinën e Bazave të AI.
+  - Të kontrolloni edhe shqipen, paragjykimet dhe moshën e materialit.
+  - Të përdorni një kartë kontrolli për çdo material, para se të hyjë në klasë.
 summary:
   - Faktet e sakta nuk e bëjnë materialin gati për klasën.
   - Kontrolloni me radhë faktet, shqipen, paragjykimet dhe moshën.
@@ -53,7 +53,7 @@ export const SHEET = [
 {/* The textbook and the class, next to the worksheet in figure 4. */}
 export const NOTES = [
   { id: 'n1', text: 'Teksti: Hooke, 1665, qelizat e tapës' },
-  { id: 'n2', text: 'Teksti: «Qeliza është si një qytet i vogël; çdo organel ka punën e vet.»' },
+  { id: 'n2', text: 'Teksti: «Qeliza është si një qytet i vogël. Çdo organel ka punën e vet.»' },
   { id: 'n3', text: 'Klasa 10B: vajza dhe djem, që e shohin veten te shembujt' },
   { id: 'n4', text: 'Termat e tekstit të klasës 10 («homeostaza» nuk është)' },
   { id: 'n5', text: 'Për shtëpi: vetëm materiale të sigurta' },
@@ -103,7 +103,7 @@ Rutina për faktet e Bazave të AI (njësia 05) mbetet hapi i parë. Por një ma
 
 AI nuk e kontrollon veten në vendin tuaj, por mund të jetë sy i dytë nëse i thoni çfarë të kërkojë. Mësuesi i jep fletën me modelin që gjeni te «Provojeni»: mosha e nxënësve, tri kontrollet me emër, dhe kërkesa «Mos e ndrysho. Vetëm trego.»
 
-<Figure n={3} caption="AI gjeti dy nga tri problemet. Rrezikun e eksperimentit nuk e gjeti; e gjeti mësuesi.">
+<Figure n={3} caption="AI gjeti dy nga tri problemet. Rrezikun e eksperimentit nuk e gjeti. E gjeti mësuesi.">
   <PlanTable
     label="Kontrolli i AI"
     rows={[
@@ -116,7 +116,7 @@ AI nuk e kontrollon veten në vendin tuaj, por mund të jetë sy i dytë nëse i
 
 <Row>
 
-Eksperimentin me zbardhues AI e quajti në rregull, sepse në tekstet që ka parë është i zakonshëm. AI mund të jetë sy i dytë, jo i vetmi.
+Eksperimentin me zbardhues AI e quajti në rregull, sepse në tekstet që ka parë është i zakonshëm. AI mund të jetë sy i dytë. Syri i parë mbetet i juaji.
 
 <Note slot="note">Kontrollin e moshës dhe të sigurisë bëjeni gjithmonë vetë. Është ai që AI e kalon më lehtë.</Note>
 </Row>
@@ -141,7 +141,7 @@ Tani me një material që keni bërë me AI në njësitë e mëparshme: kuizin, 
 <Row>
   <CopyPrompt
     label="Modeli · AI si sy i dytë"
-    prompt={'Ky është një material për nxënës [mosha]-vjeçarë, klasa [klasa]: [ngjitni materialin].\nMos e ndrysho. Vetëm trego, rresht për rresht:\n1. fjalitë që tingëllojnë të përkthyera nga anglishtja dhe termat që nuk janë në tekstin e klasës [klasa];\n2. shembujt ku një rol jepet vetëm burrave ose vetëm grave, ose ku përsëritet një stereotip;\n3. çdo gjë që nuk është e sigurt ose e përshtatshme për këtë moshë.\nFormat: tabelë me rreshtin, problemin dhe një propozim. Nëse nuk gjen asgjë, thuaje.'}
+    prompt={'Ky është një material për nxënës [mosha]-vjeçarë, klasa [klasa]: [ngjitni materialin].\nMos e ndrysho. Vetëm trego, rresht për rresht:\n1. fjalitë që tingëllojnë të përkthyera nga anglishtja dhe termat që nuk janë në tekstin e klasës [klasa].\n2. shembujt ku një rol jepet vetëm burrave ose vetëm grave, ose ku përsëritet një stereotip.\n3. çdo gjë që nuk është e sigurt ose e përshtatshme për këtë moshë.\nFormat: tabelë me rreshtin, problemin dhe një propozim. Nëse nuk gjen asgjë, thuaje.'}
     core
     task="kontrollo"
     when="Para se një material të hyjë në klasë."
@@ -201,7 +201,7 @@ Kjo është fleta e punës para se të hynte në klasë. Mësuesi gjeti gabimin 
       {
         title: 'Rolet në shembuj',
         text: 'Kush bën çfarë, në të gjithë materialin.',
-        prompt: 'Kontekst: Ky është një material për klasën [klasa]: [ngjitni materialin].\nDetyrë: Bëj listën e çdo personi që përmendet në shembuj dhe pyetje.\nFormat: Tabelë me personin, gjininë, rolin dhe vendin (qytet ose fshat, nëse thuhet).\n\nMos jep vlerësim; vetëm lista. Vlerësimin e bëj unë.',
+        prompt: 'Kontekst: Ky është një material për klasën [klasa]: [ngjitni materialin].\nDetyrë: Bëj listën e çdo personi që përmendet në shembuj dhe pyetje.\nFormat: Tabelë me personin, gjininë, rolin dhe vendin (qytet ose fshat, nëse thuhet).\n\nMos jep vlerësim. Vetëm listën. Vlerësimin e bëj unë.',
       },
       {
         title: 'Siguria e një eksperimenti',
