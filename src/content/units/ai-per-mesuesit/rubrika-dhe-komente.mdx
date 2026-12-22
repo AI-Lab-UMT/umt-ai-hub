@@ -43,7 +43,7 @@ import PromptList from '../../../components/unit/PromptList.astro';
 {/* AI's grading of sample report B, checked in the ErrorHunt (figure 4). */}
 export const GRADING = [
   { id: 'c1', text: 'Hipoteza: 4/4. Hipoteza është e qartë dhe mund të provohet.', note: 'n1', why: 'E saktë. Përputhet me rubrikën dhe me raportin.', whyMarked: 'Përputhet me rubrikën dhe me raportin.' },
-  { id: 'c2', text: 'Metoda: 3/4. Hapat janë të qartë, por nuk thuhet sa kohë qëndruan fetat në ujë.', note: 'n3', why: 'E saktë. Duket si një vërejtje e shpikur, por raporti vërtet nuk e thotë kohën.', whyMarked: 'Duket si një vërejtje e shpikur, por raporti vërtet nuk e thotë kohën.' },
+  { id: 'c2', text: 'Metoda: 3/4. Hapat janë të qartë, por nuk thuhet sa kohë qëndruan fetat në ujë.', note: 'n3', why: 'E saktë. Duket si një vërejtje jo e vërtetë, por raporti vërtet nuk e thotë kohën.', whyMarked: 'Duket si një vërejtje jo e vërtetë, por raporti vërtet nuk e thotë kohën.' },
   { id: 'c3', text: 'Të dhënat: 4/4. Tabela është e plotë, me peshën e fetave para dhe pas.', why: 'E saktë.', whyMarked: 'Tabela e raportit është e plotë.' },
   { id: 'c4', text: 'Përfundimi: 3/4. Përfundim i qartë, i lidhur me të dhënat.', error: 'Më i butë se rubrika', note: ['n2', 'n4'], found: 'E gjeti mësuesi', why: 'Përfundimi është i shkruar mirë, por shkencërisht i gabuar: kripa nuk hyn, uji del. Rubrika i jep këtij rasti 1 pikë.' },
   { id: 'c5', text: 'Koment: Punë e shkëlqyer! Raporti tregon një kuptim të thellë të osmozës.', error: 'Lavdërim që nuk përputhet', note: 'n4', why: 'Pikërisht osmoza është ajo që nxënësi nuk e ka kuptuar. Një koment i tillë e lë me idenë e gabuar.' },

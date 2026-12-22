@@ -132,14 +132,14 @@ Elira e bën të njëjtën pyetje në një bisedë të re, me rregulloren të ng
   notes={[
     { title: 'Burimi.', text: 'I thotë AI-t të mos marrë nga kujtesa e vet.' },
     { title: 'Citimi.', text: 'E gjeni në dokument për pak sekonda.' },
-    { title: '«Nuk gjendet».', text: 'Pa këtë rresht, AI shpik një përgjigje.' },
+    { title: '«Nuk gjendet».', text: 'Pa këtë rresht, AI sajon një përgjigje.' },
     { title: 'Pyetja.', text: 'Njësoj si herën e parë.' },
   ]}
 />
 
 Dhe kjo është përgjigjja që merr:
 
-<Figure n={3} caption="Një citim fjalë për fjalë dhe një «nuk gjendet» i ndershëm. Puna nga shtëpia nuk u shpik më.">
+<Figure n={3} caption="Një citim fjalë për fjalë dhe një «nuk gjendet» i ndershëm. Puna nga shtëpia nuk u sajua më.">
   <PlanTable
     label="Përgjigjja e AI"
     rows={[
@@ -176,7 +176,7 @@ Pika 3 nuk e kundërshton citimin, por e plotëson. Nëse Elira do t’i thoshte
 
 <Section id="provojeni" title="Tri pyetje për një dokument.">
 
-Për këtë ushtrim kemi përgatitur një rregullore shembull të kompanisë së Elirës. Kompania dhe rregullat janë të shpikura, prandaj mund ta ngjitni pa problem në çdo mjet AI.
+Për këtë ushtrim kemi përgatitur një rregullore shembull të kompanisë së Elirës. Kompania dhe rregullat nuk janë reale, prandaj mund ta ngjitni pa problem në çdo mjet AI.
 
 <TextLink href="/materiale/bazat-e-ai/rregullorja-shembull/">Hapni rregulloren shembull</TextLink>
 
@@ -278,7 +278,7 @@ Secili kërkon citime dhe e thotë hapur kur diçka nuk gjendet. Kopjojeni, plot
       {
         title: 'Përgjigje klientit nga kushtet tona',
         text: 'Vetëm sipas kushteve, me nenet për ju.',
-        prompt: 'Kontekst: Të kam ngjitur kushtet tona të shërbimit. Një klient pyet: [pyetja e klientit].\nDetyrë: Shkruaj një përgjigje të shkurtër për klientin, vetëm sipas kushteve.\nFormat: Deri në 100 fjalë, ton i sjellshëm. Në fund, vetëm për mua, shëno nenet që ke përdorur.\n\nNëse kushtet nuk e përmendin këtë rast, mos shpik. Më thuaj që duhet ta vendos vetë.',
+        prompt: 'Kontekst: Të kam ngjitur kushtet tona të shërbimit. Një klient pyet: [pyetja e klientit].\nDetyrë: Shkruaj një përgjigje të shkurtër për klientin, vetëm sipas kushteve.\nFormat: Deri në 100 fjalë, ton i sjellshëm. Në fund, vetëm për mua, shëno nenet që ke përdorur.\n\nNëse kushtet nuk e përmendin këtë rast, mos krijo vetë një përgjigje. Më thuaj që duhet ta vendos vetë.',
       },
     ]}
   />

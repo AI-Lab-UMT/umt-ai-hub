@@ -54,7 +54,7 @@ export const NOTES = [
 {/* The longer answer Elira got in another conversation, checked in the ErrorHunt (figure 5). */}
 export const ANSWER = [
   { id: 'a1', text: 'Sipas rregullores, punonjësi ka të drejtë për leje vjetore të paguar, sipas kontratës së punës.', note: 'n1', why: 'E saktë. Neni 12 e thotë pikërisht kështu. Kjo fjali gjendet pothuajse në çdo rregullore, prandaj AI e qëlloi.', whyMarked: 'Duket e përgjithshme, por neni 12 e thotë pikërisht kështu.' },
-  { id: 'a2', text: 'Kërkesa duhet bërë të paktën 15 ditë para datës së fillimit.', error: 'Afat i shpikur', note: 'n2', found: 'E gjeti Elira', why: 'Neni 12 thotë 10 ditë.' },
+  { id: 'a2', text: 'Kërkesa duhet bërë të paktën 15 ditë para datës së fillimit.', error: 'Afat jo i vërtetë', note: 'n2', found: 'E gjeti Elira', why: 'Neni 12 thotë 10 ditë.' },
   { id: 'a3', text: 'Kërkesa dorëzohet me shkrim në zyrën e burimeve njerëzore.', error: 'Vend i gabuar', note: 'n2', why: 'Sipas nenit 12, kërkesa shkon te përgjegjësi i drejtpërdrejtë. Në shumë kompani shkon te burimet njerëzore, prandaj AI e shkroi kështu.' },
   { id: 'a4', text: 'Në raste urgjente nuk bëhen përjashtime nga ky afat.', error: 'Rregull i kundërt', note: 'n3', why: 'Neni 12 e lejon kërkesën edhe 3 ditë më parë, me miratimin e drejtorit. AI shkroi të kundërtën.' },
   { id: 'a5', text: 'Përgjegjësi është i detyruar të përgjigjet brenda 5 ditëve pune.', error: 'Rregull që nuk ekziston', why: 'Rregullorja nuk thotë asgjë për afatin e përgjigjes. Fjalia duket si nga një rregullore, prandaj AI e shtoi.' },
@@ -139,7 +139,7 @@ Kjo është arsyeja pse AI nuk ngjan me një motor kërkimi, edhe kur përdoret 
   </SearchVsAi>
 </Figure>
 
-Kjo nuk e bën AI-n të padobishëm. E bën të fortë te një lloj tjetër pune, aty ku faktet i keni ju dhe AI-t i mbetet vetëm forma, si një email që e keni shkruar vetë dhe duhet bërë më i qartë. Këtu nuk ka asnjë fakt për të shpikur.
+Kjo nuk e bën AI-n të padobishëm. E bën të fortë te një lloj tjetër pune, aty ku faktet i keni ju dhe AI-t i mbetet vetëm forma, si një email që e keni shkruar vetë dhe duhet bërë më i qartë. Këtu nuk ka asnjë fakt që AI duhet ta krijojë vetë.
 
 </Section>
 
@@ -183,7 +183,7 @@ Dhe ky është email-i që merr:
 
 <Row>
 
-Krahasojeni me pyetjen e parë të Elirës. Atje AI duhej ta sillte vetë faktin, dhe e shpiku. Këtu faktet i solli Elira, dhe AI bëri atë që e bën mirë: i vuri në rregull. Elirës i mbetet vetëm të kontrollojë që asnjë numër nuk ndryshoi.
+Krahasojeni me pyetjen e parë të Elirës. Atje AI duhej ta sillte vetë faktin, dhe e sajoi. Këtu faktet i solli Elira, dhe AI bëri atë që e bën mirë: i vuri në rregull. Elirës i mbetet vetëm të kontrollojë që asnjë numër nuk ndryshoi.
 
 <Note slot="note">Edhe me kufirin «mos shto», kontrollojeni. AI e respekton shpesh, por jo gjithmonë.</Note>
 </Row>
@@ -222,7 +222,7 @@ Dy prova të shkurtra, me punën tuaj. Ju duhen dhjetë minuta dhe një mjet AI,
 
 Në një bisedë tjetër, Elira i kishte kërkuar AI-t gjithçka që thotë rregullorja për lejen vjetore. Mori një përgjigje më të gjatë, po aq të sigurt. Afatin prej 15 ditësh e gjeti vetë. Gjeni ju të tjerat: klikoni fjalitë që ju duken gabim, pastaj shikoni përgjigjet.
 
-<Figure n={5} caption="Përgjigjja e AI pranë nenit 12. Disa fjali i qëllon, disa i shpik, dhe të gjitha tingëllojnë njësoj.">
+<Figure n={5} caption="Përgjigjja e AI pranë nenit 12. Disa fjali i qëllon, disa i sajon, dhe të gjitha tingëllojnë njësoj.">
   <ErrorHunt
     reportTitle="Përgjigjja e AI"
     notesTitle="Rregullorja · Neni 12"
@@ -297,7 +297,7 @@ Përdoreni AI-n për të shkruar më qartë, më shkurt ose më mirë atë që e
 
 <Row>
 
-**Data dhe afate.** I shpik me plot bindje kur nuk i ka në dokument. **Shifra dhe llogari.** Llogarit me fjalë, pa formulë, prandaj kontrollojini gjithmonë. **Ligje dhe rregullore.** Mund të citojë nene që nuk thonë atë që pretendon. **Ngjarje të fundit.** Nuk di çfarë ka ndodhur pas kohës kur është trajnuar.
+**Data dhe afate.** I sajon me plot bindje kur nuk i ka në dokument. **Shifra dhe llogari.** Llogarit me fjalë, pa formulë, prandaj kontrollojini gjithmonë. **Ligje dhe rregullore.** Mund të citojë nene që nuk thonë atë që pretendon. **Ngjarje të fundit.** Nuk di çfarë ka ndodhur pas kohës kur është trajnuar.
 
 <Note slot="note">**Në punën tuaj.** Njësia tjetër e çon këtë më tej: detyrë pas detyre, ku ju ndihmon AI dhe ku duhet të shkoni te burimi.</Note>
 </Row>

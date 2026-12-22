@@ -42,9 +42,9 @@ import PromptList from '../../../components/unit/PromptList.astro';
 {/* The first analysis the teacher got: shown in figure 1 and checked in the ErrorHunt (figure 4). */}
 export const ANALYSIS = [
   { id: 'a1', label: 'Të dhënat', text: 'Klasa 10B ka 28 nxënës. 25 prej tyre e kaluan semestrin, me mesatare 6,75.', note: ['n1', 'n2'], why: 'E saktë. Të dy numrat janë te të dhënat e mësuesit.', whyMarked: 'Të dy numrat janë te të dhënat e mësuesit.' },
-  { id: 'a2', label: 'Krahasimi', text: 'Rezultati është 0,4 pikë më i lartë se mesatarja e shkollës.', error: 'Krahasim që nuk është në të dhëna', note: 'n2', found: 'E gjeti mësuesi', why: 'Mësuesi nuk i dha AI-t mesataren e shkollës. Numri 0,4 është i shpikur, edhe pse duket i saktë.' },
+  { id: 'a2', label: 'Krahasimi', text: 'Rezultati është 0,4 pikë më i lartë se mesatarja e shkollës.', error: 'Krahasim që nuk është në të dhëna', note: 'n2', found: 'E gjeti mësuesi', why: 'Mësuesi nuk i dha AI-t mesataren e shkollës. Numri 0,4 nuk është i vërtetë, edhe pse duket i saktë.' },
   { id: 'a3', label: 'Notat', text: 'Notat më të shpeshta ishin 6 dhe 7, me nga gjashtë nxënës secila. Dy nxënës morën notën 10.', note: 'n3', why: 'E saktë. Duket si detaj i shtuar, por është te shpërndarja e notave.', whyMarked: 'Duket si detaj i shtuar, por është te shpërndarja e notave.' },
-  { id: 'a4', label: 'Shkaqet', text: 'Tre nxënës nuk e kaluan, kryesisht për shkak të mungesave të shpeshta.', error: 'Shkak i shpikur', note: 'n1', why: 'Të dhënat thonë vetëm sa nxënës nuk kaluan. Për mungesat nuk ka asnjë numër. AI shtoi shkakun më të zakonshëm.' },
+  { id: 'a4', label: 'Shkaqet', text: 'Tre nxënës nuk e kaluan, kryesisht për shkak të mungesave të shpeshta.', error: 'Shkak jo i vërtetë', note: 'n1', why: 'Të dhënat thonë vetëm sa nxënës nuk kaluan. Për mungesat nuk ka asnjë numër. AI shtoi shkakun më të zakonshëm.' },
   { id: 'a5', label: 'Puna laboratorike', text: '22 nxënës e dorëzuan punën laboratorike në kohë, pra mbi 85% e klasës.', error: 'Përqindje e gabuar', note: 'n5', why: '22 nga 28 janë rreth 79%. AI e shkroi përqindjen si tekst, pa e llogaritur.' },
   { id: 'a6', label: 'Vështirësitë', text: 'Vështirësitë më të mëdha u panë te ndarja e qelizës.', note: 'n4', why: 'E saktë. Është vëzhgimi i mësuesit.', whyMarked: 'Është vëzhgimi i mësuesit.' },
   { id: 'a7', label: 'Masat', text: 'Në semestrin e dytë do të zhvillohet një orë përsëritjeje për ndarjen e qelizës dhe do të organizohen takime individuale me prindërit e nxënësve që nuk kaluan.', error: 'Masë që nuk e ka vendosur mësuesi', note: 'n6', why: 'Ora e përsëritjes është vendim i mësuesit. Takimet me prindërit nuk janë: AI i shtoi sepse janë masa e zakonshme në raporte të tilla.' },
@@ -116,7 +116,7 @@ Edhe llogaritjet janë tekst për AI-n. «Mbi 85%» është një frazë që shko
 
 <Row>
 
-Një gabim në planin e një ore e korrigjoni vetë në klasë. Një analizë shkon te drejtoria dhe mbetet në dosjen e shkollës me emrin tuaj. Aty, një krahasim i shpikur bëhet fakt zyrtar.
+Një gabim në planin e një ore e korrigjoni vetë në klasë. Një analizë shkon te drejtoria dhe mbetet në dosjen e shkollës me emrin tuaj. Aty, një krahasim jo i vërtetë bëhet fakt zyrtar.
 
 <Note slot="note">Procesverbalet e mbledhjeve funksionojnë njësoj: AI i shkruan mirë, por vetëm nga shënimet tuaja.</Note>
 </Row>
@@ -145,7 +145,7 @@ Mësuesi e kërkon sërish analizën, me modelin që gjeni te «Provojeni». I j
 
 <Row>
 
-AI e di që një analizë zakonisht ka një krahasim, por këtë herë nuk e shpiku. E ktheu te mësuesi, që ka numrat ose vendos që nuk duhet.
+AI e di që një analizë zakonisht ka një krahasim, por këtë herë nuk e krijoi vetë. E ktheu te mësuesi, që ka numrat ose vendos që nuk duhet.
 
 <Note slot="note">Ruajeni këtë prompt. Në semestrin tjetër ndryshoni vetëm të dhënat.</Note>
 </Row>

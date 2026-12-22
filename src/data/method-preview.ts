@@ -39,14 +39,14 @@ export const METHOD_STEPS: MethodStep[] = [
     icon: 'briefcase',
     preview: {
       title: 'Një kërkesë e shkurtër, një njoftim që nuk vlen.',
-      text: 'Elira duhet t’u njoftojë klientëve se për disa ditë nuk do të ketë dërgesa. I shkruan AI-t një rresht të shkurtër dhe merr një njoftim të rregullt, por me data të shpikura.',
+      text: 'Elira duhet t’u njoftojë klientëve se për disa ditë nuk do të ketë dërgesa. I shkruan AI-t një rresht të shkurtër dhe merr një njoftim të rregullt, por me data jo të vërteta.',
       card: {
         kind: 'chat',
         title: 'Biseda',
         question: 'Shkruaj një njoftim për klientët për festat.',
         answer: 'Të nderuar klientë, me rastin e festave të fundvitit, ju urojmë gëzim dhe mbarësi! Ju njoftojmë se zyrat tona do të jenë të mbyllura nga 24 dhjetori deri më 1 janar. Faleminderit për besimin tuaj gjatë gjithë vitit dhe ju presim me kënaqësi në vitin e ri!',
         highlight: 'nga 24 dhjetori deri më 1 janar',
-        note: 'Datat ishin të shpikura dhe për porositë nuk thoshte asgjë.',
+        note: 'Datat nuk ishin të vërteta dhe për porositë nuk thoshte asgjë.',
       },
     },
   },
@@ -61,7 +61,7 @@ export const METHOD_STEPS: MethodStep[] = [
         kind: 'layers',
         title: 'Figura 2 · Çdo pjesë mbyll një boshllëk',
         rows: [
-          { label: 'Kontekst', text: 'E di për kë shkruan. Datat i shpik ende, sepse nuk ia keni dhënë.' },
+          { label: 'Kontekst', text: 'E di për kë shkruan. Datat i sajon ende, sepse nuk ia keni dhënë.' },
           { label: 'Detyrë', text: 'Ka faktet e sakta. Por është e gjatë dhe me ton kartoline.' },
           { label: 'Format', text: 'Gjatësia dhe toni janë ato që duhen.' },
           { label: 'Shembull', text: 'Tingëllon si kompania e Elirës, sepse pa si shkruan ajo.' },

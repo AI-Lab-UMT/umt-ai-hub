@@ -157,7 +157,7 @@ Elira e provon sërish, këtë herë si duhet. Para se ta ngjitë, heq gjithçka
     { marker: 3, text: '«Porosia ime me faturën nr. [numri i faturës] erdhi me 4 ditë vonesë dhe askush nuk më lajmëroi.»' },
   ]}
   notes={[
-    { title: 'Vendmbajtëset.', text: 'AI nuk i ndryshon dhe nuk shpik emra.' },
+    { title: 'Vendmbajtëset.', text: 'AI nuk i ndryshon dhe nuk krijon vetë emra.' },
     { title: 'Kontaktet.', text: 'Emri, telefoni dhe adresa bëhen vendmbajtëse.' },
     { title: 'Ankesa.', text: 'Mbetet e plotë. Shënimi për borxhin u hoq.' },
   ]}
@@ -205,7 +205,7 @@ Tani me një tekst tuajin. Ju duhen dhjetë minuta.
 <Row>
   <CopyPrompt
     label="Modeli · Me vendmbajtëse"
-    prompt={'Teksti më poshtë ka vendmbajtëse si [Klienti], [Data] dhe [Numri]. Mbaji ashtu siç janë dhe mos shpik emra ose të dhëna.\n\nDetyra: [çfarë duhet të bëjë]\nTeksti: [ngjitni tekstin e pastruar]'}
+    prompt={'Teksti më poshtë ka vendmbajtëse si [Klienti], [Data] dhe [Numri]. Mbaji ashtu siç janë dhe mos krijo vetë emra ose të dhëna.\n\nDetyra: [çfarë duhet të bëjë]\nTeksti: [ngjitni tekstin e pastruar]'}
   />
   <Note slot="note">Në trajnim: shkëmbeni tekstet e pastruara në grup para se t’i ngjitni. A e gjen dikush kush është personi?</Note>
 </Row>
