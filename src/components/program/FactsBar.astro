@@ -1,8 +1,8 @@
 ---
 /**
  * The facts bar under the program header: a white card with the four facts on the left, each
- * value on one line, and on the right "Hapni materialet" and "Shprehni interesin". Programs
- * without materials yet show the next group (nextCohort) in place of the materials link.
+ * value on one line, and on the right "Hapni materialet" and "Shprehni interesin". A program
+ * without materials yet links to the materials index, which lists it under "Së shpejti".
  * When the facts don't fit on one line beside the action they form a 2×2 grid; on phones
  * everything stacks and the button takes the full width.
  */
@@ -26,8 +26,7 @@ const facts = [
   { icon: 'users', label: 'Grupi', value: d.groupSize },
   { icon: 'award', label: 'Certifikata', value: p.ticket.certificate },
 ] as const;
-const hasMaterials = program.id in MATERIALS;
-const cohort = d.nextCohort.charAt(0).toLowerCase() + d.nextCohort.slice(1);
+const materialsHref = url(program.id in MATERIALS ? `/materiale/${program.id}/` : '/materiale/');
 ---
 <div class="container">
   <aside class="facts-bar" aria-label="Në një vështrim">
@@ -40,11 +39,7 @@ const cohort = d.nextCohort.charAt(0).toLowerCase() + d.nextCohort.slice(1);
       ))}
     </dl>
     <div class="action">
-      {hasMaterials ? (
-        <a class="btn-secondary" href={url(`/materiale/${program.id}/`)}>Hapni materialet <span class="arrow" aria-hidden="true">→</span></a>
-      ) : (
-        <p class="status"><span class="pulse" aria-hidden="true"></span>Grupi i radhës: {cohort}</p>
-      )}
+      <a class="btn-secondary" href={materialsHref}>Hapni materialet <span class="arrow" aria-hidden="true">→</span></a>
       <a class="btn-primary" href={interestHref(d.name)}>Shprehni interesin <span class="arrow" aria-hidden="true">→</span></a>
     </div>
   </aside>
@@ -79,28 +74,10 @@ const cohort = d.nextCohort.charAt(0).toLowerCase() + d.nextCohort.slice(1);
     flex-shrink: 0;
     display: flex;
     flex-direction: column;
-    align-items: flex-end;
+    align-items: stretch;
     gap: 12px;
     padding-left: 28px;
     border-left: 1px solid var(--color-border);
-  }
-  .status {
-    display: inline-flex;
-    align-items: center;
-    gap: 9px;
-    margin: 0;
-    padding: 5px 12px 5px 11px;
-    border-radius: var(--radius-pill);
-    background: var(--color-surface-pale);
-    font-size: 13.5px;
-    line-height: 1.5;
-    color: var(--color-text-secondary);
-    white-space: nowrap;
-  }
-  .pulse { flex-shrink: 0; width: 8px; height: 8px; border-radius: var(--radius-pill); background: #E0A040; animation: pulse 2.4s ease-in-out infinite; }
-  @keyframes pulse {
-    0%, 100% { box-shadow: 0 0 0 0 rgba(224, 160, 64, .5); }
-    50% { box-shadow: 0 0 0 6px rgba(224, 160, 64, 0); }
   }
 
   /* Not enough room for one line beside the action: the facts form a 2×2 grid. */
@@ -113,14 +90,10 @@ const cohort = d.nextCohort.charAt(0).toLowerCase() + d.nextCohort.slice(1);
     .facts { gap: 18px 16px; justify-content: space-between; }
     .fact { padding-left: 16px; }
     .fact dd { font-size: 15px; }
-    .action { align-items: stretch; gap: 14px; padding: 18px 0 0; border-left: 0; border-top: 1px solid var(--color-border); }
-    .status { align-self: flex-start; }
+    .action { gap: 14px; padding: 18px 0 0; border-left: 0; border-top: 1px solid var(--color-border); }
   }
   /* Very small phones: a long value may wrap rather than leave the card. */
   @media (max-width: 374px) {
     .fact dd { white-space: normal; }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .pulse { animation: none; }
   }
 </style>

@@ -206,8 +206,8 @@ sky #00ACFD inside.
       with a 16px offset and a 52px circle.
     - **Facts bar** (`FactsBar`): a white card (radius 22px) 40px below the photo frame: four
       facts with icons and hairlines, each value on one line; after a hairline, the
-      secondary button "Hapni materialet" and the primary "Shprehni interesin". Programs without
-      materials show a status pill with an amber dot ("Grupi i radhës: …") instead. Below
+      secondary button "Hapni materialet" and the primary "Shprehni interesin". For programs
+      without materials yet, the first one opens the materials index. Below
       1120px the facts form a 2×2 grid; on phones the button takes the full width.
     - **Për kë është** (`Audience`): audience tiles with a program-colour line drawn across the
       top on reveal, then the **path strip** (`PathStrip`) on the pale colour: program chips
